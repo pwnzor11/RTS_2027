@@ -38,7 +38,7 @@ internal static class CampaignWalks
     /// <summary>The four campaigns in campaign order (data/campaigns/*.toml).</summary>
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
-        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
+        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
@@ -57,6 +57,7 @@ internal static class CampaignWalks
         "auth_04" => 16000,
         "auth_05" => 9000,   // S48: the 9600-tick "name read out" timer is the hard limit; a clean walk is done in about a third of it
         "auth_06" => 15000,   // S48: the grain-train timer ends the mission at tick 15000, so a winning walk must be done before it
+        "auth_09" => 4800,   // S49: four readings in about 1900 ticks at tier 3; the "light fails" timer ends the mission at 4800
         "auth_07" => 8000,   // S47 pilot: found by about tick 2000, hunted from found + 600, so a clean run is home well before this
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
@@ -94,6 +95,7 @@ internal static class CampaignWalks
                 case "auth_05": Auth05(bot); break;
                 case "auth_06": Auth06(bot); break;
                 case "auth_07": Auth07(bot); break;
+                case "auth_09": Auth09(bot); break;
                 case "auth_04": Auth04(bot); break;
                 case "dir_01": Dir01(bot); break;
                 case "dir_05": Dir05(bot); break;
@@ -319,6 +321,28 @@ internal static class CampaignWalks
             }
             if (t % 600 == 0) { bot.Train("auth_tank"); bot.Train("auth_rifleman"); }
             bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 (auth_09 "Fenn's Map"): the whole party attack-moves from marker to marker (Fenn is in it, so she stands in each marker for her reading);
+    /// the next marker is ordered once the previous reading is done.
+    /// </summary>
+    private static void Auth09(MissionBot bot)
+    {
+        const int limit = 8000;
+        var markers = new[] { new CellCoord(29, 74), new CellCoord(47, 68), new CellCoord(60, 80), new CellCoord(74, 62) };
+        int stage = 0;
+        bot.OrderAll(CommandKind.AttackMove, markers[0]);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            while (stage < markers.Length && bot.Host.Objectives.Single(o => o.Id == "m" + (stage + 1)).Status == ObjectiveStatus.Completed)
+            {
+                stage++;
+                if (stage < markers.Length) bot.OrderAll(CommandKind.AttackMove, markers[stage]);
+            }
+            if (stage < markers.Length && t % 100 == 0) bot.OrderAll(CommandKind.AttackMove, markers[stage]);
+            bot.Idle(20);
         }
     }
 
