@@ -23,6 +23,7 @@ public sealed class EconomyState : ISimStatePart
     private const byte VersionSkip = 5;
     /// <summary>Layout written while any harvester has a home refinery or a running idle timer (M13-32); it also carries the skip fields.</summary>
     private const byte VersionHome = 6;
+    private const byte VersionSalvage = 7;   // S49 (Q-100 c): adds SalvageValue; written only while some hopper holds salvage credits
 
     /// <summary>Highest density a cell can hold (design 02 section 2).</summary>
     public const int MaxDensity = 12;
@@ -33,6 +34,8 @@ public sealed class EconomyState : ISimStatePart
     public readonly int[] Cargo;
     /// <summary>Credits the carried units are worth (ashfall and pitchblende pay differently).</summary>
     public readonly int[] CargoValue;
+    /// <summary>S49 (Q-100 c): the part of <see cref="CargoValue"/> that came from wreck salvage (credited to Players.SalvageIncome on unload).</summary>
+    public readonly int[] SalvageValue;
     /// <summary>The last cell the harvester loaded in; (0,0) = none yet. Harvest searches rings around it.</summary>
     public readonly CellCoord[] LastFieldCell;
     /// <summary>Harvest: the cell being driven to / loaded in.</summary>
@@ -74,6 +77,7 @@ public sealed class EconomyState : ISimStatePart
         Owner = new EntityId[v];
         Cargo = new int[v];
         CargoValue = new int[v];
+        SalvageValue = new int[v];
         LastFieldCell = new CellCoord[v];
         Goal = new CellCoord[v];
         BadCell = new CellCoord[v];
@@ -107,13 +111,13 @@ public sealed class EconomyState : ISimStatePart
     /// <summary>Reset every harvester field of a vehicle slot.</summary>
     public void Clear(int i)
     {
-        Owner[i] = default; Cargo[i] = 0; CargoValue[i] = 0; LastFieldCell[i] = default; Goal[i] = default; BadCell[i] = default; SearchRing[i] = 0; NoRefinery[i] = 0; SkipCell[i] = default; SkipUntil[i] = 0; HomeRefinery[i] = default; IdleSince[i] = 0;
+        Owner[i] = default; Cargo[i] = 0; CargoValue[i] = 0; SalvageValue[i] = 0; LastFieldCell[i] = default; Goal[i] = default; BadCell[i] = default; SearchRing[i] = 0; NoRefinery[i] = 0; SkipCell[i] = default; SkipUntil[i] = 0; HomeRefinery[i] = default; IdleSince[i] = 0;
         DockTarget[i] = default; DockState[i] = 0; HarvestState[i] = 0; Timer[i] = 0; Ticket[i] = 0;
     }
 
     /// <summary>True if the slot holds anything other than the cleared default.</summary>
     public bool IsDirty(int i) =>
-        !Owner[i].IsNone || Cargo[i] != 0 || CargoValue[i] != 0 || LastFieldCell[i] != default || Goal[i] != default
+        !Owner[i].IsNone || Cargo[i] != 0 || CargoValue[i] != 0 || SalvageValue[i] != 0 || LastFieldCell[i] != default || Goal[i] != default
         || BadCell[i] != default || SkipUntil[i] != 0 || SkipCell[i] != default || SearchRing[i] != 0 || NoRefinery[i] != 0 || !DockTarget[i].IsNone || DockState[i] != 0 || HarvestState[i] != 0 || Timer[i] != 0 || Ticket[i] != 0
         || !HomeRefinery[i].IsNone || IdleSince[i] != 0;
 
@@ -125,7 +129,9 @@ public sealed class EconomyState : ISimStatePart
         for (int i = 1; i < Owner.Length; i++) if (SkipUntil[i] != 0 || SkipCell[i] != default) { skips = true; break; }
         bool home = false;
         for (int i = 1; i < Owner.Length; i++) if (!HomeRefinery[i].IsNone || IdleSince[i] != 0) { home = true; break; }
-        w.Write(home ? VersionHome : skips ? VersionSkip : Version);
+        bool salv = false;
+        for (int i = 1; i < Owner.Length; i++) if (SalvageValue[i] != 0) { salv = true; break; }
+        w.Write(salv ? VersionSalvage : home ? VersionHome : skips ? VersionSkip : Version);
         w.Write(Owner.Length); w.Write(DockOccupant.Length);
         w.Write(NextTicket);
         for (int i = 1; i < Owner.Length; i++)
@@ -138,8 +144,9 @@ public sealed class EconomyState : ISimStatePart
             WriteId(w, DockTarget[i]);
             w.Write(DockState[i]); w.Write(HarvestState[i]);
             w.Write(Timer[i]); w.Write(Ticket[i]); w.Write(SearchRing[i]); w.Write(NoRefinery[i]);
-            if (skips || home) { WriteCell(w, SkipCell[i]); w.Write(SkipUntil[i]); }
-            if (home) { WriteId(w, HomeRefinery[i]); w.Write(IdleSince[i]); }
+            if (skips || home || salv) { WriteCell(w, SkipCell[i]); w.Write(SkipUntil[i]); }
+            if (home || salv) { WriteId(w, HomeRefinery[i]); w.Write(IdleSince[i]); }
+            if (salv) w.Write(SalvageValue[i]);
         }
         w.Write(0);
         for (int b = 1; b < DockOccupant.Length; b++)
@@ -154,7 +161,7 @@ public sealed class EconomyState : ISimStatePart
     public void Read(BinaryReader r)
     {
         byte version = r.ReadByte();
-        if (version != Version && version != VersionSkip && version != VersionHome) throw new InvalidDataException("economy version mismatch.");
+        if (version != Version && version != VersionSkip && version != VersionHome && version != VersionSalvage) throw new InvalidDataException("economy version mismatch.");
         if (r.ReadInt32() != Owner.Length || r.ReadInt32() != DockOccupant.Length) throw new InvalidDataException("economy capacity mismatch.");
         NextTicket = r.ReadInt32();
         for (int i = 1; i < Owner.Length; i++) Clear(i);
@@ -169,7 +176,8 @@ public sealed class EconomyState : ISimStatePart
             DockState[i] = r.ReadByte(); HarvestState[i] = r.ReadByte();
             Timer[i] = r.ReadInt32(); Ticket[i] = r.ReadInt32(); SearchRing[i] = r.ReadInt32(); NoRefinery[i] = r.ReadByte();
             if (version >= VersionSkip) { SkipCell[i] = ReadCell(r); SkipUntil[i] = r.ReadInt32(); }
-            if (version == VersionHome) { HomeRefinery[i] = ReadId(r); IdleSince[i] = r.ReadInt32(); }
+            if (version >= VersionHome) { HomeRefinery[i] = ReadId(r); IdleSince[i] = r.ReadInt32(); }
+            if (version == VersionSalvage) SalvageValue[i] = r.ReadInt32();
         }
         for (int b = r.ReadInt32(); b != 0; b = r.ReadInt32())
         {

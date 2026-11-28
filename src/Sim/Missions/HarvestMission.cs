@@ -395,16 +395,20 @@ internal static class HarvestMission
                 {
                     if (sim.Tick < eco.Timer[i]) return eco.Timer[i] - sim.Tick;
                     int pay = eco.CargoValue[i] / eco.Cargo[i];
+                    int salvPart = eco.SalvageValue[i] == 0 ? 0 : (int)((long)pay * eco.SalvageValue[i] / eco.CargoValue[i]);   // S49 (Q-100 c): the wreck share of this unit
+                    eco.SalvageValue[i] -= salvPart;
+                    int pay0 = pay;
                     eco.CargoValue[i] -= pay;
                     eco.Cargo[i]--;
                     pay = sim.HandicapIncome(player, pay);   // S19 (M13-15)
                     int space = Math.Max(0, sim.StorageCap(player) - sim.Players.Stored[player]);
                     sim.Players.Stored[player] += Math.Min(pay, space);   // the overflow is lost
+                    if (salvPart > 0 && pay0 > 0) sim.Players.SalvageIncome[player] += (int)((long)Math.Min(pay, space) * salvPart / pay0);
                     sim.OnStatsHarvested(player, Math.Min(pay, space));   // M4-06
                     eco.Timer[i] = sim.Tick + Math.Max(1, er.UnloadTicksPerUnit);
                     if (eco.Cargo[i] > 0) return Math.Max(1, er.UnloadTicksPerUnit);
                 }
-                eco.CargoValue[i] = 0;
+                eco.CargoValue[i] = 0; eco.SalvageValue[i] = 0;
                 ReleaseDock(eco, rid, me);
                 eco.DockTarget[i] = default; eco.Ticket[i] = 0; eco.DockState[i] = 0;
                 if (SalvageMission.TryResume(sim, store, kind, i)) return 1;   // M6-04: a salvager goes back to the nearest wreck

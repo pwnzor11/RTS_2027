@@ -178,6 +178,14 @@ Use it for income checks: `Player.Cash` alone misses credits that sit in storage
 (a lone Refinery holds 1000, so one delivery can raise Funds by at most that), and spending lowers Funds, so track a low-water mark rather than a fixed baseline
 (see data/missions/tut_01).
 
+### Player.Salvaged (S49, Q-100 c)
+| Function | Arguments | Returns | Checks | Status |
+|---|---|---|---|---|
+| `Player.TrackSalvage(player)` | slot | nothing; switches the counter on for that player (call once in OnInit; sim state, hashed and saved) | player valid | implemented (S49) |
+| `Player.Salvaged(player)` | slot | integer (0 until `Player.TrackSalvage` was called): credits banked from wreck salvage only (hauler or other salvager income that reached the bank; ash and pitchblende harvesting never count) | player valid; read-only | implemented (S49) |
+
+Cumulative, so unlike `Player.Funds` it does not drop when the player spends. Only a tracked player's salvage is counted, and the flag and counter are written only when set, so every game that never calls `Player.TrackSalvage` keeps its bytes. lb_06 uses it for "salvage 1200".
+
 ### Player.KeepAlive (S47, C-06)
 | Function | Arguments | Returns | Checks | Status |
 |---|---|---|---|---|
