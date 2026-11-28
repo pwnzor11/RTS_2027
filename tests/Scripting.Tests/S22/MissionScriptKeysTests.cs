@@ -106,6 +106,8 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("exp_06", "e6.wave1", "e6.radio.wrenfield")]
     [InlineData("exp_06", "e6.wave2", "e6.radio.wave2")]
     [InlineData("exp_06", "e6.ship2", "e6.radio.ship2")]
+    [InlineData("exp_08", "e8.met", "e8.radio.met")]
+    [InlineData("exp_08", "e8.relief", "e8.radio.relief")]
     public void Previously_silent_arrivals_have_a_message_and_a_radio_line(string id, string message, string radio)
     {
         string dir = Path.Combine(TestData.DataDir, "missions", id);
