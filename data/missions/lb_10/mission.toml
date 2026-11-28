@@ -10,7 +10,7 @@ briefing = "briefing.md"
 seed = 2027
 schema = 2
 act = 3
-# PENDING par from sweep (D-289): the lead sets par_seconds from the cluster sweep.
+par_seconds = 600   # PENDING par from sweep (D-289)
 faction = "left_behind"
 next = "lb_11"
 locale = "locale.toml"
