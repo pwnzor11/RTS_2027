@@ -41,7 +41,7 @@ internal static class CampaignWalks
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -61,6 +61,7 @@ internal static class CampaignWalks
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
+        "exp_07" => 9000,   // S49: a clean escort walk is home by about tick 3100 at tier 1; the squall timer is 6600-9000
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
@@ -111,6 +112,7 @@ internal static class CampaignWalks
                 case "exp_05": Exp05(bot); break;
                 case "exp_06": Exp06(bot); break;
                 case "exp_02": Exp02(bot); break;
+                case "exp_07": Exp07(bot); break;
                 case "exp_03": Exp03(bot); break;
                 case "exp_04": Exp04(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
@@ -1031,6 +1033,45 @@ internal static class CampaignWalks
         {
             if (guard % 50 == 0) bot.OrderAll(CommandKind.AttackMove, ExpeditionMissionTestKit.EnemyNear(bot.Sim, depot, 20) ?? hold);
             else bot.Idle();
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_07 "Convoy Weather": the escorts attack-move up the west lane one leg ahead of the tenders (so the rocket crews and the cape guns are engaged first),
+    /// the tenders move leg by leg behind them; a leg is done when the leading tender is within three cells of its waypoint.
+    /// </summary>
+    private static void Exp07(MissionBot bot)
+    {
+        const int limit = 30000;
+        var legs = new[] { new CellCoord(4, 80), new CellCoord(4, 66), new CellCoord(4, 52), new CellCoord(4, 40), new CellCoord(4, 28), new CellCoord(4, 12) };
+        int tender = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_supply_tender", v => v.Id);
+        int leg = 0;
+        for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; guard++)
+        {
+            if (guard % 5 != 0) { bot.Idle(20); continue; }
+            Simulation s = bot.Sim;
+            int nearest = int.MaxValue;
+            var cmds = new List<Command>();
+            for (int i = 1; i < s.Units.Capacity; i++)
+            {
+                if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0 || s.Units.Health[i] <= 0) continue;
+                bool isTender = s.Units.TypeIndex[i] == tender;
+                if (isTender)
+                {
+                    CellCoord c = s.Units.Position[i].ToCell();
+                    nearest = Math.Min(nearest, Math.Max(Math.Abs(c.X - legs[leg].X), Math.Abs(c.Y - legs[leg].Y)));
+                }
+            }
+            // escorts run one leg ahead; the tenders follow the current leg
+            int ahead = Math.Min(leg + 1, legs.Length - 1);
+            for (int i = 1; i < s.Units.Capacity; i++)
+            {
+                if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0 || s.Units.Health[i] <= 0) continue;
+                bool isTender = s.Units.TypeIndex[i] == tender;
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), isTender ? CommandKind.Move : CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, isTender ? legs[leg] : legs[ahead], (int)ActorKind.Vehicle));
+            }
+            if (cmds.Count > 0) bot.Step(cmds);
+            if (nearest <= 3 && leg < legs.Length - 1) leg++;
         }
     }
 
