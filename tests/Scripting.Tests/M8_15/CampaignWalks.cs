@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_08", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
@@ -58,6 +58,7 @@ internal static class CampaignWalks
         "auth_05" => 9000,   // S48: the 9600-tick "name read out" timer is the hard limit; a clean walk is done in about a third of it
         "auth_06" => 15000,   // S48: the grain-train timer ends the mission at tick 15000, so a winning walk must be done before it
         "auth_07" => 8000,   // S47 pilot: found by about tick 2000, hunted from found + 600, so a clean run is home well before this
+        "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
@@ -98,6 +99,7 @@ internal static class CampaignWalks
                 case "dir_01": Dir01(bot); break;
                 case "dir_05": Dir05(bot); break;
                 case "dir_06": Dir06(bot); break;
+                case "dir_08": Dir08(bot); break;
                 case "dir_02": Dir02(bot); break;
                 case "dir_03": Dir03(bot); break;
                 case "dir_04": Dir04(bot); break;
@@ -476,6 +478,40 @@ internal static class CampaignWalks
                         if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0)
                             cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Attack, s.Infantry.Slots.IdOf(i), target, default, (int)ActorKind.Infantry | ((int)ActorKind.Building << 8)));
                     bot.Step(cmds);
+                }
+            }
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_08 "A Redistribution of Effort"): the battalion attack-moves along the long way (the yard patrol, the R1 pass, the R4 west side),
+    /// clears the informants at their post (the hidden notebook), then walks to the far hatch.
+    /// </summary>
+    private static void Dir08(MissionBot bot)
+    {
+        const int limit = 9600;
+        var legs = new[] { new CellCoord(70, 76), new CellCoord(56, 68), new CellCoord(40, 69), new CellCoord(31, 77), new CellCoord(36, 88) };
+        int leg = 0, postSince = -1;
+        bot.OrderAll(CommandKind.AttackMove, legs[0]);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            if (t % 60 == 0 && leg < legs.Length)
+            {
+                int sx = 0, sy = 0, n = 0;
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                    if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) { CellCoord c = s.Infantry.Position[i].ToCell(); sx += c.X; sy += c.Y; n++; }
+                if (n > 0)
+                {
+                    int d = Math.Max(Math.Abs(sx / n - legs[leg].X), Math.Abs(sy / n - legs[leg].Y));
+                    bool atPost = leg == 3;
+                    if (atPost && d <= 3 && postSince < 0) postSince = t;
+                    bool informantsLeft = false;
+                    for (int i = 1; i < s.Infantry.Capacity; i++)
+                        if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 2) informantsLeft = true;
+                    if (d <= 4 && (!atPost || !informantsLeft || (postSince >= 0 && t - postSince > 400))) leg++;
+                    if (leg < legs.Length) bot.OrderAll(leg == legs.Length - 1 ? CommandKind.Move : CommandKind.AttackMove, legs[leg]);
                 }
             }
             bot.Idle(20);

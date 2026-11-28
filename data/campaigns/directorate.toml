@@ -21,6 +21,11 @@ id = "dir_02"
 still = "still_directorate_act2"
 requires = ["dir_06"]
 
+# S49 (C-12): "A Redistribution of Effort" is play position 6 (after dir_07 Shaft Seven, built in parallel).
+[[missions]]
+id = "dir_08"
+requires = ["dir_02"]   # s49: requires dir_07 at merge
+
 [[missions]]
 id = "dir_03"
 still = "still_directorate_act3"
