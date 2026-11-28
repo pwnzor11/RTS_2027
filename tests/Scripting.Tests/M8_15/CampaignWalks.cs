@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_08", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_10", "exp_04" },
     };
@@ -70,6 +70,7 @@ internal static class CampaignWalks
         "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
         "exp_10" => 7200,    // S49: the launch leaves at tick 7200 (the launch timer), so a win is earlier than this
         "exp_07" => 9000,   // S49: a clean escort walk is home by about tick 3100 at tier 1; the squall timer is 6600-9000
+        "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
         _ => 30000,
     };
 
@@ -125,6 +126,7 @@ internal static class CampaignWalks
                 case "lb_09": Lb09(bot); break;
                 case "exp_10": Exp10(bot); break;
                 case "exp_07": Exp07(bot); break;
+                case "dir_08": Dir08(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1334,6 +1336,40 @@ internal static class CampaignWalks
             }
             if (cmds.Count > 0) bot.Step(cmds);
             if (nearest <= 3 && leg < legs.Length - 1) leg++;
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_08 "A Redistribution of Effort"): the battalion attack-moves along the long way (the yard patrol, the R1 pass, the R4 west side),
+    /// clears the informants at their post (the hidden notebook), then walks to the far hatch.
+    /// </summary>
+    private static void Dir08(MissionBot bot)
+    {
+        const int limit = 9600;
+        var legs = new[] { new CellCoord(70, 76), new CellCoord(56, 68), new CellCoord(40, 69), new CellCoord(31, 77), new CellCoord(36, 88) };
+        int leg = 0, postSince = -1;
+        bot.OrderAll(CommandKind.AttackMove, legs[0]);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            if (t % 60 == 0 && leg < legs.Length)
+            {
+                int sx = 0, sy = 0, n = 0;
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                    if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) { CellCoord c = s.Infantry.Position[i].ToCell(); sx += c.X; sy += c.Y; n++; }
+                if (n > 0)
+                {
+                    int d = Math.Max(Math.Abs(sx / n - legs[leg].X), Math.Abs(sy / n - legs[leg].Y));
+                    bool atPost = leg == 3;
+                    if (atPost && d <= 3 && postSince < 0) postSince = t;
+                    bool informantsLeft = false;
+                    for (int i = 1; i < s.Infantry.Capacity; i++)
+                        if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 2) informantsLeft = true;
+                    if (d <= 4 && (!atPost || !informantsLeft || (postSince >= 0 && t - postSince > 400))) leg++;
+                    if (leg < legs.Length) bot.OrderAll(leg == legs.Length - 1 ? CommandKind.Move : CommandKind.AttackMove, legs[leg]);
+                }
+            }
+            bot.Idle(20);
         }
     }
 }
