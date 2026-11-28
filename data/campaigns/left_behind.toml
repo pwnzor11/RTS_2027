@@ -23,10 +23,15 @@ id = "lb_02"
 still = "still_left_behind_act2"
 requires = ["lb_06"]
 
+# S49 (C-12, D-337): "A Name for the Brigadier" is play position 5. lb_08 (Kettle Flat, play position 6) is built in parallel.
+[[missions]]
+id = "lb_07"
+requires = ["lb_02"]
+
 [[missions]]
 id = "lb_03"
 still = "still_left_behind_act3"
-requires = ["lb_02"]
+requires = ["lb_07"]   # s49: requires lb_08 at merge
 
 [[missions]]
 id = "lb_04"
