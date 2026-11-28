@@ -41,7 +41,7 @@ internal static class CampaignWalks
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_09", "exp_03", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -61,6 +61,7 @@ internal static class CampaignWalks
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
+        "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
@@ -110,6 +111,7 @@ internal static class CampaignWalks
                 case "exp_01": Exp01(bot); break;
                 case "exp_05": Exp05(bot); break;
                 case "exp_06": Exp06(bot); break;
+                case "exp_09": Exp09(bot); break;
                 case "exp_02": Exp02(bot); break;
                 case "exp_03": Exp03(bot); break;
                 case "exp_04": Exp04(bot); break;
@@ -743,6 +745,70 @@ internal static class CampaignWalks
                 for (int i = 1; i < s.Units.Capacity; i++)
                     if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == hoverType)
                         cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, s.Units.Slots.IdOf(i), default, bot.Done("log") ? sea : wreck, (int)ActorKind.Vehicle));
+            if (cmds.Count > 0) bot.Step(cmds);
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_09 "Kell's Flight": the gunships and jets attack-move to the dune pocket ahead of the Skyhooks; each Skyhook flies to the nearest stranded pioneer, the pioneers
+    /// board (the order walks them to the hook), and a full hook (or the last load) flies back to the strip and unloads.
+    /// </summary>
+    private static void Exp09(MissionBot bot)
+    {
+        const int limit = 5400;
+        var pocket = new CellCoord(71, 58);
+        var strip = new CellCoord(16, 46);
+        Simulation s0 = bot.Sim;
+        int hookType = SimRules.IndexOf(s0.Setup.Rules.Vehicles, "exp_skyhook", v => v.Id);
+        int gunType = SimRules.IndexOf(s0.Setup.Rules.Vehicles, "exp_gunship", v => v.Id);
+        int jetType = SimRules.IndexOf(s0.Setup.Rules.Vehicles, "exp_jet", v => v.Id);
+        int pioneerType = SimRules.IndexOf(s0.Setup.Rules.Infantry, "exp_pioneer", v => v.Id);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;   // not a cached reference: the save/load test rebinds the bot to a loaded simulation
+            var cmds = new List<Command>();
+            var free = new List<(EntityId Id, CellCoord Cell)>();   // stranded people on the ground, not yet home
+            for (int i = 1; i < s.Infantry.Capacity; i++)
+                if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0 && s.Infantry.TypeIndex[i] == pioneerType
+                    && s.Tunnels.InfantryLayer[i] == ActorLayer.Surface)
+                {
+                    CellCoord c = s.Infantry.Position[i].ToCell();
+                    if (!(c.X >= 10 && c.X <= 22 && c.Y >= 42 && c.Y <= 50)) free.Add((s.Infantry.Slots.IdOf(i), c));
+                }
+            int hookNo = -1;
+            for (int i = 1; i < s.Units.Capacity; i++)
+            {
+                if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0) continue;
+                EntityId id = s.Units.Slots.IdOf(i);
+                int type = s.Units.TypeIndex[i];
+                CellCoord at = s.Units.Position[i].ToCell();
+                if (type == hookType) hookNo++;
+                if ((type == gunType || type == jetType) && t % 100 == 0)
+                    cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, id, default, pocket, (int)ActorKind.Vehicle));
+                if (type != hookType) continue;
+                int pass = s.PassengersIn(id);
+                if (pass >= 6 || (pass > 0 && free.Count == 0))
+                {
+                    if (Math.Max(Math.Abs(at.X - strip.X), Math.Abs(at.Y - strip.Y)) <= 3) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Deploy, id, default, default, (int)ActorKind.Vehicle));
+                    else if (t % 40 == 0) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, id, default, strip, (int)ActorKind.Vehicle));
+                }
+                else if (free.Count > 0)
+                {
+                    (EntityId Id, CellCoord Cell) best = free[hookNo % free.Count];   // each Skyhook has its own pioneer to fly to
+                    if (Math.Max(Math.Abs(at.X - best.Cell.X), Math.Abs(at.Y - best.Cell.Y)) <= 2)
+                    {
+                        int seats = 6 - pass;
+                        foreach (var f in free)
+                            if (seats > 0 && Math.Max(Math.Abs(at.X - f.Cell.X), Math.Abs(at.Y - f.Cell.Y)) <= 4)
+                            {
+                                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Enter, f.Id, id, default, (int)ActorKind.Infantry | ((int)ActorKind.Vehicle << 8)));
+                                seats--;
+                            }
+                    }
+                    else if (t % 40 == 0) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, id, default, best.Cell, (int)ActorKind.Vehicle));
+                }
+            }
             if (cmds.Count > 0) bot.Step(cmds);
             bot.Idle(20);
         }
