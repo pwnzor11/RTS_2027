@@ -17,6 +17,7 @@ public static class DisplayNames
         ["rustbelt_m2"] = "Rustbelt",
         ["rustbelt_mill"] = "The Mill Town",   // S48 C-12 story map
         ["tern_point"] = "Tern Point",         // S48 C-12 story map
+        ["annex_foothills"] = "The Annex Foothills",   // S49 C-12 story map
     };
 
     private static readonly Dictionary<string, string> MissionCache = new(StringComparer.Ordinal);
