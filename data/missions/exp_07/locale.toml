@@ -1,0 +1,24 @@
+# Expedition 07 "Convoy Weather" locale. Speakers: Commissioner Imelda Strand (leader_exp_strand), Authority net (leader_auth_wrenfield).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"e7.start" = "Four tenders in the south-west corner. Take them north, past the cliffs and the cape."
+"e7.radio.start" = "Commander, this is Commissioner Strand. We would be grateful if you would bring the tenders north to the roads. The squall line is coming in from the west. We ask that no more than one hull be lost."
+"e7.cliffs" = "The tenders are abreast of the Directorate cliffs. A destroyer and a launch are coming up from the south."
+"e7.radio.cliffs" = "Rocket crews on the cliffs, Commander. They are not shy. A second destroyer has been sent up the coast to join you."
+"e7.cape" = "The tenders are abreast of the cape. The Authority shore gun is awake and a rocket crew is coming down to the shore."
+"e7.radio.wrenfield" = "Authority net, overheard: ships on the west sea, unarmed hulls in the middle of them. Lay the cape guns on the lane and keep them there."
+"e7.sortie" = "A Directorate rocket column is coming down to the shore."
+"e7.guns" = "The cape howitzers are silent."
+"e7.radio.guns" = "The cape is quiet, Commander. The Admiral will be pleased. He will say so in a manner you may not notice."
+"e7.harbour" = "The tenders are in the roads."
+"e7.radio.win" = "The convoy is in, Commander. The Anchorage has its cargo, and the weather has missed us. Thank you."
+"e7.win" = "The convoy has made harbour."
+"e7.lost.tenders" = "A second tender is lost. The convoy has failed."
+"e7.lost.squadron" = "The squadron is lost."
+"e7.lost.squall" = "The squall has closed the coast. The convoy is scattered."
+
+# Objective and timer labels
+"e7.obj.cliffs" = "Take the tenders past the Directorate cliffs"
+"e7.obj.cape" = "Round the cape under the Authority shore gun"
+"e7.obj.harbour" = "Bring at least three tenders into the roads"
+"e7.obj.guns" = "Silence the cape howitzers"
+"e7.timer.squall" = "Squall line"

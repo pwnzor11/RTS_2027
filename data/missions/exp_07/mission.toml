@@ -1,0 +1,210 @@
+# Expedition 07: Convoy Weather (S49 C-12 wave A, design 22 section 3.4). Play position 5 of the Expedition campaign (after exp_02, before exp_08), act 2.
+# Naval escort on the west sea of glass_coast_e1 (no base): four supply tenders sail north from the south-west corner, past Directorate rocket crews on the cliffs and an Authority shore gun on the cape, to the roads off the Anchorage. Lose no more than one tender.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`, read off the tiles of glass_coast_e1: deep water x 0-5, shallows x 6-8, the coast from x 8-10). Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "Convoy Weather"
+map = "glass_coast_e1.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 2
+par_seconds = 600   # PENDING par from sweep
+faction = "expedition"
+next = "exp_08"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later. exp_up_sonar_nets is this mission's Q5 b reward (ASSUMED).
+[starts_with]
+# exp_02's starts_with plus its unlocks (the quay, the landing craft, the launch, the shipyard, the destroyer, the sparker). Nothing is buildable without a base; this only keeps the allow-list honest.
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+
+[unlocks_on_win]
+tech = ["exp_minelayer", "exp_picket"]
+
+[[players]]
+slot = 0
+name = "Second Relief Fleet"
+role = "human"
+team = 0
+cash = 0
+# Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+
+[[players]]
+slot = 1
+name = "Authority cape battery"
+role = "ai"
+team = 1
+cash = 0
+
+[[players]]
+slot = 2
+name = "Directorate cliff crews"
+role = "ai"
+team = 1
+cash = 0
+faction = "directorate"
+
+# Where the convoy forms up (south-west corner), the Directorate cliffs (the first gate), the cape with the Authority shore gun (the second gate) and the roads off the Anchorage (the harbour).
+[zones.convoy_start]
+rect = [1, 84, 7, 94]
+
+[zones.cliffs_gate]
+rect = [4, 56, 7, 70]
+
+[zones.cape_gate]
+rect = [3, 22, 6, 32]
+
+[zones.harbour]
+rect = [1, 9, 6, 17]
+
+# Ground the rocket crews hold on the cliffs, and the cape battery.
+[zones.nests_south]
+rect = [10, 56, 14, 70]
+
+[zones.nests_mid]
+rect = [9, 36, 14, 48]
+
+[zones.cape_battery]
+rect = [8, 22, 13, 33]
+
+# The convoy: four supply tenders, two destroyers and two launches, in the south-west corner.
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [2, 91]
+tag = "tender1"
+
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [4, 91]
+tag = "tender2"
+
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [2, 93]
+tag = "tender3"
+
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [4, 93]
+tag = "tender4"
+
+[[actors]]
+type = "exp_destroyer"
+player = 0
+cell = [2, 88]
+tag = "escort1"
+
+[[actors]]
+type = "exp_destroyer"
+player = 0
+cell = [5, 88]
+tag = "escort2"
+
+[[actors]]
+type = "exp_launch"
+player = 0
+cell = [3, 86]
+
+[[actors]]
+type = "exp_launch"
+player = 0
+cell = [6, 90]
+
+# Directorate: rocket crews dug in on the cliffs (the "nests", unit-built: the Rocket Nest building only fires at aircraft).
+[[actors]]
+type = "dir_rocket_truck"
+player = 2
+cell = [10, 59]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 2
+cell = [10, 63]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 2
+cell = [10, 67]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 2
+cell = [9, 38]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 2
+cell = [9, 43]
+
+# The nests proper: Rocket Nest buildings on the cliffs. Their own guns only fire at aircraft; their sight (7 cells) is what lays the rocket crews' fire on the lane.
+[[actors]]
+type = "dir_rocket_nest"
+player = 2
+cell = [11, 61]
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 2
+cell = [11, 65]
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 2
+cell = [11, 69]
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 2
+cell = [10, 40]
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 2
+cell = [10, 46]
+
+# Authority: the cape battery (power, two howitzers, two turrets and riflemen).
+[[actors]]
+type = "auth_power"
+player = 1
+cell = [10, 27]
+tag = "cape_power"
+
+[[actors]]
+type = "auth_howitzer"
+player = 1
+cell = [9, 25]
+tag = "cape_gun1"
+
+[[actors]]
+type = "auth_howitzer"
+player = 1
+cell = [9, 31]
+tag = "cape_gun2"
+
+[[actors]]
+type = "auth_turret"
+player = 1
+cell = [8, 27]
+
+[[actors]]
+type = "auth_turret"
+player = 1
+cell = [8, 28]
+
+[[actors]]
+type = "auth_rifleman"
+player = 1
+cell = [11, 26]
+
+[[actors]]
+type = "auth_rifleman"
+player = 1
+cell = [10, 30]
