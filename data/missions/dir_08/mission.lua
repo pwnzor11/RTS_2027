@@ -32,11 +32,11 @@ function OnInit()
   -- three patrol beats along the long way; each group walks between two cells of its own zone
   state.groups[1] = Actor.CreateGroup(Riflemen(Pick({ 1, 1, 2, 2, 2 })), 1, Map.Center("patrol_a"), { tagPrefix = "pa" })
   state.groups[2] = Actor.CreateGroup(Riflemen(Pick({ 1, 2, 2, 3, 3 })), 1, Map.Center("patrol_b"), { tagPrefix = "pb" })
-  state.groups[3] = Actor.CreateGroup(Riflemen(Pick({ 1, 2, 2, 3, 3 })), 1, Map.Center("patrol_c"), { tagPrefix = "pc" })
+  state.groups[3] = Actor.CreateGroup(Riflemen(Pick({ 1, 2, 2, 3, 4 })), 1, Map.Center("patrol_c"), { tagPrefix = "pc" })
 
   -- the Commissariat's informants lie in the ash by the hatch basin
   local cells = { { x = 29, y = 75 }, { x = 33, y = 76 }, { x = 30, y = 79 }, { x = 33, y = 79 } }
-  for i = 1, Pick({ 1, 2, 2, 3, 3 }) do
+  for i = 1, Pick({ 2, 2, 3, 3, 4 }) do
     Actor.Create("dir_informant", 2, cells[i])
   end
 
