@@ -67,6 +67,7 @@ internal static class CampaignWalks
         "dir_01" or "exp_01" or "lb_01" => 20000,
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         "lb_10" => 16000,   // S49 C-12: the cores are cut loose at tick 10800; both hatches are down well before 14000 at tier 3
+        "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
         _ => 30000,
     };
 
@@ -119,6 +120,7 @@ internal static class CampaignWalks
                 case "exp_03": Exp03(bot); break;
                 case "exp_04": Exp04(bot); break;
                 case "lb_10": Lb10(bot); break;
+                case "lb_09": Lb09(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1205,6 +1207,50 @@ internal static class CampaignWalks
             else if (foe is null && bot.Sim.Tick >= 5000 && !bot.Done("west")) target = west;
             bot.OrderAll(CommandKind.AttackMove, target);
             bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 lb_09 "Strangers with Loudspeakers": the Tinker walks to the broken crawler (the hidden retune) while the raid party attack-moves onto
+    /// the nearest Directorate unit still standing (escort first, then crawlers) until the script sees the last crawler down and wins.
+    /// </summary>
+    private static void Lb09(MissionBot bot)
+    {
+        const int limit = 5000;
+        bool tinkerSent = false;
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            if (t % 60 == 0)
+            {
+                CellCoord? target = null;
+                long best = long.MaxValue;
+                for (int i = 1; i < s.Units.Capacity; i++)
+                {
+                    if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Health[i] <= 0 || s.Units.Player[i] != 1) continue;
+                    CellCoord c = s.Units.Position[i].ToCell();
+                    long d = (long)(c.X - 30) * (c.X - 30) + (long)(c.Y - 40) * (c.Y - 40);
+                    if (d < best) { best = d; target = c; }
+                }
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                {
+                    if (!s.Infantry.Slots.IsIndexAlive(i) || s.Infantry.Health[i] <= 0 || s.Infantry.Player[i] != 1) continue;
+                    CellCoord c = s.Infantry.Position[i].ToCell();
+                    long d = (long)(c.X - 30) * (c.X - 30) + (long)(c.Y - 40) * (c.Y - 40);
+                    if (d < best) { best = d; target = c; }
+                }
+                if (target is { } tc) bot.OrderAll(CommandKind.AttackMove, tc);
+                tinkerSent = false;
+            }
+            if (!tinkerSent)
+            {
+                int tinkerType = SimRules.IndexOf(s.Setup.Rules.Infantry, "lb_tinker", v => v.Id);
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                    if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0 && s.Infantry.TypeIndex[i] == tinkerType)
+                        bot.Send(CommandKind.Move, s.Infantry.Slots.IdOf(i), new CellCoord(45, 54), (int)ActorKind.Infantry);
+                tinkerSent = true;
+            }
+            bot.Idle(20);
         }
     }
 }
