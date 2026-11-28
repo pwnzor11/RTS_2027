@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_09", "lb_03", "lb_04" },   // S49: lb_07 and lb_08 (play positions 5, 6) land in parallel
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
 
@@ -61,6 +61,7 @@ internal static class CampaignWalks
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
+        "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
@@ -104,6 +105,7 @@ internal static class CampaignWalks
                 case "lb_05": Lb05(bot); break;
                 case "lb_01": Lb01(bot); break;
                 case "lb_06": Lb06(bot); break;
+                case "lb_09": Lb09(bot); break;
                 case "lb_02": Lb02(bot); break;
                 case "lb_03": Lb03(bot); break;
                 case "lb_04": Lb04(bot); break;
@@ -662,6 +664,50 @@ internal static class CampaignWalks
     }
 
     private static bool AnswerBroken(MissionBot bot) => bot.Host.Messages.Any(x => x.Text.Contains("The answer is broken", StringComparison.Ordinal));
+
+    /// <summary>
+    /// S49 lb_09 "Strangers with Loudspeakers": the Tinker walks to the broken crawler (the hidden retune) while the raid party attack-moves onto
+    /// the nearest Directorate unit still standing (escort first, then crawlers) until the script sees the last crawler down and wins.
+    /// </summary>
+    private static void Lb09(MissionBot bot)
+    {
+        const int limit = 5000;
+        bool tinkerSent = false;
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            if (t % 60 == 0)
+            {
+                CellCoord? target = null;
+                long best = long.MaxValue;
+                for (int i = 1; i < s.Units.Capacity; i++)
+                {
+                    if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Health[i] <= 0 || s.Units.Player[i] != 1) continue;
+                    CellCoord c = s.Units.Position[i].ToCell();
+                    long d = (long)(c.X - 30) * (c.X - 30) + (long)(c.Y - 40) * (c.Y - 40);
+                    if (d < best) { best = d; target = c; }
+                }
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                {
+                    if (!s.Infantry.Slots.IsIndexAlive(i) || s.Infantry.Health[i] <= 0 || s.Infantry.Player[i] != 1) continue;
+                    CellCoord c = s.Infantry.Position[i].ToCell();
+                    long d = (long)(c.X - 30) * (c.X - 30) + (long)(c.Y - 40) * (c.Y - 40);
+                    if (d < best) { best = d; target = c; }
+                }
+                if (target is { } tc) bot.OrderAll(CommandKind.AttackMove, tc);
+                tinkerSent = false;
+            }
+            if (!tinkerSent)
+            {
+                int tinkerType = SimRules.IndexOf(s.Setup.Rules.Infantry, "lb_tinker", v => v.Id);
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                    if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0 && s.Infantry.TypeIndex[i] == tinkerType)
+                        bot.Send(CommandKind.Move, s.Infantry.Slots.IdOf(i), new CellCoord(45, 54), (int)ActorKind.Infantry);
+                tinkerSent = true;
+            }
+            bot.Idle(20);
+        }
+    }
 
     private static EntityId? PackedRig(Simulation s)
     {

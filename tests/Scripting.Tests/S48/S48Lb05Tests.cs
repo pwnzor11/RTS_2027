@@ -47,6 +47,7 @@ public sealed class S48Lb05Tests
 
         string toml = File.ReadAllText(Path.Combine(TestData.DataDir, "campaigns", "left_behind.toml"));
         var ids = Regex.Matches(toml, "(?m)^id = \"([a-z0-9_]+)\"").Select(x => x.Groups[1].Value).ToList();
+        ids.RemoveAll(id => id is "lb_07" or "lb_08" or "lb_09");   // S49: the later new missions (play positions 5-7) are inserted by their own packages
         Assert.Equal(new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" }, ids);   // S48: lb_06 (play position 3) follows
         Assert.Matches("(?s)id = \"lb_05\"\\s*requires = \\[\"lb_01\"\\]", toml);
         Assert.Matches("(?s)id = \"lb_06\"[^\\[]*requires = \\[\"lb_05\"\\]", toml);

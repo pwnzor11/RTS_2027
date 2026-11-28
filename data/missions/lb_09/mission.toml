@@ -1,0 +1,164 @@
+# Left Behind 09: Strangers with Loudspeakers (S49 C-12 wave A, design 22 section 3.3). Play position 7 of the Left Behind campaign, first of act 3.
+# Commando raid on glass_coast_e1: a raid party of buggies and harpoon wagons hunts the Directorate agitprop crawlers (spawned by the script, count by tier)
+# before they reach the stranded rigs in the south-west. No base, nothing can be built. Zones are inclusive cell rectangles [x0, y0, x1, y1].
+# Map: glass_coast_e1 (96x96, open dunes between x 10 and 85). The crawlers drive from the north-east corner of the dunes to the rigs; the raid party starts west of the line.
+
+[mission]
+title = "Strangers with Loudspeakers"
+map = "glass_coast_e1.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 3
+par_seconds = 120   # PENDING par from sweep
+faction = "left_behind"
+next = "lb_03"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one.
+[starts_with]
+# S49 ASSUMED: lb_02's kit plus lb_02's unlocks plus the table unlocks of lb_07 and lb_08 (lb_tow, lb_scrap_wall; the two upgrades were already listed). lb_07 and lb_08 land in parallel.
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_scrap_wall", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+
+[unlocks_on_win]
+tech = ["lb_dust_sail"]
+
+[[players]]
+slot = 0
+name = "The Drift"
+role = "human"
+team = 0
+cash = 0
+# Only these may be built; there is no yard to build from, so this only keeps the allow-list honest.
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_scrap_wall", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+
+# The Directorate crawlers and their escort are scripted (role "neutral" keeps the AI off; Player.KeepAlive in the script).
+[[players]]
+slot = 1
+name = "Directorate agitprop"
+role = "neutral"
+team = 1
+cash = 0
+
+# The stranded rigs and the crawler that broke down on the dunes belong to the caravans (team 0: friendly to us, hostile to the Directorate).
+[[players]]
+slot = 2
+name = "Stranded rigs"
+role = "neutral"
+team = 0
+cash = 0
+
+[zones.raid_start]
+rect = [28, 36, 38, 42]
+
+[zones.spawn_ne]
+rect = [72, 10, 79, 15]
+
+[zones.broken]
+rect = [43, 51, 48, 56]
+
+[zones.rigs]
+rect = [26, 69, 37, 77]
+
+[zones.dunes]
+rect = [10, 10, 85, 85]
+
+# The raid party, west of the crawlers' line: six buggies, three harpoon wagons, a tinker and a few slingers.
+
+[[actors]]
+type = "lb_buggy"
+player = 0
+cell = [29, 38]
+
+[[actors]]
+type = "lb_buggy"
+player = 0
+cell = [30, 38]
+
+[[actors]]
+type = "lb_buggy"
+player = 0
+cell = [31, 38]
+
+[[actors]]
+type = "lb_buggy"
+player = 0
+cell = [32, 38]
+
+[[actors]]
+type = "lb_buggy"
+player = 0
+cell = [33, 38]
+
+[[actors]]
+type = "lb_buggy"
+player = 0
+cell = [34, 38]
+
+[[actors]]
+type = "lb_harpoon_wagon"
+player = 0
+cell = [30, 40]
+
+[[actors]]
+type = "lb_harpoon_wagon"
+player = 0
+cell = [32, 40]
+
+[[actors]]
+type = "lb_harpoon_wagon"
+player = 0
+cell = [34, 40]
+
+[[actors]]
+type = "lb_tinker"
+player = 0
+cell = [34, 41]
+tag = "tinker1"
+
+[[actors]]
+type = "lb_slinger"
+player = 0
+cell = [31, 42]
+
+[[actors]]
+type = "lb_slinger"
+player = 0
+cell = [32, 42]
+
+[[actors]]
+type = "lb_slinger"
+player = 0
+cell = [33, 42]
+
+[[actors]]
+type = "lb_slinger"
+player = 0
+cell = [34, 42]
+
+# The stranded rigs (two packed rigs and a gleaner) and the crawler whose crew bolted: it stands in the crawlers' way, intact, for the hidden bonus.
+
+[[actors]]
+type = "lb_mother_rig_packed"
+player = 2
+cell = [30, 72]
+tag = "rig1"
+
+[[actors]]
+type = "lb_mother_rig_packed"
+player = 2
+cell = [34, 72]
+tag = "rig2"
+
+[[actors]]
+type = "lb_gleaner"
+player = 2
+cell = [32, 75]
+tag = "rig3"
+
+[[actors]]
+type = "dir_agitprop"
+player = 2
+cell = [45, 53]
+tag = "broken"
