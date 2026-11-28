@@ -41,7 +41,7 @@ internal static class CampaignWalks
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_10", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -68,6 +68,7 @@ internal static class CampaignWalks
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         "lb_10" => 16000,   // S49 C-12: the cores are cut loose at tick 10800; both hatches are down well before 14000 at tier 3
         "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
+        "exp_10" => 7200,    // S49: the launch leaves at tick 7200 (the launch timer), so a win is earlier than this
         _ => 30000,
     };
 
@@ -121,6 +122,7 @@ internal static class CampaignWalks
                 case "exp_04": Exp04(bot); break;
                 case "lb_10": Lb10(bot); break;
                 case "lb_09": Lb09(bot); break;
+                case "exp_10": Exp10(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1250,6 +1252,46 @@ internal static class CampaignWalks
                         bot.Send(CommandKind.Move, s.Infantry.Slots.IdOf(i), new CellCoord(45, 54), (int)ActorKind.Infantry);
                 tinkerSent = true;
             }
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_10 "The Sealed Depot": the whole party attack-moves to the launch site, the Divers are sent at the hatch wall (an explicit attack) while the
+    /// Ironbound fight whatever is near, then everyone holds the hall until the stock is loaded and walks back to the south beach.
+    /// </summary>
+    private static void Exp10(MissionBot bot)
+    {
+        const int limit = 7200;
+        var site = new CellCoord(66, 68);
+        var beach = new CellCoord(45, 83);
+        Simulation s0 = bot.Sim;
+        int diver = SimRules.IndexOf(s0.Setup.Rules.Infantry, "exp_diver", v => v.Id);
+        int wallType = SimRules.IndexOf(s0.Setup.Rules.Buildings, "auth_wall", v => v.Id);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            var cmds = new List<Command>();
+            bool open = bot.Done("breach");
+            bool loaded = bot.Done("stock");
+            if (t % 60 == 0)
+            {
+                // the hatch is the wall plug of the garrison at cell (68, 66)
+                EntityId? hatch = null;
+                for (int i = 1; i < s.Buildings.Capacity; i++)
+                    if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 1 && s.Buildings.TypeIndex[i] == wallType && s.Buildings.Cell[i].X == 68 && s.Buildings.Cell[i].Y == 66)
+                        hatch = s.Buildings.Slots.IdOf(i);
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                {
+                    if (!s.Infantry.Slots.IsIndexAlive(i) || s.Infantry.Player[i] != 0) continue;
+                    EntityId id = s.Infantry.Slots.IdOf(i);
+                    if (loaded) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, id, default, beach, (int)ActorKind.Infantry));
+                    else if (!open && hatch is { } h && s.Infantry.TypeIndex[i] == diver && bot.Done("reach"))
+                        cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Attack, id, h, default, (int)ActorKind.Infantry | ((int)ActorKind.Building << 8)));
+                    else cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, id, default, site, (int)ActorKind.Infantry));
+                }
+            }
+            if (cmds.Count > 0) bot.Step(cmds);
             bot.Idle(20);
         }
     }
