@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
 
@@ -60,6 +60,7 @@ internal static class CampaignWalks
         "auth_07" => 8000,   // S47 pilot: found by about tick 2000, hunted from found + 600, so a clean run is home well before this
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
+        "lb_08" => 11000,   // S49 C-12: all four rigs and both late rigs are off the Flat by about tick 4000; the main column closes it at 12000
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
@@ -104,6 +105,7 @@ internal static class CampaignWalks
                 case "lb_05": Lb05(bot); break;
                 case "lb_01": Lb01(bot); break;
                 case "lb_06": Lb06(bot); break;
+                case "lb_08": Lb08(bot); break;
                 case "lb_02": Lb02(bot); break;
                 case "lb_03": Lb03(bot); break;
                 case "lb_04": Lb04(bot); break;
@@ -657,6 +659,40 @@ internal static class CampaignWalks
         for (int t = 0; t < 12000 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
         {
             bot.OrderAll(CommandKind.AttackMove, well);
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 C-12 (lb_08 "Kettle Flat"): every rig is ordered to pack at once, each packed rig (the two late ones too) drives to the east-edge zone,
+    /// and the rest of the war band attack-moves to the ford and holds it. It never visits the old Kettle's yard, so the hidden bonus is not collected.
+    /// </summary>
+    private static void Lb08(MissionBot bot)
+    {
+        const int limit = 11000;
+        bot.Idle(5);
+        Simulation s0 = bot.Sim;
+        var rigs = new[] { "lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_still_rig" }.Select(id => SimRules.IndexOf(s0.Setup.Rules.Buildings, id, b => b.Id)).ToArray();
+        for (int i = 1; i < s0.Buildings.Capacity; i++)
+            if (s0.Buildings.Slots.IsIndexAlive(i) && s0.Buildings.Player[i] == 0 && Array.IndexOf(rigs, s0.Buildings.TypeIndex[i]) >= 0)
+                bot.Send(CommandKind.Pack, s0.Buildings.Slots.IdOf(i), default, 0);
+        var ford = new CellCoord(18, 45);
+        var edge = new CellCoord(61, 42);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            Simulation s = bot.Sim;
+            int packed = SimRules.IndexOf(s.Setup.Rules.Vehicles, "lb_mother_rig_packed", v => v.Id);
+            var cmds = new List<Command>();
+            for (int i = 1; i < s.Units.Capacity; i++)
+            {
+                if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0) continue;
+                bool rig = s.Units.TypeIndex[i] == packed;
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), rig ? CommandKind.Move : CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, rig ? edge : ford, (int)ActorKind.Vehicle));
+            }
+            for (int i = 1; i < s.Infantry.Capacity; i++)
+                if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0)
+                    cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, s.Infantry.Slots.IdOf(i), default, ford, (int)ActorKind.Infantry));
+            bot.Step(cmds);
             bot.Idle(99);
         }
     }
