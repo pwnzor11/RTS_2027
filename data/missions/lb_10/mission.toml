@@ -1,0 +1,102 @@
+# Left Behind 10: The Platform (S49 C-12, design 22 section 3.3). Play position 9 of the Left Behind campaign (act 3), Tern Point.
+# Defend on two fronts against the Directorate only: a bore surfaces in the north (the railhead) and one in the west (the beach road), each a hatch that pours soldiers.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`; the map's own zones are in the header of tern_point.map.toml). Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "The Platform"
+map = "tern_point.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 3
+# PENDING par from sweep (D-289): the lead sets par_seconds from the cluster sweep.
+faction = "left_behind"
+next = "lb_11"
+locale = "locale.toml"
+
+# lb_03's starts_with plus what lb_03 unlocked (the Rotor Pad, Rolling Forts, Veilwalkers, the Organ, Harpoon Posts).
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later (this mission's reward: lb_up_scrap_plate).
+[starts_with]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post"]
+
+# The platform pays in scrap plate: the Tinker's Bench can research it (Q5 b).
+[unlocks_on_win]
+tech = ["lb_up_scrap_plate"]
+
+[[players]]
+slot = 0
+name = "The Drift"
+role = "human"
+team = 0
+cash = 2500
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post"]
+
+# The Directorate's bores: driven by the script only (role "neutral" keeps the AI off it). Team 1. KeepAlive in the script keeps the team in the game.
+[[players]]
+slot = 1
+name = "Directorate bores"
+role = "neutral"
+team = 1
+cash = 0
+
+[zones.platform]
+rect = [44, 48, 50, 60]
+
+[zones.camp]
+rect = [50, 48, 63, 61]
+
+# The north bore breaks surface among the dead locomotives of the railhead; the west bore on the beach road.
+[zones.bore_n]
+rect = [52, 39, 54, 41]
+
+[zones.mouth_n]
+rect = [51, 36, 56, 37]
+
+[zones.bore_w]
+rect = [35, 44, 37, 46]
+
+[zones.mouth_w]
+rect = [32, 43, 34, 46]
+
+# The signal hut at the north end of the platform (the hidden ledger).
+[zones.ledger]
+rect = [46, 47, 50, 49]
+
+# The camp: Mother Rig down with power, a yard, a Muster Rig and a Garage Rig, east of the platform. Two Harpoon Posts watch the north.
+[[actors]]
+type = "lb_mother_rig"
+player = 0
+cell = [57, 53]
+tag = "rig"
+
+[[actors]]
+type = "lb_dynamo_rig"
+player = 0
+cell = [61, 52]
+
+[[actors]]
+type = "lb_yard"
+player = 0
+cell = [61, 57]
+
+[[actors]]
+type = "lb_muster_rig"
+player = 0
+cell = [57, 58]
+
+[[actors]]
+type = "lb_garage_rig"
+player = 0
+cell = [53, 57]
+
+[[actors]]
+type = "lb_harpoon_post"
+player = 0
+cell = [53, 50]
+
+[[actors]]
+type = "lb_harpoon_post"
+player = 0
+cell = [53, 53]

@@ -34,7 +34,12 @@ id = "lb_03"
 still = "still_left_behind_act3"
 requires = ["lb_02"]
 
+# S49 (C-12): "The Platform" is play position 9 (design 22 section 3.3). lb_11 and lb_12 join later between lb_10 and lb_04.
+[[missions]]
+id = "lb_10"
+requires = ["lb_03"]
+
 [[missions]]
 id = "lb_04"
 still = "still_left_behind_act4"
-requires = ["lb_03"]
+requires = ["lb_10"]   # s49: requires lb_12 at merge

@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
 
@@ -65,6 +65,7 @@ internal static class CampaignWalks
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
+        "lb_10" => 16000,   // S49 C-12: the cores are cut loose at tick 10800; both hatches are down well before 14000 at tier 3
         _ => 30000,
     };
 
@@ -115,6 +116,7 @@ internal static class CampaignWalks
                 case "exp_02": Exp02(bot); break;
                 case "exp_03": Exp03(bot); break;
                 case "exp_04": Exp04(bot); break;
+                case "lb_10": Lb10(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1157,6 +1159,28 @@ internal static class CampaignWalks
                 ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, pushed ? target : near ?? hold);
             }
             else bot.Idle();
+        }
+    }
+
+    /// <summary>
+    /// S49 C-12 (lb_10 "The Platform"): the whole force defends the camp against whatever comes within 16 cells of it and, when the field is
+    /// quiet and a bore has surfaced, attack-moves on the north hatch and then the west hatch. It never uses the Tinker or the signal hut, so the
+    /// hidden ledger is not collected.
+    /// </summary>
+    private static void Lb10(MissionBot bot)
+    {
+        bot.Idle(5);
+        var camp = new CellCoord(55, 53);
+        var north = new CellCoord(53, 40);
+        var west = new CellCoord(36, 45);
+        for (int t = 0; t < 15000 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            CellCoord? foe = NearestFoe(bot.Sim, camp, p => p == 1, 16);
+            CellCoord target = foe ?? camp;
+            if (foe is null && bot.Sim.Tick >= 3200 && !bot.Done("north")) target = north;
+            else if (foe is null && bot.Sim.Tick >= 5000 && !bot.Done("west")) target = west;
+            bot.OrderAll(CommandKind.AttackMove, target);
+            bot.Idle(99);
         }
     }
 }
