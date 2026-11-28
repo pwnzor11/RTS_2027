@@ -1,0 +1,80 @@
+# Left Behind 08: Kettle Flat (S49 C-12 wave A, design 22 section 3.3). Play position 6 of the Left Behind campaign (act 2), Rust Belt, south part.
+# C-03 slot: the main path (run). Defend / evacuate: pack every rig and drive it off the far (east) edge while the war band holds the ford against the
+# Authority columns. Two late rigs arrive by Reinforce.Rig (parkOnly). Hidden bonus: the old Kettle's loudspeaker truck comes too.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`), checked against the rustbelt_m2 terrain. Pre-placed actors are placed before tick 0.
+
+[mission]
+title = "Kettle Flat"
+map = "rustbelt_m2.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 2
+par_seconds = 300   # PENDING par from sweep
+faction = "left_behind"
+next = "lb_09"
+locale = "locale.toml"
+
+# lb_02's end kit (its starts_with plus its unlocks) plus lb_07's unlock lb_tow. Q-94 / D-341 Q5 (b): every upgrade id of the faction stays listed (so no mission loses one);
+# lb_up_quick_pack is this mission's "(Q5 b)" reward upgrade (design 22): the lead removes it from the earlier missions.
+[starts_with]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+
+[unlocks_on_win]
+tech = ["lb_scrap_wall"]
+
+[[players]]
+slot = 0
+name = "The Drift"
+role = "human"
+team = 0
+cash = 800
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+
+# The Authority columns are driven by the script only (role "neutral" keeps the AI off them).
+[[players]]
+slot = 1
+name = "Authority reprisal columns"
+role = "neutral"
+team = 1
+cash = 0
+
+[zones.camp]
+rect = [34, 44, 47, 52]
+
+[zones.ford]
+rect = [14, 41, 20, 47]
+
+[zones.far_edge]
+rect = [59, 38, 63, 47]
+
+[zones.kettle]
+rect = [17, 57, 24, 61]
+
+# The camp: the Mother Rig, power, a yard, a Muster Rig and a Still Rig. The yard is fixed and stays; every rig can pack.
+[[actors]]
+type = "lb_mother_rig"
+player = 0
+cell = [35, 45]
+tag = "rig"
+
+[[actors]]
+type = "lb_dynamo_rig"
+player = 0
+cell = [40, 45]
+
+[[actors]]
+type = "lb_yard"
+player = 0
+cell = [38, 50]
+
+[[actors]]
+type = "lb_muster_rig"
+player = 0
+cell = [42, 49]
+
+[[actors]]
+type = "lb_still_rig"
+player = 0
+cell = [45, 48]
