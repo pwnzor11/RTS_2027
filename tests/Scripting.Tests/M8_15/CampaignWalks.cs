@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
 
@@ -60,6 +60,7 @@ internal static class CampaignWalks
         "auth_07" => 8000,   // S47 pilot: found by about tick 2000, hunted from found + 600, so a clean run is home well before this
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
+        "lb_10" => 16000,   // S49 C-12: the cores are cut loose at tick 10800; both hatches are down well before 14000 at tier 3
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
@@ -106,6 +107,7 @@ internal static class CampaignWalks
                 case "lb_06": Lb06(bot); break;
                 case "lb_02": Lb02(bot); break;
                 case "lb_03": Lb03(bot); break;
+                case "lb_10": Lb10(bot); break;
                 case "lb_04": Lb04(bot); break;
                 case "exp_01": Exp01(bot); break;
                 case "exp_05": Exp05(bot); break;
@@ -657,6 +659,28 @@ internal static class CampaignWalks
         for (int t = 0; t < 12000 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
         {
             bot.OrderAll(CommandKind.AttackMove, well);
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 C-12 (lb_10 "The Platform"): the whole force defends the camp against whatever comes within 16 cells of it and, when the field is
+    /// quiet and a bore has surfaced, attack-moves on the north hatch and then the west hatch. It never uses the Tinker or the signal hut, so the
+    /// hidden ledger is not collected.
+    /// </summary>
+    private static void Lb10(MissionBot bot)
+    {
+        bot.Idle(5);
+        var camp = new CellCoord(55, 53);
+        var north = new CellCoord(53, 40);
+        var west = new CellCoord(36, 45);
+        for (int t = 0; t < 15000 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            CellCoord? foe = NearestFoe(bot.Sim, camp, p => p == 1, 16);
+            CellCoord target = foe ?? camp;
+            if (foe is null && bot.Sim.Tick >= 3200 && !bot.Done("north")) target = north;
+            else if (foe is null && bot.Sim.Tick >= 5000 && !bot.Done("west")) target = west;
+            bot.OrderAll(CommandKind.AttackMove, target);
             bot.Idle(99);
         }
     }

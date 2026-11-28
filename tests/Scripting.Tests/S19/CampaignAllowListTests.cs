@@ -31,9 +31,9 @@ public sealed class CampaignAllowListTests
         foreach (string m in new[] { "exp_06", "exp_02", "exp_03", "exp_04" })
             yield return new object[] { m, new[] { "exp_tank_farm" } };          // A43 CAMPAIGN-02
         yield return new object[] { "auth_04", new[] { "auth_airfield", "auth_interceptor", "auth_bomber" } };   // A43 CAMPAIGN-03
-        foreach (string m in new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" })
+        foreach (string m in new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_10", "lb_04" })
             yield return new object[] { m, new[] { "lb_still_rig" } };
-        foreach (string m in new[] { "lb_02", "lb_03", "lb_04" })
+        foreach (string m in new[] { "lb_02", "lb_03", "lb_10", "lb_04" })
             yield return new object[] { m, new[] { "lb_hauler" } };
     }
 
@@ -56,13 +56,14 @@ public sealed class CampaignAllowListTests
 
     public static IEnumerable<object[]> AllMissions() =>
         new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04", "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04", "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04",
-                "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" }.Select(m => new object[] { m });
+                "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_10", "lb_04" }.Select(m => new object[] { m });
 
     /// <summary>A43 CAMPAIGN-03: an allowed building that the rules use as a unit prerequisite must have at least one allowed unit to build
     /// from it (no dead Airfield), and every allowed unit's prerequisites are allowed too.</summary>
     // Buildings that gate an item without producing one in this mission (designed that way, outside A43 CAMPAIGN-03): the Anchorage only gates the
-    // Supply Tender, the Isotope Works gates units that unlock a mission later, the Bench only unpacks the Mother Rig.
-    private static readonly HashSet<string> NotAProducer = new() { "exp_anchorage", "dir_isotope_works", "lb_bench" };
+    // Supply Tender, the Isotope Works gates units that unlock a mission later, the Bench only unpacks the Mother Rig, the Rotor Pad (S49: lb_10, which starts
+    // with it from lb_03) gates the aircraft that lb_11 unlocks.
+    private static readonly HashSet<string> NotAProducer = new() { "exp_anchorage", "dir_isotope_works", "lb_bench", "lb_rotor_pad" };
 
     [Theory]
     [MemberData(nameof(AllMissions))]
