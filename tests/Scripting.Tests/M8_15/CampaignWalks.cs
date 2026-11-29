@@ -1492,24 +1492,6 @@ internal static class CampaignWalks
 
     private static bool EnemyNear(Simulation s, CellCoord cell, int reach) => NearestEnemyUnit(s, cell, 1, reach) is not null;
 
-    /// <summary>Nearest soldier or vehicle (Manhattan) of the players for which <paramref name="accept"/> holds; within <paramref name="reach"/> cells.</summary>
-    private static CellCoord? NearestFoe(Simulation s, CellCoord from, Func<byte, bool> accept, int reach = int.MaxValue - 1)
-    {
-        CellCoord? best = null;
-        int bestD = reach + 1;
-        for (int i = 1; i < s.Units.Capacity; i++)
-            if (s.Units.Slots.IsIndexAlive(i) && accept(s.Units.Player[i])) Consider(s.Units.Position[i].ToCell());
-        for (int i = 1; i < s.Infantry.Capacity; i++)
-            if (s.Infantry.Slots.IsIndexAlive(i) && accept(s.Infantry.Player[i])) Consider(s.Infantry.Position[i].ToCell());
-        return best;
-
-        void Consider(CellCoord c)
-        {
-            int d = Math.Abs(c.X - from.X) + Math.Abs(c.Y - from.Y);
-            if (d < bestD) { bestD = d; best = c; }
-        }
-    }
-
     /// <summary>
     /// S49 (dir_07 "Shaft Seven"): queue conscripts and ashthrowers and hold the shaft head until the winch stops (tick 3000), then escort the two core
     /// moles down the road to the hatch yard (the whole shift moves with them).
