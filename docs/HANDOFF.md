@@ -1,33 +1,27 @@
-# Handoff: Session 50 — sweep and tune the 23 new missions, read the layout-2 screens, owner play-checks
-Last commit: see `git log -1 origin/main` after PR #133 (integ-s49) lands; if it has not, `docs: Session 49 checkpoint` on `integ-s49`. Laptop folder: `git checkout main; git pull`.
-Where things stand: session 49 built the whole campaign: every faction has 12 missions (acts 1-4, docs/design/22 §3), the map annex_foothills,
-the Q5 b reward-upgrade gate, campaign order/stills/next in play order, and lb_06's salvage-only goal through an opt-in sim counter (D-346).
-Save format 16, replay format 16. Decisions up to D-347. OPEN_QUESTIONS: none open (D-346, D-347 assumed — confirm).
+# Handoff: Session 50 CHECKPOINT (mid-session) — sw50 re-sweep and layout-2 rounds running
+Last commit: `Merge wp/s50-tune-exp` (8ab7e83a) on `integ-s50` (not yet a PR). Laptop folder: `git checkout main; git pull` (it was 48 commits behind).
+Where things stand: owner confirmed D-346/D-347 and chose "keep I1, test Directorate levers" for layout 2 (D-348). sw49 read (docs/balance/s50_sw49.md):
+tiers 1 and 3 meet target in all 24 new missions; tier 5 was off in 16. Four Sonnet helpers retuned tier 5 and set every par from sw49 (lb_10 and exp_11
+end on a timer: no par). Several missions are bot-deterministic with a one-unit cliff (auth_08, auth_10, dir_08, lb_09, exp_11): set to the hardest the bot
+still wins. exp_07/exp_09/exp_12 tier-5 changes were reverted: the bot walk never meets the raids, so tier 5 cannot be measured there (needs a walk that
+engages, or an owner play-check). Layout-2 width keys (lane_extra, gate_extra, deck_extra; no map hash moved) merged. Decisions up to D-348.
 
-## Start here (session 50; shown to the user as the plan; nothing starts until they say go)
-1. **Cluster sweep sw49** (24 missions x tiers 1/3/5 x 12 seeds = 216 pieces; script `tools/measure/s49_sw49.sh` (copy it to k3s-cluster/claude/rts/s49/; a copy of sw48b), COMMIT =
-   the merged main commit; build first with bld48c.sh pattern). Set every new mission's par (D-289: tier-3 median win x 2.5) and retune tier tables
-   toward D-222/D-234 (t1 >= 10/12, t3 >= 8/12, t5 4-9/12). Known from helper probes: tier-5 walkovers auth_08, auth_10, exp_07, exp_12, lb_12
-   (probably more); dir_10 lost a tier-3 probe; lb_06 now wins ~5/6 at t5. One Sonnet helper per faction for retunes; single-seed probes on the
-   cloud box answer tier questions in seconds.
-2. **Layout 2 screens**: read job l2v (S1 soft shells, I1 income; 2 x 24 rows x 8 chunks, paired with l2r0b chunks 0-7) with
-   `/work/in/s49/t49.py /work/out/l2v`. R0: starts fair (mirror max 57.4 %), Directorate dominates (D v E 80.5, D v LB 78.6, A v D 25.4 pooled).
-3. **Owner play-checks** (USER_CHECKS session 49), confirm D-346 and D-347; retune what the owner flags.
-4. Smaller: C-03 choice-point alternatives (positions 6 and 10), T-12 (Windows-safe), the Field Manual campaign pages for the new missions,
-   lb_12 pre-placed superweapon UI check, MissionBot.Train sends aircraft to the vehicle queue (auth_12's walk works around it).
+## Start here (if this session died before wrap-up)
+1. Read sw50 (`/work/out/sw50`, 13 retuned missions x t1/3/5 x 12 seeds on 8ab7e83a); nudge any cliff mission by one unit if it flipped to 0/12.
+2. Read l2w (on d16844: N0/N1/D2/B1 = I1 + natural 0/100, main_dist 10, one band; Directorate rows, pair with l2v I1 chunks 0-7 via the s50 v49.py
+   pattern) and l2x (on 16c0c656: C1 = I1 control, L4 lanes +4, G3 gates +3, W1 lanes+gates+decks; pair each with C1).
+3. Windows CI on integ-s50: every suite green except Net.Tests UDP/discovery (5-7 fails per run; main 76759ef1 also fails Net + one Game test).
+   Net.Tests pass 196/196 on Linux. Owner OK needed to land with that known T-12 failure.
 
 ## Half-finished work
-- PR #133 (integ-s49 -> main) was opened at the checkpoint; merge when Windows CI is green (the lead merges).
-- Cluster job l2v submitted at the start of session 49 (job outputs on /work/out/l2v); never read (laptop offline). sw49 not submitted.
-- Pars of all 23 new missions are placeholders marked `# PENDING par from sweep`; lb_06's old par (120 s) is too short now (wins ~2000-2300 ticks).
-- Stale helper comments in some mission.toml files still say "the lead gates it" for upgrades that are now gated.
+- integ-s50 pushed, no PR yet. Cluster jobs running: sw50, l2w, l2x (scripts k3s-cluster/claude/rts/s50/).
 
 ## Waiting on the user
-- Power-cycle **huntsman** (NotReady all session). queen stays cordoned for Tdarr until you say.
-- Play-checks: USER_CHECKS sessions 44-49; confirm D-346, D-347.
+- huntsman: back after a manual power-cycle; logs show two sudden power losses under load (Nov 22, Nov 26), no panic, correctable NVMe PCIe link
+  errors every boot: replace the 65 W brick, set BIOS After Power Loss = Power On, reseat the NVMe. queen stays cordoned for Tdarr.
+- Play-checks: USER_CHECKS sessions 44-49; exp_07/exp_09/exp_12 tier 5.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- **Delete branches** (the session's GitHub access cannot): integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, and
-  integ-s49 after the merge.
+- **Delete branches**: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49.
 
 ## How to run this session
 - Session 49 lessons:
