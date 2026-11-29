@@ -1,0 +1,154 @@
+# Directorate 12: Order Seven (S49 C-12 wave B, design 22 section 3.2). Play position 11 of the Directorate campaign (act 4, before dir_04).
+# No base, escort / tunnel: two Bores, two Delvers, a rocket-truck pair and a rifle crew leave the north bank, cross the river by the one causeway the old tunnel line uses,
+# and stand up a finished hatch within eight cells of the Ash Ridge command (dir_04's rule), then hold it until the line is sealed. The Authority patrols the causeway and the south bank.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`), checked against the ash_reckoning terrain. Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "Order Seven"
+map = "ash_reckoning.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2031
+schema = 2
+act = 4
+par_seconds = 900   # PENDING par from sweep
+faction = "directorate"
+next = "dir_04"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+# dir_03's starts_with plus its unlocks (Commissar, Radiation Mortar, Mast, Mooring, Dirigible) plus the dir_10 and dir_11 rewards (Redoubt, Bunker, Delver, Ash Sower; Hot Cores is already listed). s49: built in parallel.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_hot_cores", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible", "dir_redoubt", "dir_bunker", "dir_delver", "dir_ash_sower"]
+
+[unlocks_on_win]
+# Q5 (b): the Blackout Canisters upgrade (listed in starts_with above like every other upgrade until the lead moves it).
+tech = ["dir_up_blackout_canisters"]
+
+[[players]]
+slot = 0
+name = "Directorate"
+role = "human"
+team = 0
+cash = 0
+# Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_hot_cores", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible", "dir_redoubt", "dir_bunker", "dir_delver", "dir_ash_sower"]
+
+[[players]]
+slot = 1
+name = "Authority"
+role = "ai"
+team = 1
+cash = 0
+faction = "authority"
+
+# The north bank where the party starts, the causeway across the river, the south bank, the head site (a hatch here is within 8 cells of the Ash Ridge command at (60, 65)),
+# the Authority's reserve ground, and the listening post west of the start (hidden bonus).
+[zones.north_bank]
+rect = [44, 30, 58, 37]
+
+[zones.causeway]
+rect = [51, 41, 56, 52]
+
+[zones.south_bank]
+rect = [46, 53, 70, 62]
+
+[zones.head_site]
+rect = [56, 58, 64, 62]
+
+[zones.ridge]
+rect = [55, 62, 65, 70]
+
+[zones.spawn]
+rect = [50, 72, 60, 75]
+
+[zones.zone_listen]
+rect = [6, 34, 14, 40]
+
+# The tunnel line: two Bores (one breaks through into the hatch, the other is the spare) with a pair of Delvers, rocket trucks and a rifle crew.
+
+[[actors]]
+type = "dir_bore"
+player = 0
+cell = [49, 33]
+tag = "bore_a"
+
+[[actors]]
+type = "dir_bore"
+player = 0
+cell = [52, 33]
+tag = "bore_b"
+
+[[actors]]
+type = "dir_delver"
+player = 0
+cell = [47, 34]
+
+[[actors]]
+type = "dir_delver"
+player = 0
+cell = [54, 34]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 0
+cell = [50, 35]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 0
+cell = [53, 35]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [46, 36]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [48, 36]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [50, 36]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [52, 36]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [54, 36]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [56, 36]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [49, 37]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [51, 37]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [53, 37]
+
+# Authority: the listening post on the west bank of the north shore (hidden bonus). Everything else is placed by the script, by tier.
+
+[[actors]]
+type = "auth_seismograph"
+player = 1
+cell = [10, 37]
+tag = "listen_post"

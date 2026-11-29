@@ -19,7 +19,7 @@ locale = "locale.toml"
 # the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
 [starts_with]
 # exp_01's starts_with plus its unlock (the Anchorage). Nothing is buildable without a depot; this only keeps the allow-list honest.
-tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
 
 [unlocks_on_win]
 # The signal log gives the fleet the south-coast charts: the dredge fields and their works.
@@ -32,7 +32,7 @@ role = "human"
 team = 0
 cash = 0
 # Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
-tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
 
 [[players]]
 slot = 1

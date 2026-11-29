@@ -2525,3 +2525,31 @@ Ash Plains Auth v Dir 32.0); D-305 (40-60 pooled, 25-75 per row) is met. **Why:*
 **Alternatives:** ash resist 825 (Auth v Dir pooled about 59, two rows above 65); remove the Glass ocean (s47 gc2: the other Glass Expedition rows
 go to about 71-74). Next levers need a new kind of key (per-biome unit or AI keys), see OPEN_QUESTIONS Q-101. **Status:** decided by the lead
 within the owner's gate; the owner may ask for the 825 trade.
+
+### D-345 · 2026-11-28 · Session 49: owner answers at the session-49 start (Q-100, Q-101; D-343, D-344 confirmed)
+**Decision:** (1) Q-100 (b): lb_06 "Salvage Rights" moves the camp and the Yard to ground with no ash in reach, so only the wrecked train
+pays (map/mission edit, no new sim code). (2) Q-101 (a): accept the two per-map rows below the 35-65 aim for now (D-305 is met); per-biome
+keys stay a later option. (3) D-343 (campaign wave 1 and the upgrade gate as built) and D-344 (keep f1) are confirmed. (4) The owner reviewed
+wave 1 ("looks great") and asked for the rest of the campaign missions to be built, with cluster work handed to the cluster: act 2, act 3 and
+act 4 of all four campaigns per docs/design/22 §3, in waves, choice-point alternatives (C-03) still later. **Why:** owner's answers in chat at
+the session-49 briefing. **Status:** decided by the owner.
+
+### D-346 · 2026-11-29 · Session 49: lb_06 counts salvage only, through an opt-in sim counter (Q-100 (c); assumed — confirm)
+**Decision:** Q-100 (b) cannot work: no ground on rustbelt_mill is outside the harvest search (it widens ring by ring to the whole map when
+nothing is near) and one ash trip pays 1500, more than the goal. To keep the owner's intent ("only the wreck pays") the lead took option (c):
+`Player.TrackSalvage(slot)` switches on a per-player counter of wreck-salvage income (hopper unloads count their wreck share; direct salvagers
+count their pay; counted at delivery even when storage is full) and `Player.Salvaged(slot)` reads it. Opt-in, written to the save and hash only
+when set, so no Golden/replay/skirmish hash moved and SaveVersion stays 16. lb_06's goal is `Player.Salvaged(0) >= 800` (the wrecks decay
+before 1200 can be stripped); scouts arrive on a tier table. **Why:** owner chose (b) on the lead's recommendation, which was wrong about the
+harvester search. **Status:** assumed — confirm with the owner.
+
+### D-347 · 2026-11-29 · Session 49: campaign acts 2-4 as built (C-12 waves A/B; assumed — confirm)
+**Decision:** (1) All 23 remaining missions of docs/design/22 §3 are built (acts 2-4 of all four campaigns) and the map annex_foothills
+(96x96 mountains, river mouth, zones for dir_07/dir_08/exp_08). Every campaign holds 12 missions. (2) Campaign lists are generated from the
+design play order (requires = the previous mission); act stills sit on play positions 4, 7 and 10 (auth_04/dir_04/lb_04/exp_04 no longer
+carry the act-4 still); `next` follows play order. (3) Q5 b: each "(Q5 b)" reward upgrade is removed from the human tech and starts_with of
+every mission up to and including its reward mission and added to that mission's unlocks_on_win; later missions keep it for standalone play.
+(4) Choice-point slots (positions 6 and 10) carry the main path only; the alternatives are C-03. (5) Numbers, zones and story details the
+design left open are the helpers' (listed per mission in the session-49 log); tier-5 difficulty is not yet swept (several missions are
+walkovers for the bot at tier 5, some lose at tier 3). **Why:** owner asked to build the rest of the campaign (D-345). **Status:** assumed —
+confirm after the owner's play-checks; tier tuning follows the 12-seed cluster sweep.

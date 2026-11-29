@@ -54,6 +54,7 @@ public static class MissionApiContract
         Add(ApiStatus.Implemented, "S19", "Actor.Charged", "Actor.DelayCharge", "Actor.CountPacked");
         Add(ApiStatus.Implemented, "S45", "Trigger.OnSuperweaponFired");
         Add(ApiStatus.Implemented, "S47", "Player.KeepAlive", "Player.IsKeptAlive");
+        Add(ApiStatus.Implemented, "S49", "Player.TrackSalvage", "Player.Salvaged");
         return l;
     }
 }

@@ -32,7 +32,7 @@ public sealed class MissionSchemaTests : IDisposable
         Assert.Equal(1, d.Act);
         Assert.Equal("authority", d.Faction);
         Assert.Equal(new[] { "auth_05" }, d.Next);
-        Assert.Equal(7 + 7, d.StartsWith.Count);   // 7 units and structures + the 7 Authority upgrades (Q-94)
+        Assert.Equal(7 + 7 - CampaignOrder.GatedUpgrades(TestData.DataDir, "auth_01").Count, d.StartsWith.Count);   // 7 units and structures + the 7 Authority upgrades (Q-94) minus the Q5 (b) rewards gated at auth_01
         Assert.Equal(new[] { "auth_turret" }, d.UnlocksOnWin);
         Assert.Equal("locale.toml", d.LocaleFile);
         Assert.Empty(d.Locale.Warnings);

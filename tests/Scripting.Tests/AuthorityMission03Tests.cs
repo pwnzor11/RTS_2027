@@ -30,7 +30,7 @@ public sealed class AuthorityMission03Tests
         Assert.Equal(3, m.Host.VisibleObjectives.Count());   // the cache is hidden
         Assert.Equal("authority", m.Def.Faction);
         Assert.Equal(3, m.Def.Act);
-        Assert.Equal("auth_04", m.Def.Next[0]);
+        Assert.Equal(CampaignOrder.Following(TestData.DataDir, m.Def.Id), m.Def.Next[0]);   // design 22 play order
         Assert.Single(m.Host.Timers);
     }
 

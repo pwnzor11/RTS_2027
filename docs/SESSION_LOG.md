@@ -875,3 +875,17 @@ lever for the two rows below 35 (D-344, Q-101). Layout 2 R0 baseline (l2r0b, l2m
 interleaved bot-walk methods twice; rebuilt them from each branch (see HANDOFF lessons). The T-12 test fix failed on Windows CI and was reverted.
 The gate helper ran no Game.Tests; three Game tests needed the upgrade ids. A build pod deadlocked behind its own sweep again (paused the sweep).
 **Next session should:** HANDOFF "Start here".
+
+## Session 49 · 2026-11-28/29 (owner answers; layout-2 R0 read; campaign acts 2-4: all 48 missions built; Q5 b gate; lb_06 salvage counter)
+**Outcome:** owner answered Q-100 (b), Q-101 (a), confirmed D-343/D-344 and asked for the rest of the campaign (D-345). Layout 2 R0 read
+(l2r0b/l2m): starts fair, Directorate dominates every pairing; S1 (soft shells) and I1 (income) screens submitted as job l2v (not read: the
+laptop went offline). Built on integ-s49 (PR #133): map annex_foothills and the 23 remaining missions (auth_08..12, dir_07..12, lb_07..12,
+exp_07..12), campaign lists/stills/next regenerated in play order, the 16 Q5 b reward upgrades gated, Q-100 (b) found impossible and done as
+(c) with an opt-in Player.TrackSalvage/Player.Salvaged counter (D-346; no hash moved). Archive entry Ottoline Vane. Suites green on Linux.
+**Decisions:** D-345..D-347. **Questions:** none new (D-346, D-347 are assumed — confirm).
+**Helpers:** 25 Sonnet packages (map, lb_06 fix, 23 missions) plus one integration test fix. Two stops on the account's 5-hour usage limit
+(all helpers resumed from their worktrees), one cloud restart.
+**Problems / notes:** 16 parallel helpers on the 2-CPU box queued 12-19 deep on the dotnet lock; the lead's generic union merge produced
+duplicated list lines (fixed; see HANDOFF lessons). Tier tables are unswept: auth_08, auth_10, exp_07, exp_12, lb_12 are tier-5 walkovers in
+helper probes; dir_10 lost a tier-3 probe. Pars are placeholders. The laptop/cluster were unreachable for most of the session.
+**Next session should:** HANDOFF "Start here".

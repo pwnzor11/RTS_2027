@@ -1,0 +1,173 @@
+# Expedition 11: The Recall (S49 C-12 wave B, design 22 section 3.4). Play position 10 of the Expedition campaign (after exp_10, before exp_12), act 4. C-03 slot: this is the "stay" path.
+# Defend: four tankers lie in the anchorage off the south-east beach (the act 1 landing) and load for 7200 ticks (a visible timer). A Directorate dirigible raid hits the anchorage in waves; hold it until the tankers sail,
+# then see at least three of them into the open sea. Strand does not forward the telex that came from home: the radio only hints at it. The Directorate has no ground party; Player.KeepAlive keeps it in the game.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (`(tune)`). Map: glass_coast_e1 (sea east of x 87, shallows x 86-87, clear beach x 76-85 y 79-85). Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "The Recall"
+map = "glass_coast_e1.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 4
+par_seconds = 900   # PENDING par from sweep
+faction = "expedition"
+next = "exp_12"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrade exp_up_hardened_hulls is ALSO in unlocks_on_win (design 22); the lead removes it from the earlier missions.
+[starts_with]
+# exp_10's starts_with plus its unlocks (the Barrage Lander and the Repair Hover).
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_flight_deck", "exp_jet", "exp_gunship", "exp_sam", "exp_skyhook", "exp_core_hall", "exp_drydock", "exp_cruiser", "exp_carrier", "exp_missile_sub", "exp_ironbound", "exp_diver", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill", "exp_barrage_lander", "exp_repair_hover"]
+
+[unlocks_on_win]
+# The Canister Skiff and the Gyro (D-337 Q4), and the Hardened Hulls upgrade (Q5 b).
+tech = ["exp_canister_skiff", "exp_gyro", "exp_up_hardened_hulls"]
+
+[[players]]
+slot = 0
+name = "Second Relief Fleet"
+role = "human"
+team = 0
+cash = 3500
+# Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_flight_deck", "exp_jet", "exp_gunship", "exp_sam", "exp_skyhook", "exp_core_hall", "exp_drydock", "exp_cruiser", "exp_carrier", "exp_missile_sub", "exp_ironbound", "exp_diver", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill", "exp_barrage_lander", "exp_repair_hover"]
+
+[[players]]
+slot = 1
+name = "Directorate dirigible wing"
+role = "ai"
+team = 1
+cash = 0
+faction = "directorate"
+
+# The anchorage: deep water off the beach where the tankers lie; the open sea they sail to; the beach with the base; the sea edge the raid comes from is set in the script.
+[zones.anchorage]
+rect = [88, 72, 93, 86]
+
+[zones.open_sea]
+rect = [84, 89, 95, 95]
+
+[zones.beach]
+rect = [76, 77, 85, 85]
+
+# The advance base: depot, power, billet, dredge works, hover yard and plotting room on the beach (the tier-2 gate for the SAM Mounts and the Flight Deck), a few marines. The player raises the Flight Deck and the SAM Mounts.
+[[actors]]
+type = "exp_landing_depot"
+player = 0
+cell = [80, 82]
+tag = "depot"
+
+[[actors]]
+type = "exp_pile_house"
+player = 0
+cell = [77, 79]
+
+[[actors]]
+type = "exp_pile_house"
+player = 0
+cell = [77, 81]
+
+[[actors]]
+type = "exp_pile_house"
+player = 0
+cell = [80, 79]
+
+[[actors]]
+type = "exp_billet"
+player = 0
+cell = [77, 83]
+
+[[actors]]
+type = "exp_plotting_room"
+player = 0
+cell = [74, 79]
+
+[[actors]]
+type = "exp_dredge_works"
+player = 0
+cell = [83, 79]
+
+[[actors]]
+type = "exp_hover_yard"
+player = 0
+cell = [83, 83]
+
+[[actors]]
+type = "exp_marine"
+player = 0
+cell = [82, 78]
+
+[[actors]]
+type = "exp_marine"
+player = 0
+cell = [84, 78]
+
+[[actors]]
+type = "exp_marine"
+player = 0
+cell = [83, 77]
+
+[[actors]]
+type = "exp_marine"
+player = 0
+cell = [79, 81]
+
+[[actors]]
+type = "exp_marine"
+player = 0
+cell = [81, 85]
+
+[[actors]]
+type = "exp_marine"
+player = 0
+cell = [84, 85]
+
+# Four SAM Mounts already stand on the shore beside the anchorage; the player raises more.
+[[actors]]
+type = "exp_sam"
+player = 0
+cell = [85, 76]
+
+[[actors]]
+type = "exp_sam"
+player = 0
+cell = [85, 82]
+
+[[actors]]
+type = "exp_sam"
+player = 0
+cell = [85, 72]
+
+[[actors]]
+type = "exp_sam"
+player = 0
+cell = [85, 78]
+
+# The tankers (unarmed supply tenders), loading in the anchorage.
+
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [89, 77]
+tag = "tanker1"
+
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [89, 79]
+tag = "tanker2"
+
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [89, 81]
+tag = "tanker3"
+
+[[actors]]
+type = "exp_supply_tender"
+player = 0
+cell = [89, 83]
+tag = "tanker4"

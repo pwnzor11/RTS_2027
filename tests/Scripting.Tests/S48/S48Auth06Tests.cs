@@ -40,10 +40,11 @@ public sealed class S48Auth06Tests
         Assert.Equal("auth_02", m.Def.Next[0]);
         Assert.Equal("rustbelt_mill.map.toml", m.Def.MapFile);
         Assert.Equal(new[] { "auth_tank", "auth_scraper", "auth_silo", "auth_ration_hall", "auth_seismograph" }, m.Def.UnlocksOnWin);
-        // ASSUMED: auth_01's end state plus auth_05's unlocks (wp/s48-auth05); the lead fixes it at merge.
-        Assert.Equal(new[] { "auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_engineer", "auth_rocketeer",
-                "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_signals_net", "auth_up_sodium_lamps", "auth_up_tungsten_shot" },
-            m.Def.StartsWith);
+        // The start set is the previous mission's end state in play order (design 22 section 3: auth_05 then auth_06).
+        string prevId = CampaignOrder.Previous(TestData.DataDir, Mission)!;
+        MissionDef prev = MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, prevId));
+        Assert.Equal(prev.StartsWith.Concat(prev.UnlocksOnWin).Distinct().OrderBy(x => x, StringComparer.Ordinal), m.Def.StartsWith.OrderBy(x => x, StringComparer.Ordinal));
+        Assert.DoesNotContain(m.Def.StartsWith, CampaignOrder.GatedUpgrades(TestData.DataDir, Mission).Contains);   // Q5 (b)
         var bot = new MissionBot(m);
         Assert.Equal(1, bot.Count("auth_conyard"));
         Assert.Equal(0, bot.Count("auth_factory"));   // the factory is the first thing the player raises

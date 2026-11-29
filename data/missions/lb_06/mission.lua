@@ -3,7 +3,7 @@
 -- Sandbox rules: integers only, TOP-LEVEL named callbacks, data in the global `state`. Pressure follows Mission.Difficulty() by unit count only (D-061).
 
 local SPEAKER = "leader_lb_calloway_ross"
-local GOAL = 1200          -- ash to bank (nothing can be built, so funds only grow by hauling)
+local GOAL = 800           -- ash salvaged from the wrecks and banked (Q-100 c: Player.Salvaged counts wreck salvage only, so hauling from the ash fields never counts)
 local CREWS_DELAY = 5400   -- ticks until the recovery crews take the train back
 
 function OnInit()
@@ -22,6 +22,8 @@ function OnInit()
   Dialogue.Say(SPEAKER, SPEAKER, "lb6.radio.start")
   Camera.Focus("survey_camp", 160)
 
+  Player.TrackSalvage(0)
+
   -- the Authority never gets defeated by the sim here, and neither do we: the script decides (no base, EverHadBase)
   Player.KeepAlive(0, true)
   Player.KeepAlive(1, true)
@@ -31,7 +33,7 @@ function OnInit()
 
   Mission.Timer("crews", CREWS_DELAY, CrewsArrive, "lb6.timer.crews")
   Trigger.AfterDelay(900, Hint)
-  Trigger.AfterDelay(1800, Scouts)
+  Trigger.AfterDelay(Pick({ 2700, 2200, 1800, 1700, 1500 }), Scouts)   -- S49: the higher tiers send the scouts while the haulers are still stripping
   Trigger.AfterDelay(2700, Half)
   Trigger.AfterDelay(4500, Late)
   Trigger.Every(20, CheckBank)
@@ -93,7 +95,7 @@ function CheckBank()
     state.opened = true
     Objective.Complete("open")
   end
-  if Player.Funds(0) >= GOAL then
+  if Player.Salvaged(0) >= GOAL then
     state.over = true
     Objective.Complete("bank")
     Media.MessageKey("lb6.win")

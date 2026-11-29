@@ -77,6 +77,8 @@ public sealed partial class MissionHost
         NewApiTable(s, "Player",
             ("Cash", a => Num(_sim!.Players.Cash[PlayerArg(a, 0)])),
             ("Funds", a => Num(_sim!.Funds((byte)PlayerArg(a, 0)))),   // M8-17: Cash + Stored, read-only
+            ("TrackSalvage", a => { _sim!.Players.TrackSalvage[PlayerArg(a, 0)] = true; return DynValue.Nil; }),   // S49 (Q-100 c): sim state, hashed and saved; call once in OnInit
+            ("Salvaged", a => Num(_sim!.Players.SalvageIncome[PlayerArg(a, 0)])),   // S49 (Q-100 c): credits banked from wreck salvage only, read-only
             ("KeepAlive", a => { _sim!.Players.KeepAlive[PlayerArg(a, 0)] = BoolArg(a, 1, "on"); return DynValue.Nil; }),   // S47 C-06: sim state, hashed and saved
             ("IsKeptAlive", a => DynValue.NewBoolean(_sim!.Players.KeepAlive[PlayerArg(a, 0)])),
             ("AddCash", a =>

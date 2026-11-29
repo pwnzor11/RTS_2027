@@ -1,0 +1,136 @@
+# Expedition 09: Kell's Flight (S49 C-12 wave A, design 22 section 3.4). Play position 7 of the Expedition campaign (after exp_08, before exp_03), act 3.
+# Escort / rescue on glass_coast_e1 (the east dunes). A forward strip on the west coast with a Flight Deck; three Skyhooks, four Gunships and two Jets of Air Marshal Kell's flight.
+# Fourteen people are stranded in a dune pocket far to the east. Lift twelve of them back to the strip before the weather window closes, while Left Behind bands, an Authority patrol and fighters close in.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (checked against the terrain of glass_coast_e1). Pre-placed actors are placed before tick 0 (setup log).
+# Two enemy players on one team (Left Behind bands, the Authority patrol); the script calls Player.KeepAlive for both so only the script ends the mission (S47 C-06).
+
+[mission]
+title = "Kell's Flight"
+map = "glass_coast_e1.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 3
+par_seconds = 120   # PENDING par from sweep
+faction = "expedition"
+next = "exp_03"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one.
+[starts_with]
+# exp_02's starts_with plus its unlocks plus the exp_07 and exp_08 table unlocks (s49: requires exp_08 at merge). exp_gunship, exp_sam and exp_skyhook are this mission's reward.
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_minelayer", "exp_picket", "exp_flight_deck", "exp_jet", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+
+[unlocks_on_win]
+# Kell's flight proves the air arm can reach where the ships cannot.
+tech = ["exp_gunship", "exp_sam", "exp_skyhook"]
+
+[[players]]
+slot = 0
+name = "Second Relief Fleet"
+role = "human"
+team = 0
+cash = 1500
+# Only these may be built (production chain prerequisites still apply). The flight itself is pre-placed, not built.
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_minelayer", "exp_picket", "exp_flight_deck", "exp_jet", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+
+[[players]]
+slot = 1
+name = "Left Behind bands"
+role = "ai"
+team = 1
+cash = 0
+faction = "left_behind"
+
+[[players]]
+slot = 2
+name = "Authority patrol"
+role = "ai"
+team = 1
+cash = 0
+faction = "authority"
+
+# The forward strip on the west coast (home), the stranded group's pocket in the east dunes, the camp board, and the approach zones of the three enemy parties.
+[zones.strip]
+rect = [10, 42, 22, 50]
+
+[zones.pocket]
+rect = [66, 54, 76, 62]
+
+[zones.camp]
+rect = [74, 64, 80, 70]
+
+[zones.east_dunes]
+rect = [80, 50, 86, 60]
+
+[zones.north_dunes]
+rect = [58, 28, 68, 34]
+
+# The forward strip: a landing depot, a pile house and the Flight Deck that rearms the aircraft.
+[[actors]]
+type = "exp_landing_depot"
+player = 0
+cell = [11, 43]
+tag = "depot"
+
+[[actors]]
+type = "exp_pile_house"
+player = 0
+cell = [11, 47]
+
+[[actors]]
+type = "exp_flight_deck"
+player = 0
+cell = [17, 43]
+tag = "deck"
+
+# Kell's flight: three Skyhooks (six seats each), four Gunships, two Jets.
+
+[[actors]]
+type = "exp_skyhook"
+player = 0
+cell = [14, 48]
+tag = "hook1"
+
+[[actors]]
+type = "exp_skyhook"
+player = 0
+cell = [17, 48]
+tag = "hook2"
+
+[[actors]]
+type = "exp_skyhook"
+player = 0
+cell = [20, 48]
+tag = "hook3"
+
+[[actors]]
+type = "exp_gunship"
+player = 0
+cell = [13, 50]
+
+[[actors]]
+type = "exp_gunship"
+player = 0
+cell = [15, 50]
+
+[[actors]]
+type = "exp_gunship"
+player = 0
+cell = [18, 50]
+
+[[actors]]
+type = "exp_gunship"
+player = 0
+cell = [20, 50]
+
+[[actors]]
+type = "exp_jet"
+player = 0
+cell = [21, 45]
+
+[[actors]]
+type = "exp_jet"
+player = 0
+cell = [21, 47]

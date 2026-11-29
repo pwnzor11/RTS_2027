@@ -1,0 +1,264 @@
+# Authority 12: The Ford (S49, C-12 wave B; design 22 section 3.1). Play position 11 of the Authority campaign, act 4, build-and-destroy.
+# The Sunrise Device sits across the Reckoning river. Break the Directorate rocket-nest line on the north bank, seize the ford and get the first six
+# units across (the start state auth_04 assumes). First real air fight: interceptors against dirigibles. Rocket nests and pillboxes need power, so the
+# two reactor vents behind the line are the tactical weak point. Zones are inclusive cell rectangles [x0, y0, x1, y1] on ash_reckoning (north bank).
+# Pre-placed actors are placed before tick 0 (setup log). The map is ringed by sea in the south; every reinforcement uses a land zone.
+
+[mission]
+title = "The Ford"
+map = "ash_reckoning.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 4
+par_seconds = 540   # PENDING par from sweep
+faction = "authority"
+next = "auth_04"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units; every upgrade of the faction stays listed (design 22 reward upgrades are not moved yet).
+[starts_with]
+# auth_03's starts_with plus its unlocks (signals HQ, howitzer, bulwark, gate, flak, airfield, interceptor, bomber), plus auth_07/auth_08's
+# unlocks (seismic mortar, blockhouse, foam truck) and the act-4 reward upgrades auth_10/auth_11 will grant (both already listed).
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps", "auth_up_tungsten_shot", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck"]
+
+[unlocks_on_win]
+# Design 22 section 3.1: the Q5 (b) upgrade this mission rewards.
+tech = ["auth_up_signals_net"]
+
+[[players]]
+slot = 0
+name = "Authority"
+role = "human"
+team = 0
+cash = 8000
+# Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps", "auth_up_tungsten_shot", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck"]
+
+[[players]]
+slot = 1
+name = "Directorate"
+role = "ai"
+team = 1
+cash = 2000
+faction = "directorate"
+
+[zones.home]
+rect = [40, 8, 56, 20]
+
+[zones.spawn_w]
+rect = [6, 20, 16, 30]
+
+[zones.nest_line]
+rect = [38, 30, 66, 39]
+
+[zones.air_pad]
+rect = [58, 27, 64, 30]
+
+[zones.ford]
+rect = [44, 40, 60, 58]
+
+[zones.far_bank]
+rect = [44, 53, 60, 58]
+
+# The forward base on the north bank (the same ground auth_04 starts from) and the strike force.
+
+[[actors]]
+type = "auth_conyard"
+player = 0
+cell = [46, 10]
+tag = "yard"
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [42, 10]
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [42, 12]
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [50, 10]
+
+[[actors]]
+type = "auth_ration_hall"
+player = 0
+cell = [50, 12]
+
+[[actors]]
+type = "auth_ration_hall"
+player = 0
+cell = [44, 14]
+
+[[actors]]
+type = "auth_engineering"
+player = 0
+cell = [52, 16]
+
+[[actors]]
+type = "auth_barracks"
+player = 0
+cell = [46, 14]
+
+[[actors]]
+type = "auth_factory"
+player = 0
+cell = [49, 14]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [44, 19]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [46, 19]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [48, 19]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [50, 19]
+
+[[actors]]
+type = "auth_howitzer"
+player = 0
+cell = [47, 23]
+
+[[actors]]
+type = "auth_howitzer"
+player = 0
+cell = [48, 23]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [52, 19]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [53, 19]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [43, 25]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [44, 25]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [45, 25]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [46, 25]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [47, 25]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [48, 25]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [49, 25]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [50, 25]
+
+# Enemy: the rocket-nest line along the north bank (six nests, three pillboxes), the power behind it (two vents) and the muster hatch.
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [40, 36]
+tag = "n1"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [45, 37]
+tag = "n2"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [48, 33]
+tag = "n3"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [53, 37]
+tag = "n4"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [58, 36]
+tag = "n5"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [63, 37]
+tag = "n6"
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [43, 35]
+tag = "p1"
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [55, 35]
+tag = "p2"
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [61, 34]
+tag = "p3"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [51, 31]
+tag = "v1"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [57, 31]
+tag = "v2"
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 1
+cell = [53, 29]

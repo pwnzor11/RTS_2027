@@ -1,0 +1,234 @@
+# Directorate 11: Fuel for the Fleet (S49 C-12 wave B, design 22 section 3.2). Play position 10 of the Directorate campaign (act 4), the C-03 main path (strike the fleet).
+# Build and destroy on ash_reckoning (south shore): the Expedition has landed a dredge works and a beachhead on the ash plain. Destroy both before its carrier group arrives (visible timer).
+# Zones are inclusive cell rectangles [x0, y0, x1, y1]. The map has no header comment; the terrain was read from its land layer (open ash, sea from y 90, shallows y 88-89). Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "Fuel for the Fleet"
+map = "ash_reckoning.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2029
+schema = 2
+act = 4
+par_seconds = 1680   # PENDING par from sweep
+faction = "directorate"
+next = "dir_12"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+# What dir_03 starts with plus dir_03's unlocks (commissar, rad mortar, mast, mooring, dirigible) plus dir_10's unlocks (redoubt, bunker). The delver and the ash sower are this mission's rewards.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible", "dir_redoubt", "dir_bunker"]
+
+[unlocks_on_win]
+# D-337 Q4: dir_delver, dir_ash_sower. Q5 (b): dir_up_hot_cores (also still in starts_with above; the lead removes it from the earlier missions).
+tech = ["dir_delver", "dir_ash_sower", "dir_up_hot_cores"]
+
+[[players]]
+slot = 0
+name = "Directorate"
+role = "human"
+team = 0
+cash = 9000
+# Only these may be built (production chain prerequisites still apply).
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible", "dir_redoubt", "dir_bunker"]
+
+[[players]]
+slot = 1
+name = "Expedition beachhead"
+role = "ai"
+team = 1
+cash = 1500
+faction = "expedition"
+
+# The forward shift on the plain north of the beachhead.
+[zones.home]
+rect = [38, 57, 56, 69]
+
+# The beachhead ground on the south shore (the same ground as the exp_04 landing).
+[zones.beachhead]
+rect = [34, 74, 62, 90]
+
+# The ash field the dredge works stands on.
+[zones.ash_field]
+rect = [50, 79, 58, 87]
+
+# The SAM line on the north edge of the beachhead: the dirigibles must pass it.
+[zones.sam_line]
+rect = [40, 74, 59, 79]
+
+# Where the Expedition's boats come in.
+[zones.shore]
+rect = [38, 86, 56, 89]
+
+
+# The forward shift: a shaft, two vents, a muster hatch, a smelter vent with its scraper, and the Isotope Works' two loaned dirigibles. The rest is the player's to raise.
+[[actors]]
+type = "dir_shaft"
+player = 0
+cell = [46, 62]
+tag = "shaft"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 0
+cell = [51, 62]
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 0
+cell = [51, 66]
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 0
+cell = [46, 66]
+
+[[actors]]
+type = "dir_smelter_vent"
+player = 0
+cell = [41, 59]
+
+[[actors]]
+type = "dir_scraper"
+player = 0
+cell = [45, 59]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [42, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [43, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [44, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [45, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [46, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [47, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [48, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [49, 70]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [44, 72]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [46, 72]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [48, 72]
+
+[[actors]]
+type = "dir_sapper"
+player = 0
+cell = [43, 73]
+
+[[actors]]
+type = "dir_sapper"
+player = 0
+cell = [47, 73]
+
+[[actors]]
+type = "dir_dirigible"
+player = 0
+cell = [44, 56]
+tag = "zep1"
+
+[[actors]]
+type = "dir_dirigible"
+player = 0
+cell = [48, 56]
+tag = "zep2"
+
+# The Expedition beachhead (the exp_04 layout): landing depot, power, a billet and a hover yard, a plotting room. The garrison, the SAM mounts and the turrets are added by the script (counts by tier).
+[[actors]]
+type = "exp_landing_depot"
+player = 1
+cell = [45, 80]
+tag = "depot"
+
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [49, 78]
+tag = "power1"
+
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [49, 82]
+tag = "power2"
+
+[[actors]]
+type = "exp_billet"
+player = 1
+cell = [41, 78]
+tag = "billet"
+
+[[actors]]
+type = "exp_hover_yard"
+player = 1
+cell = [41, 86]
+tag = "yard"
+
+[[actors]]
+type = "exp_plotting_room"
+player = 1
+cell = [36, 78]
+
+# The dredge works on the ash field, with the tank farms that hold what it lifts.
+[[actors]]
+type = "exp_dredge_works"
+player = 1
+cell = [54, 82]
+tag = "dredge"
+
+[[actors]]
+type = "exp_tank_farm"
+player = 1
+cell = [58, 81]
+tag = "tank1"
+
+[[actors]]
+type = "exp_tank_farm"
+player = 1
+cell = [58, 84]
+tag = "tank2"
+
+# The dredge works'' free skimmer (a pre-placed works does not ship with one): the beachhead has an income, so its AI never sells the place off.
+[[actors]]
+type = "exp_skimmer"
+player = 1
+cell = [53, 86]

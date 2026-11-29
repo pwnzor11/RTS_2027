@@ -1,0 +1,211 @@
+# Authority 08: Shaft Four (S49, C-12 wave A; design 22 section 3.1). Play position 6 of the Authority campaign, act 2, build-and-destroy (C-03 slot: main path).
+# Dray's log gives the tunnel bearings: break the three Shaft Four tunnel heads and the hoist in the north-west shaft ground of rustbelt_mill
+# before the shift change. Moles surface behind the lines. Zones are inclusive cell rectangles [x0, y0, x1, y1], copied from the map's header
+# comment (data/maps/rustbelt_mill.map.toml) except the three mole surfacing zones and the cache, which are mission zones on open ground.
+# Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "Shaft Four"
+map = "rustbelt_mill.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 2
+par_seconds = 900   # PENDING par from sweep (placeholder; D-289: tier-3 median win x 2.5, set by the lead)
+faction = "authority"
+next = "auth_09"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+# auth_07's starts_with plus what auth_07 unlocks (auth_seismic_mortar).
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_grouting", "auth_up_convoy_drill"]
+
+[unlocks_on_win]
+# Design 22 section 3.1 (D-337 Q4). The (Q5 b) upgrade auth_up_sodium_lamps is listed in starts_with (all upgrades are, Q-94); the lead gates it.
+tech = ["auth_blockhouse", "auth_foam_truck", "auth_up_sodium_lamps"]
+
+[[players]]
+slot = 0
+name = "Authority"
+role = "human"
+team = 0
+cash = 7000
+# Only these may be built (production chain prerequisites still apply). The kit is usable in this mission; the win makes it permanent.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_grouting", "auth_up_convoy_drill", "auth_blockhouse", "auth_foam_truck"]
+
+[[players]]
+slot = 1
+name = "Directorate"
+role = "ai"
+team = 1
+cash = 1500
+faction = "directorate"
+
+[[players]]
+slot = 2
+name = "Mill town"
+role = "neutral"
+team = 255
+cash = 0
+
+[zones.home_sw]
+rect = [1, 48, 15, 62]
+
+[zones.shaft_ground]
+rect = [2, 4, 18, 22]
+
+[zones.shaft_head_a]
+rect = [5, 7, 8, 10]
+
+[zones.shaft_head_b]
+rect = [13, 12, 16, 15]
+
+[zones.shaft_head_c]
+rect = [6, 17, 9, 20]
+
+[zones.mill_town]
+rect = [17, 14, 46, 30]
+
+# Where the moles surface: open ground between the yard and the shaft ground, behind a column that marches north.
+[zones.mole_a]
+rect = [19, 38, 27, 44]
+
+[zones.mole_b]
+rect = [1, 33, 7, 39]
+
+# Dray's log marks an old pump house in the spoil south of the middle head (hidden bonus).
+[zones.cache]
+rect = [10, 17, 12, 18]
+
+[zones.spawn_n]
+rect = [27, 0, 35, 2]
+
+[zones.spawn_w]
+rect = [0, 29, 2, 34]
+
+[zones.spawn_s]
+rect = [27, 61, 35, 63]
+
+[[actors]]
+type = "auth_conyard"
+player = 0
+cell = [7, 56]
+tag = "yard"
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [4, 56]
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [4, 53]
+
+[[actors]]
+type = "auth_refinery"
+player = 0
+cell = [7, 51]
+
+[[actors]]
+type = "auth_barracks"
+player = 0
+cell = [7, 60]
+
+[[actors]]
+type = "auth_factory"
+player = 0
+cell = [3, 48]
+tag = "factory"
+
+[[actors]]
+type = "auth_scraper"
+player = 0
+cell = [11, 54]
+
+[[actors]]
+type = "auth_scraper"
+player = 0
+cell = [13, 54]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [11, 58]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [12, 60]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [13, 60]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [14, 60]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [12, 61]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [13, 61]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [14, 61]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [11, 60]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [11, 61]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [10, 61]
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [10, 60]
+
+[[actors]]
+type = "dir_hatch"
+player = 1
+cell = [6, 8]
+tag = "head_a"
+
+[[actors]]
+type = "dir_hatch"
+player = 1
+cell = [16, 12]
+tag = "head_b"
+
+[[actors]]
+type = "dir_hatch"
+player = 1
+cell = [7, 18]
+tag = "head_c"
+
+[[actors]]
+type = "dir_shaft"
+player = 1
+cell = [13, 13]
+tag = "hoist"

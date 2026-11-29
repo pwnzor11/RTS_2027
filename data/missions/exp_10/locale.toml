@@ -1,0 +1,28 @@
+# Expedition 10 "The Sealed Depot" locale. Speakers: Commissioner Imelda Strand (leader_exp_strand), Dr. Anselm Roque (leader_exp_roque).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"e10.start" = "Cross the dunes to the launch site, blow the depot hatch, hold the hall until the stock is out, and get back to the beach."
+"e10.radio.start" = "Commander, this is Commissioner Strand. There is a launch site in the south dunes that is garrisoned for a reason. Please find the reason."
+"e10.radio.roque" = "Roque. Sound cores, Commander, if there are any. Sealed, in their cradles, dated before the Exchange. Please do not drop them."
+"e10.site" = "The launch site. The wall line across it hides the hatch."
+"e10.radio.site" = "That is the site, Commander. The Divers will want the plug in the wall."
+"e10.sealed" = "The hall is sealed. The hatch is still standing."
+"e10.open" = "The hatch is down and the depot is open. The garrison's reserve is coming."
+"e10.radio.open" = "The hatch is gone. Hold the hall and let them load. The garrison will not leave you alone."
+"e10.watch" = "A party is working along the western dunes toward the beach."
+"e10.radio.watch" = "Movement in the west dunes, Commander. They are between you and the launch, or soon will be."
+"e10.loaded" = "The stock is out of the racks. Back to the beach."
+"e10.radio.loaded" = "That is everything that will carry. Run for the beach, Commander. Another party is coming for it."
+"e10.cores" = "The gantry test stand is wrecked. A rack of dead cores stands under the ash, each one cracked along the seam."
+"e10.radio.cores" = "Roque. They are all like that? All of them? Thank you, Commander. Please, bring the sound ones."
+"e10.win" = "The stock is out and the party is on the beach."
+"e10.radio.win" = "The launch has the stock and the party. Dr. Roque is counting already. Well done, Commander."
+"e10.lost.launch" = "The launch has gone. The stock stays on the dunes."
+"e10.lost.party" = "The party is lost. Nobody is left to carry the stock."
+
+# Objective and timer labels
+"e10.obj.reach" = "Reach the launch site in the south dunes"
+"e10.obj.breach" = "Blow the depot hatch with the Divers"
+"e10.obj.stock" = "Hold the depot hall while the stock is carried out"
+"e10.obj.out" = "Get the party back to the south beach"
+"e10.obj.cores" = "Find out what is left of the gantry test stand"
+"e10.timer.launch" = "The launch waits"

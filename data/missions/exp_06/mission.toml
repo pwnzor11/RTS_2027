@@ -19,7 +19,7 @@ locale = "locale.toml"
 # the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
 [starts_with]
 # exp_05's starts_with plus its unlocks (the dredge kit). The Hover Yard and the Glide Tank are the reward: the script grants them once the dredge stands.
-tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_skimmer", "exp_tank_farm", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_skimmer", "exp_tank_farm", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
 
 [unlocks_on_win]
 tech = ["exp_hover_yard", "exp_glide_tank", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_gun_battery"]
@@ -31,7 +31,7 @@ role = "human"
 team = 0
 cash = 4000
 # Only these may be built (production chain prerequisites still apply). The Command Ship deploys into the Landing Depot on its own. The script can Tech.Grant more.
-tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_skimmer", "exp_tank_farm", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_skimmer", "exp_tank_farm", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
 
 [[players]]
 slot = 1

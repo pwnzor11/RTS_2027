@@ -1,0 +1,26 @@
+# Left Behind 09 "Strangers with Loudspeakers" locale. Speaker: Jessup Calloway-Ross (leader_lb_calloway_ross), war-captain of the caravans.
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"l9.start" = "Hunt down the Directorate loudspeaker crawlers before they reach the stranded rigs."
+"l9.radio.start" = "Commander, Calloway-Ross. Loudspeakers coming down the dunes from the north-east. Wagons for the escort, buggies for the crawlers."
+"l9.radio.hint" = "The crawlers have no guns. Their escort has. Take the escort first and the crawlers will not run."
+"l9.half" = "The crawlers are well down the dunes."
+"l9.radio.half" = "They are past the middle of the dunes, Commander. Do not let them settle."
+"l9.close" = "The crawlers are close to the stranded rigs."
+"l9.radio.close" = "The rigs can hear them already. Finish it."
+"l9.retune" = "The broken crawler plays the caravans' tune now. Bring it home."
+"l9.radio.retune" = "It is ours, then. Let it drive. Keep the escort off it."
+"l9.bonus" = "The retuned crawler is home and intact."
+"l9.radio.bonus" = "Good. Let the Directorate wonder what their own speaker is singing."
+"l9.broken" = "The broken crawler is destroyed."
+"l9.win" = "The last crawler is down. The rigs hear only the sea."
+"l9.radio.win" = "Quiet. That is how I like the dunes. Pull back, Commander."
+"l9.lost.rigs" = "Two crawlers are on the air at the rigs. The stranded rigs are registered."
+"l9.lost.rigdown" = "The stranded rigs are destroyed."
+"l9.lost.clock" = "The crawlers are on the air. The rigs are lost to them."
+"l9.lost.column" = "The raid party is lost. Nobody is left to stop the crawlers."
+
+# Objective and timer labels
+"l9.obj.hunt" = "Destroy every Directorate crawler"
+"l9.obj.rigs" = "Keep the stranded rigs from being registered"
+"l9.obj.retune" = "Retune the broken crawler with a Tinker and bring it home intact"
+"l9.timer.air" = "Crawlers on the air at the rigs"

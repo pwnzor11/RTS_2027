@@ -1,0 +1,159 @@
+# Directorate 08: A Redistribution of Effort (S49 C-12 wave B, D-345; design 22 section 3.2, C-03 main path "follow the broadcast"). Play position 6 of the Directorate campaign (act 2, commando / escort, no base).
+# A battalion that would not advance is to be "redistributed". The Voice reads the order, then a weather report that tells anyone listening to bring the battalion home the long way.
+# Escort twelve conscripts from the south-east yard to the far hatch past Authority patrols and the Commissariat's informants (a scripted hostile slot).
+# Zones are inclusive cell rectangles [x0, y0, x1, y1]; the first six are copied from the annex_foothills header, "watch" is this mission's own. Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "A Redistribution of Effort"
+map = "annex_foothills.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 2
+# D-289: bot tier-3 median win x 2.5.
+par_seconds = 300   # PENDING par from sweep
+faction = "directorate"
+next = "dir_09"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one.
+[starts_with]
+# dir_02's starts_with plus its unlocks (dir_isotope_works, dir_mole, dir_rocket_nest) plus dir_07's table unlocks (dir_volunteer; dir_up_tunnel_bracing is already listed). Nothing is buildable without a base; this only keeps the allow-list honest.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_bore_head", "dir_bunk_gallery", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_volunteer", "dir_up_fervour", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing"]
+
+[unlocks_on_win]
+# D-337 Q4: the Commissariat's informant is the reward of the redistribution.
+tech = ["dir_informant"]
+
+[[players]]
+slot = 0
+name = "Directorate"
+role = "human"
+team = 0
+cash = 0
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_bore_head", "dir_bunk_gallery", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_volunteer", "dir_up_fervour", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing"]
+
+[[players]]
+slot = 1
+name = "Authority"
+role = "ai"
+team = 1
+cash = 1500
+
+# The Commissariat: script-driven only (role "neutral" keeps the AI off it), on the Authority's team so the patrols never shoot its informants, hostile to the battalion.
+[[players]]
+slot = 2
+name = "Commissariat"
+role = "neutral"
+team = 1
+cash = 0
+faction = "directorate"
+
+# The battalion's yard (south-east) and the far hatch (south-west basin): the escort's start and goal.
+[zones.battalion_start]
+rect = [78, 84, 88, 92]
+
+[zones.far_hatch]
+rect = [34, 86, 39, 91]
+
+# Authority patrol beats along the long way: the start yard, the R1 pass, the R4 west side.
+[zones.patrol_a]
+rect = [66, 72, 74, 80]
+
+[zones.patrol_b]
+rect = [52, 66, 60, 70]
+
+[zones.patrol_c]
+rect = [36, 66, 44, 72]
+
+# The Commissariat informant lot beside the hatch basin, and the wider ground its handsets reach (a battalion that lingers here is reported).
+[zones.informant_post]
+rect = [28, 74, 34, 80]
+
+[zones.watch]
+rect = [26, 72, 42, 84]
+
+# The Authority outpost on the north-east plateau (the AI base; it stays home, the patrols and the report squad are the pressure).
+[zones.auth_camp]
+rect = [73, 12, 83, 22]
+
+# The battalion: ten conscripts and two ashthrowers. No base: what it loses stays lost.
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [80, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [81, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [82, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [83, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [84, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [80, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [81, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [82, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [83, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [84, 88]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [81, 89]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [83, 89]
+
+# Authority: a small outpost on the north-east plateau (the AI anchor that keeps the team alive).
+
+[[actors]]
+type = "auth_conyard"
+player = 1
+cell = [76, 15]
+tag = "enemy_yard"
+
+[[actors]]
+type = "auth_power"
+player = 1
+cell = [81, 15]
+
+[[actors]]
+type = "auth_barracks"
+player = 1
+cell = [76, 19]

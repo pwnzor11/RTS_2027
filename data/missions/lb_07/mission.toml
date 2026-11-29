@@ -1,0 +1,61 @@
+# Left Behind 07: A Name for the Brigadier (S49 C-12 wave A, design 22 section 3.3). Play position 5 of the Left Behind campaign (act 2), Rust Belt.
+# No base: ambush the Authority column's fuel trucks on the Belt road. An unarmed envoy carrier under a white flag rides in the column.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "A Name for the Brigadier"
+map = "rustbelt_m2.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 2
+par_seconds = 900   # PENDING par from sweep (D-289)
+faction = "left_behind"
+# lb_08 (Kettle Flat) is built in parallel (S49) and follows this mission directly.
+next = "lb_08"
+locale = "locale.toml"
+
+# lb_02's starts_with plus lb_02's unlocks (the Tinker's Bench, harpoon wagon, tinker, drifter brute).
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_up_patchwork", "lb_up_salvage_rights"]
+
+# D-337 Q4: the Tow hauls packed rigs (used from lb_08 on). Q5 (b): the Ash Wraps upgrade is this mission's reward (not yet moved from the earlier lists).
+[unlocks_on_win]
+tech = ["lb_tow", "lb_up_ash_wraps"]
+
+[[players]]
+slot = 0
+name = "The Drift"
+role = "human"
+team = 0
+cash = 0
+# Only these may be built (production chain prerequisites still apply). There is no yard: the war band is all there is.
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_up_patchwork", "lb_up_salvage_rights"]
+
+# The Authority column (fuel trucks and escort) is driven by the script only (role "neutral" keeps the AI off it).
+[[players]]
+slot = 1
+name = "Authority road service"
+role = "neutral"
+team = 1
+cash = 0
+
+# The envoy carrier under the white flag: never auto-targeted, never auto-targets (team 255).
+[[players]]
+slot = 2
+name = "Envoy"
+role = "neutral"
+team = 255
+cash = 0
+
+[zones.ambush]
+rect = [24, 14, 38, 24]
+
+[zones.line]
+rect = [0, 30, 3, 36]
+
+[zones.gate]
+rect = [60, 24, 63, 30]

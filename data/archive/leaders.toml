@@ -333,3 +333,16 @@ The present Speaker is Marrow Tindall, a former railhead telegraphist who still 
 patient, dry and exact, and she has not lost an argument she cared about until the Authority's letter came back.
 '''
 unlock = "campaign:lb_05" # S48 (tune)
+
+# S49 C-12: the third voice, first heard on the net in lb_10. Text copied verbatim from docs/lore/left_behind.md ("The Speakers"); no new facts.
+[[entry]]
+id = "leader_lb_vane"
+category = "Leader"
+faction = "left_behind"
+title = "Ottoline Vane"
+subtitle = "The oldest woman on the Drift"
+body = '''
+Old Ottoline Vane is the oldest woman on the Drift, who remembers the last train and has never told anyone what she saw
+from the platform.
+'''
+unlock = "campaign:lb_10"

@@ -232,4 +232,63 @@ public sealed class SalvageTests
         }
         Assert.Equal(Run1(), Run1());
     }
+
+    // ---- S49 (Q-100 c): the salvage-only income counter ----------------------------------------------------
+
+    [Fact]
+    public void S49_SalvageIncome_CountsWhatAHopperUnloads_AndSurvivesSaveLoad()
+    {
+        var (sim, h) = Scene(Rules(wreckTicks: Long));
+        sim.Players.TrackSalvage[0] = true;
+        Assert.Equal(0, sim.Players.SalvageIncome[0]);
+        ulong clean = sim.ComputeStateHash();
+        sim.Step(new[] { Order(sim, CommandKind.Harvest, h, ActorKind.Vehicle, WreckCell) });
+        RunUntil(sim, () => sim.Economy.SalvageValue[h.Index] > 0);
+        Assert.Equal(sim.Economy.CargoValue[h.Index], sim.Economy.SalvageValue[h.Index]);   // all of the hopper is wreck credit
+        Assert.Equal(0, sim.Players.SalvageIncome[0]);   // not banked yet
+        RunUntil(sim, () => sim.Players.Stored[0] >= 199, 4000);
+        Assert.Equal(sim.Players.Stored[0], sim.Players.SalvageIncome[0]);
+        var ms = new MemoryStream();
+        sim.Save(ms);
+        var copy = Simulation.Load(new MemoryStream(ms.ToArray()), sim.Setup);
+        Assert.Equal(sim.Players.SalvageIncome[0], copy.Players.SalvageIncome[0]);
+        Assert.Equal(sim.ComputeStateHash(), copy.ComputeStateHash());
+        Assert.NotEqual(clean, sim.ComputeStateHash());
+    }
+
+    [Fact]
+    public void S49_SalvageIncome_CountsDirectInfantryPay()
+    {
+        var sim = NewGame(Rules(wreckTicks: Long));
+        sim.Players.TrackSalvage[0] = true;
+        sim.PlaceBuilding(0, Bld("test_silo"), new CellCoord(4, 4));
+        EntityId t = sim.SpawnInfantry(0, Inf("test_rifleman"), new CellCoord(10, 10));
+        KillAll(sim, (Veh("test_jeep"), WreckCell));
+        sim.Step(new[] { Order(sim, CommandKind.Harvest, t, ActorKind.Infantry, WreckCell) });
+        RunUntil(sim, () => sim.Salvage.Count == 0, 2000);
+        Assert.Equal(sim.Players.Stored[0], sim.Players.SalvageIncome[0]);
+        Assert.True(sim.Players.SalvageIncome[0] > 0);
+    }
+
+    [Fact]
+    public void S49_PlainHarvesting_NeverCounts()
+    {
+        var sim = NewGame(Rules(wreckTicks: Long, harvesterRate: 0));
+        sim.Players.TrackSalvage[0] = true;
+        sim.PlaceBuilding(0, Bld("test_refinery"), Refinery);
+        sim.SpawnVehicle(0, Harvester, new CellCoord(8, 8));
+        Run(sim, 1500);
+        Assert.Equal(0, sim.Players.SalvageIncome[0]);
+    }
+
+    [Fact]
+    public void S49_UntrackedPlayer_CountsNothingAndKeepsItsHash()
+    {
+        var (a, ha) = Scene(Rules(wreckTicks: Long));
+        a.Step(new[] { Order(a, CommandKind.Harvest, ha, ActorKind.Vehicle, WreckCell) });
+        RunUntil(a, () => a.Players.Stored[0] >= 199, 4000);
+        Assert.Equal(0, a.Players.SalvageIncome[0]);
+        Assert.Equal(0, a.Economy.SalvageValue[ha.Index]);
+        Assert.False(a.Players.TrackSalvage[0]);
+    }
 }

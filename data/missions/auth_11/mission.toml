@@ -1,0 +1,183 @@
+# Authority 11: The Buried Warheads (S49 wave B, C-12; design 22 section 3.1). Play position 10 of the Authority campaign, act 4 (C-03 main path).
+# No base: Lieutenant Dray (an engineer, tag "dray") and two more engineers (eng2, eng3) travel with a small column along the north bank of the
+# Reckoning river to three buried warhead vaults and hold an engineer on each one for a count while Directorate bore crews race to arm them.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
+# The map is ringed by sea in the south; every reinforcement uses a land zone (Reinforce.Zone), never an edge cell.
+
+[mission]
+title = "The Buried Warheads"
+map = "ash_reckoning.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 4
+par_seconds = 540   # PENDING par from sweep
+faction = "authority"
+next = "auth_12"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrade of this mission (auth_up_tungsten_shot) is NOT removed from the earlier missions yet, the lead moves it.
+[starts_with]
+# auth_03's starts_with plus auth_07/08/09's unlocks plus auth_03's unlocks (the act-3 tier-3 set) plus auth_up_composite_armour (auth_10's unlock).
+# Nothing is buildable without a yard; this only keeps the allow-list honest.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps"]
+
+[unlocks_on_win]
+# Design 22 section 3.1: the Q5 (b) upgrade this mission rewards.
+tech = ["auth_up_tungsten_shot"]
+
+[[players]]
+slot = 0
+name = "Authority"
+role = "human"
+team = 0
+cash = 0
+# Only these may be built (production chain prerequisites still apply). Nothing can be built here: no yard.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps"]
+
+# The Directorate: a small base far south across the river (it stays home), plus the scripted guards and bore crews. Kept alive by the script.
+[[players]]
+slot = 1
+name = "Directorate"
+role = "ai"
+team = 1
+cash = 1500
+faction = "directorate"
+
+[zones.home]
+rect = [44, 9, 54, 16]
+
+# The three vaults under the old launch sites (north bank). Hold an engineer inside for the count.
+[zones.vault_c]
+rect = [44, 26, 50, 31]
+
+[zones.vault_e]
+rect = [76, 28, 82, 33]
+
+[zones.vault_w]
+rect = [11, 28, 17, 33]
+
+# Hidden bonus: the crate of launch-site drawings by the old tenement.
+[zones.cache]
+rect = [26, 13, 32, 17]
+
+[zones.spawn_w]
+rect = [2, 14, 8, 20]
+
+[zones.spawn_e]
+rect = [88, 22, 93, 28]
+
+[zones.spawn_s]
+rect = [38, 35, 56, 38]
+
+[zones.enemy_base]
+rect = [38, 76, 58, 90]
+
+# The column: no yard, no factory. What it loses stays lost.
+
+[[actors]]
+type = "auth_carrier"
+player = 0
+cell = [48, 12]
+tag = "carrier"
+
+[[actors]]
+type = "auth_decon_truck"
+player = 0
+cell = [50, 12]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [46, 11]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [47, 11]
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [49, 10]
+tag = "dray"
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [50, 10]
+tag = "eng2"
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [51, 10]
+tag = "eng3"
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [44, 13]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [45, 13]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [44, 14]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [45, 14]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [44, 15]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [45, 15]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [43, 13]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [43, 14]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [43, 15]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [43, 16]
+
+[[actors]]
+type = "dir_shaft"
+player = 1
+cell = [46, 84]
+tag = "enemy_shaft"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [42, 84]
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 1
+cell = [50, 80]
