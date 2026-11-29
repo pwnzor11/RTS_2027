@@ -50,7 +50,9 @@ public sealed class CampaignStillTests
         CampaignDef auth = CampaignDef.Load(CampaignDef.PathOf(DataDir, "authority"));
         Assert.Null(auth.Missions.Single(m => m.Id == "auth_01").Still);
         Assert.Equal("still_authority_act2", auth.Missions.Single(m => m.Id == "auth_02").Still);
-        Assert.Equal("still_authority_act4", auth.Missions.Single(m => m.Id == "auth_04").Still);
+        Assert.Equal("still_authority_act3", auth.Missions.Single(m => m.Id == "auth_09").Still);   // S49: design 22 §2, act 3 opens at play position 7
+        Assert.Equal("still_authority_act4", auth.Missions.Single(m => m.Id == "auth_11").Still);   // S49: act 4 opens at play position 10
+        Assert.Null(auth.Missions.Single(m => m.Id == "auth_04").Still);
     }
 
     [Fact]

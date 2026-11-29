@@ -38,10 +38,10 @@ internal static class CampaignWalks
     /// <summary>The four campaigns in campaign order (data/campaigns/*.toml).</summary>
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
-        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_12", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_10", "exp_04" },
+        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_12", "dir_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_03", "lb_10", "lb_12", "lb_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -71,6 +71,16 @@ internal static class CampaignWalks
         "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
         "exp_10" => 7200,    // S49: the launch leaves at tick 7200 (the launch timer), so a win is earlier than this
         "exp_07" => 9000,   // S49: a clean escort walk is home by about tick 3100 at tier 1; the squall timer is 6600-9000
+        "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
+        "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
+        "exp_08" => 9600,    // S49: the hover cells run dry at tick 9600 (tier 1) down to 7200 (tier 5), so a winning walk is done earlier
+        "dir_07" => 20000,   // S49: the winch stops at tick 3000, then the core goes down the road past the cut-off column
+        "lb_07" => 3600,   // S49 C-12: the trucks reach the west line about tick 2300; a winning walk burns them all before that and lets the carrier go
+        "auth_08" => 15000,   // S49: the 16000-tick shift-change timer ends the mission, so a winning walk must be done before it
+        "auth_10" => 16000,   // S49: the salvage-barge timer ends the mission at tick 16000, so a winning walk must be done before it
+        "auth_11" => 11000,   // S49: the western vault is armed at tick 10200 (the last timer), so a win is earlier than this
+        "dir_09" => 20000,   // S49: scout the belt, hold the crossing 600 ticks, take the relays; the coast alarm is at tick 10800
+        "lb_12" => 15000,   // S49 C-12: the Drift is charged at tick 4800 and the eyes are down by about 8500 at tier 3; the relief wave is at 16000
         _ => 30000,
     };
 
@@ -127,6 +137,16 @@ internal static class CampaignWalks
                 case "lb_09": Lb09(bot); break;
                 case "exp_10": Exp10(bot); break;
                 case "exp_07": Exp07(bot); break;
+                case "dir_08": Dir08(bot); break;
+                case "exp_09": Exp09(bot); break;
+                case "exp_08": Exp08(bot); break;
+                case "dir_07": Dir07(bot); break;
+                case "lb_07": Lb07(bot); break;
+                case "auth_08": Auth08(bot); break;
+                case "auth_10": Auth10(bot); break;
+                case "auth_11": Auth11(bot); break;
+                case "dir_09": Dir09(bot); break;
+                case "lb_12": Lb12(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1375,6 +1395,414 @@ internal static class CampaignWalks
             }
             if (cmds.Count > 0) bot.Step(cmds);
             if (nearest <= 3 && leg < legs.Length - 1) leg++;
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_08 "A Redistribution of Effort"): the battalion attack-moves along the long way (the yard patrol, the R1 pass, the R4 west side),
+    /// clears the informants at their post (the hidden notebook), then walks to the far hatch.
+    /// </summary>
+    private static void Dir08(MissionBot bot)
+    {
+        const int limit = 9600;
+        var legs = new[] { new CellCoord(70, 76), new CellCoord(56, 68), new CellCoord(40, 69), new CellCoord(31, 77), new CellCoord(36, 88) };
+        int leg = 0, postSince = -1;
+        bot.OrderAll(CommandKind.AttackMove, legs[0]);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            if (t % 60 == 0 && leg < legs.Length)
+            {
+                int sx = 0, sy = 0, n = 0;
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                    if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) { CellCoord c = s.Infantry.Position[i].ToCell(); sx += c.X; sy += c.Y; n++; }
+                if (n > 0)
+                {
+                    int d = Math.Max(Math.Abs(sx / n - legs[leg].X), Math.Abs(sy / n - legs[leg].Y));
+                    bool atPost = leg == 3;
+                    if (atPost && d <= 3 && postSince < 0) postSince = t;
+                    bool informantsLeft = false;
+                    for (int i = 1; i < s.Infantry.Capacity; i++)
+                        if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 2) informantsLeft = true;
+                    if (d <= 4 && (!atPost || !informantsLeft || (postSince >= 0 && t - postSince > 400))) leg++;
+                    if (leg < legs.Length) bot.OrderAll(leg == legs.Length - 1 ? CommandKind.Move : CommandKind.AttackMove, legs[leg]);
+                }
+            }
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_09 "Kell's Flight": the gunships and jets attack-move to the dune pocket ahead of the Skyhooks; each Skyhook flies to the nearest stranded pioneer, the pioneers
+    /// board (the order walks them to the hook), and a full hook (or the last load) flies back to the strip and unloads.
+    /// </summary>
+    private static void Exp09(MissionBot bot)
+    {
+        const int limit = 5400;
+        var pocket = new CellCoord(71, 58);
+        var strip = new CellCoord(16, 46);
+        Simulation s0 = bot.Sim;
+        int hookType = SimRules.IndexOf(s0.Setup.Rules.Vehicles, "exp_skyhook", v => v.Id);
+        int gunType = SimRules.IndexOf(s0.Setup.Rules.Vehicles, "exp_gunship", v => v.Id);
+        int jetType = SimRules.IndexOf(s0.Setup.Rules.Vehicles, "exp_jet", v => v.Id);
+        int pioneerType = SimRules.IndexOf(s0.Setup.Rules.Infantry, "exp_pioneer", v => v.Id);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;   // not a cached reference: the save/load test rebinds the bot to a loaded simulation
+            var cmds = new List<Command>();
+            var free = new List<(EntityId Id, CellCoord Cell)>();   // stranded people on the ground, not yet home
+            for (int i = 1; i < s.Infantry.Capacity; i++)
+                if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0 && s.Infantry.TypeIndex[i] == pioneerType
+                    && s.Tunnels.InfantryLayer[i] == ActorLayer.Surface)
+                {
+                    CellCoord c = s.Infantry.Position[i].ToCell();
+                    if (!(c.X >= 10 && c.X <= 22 && c.Y >= 42 && c.Y <= 50)) free.Add((s.Infantry.Slots.IdOf(i), c));
+                }
+            int hookNo = -1;
+            for (int i = 1; i < s.Units.Capacity; i++)
+            {
+                if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0) continue;
+                EntityId id = s.Units.Slots.IdOf(i);
+                int type = s.Units.TypeIndex[i];
+                CellCoord at = s.Units.Position[i].ToCell();
+                if (type == hookType) hookNo++;
+                if ((type == gunType || type == jetType) && t % 100 == 0)
+                    cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, id, default, pocket, (int)ActorKind.Vehicle));
+                if (type != hookType) continue;
+                int pass = s.PassengersIn(id);
+                if (pass >= 6 || (pass > 0 && free.Count == 0))
+                {
+                    if (Math.Max(Math.Abs(at.X - strip.X), Math.Abs(at.Y - strip.Y)) <= 3) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Deploy, id, default, default, (int)ActorKind.Vehicle));
+                    else if (t % 40 == 0) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, id, default, strip, (int)ActorKind.Vehicle));
+                }
+                else if (free.Count > 0)
+                {
+                    (EntityId Id, CellCoord Cell) best = free[hookNo % free.Count];   // each Skyhook has its own pioneer to fly to
+                    if (Math.Max(Math.Abs(at.X - best.Cell.X), Math.Abs(at.Y - best.Cell.Y)) <= 2)
+                    {
+                        int seats = 6 - pass;
+                        foreach (var f in free)
+                            if (seats > 0 && Math.Max(Math.Abs(at.X - f.Cell.X), Math.Abs(at.Y - f.Cell.Y)) <= 4)
+                            {
+                                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Enter, f.Id, id, default, (int)ActorKind.Infantry | ((int)ActorKind.Vehicle << 8)));
+                                seats--;
+                            }
+                    }
+                    else if (t % 40 == 0) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, id, default, best.Cell, (int)ActorKind.Vehicle));
+                }
+            }
+            if (cmds.Count > 0) bot.Step(cmds);
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_08 "The Hum": no base. The five Glide Tanks and the Survey Hover run the river in attack-move legs (mouth, ford, pond, R2 gap, valley, plateau),
+    /// the tanks then fire on the mast from the plateau while the Survey Hover waits at the foot of the pad.
+    /// </summary>
+    private static void Exp08(MissionBot bot)
+    {
+        const int limit = 9600;
+        CellCoord[] legs = { new(15, 80), new(15, 62), new(15, 50), new(15, 41), new(14, 34), new(14, 26), new(14, 19) };
+        string[] tanks = { "exp_glide_tank" };
+        string[] scout = { "exp_survey_hover" };
+        int leg = 0, lastLeg = 0;
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            // move on to the next leg when the tanks are close to this one (the scout trails the tanks)
+            CellCoord here = AverageCell(bot.Sim, "exp_glide_tank");
+            if (leg < legs.Length - 1 && Math.Abs(here.X - legs[leg].X) + Math.Abs(here.Y - legs[leg].Y) <= 6) leg++;
+            OrderTypes(bot, tanks, CommandKind.AttackMove, legs[leg]);
+            EntityId? mast = FindEnemyBuilding(bot.Sim, "dir_mast");
+            if (leg == legs.Length - 1) lastLeg++;
+            if (lastLeg > 0 && mast is not null && (lastLeg >= 6 || !EnemyNear(bot.Sim, new CellCoord(14, 18), 4)))   // clear the guard for six rounds, then fire on the mast
+                OrderAttack(bot, tanks, mast.Value);
+            OrderTypes(bot, scout, CommandKind.Move, lastLeg >= 6 ? new CellCoord(15, 13) : legs[Math.Max(0, leg - 1)]);
+            bot.Idle(99);
+        }
+    }
+
+    private static CellCoord AverageCell(Simulation s, string typeId)
+    {
+        int v = SimRules.IndexOf(s.Setup.Rules.Vehicles, typeId, x => x.Id);
+        int n = 0, sx = 0, sy = 0;
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == v)
+            {
+                CellCoord c = s.Units.Position[i].ToCell();
+                sx += c.X; sy += c.Y; n++;
+            }
+        return n == 0 ? new CellCoord(0, 0) : new CellCoord(sx / n, sy / n);
+    }
+
+    private static bool EnemyNear(Simulation s, CellCoord cell, int reach) => NearestEnemyUnit(s, cell, 1, reach) is not null;
+
+    /// <summary>
+    /// S49 (dir_07 "Shaft Seven"): queue conscripts and ashthrowers and hold the shaft head until the winch stops (tick 3000), then escort the two core
+    /// moles down the road to the hatch yard (the whole shift moves with them).
+    /// </summary>
+    private static void Dir07(MissionBot bot)
+    {
+        var hold = new CellCoord(46, 19);
+        var route = new CellCoord(46, 42);
+        var yard = new CellCoord(46, 55);
+        var pill = new List<CellCoord>();
+        for (int y = 20; y <= 23; y++) for (int x = 40; x <= 48; x++) pill.Add(new CellCoord(x, y));
+        bot.BuildAndPlace("dir_pillbox", pill, 1500);
+        for (int guard = 0; guard < 20000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up
+                for (int i = 0; i < 5; i++) bot.Train("dir_conscript");
+                for (int i = 0; i < 2; i++) bot.Train("dir_ashthrower");
+            }
+            if (guard % 100 == 0)
+            {
+                bool hauling = bot.Done("hold");
+                int hauled = hauling ? bot.Sim.Tick - 3000 : 0;
+                CellCoord to = !hauling ? hold : hauled < 1600 ? route : yard;
+                bot.OrderAll(CommandKind.AttackMove, to);   // the moles are unarmed: an attack-move is a plain move for them
+            }
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+        if (bot.Host.Outcome == MissionOutcome.None)
+        {   // undecided at the limit: say where the core moles are: a stuck mole is the usual reason a walk does not finish
+            Simulation s = bot.Sim;
+            int mole = SimRules.IndexOf(s.Setup.Rules.Vehicles, "dir_mole", x => x.Id);
+            var where = new List<string>();
+            for (int i = 1; i < s.Units.Capacity; i++)
+                if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == mole)
+                    where.Add(s.Units.Position[i].ToCell().X + "," + s.Units.Position[i].ToCell().Y + " hp " + s.Units.Health[i] + " " + s.Units.Mission[i]);
+            throw new WalkFailure("dir_07 not won: moles at " + string.Join("; ", where));
+        }
+    }
+
+    /// <summary>
+    /// S49 lb_07 "A Name for the Brigadier": the war band holds the road west of the bridge, then attack-moves at the west-most fuel truck still
+    /// standing (the escort in the way is shot on the way); it never touches the envoy carrier, so the hidden bonus is paid when it drives out.
+    /// </summary>
+    private static void Lb07(MissionBot bot)
+    {
+        const int limit = 3600;
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            if (t % 60 == 0)
+            {
+                CellCoord? target = null;
+                int best = int.MaxValue;
+                for (int i = 1; i < s.Units.Capacity; i++)
+                {
+                    if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 1 || s.Units.Health[i] <= 0) continue;
+                    if (s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].Id != "auth_scraper") continue;
+                    CellCoord c = s.Units.Position[i].ToCell();
+                    if (c.X < best) { best = c.X; target = c; }
+                }
+                bot.OrderAll(CommandKind.AttackMove, target ?? NearestFoe(s, new CellCoord(28, 18), p => p == 1, 64) ?? new CellCoord(28, 18));
+            }
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 (auth_08 "Shaft Four"): raise a ration hall and two Turrets, train tanks, marksmen and riflemen, and march the strike force on the three tunnel heads and the hoist one after the other,
+    /// the south head first, while later production stays home for the moles.
+    /// </summary>
+    private static void Auth08(MissionBot bot)
+    {
+        const int limit = 15000;
+        var spots = new List<CellCoord>();
+        for (int y = 48; y <= 61; y += 1)
+            for (int x = 2; x <= 14; x += 1) spots.Add(new CellCoord(x, y));
+        var turretSpots = new CellCoord[] { new(14, 55), new(14, 58), new(10, 49), new(16, 56), new(12, 47), new(5, 47) };
+        Need(bot.BuildAndPlace("auth_ration_hall", spots, 1500), bot, "ration hall");
+        Need(bot.BuildAndPlace("auth_turret", turretSpots, 1500), bot, "first turret");
+        Need(bot.BuildAndPlace("auth_turret", turretSpots, 1500), bot, "second turret");
+        for (int i = 0; i < 4; i++) bot.Train("auth_tank");
+        for (int i = 0; i < 8; i++) bot.Train("auth_rifleman");
+        Need(bot.RunUntil(() => bot.Count("auth_tank") >= 4 && bot.Count("auth_rifleman") >= 9, bot.Sim.Tick + 8000, 10), bot, "strike force");
+
+        Simulation s = bot.Sim;
+        var strike = new List<(EntityId Id, ActorKind Kind)>();
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].HarvestCapacity == 0)
+                strike.Add((s.Units.Slots.IdOf(i), ActorKind.Vehicle));
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+            if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) strike.Add((s.Infantry.Slots.IdOf(i), ActorKind.Infantry));
+
+        // head c (7,18), head a (6,8), head b (16,12) and the hoist (13,13)
+        var targets = new CellCoord[] { new(7, 18), new(6, 8), new(16, 12), new(14, 14) };
+        bool Standing(CellCoord c)
+        {
+            Simulation s = bot.Sim;   // not a cached reference: the save/load test rebinds the bot to a loaded simulation
+            for (int i = 1; i < s.Buildings.Capacity; i++)
+                if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 1 && s.Buildings.Health[i] > 0
+                    && Math.Abs(s.Buildings.Cell[i].X - c.X) <= 1 && Math.Abs(s.Buildings.Cell[i].Y - c.Y) <= 1) return true;
+            return false;
+        }
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            CellCoord goal = targets[^1];
+            foreach (CellCoord c in targets)
+                if (Standing(c)) { goal = c; break; }
+            foreach ((EntityId id, ActorKind kind) in strike)
+            {
+                bool alive = kind == ActorKind.Vehicle ? bot.Sim.Units.Slots.IsAlive(id) : bot.Sim.Infantry.Slots.IsAlive(id);
+                if (alive) bot.Send(CommandKind.AttackMove, id, goal, (int)kind);
+            }
+            if (t % 600 == 0) { bot.Train("auth_tank"); bot.Train("auth_rifleman"); }
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 (auth_10 "Tern Point"): two Turrets at the beach yard, then more tanks, riflemen and two howitzers; the strike force marches east along
+    /// the beach road and takes the camps and the platform post one after the other (south siding, platform, east siding, north siding), a jeep
+    /// looks into the platform office for the ledger, and later production stays home for the raids.
+    /// </summary>
+    private static void Auth10(MissionBot bot)
+    {
+        const int limit = 16000;
+        var turretSpots = new CellCoord[] { new(24, 37), new(24, 46), new(10, 38), new(14, 36), new(22, 36), new(9, 41) };
+        Need(bot.BuildAndPlace("auth_turret", turretSpots, 1500), bot, "first turret");
+        Need(bot.BuildAndPlace("auth_turret", turretSpots, 1500), bot, "second turret");
+        for (int i = 0; i < 2; i++) bot.Train("auth_tank");
+        for (int i = 0; i < 2; i++) bot.Train("auth_howitzer");
+        for (int i = 0; i < 4; i++) bot.Train("auth_rifleman");
+        Need(bot.RunUntil(() => bot.Count("auth_tank") >= 6 && bot.Count("auth_rifleman") >= 8, bot.Sim.Tick + 7000, 10), bot, "strike force");
+
+        Simulation s = bot.Sim;
+        EntityId jeep = default;
+        var strike = new List<(EntityId Id, ActorKind Kind)>();
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].HarvestCapacity == 0)
+            {
+                if (s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].Id == "auth_jeep") jeep = s.Units.Slots.IdOf(i);
+                else strike.Add((s.Units.Slots.IdOf(i), ActorKind.Vehicle));
+            }
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+            if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) strike.Add((s.Infantry.Slots.IdOf(i), ActorKind.Infantry));
+
+        var targets = new CellCoord[] { new(52, 44), new(52, 52), new(51, 58), new(59, 41), new(56, 35) };
+        bool Standing(CellCoord c)
+        {
+            Simulation s = bot.Sim;   // not a cached reference: the save/load test rebinds the bot to a loaded simulation
+            for (int i = 1; i < s.Buildings.Capacity; i++)
+                if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] != 0 && s.Buildings.Cell[i].Equals(c) && s.Buildings.Health[i] > 0) return true;
+            return false;
+        }
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            CellCoord goal = targets[^1];
+            foreach (CellCoord c in targets)
+                if (Standing(c)) { goal = c; break; }
+            foreach ((EntityId id, ActorKind kind) in strike)
+            {
+                bool alive = kind == ActorKind.Vehicle ? bot.Sim.Units.Slots.IsAlive(id) : bot.Sim.Infantry.Slots.IsAlive(id);
+                if (alive) bot.Send(CommandKind.AttackMove, id, goal, (int)kind);
+            }
+            if (!Standing(targets[2]) && bot.Sim.Units.Slots.IsAlive(jeep)) bot.Send(CommandKind.Move, jeep, new CellCoord(48, 57), (int)ActorKind.Vehicle);
+            if (t % 600 == 0) { bot.Train("auth_tank"); bot.Train("auth_rifleman"); }
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 (auth_11 "The Buried Warheads"): the whole column (the three engineers are in it) attack-moves to the central, then the eastern, then the
+    /// western vault; the next vault is ordered once the previous one is disarmed.
+    /// </summary>
+    private static void Auth11(MissionBot bot)
+    {
+        const int limit = 11000;
+        var vaults = new[] { new CellCoord(47, 28), new CellCoord(79, 30), new CellCoord(14, 30) };
+        var ids = new[] { "c", "e", "w" };
+        int stage = 0;
+        bot.OrderAll(CommandKind.AttackMove, vaults[0]);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            while (stage < vaults.Length && bot.Host.Objectives.Single(o => o.Id == ids[stage]).Status == ObjectiveStatus.Completed)
+            {
+                stage++;
+                if (stage < vaults.Length) bot.OrderAll(CommandKind.AttackMove, vaults[stage]);
+            }
+            if (stage < vaults.Length && t % 100 == 0) bot.OrderAll(CommandKind.AttackMove, vaults[stage]);
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_09 "The Glass Road"): queue conscripts, ashthrowers and sappers, walk the shift over the northern and southern candidates (fused glass), then
+    /// stand on the soft ground until the line is across, and take the three coast-watch relays one by one (centre, north, south).
+    /// </summary>
+    private static void Dir09(MissionBot bot)
+    {
+        var soft = new CellCoord(30, 37);
+        var home = new CellCoord(21, 46);
+        var relays = new[] { new CellCoord(40, 38), new CellCoord(36, 24), new CellCoord(36, 50) };
+        for (int i = 0; i < 6; i++) bot.Train("dir_conscript");
+        for (int guard = 0; guard < 20000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up (cheap conscripts, a few ashthrowers and sappers for the masts)
+                for (int i = 0; i < 4; i++) bot.Train("dir_conscript");
+                bot.Train("dir_sapper");
+                if (guard % 400 == 0) bot.Train("dir_ashthrower");
+            }
+            if (guard % 100 == 0)
+            {
+                if (guard < 400) bot.OrderAll(CommandKind.AttackMove, new CellCoord(26, 15));        // fused_n
+                else if (guard < 1000) bot.OrderAll(CommandKind.AttackMove, new CellCoord(18, 60));  // fused_s
+                else if (guard < 3000) bot.OrderAll(CommandKind.AttackMove, soft);                   // soft ground, hold it until the patrols are beaten
+                else if (guard < 10400) bot.OrderAll(CommandKind.AttackMove, relays[((guard - 3000) / 1200) % relays.Length]);
+                else if (guard < 12000) bot.OrderAll(CommandKind.AttackMove, home);                  // the alarm column (tick 10800) comes for the shaft
+                else bot.OrderAll(CommandKind.AttackMove, relays[((guard - 12000) / 1200) % relays.Length]);
+            }
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+    }
+
+    /// <summary>
+    /// S49 C-12 (lb_12 "The Second Drift"): the force waits in the camp (the patrol, if any, is met there), swings to the east flank out of the batteries'
+    /// reach before the Drift is charged, fires the Drift (Special command) at the anchorage the moment it is ready, then attack-moves onto the three eyes
+    /// in turn: the Plotting Room, then the Sonar Pickets. It never wastes a shot.
+    /// </summary>
+    private static void Lb12(MissionBot bot)
+    {
+        bot.Idle(5);
+        var camp = new CellCoord(47, 24);
+        var flank = new CellCoord(70, 76);
+        var anchor = new CellCoord(49, 87);
+        bool fired = false;
+        for (int t = 0; t < 14500 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            Simulation s = bot.Sim;
+            CellCoord? foe = s.Tick < 3000 || fired ? null : NearestFoe(s, camp, p => p == 1, 18);
+            if (!fired && s.Tick >= 1500 && foe is null) bot.OrderAll(CommandKind.Move, flank);
+            else if (!fired) bot.OrderAll(CommandKind.AttackMove, foe ?? camp);
+            if (!fired && s.Tick >= 4800)
+            {
+                int drift = SimRules.IndexOf(s.Setup.Rules.Buildings, "lb_second_drift", b => b.Id);
+                for (int i = 1; i < s.Buildings.Capacity && !fired; i++)
+                    if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 0 && s.Buildings.TypeIndex[i] == drift
+                        && s.CanFireSuperweapon(0, s.Buildings.Slots.IdOf(i), anchor))
+                    {
+                        bot.Send(CommandKind.Special, s.Buildings.Slots.IdOf(i), anchor, 0);
+                        fired = true;
+                    }
+            }
+            if (fired)
+            {
+                CellCoord? eye = null;
+                foreach (string id in new[] { "exp_plotting_room", "exp_picket" })
+                {
+                    EntityId? b = FindEnemyBuilding(s, id);
+                    if (b is { } e) { eye = s.Buildings.Cell[e.Index]; break; }
+                }
+                bot.OrderAll(CommandKind.AttackMove, eye ?? new CellCoord(49, 82));
+            }
+            bot.Idle(99);
         }
     }
 }
