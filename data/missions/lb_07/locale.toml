@@ -1,0 +1,30 @@
+# Left Behind 07 "A Name for the Brigadier" locale. Speakers: Jessup Calloway-Ross (leader_lb_calloway_ross), war-captain of the caravans;
+# Speaker Marrow Tindall (leader_lb_tindall), who asks that the envoy carrier be let go; Brigadier Wrenfield (leader_auth_wrenfield) on the carrier's loud-hailer.
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"l7.start" = "Take or burn the Authority column's fuel trucks before they reach the west line."
+"l7.radio.start" = "Commander, Calloway-Ross. An Authority column is coming down the Belt road with fuel for every post it means to re-light. The war band is all you have. Use the road."
+"l7.radio.tindall" = "Speaker Tindall. There will be a carrier with a white flag in that column, Commander. It carries no gun. Please let it pass."
+"l7.column" = "The Authority escort is at the east gate."
+"l7.radio.column" = "Escort first: jeeps and rifles clearing the road. The trucks come behind them. Hold the road west of the bridge."
+"l7.trucks" = "The fuel trucks are at the east gate, with the white-flag carrier."
+"l7.radio.wren" = "Open channel, to whoever commands the Drift. This carrier is unarmed and carries one question. The caravans have a name for a man I am looking for. I would like to hear it. Brigadier Wrenfield."
+"l7.radio.trucks" = "That is her voice on the loud-hailer. Ignore the carrier. The trucks are what matters. Do not let them reach the west line."
+"l7.rear" = "A second detachment is following the column."
+"l7.radio.rear" = "Rear guard on the east road. Be done with the trucks before it arrives."
+"l7.radio.hint" = "Harpoon wagons for the trucks, slingers for the armour, hook runners for the rifles. A truck on fire stays on fire."
+"l7.fuel.down" = "The last fuel truck is gone."
+"l7.radio.fuel" = "Last truck burning. Not one post gets lit from that column."
+"l7.radio.letgo" = "Let the carrier go, Commander. She asked. It is a small thing to give."
+"l7.envoy.out" = "The envoy carrier has crossed the west line, unharmed."
+"l7.radio.envoyout" = "Tell her the caravans have a name for him. Tell her it is hers to ask for again, without a gun."
+"l7.envoy.lost" = "The envoy carrier has been destroyed."
+"l7.radio.envoylost" = "The flag is down. That is a debt, Commander, and nobody at the Gathering will forget whose it is."
+"l7.win" = "The fuel column is broken."
+"l7.radio.win" = "The road stays dark. Mark it in the ledger. Small."
+"l7.lost.through" = "The fuel has reached the west line. The posts will be re-lit."
+"l7.lost.band" = "The war band is lost. The road is theirs."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"l7.obj.fuel" = "Take or destroy every fuel truck in the column"
+"l7.obj.envoy" = "Let the envoy carrier leave the map alive"
+"l7.timer.line" = "The column reaches the west line"

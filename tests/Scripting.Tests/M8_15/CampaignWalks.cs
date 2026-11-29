@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_03", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
 
@@ -74,6 +74,7 @@ internal static class CampaignWalks
         "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
         "exp_08" => 9600,    // S49: the hover cells run dry at tick 9600 (tier 1) down to 7200 (tier 5), so a winning walk is done earlier
         "dir_07" => 20000,   // S49: the winch stops at tick 3000, then the core goes down the road past the cut-off column
+        "lb_07" => 3600,   // S49 C-12: the trucks reach the west line about tick 2300; a winning walk burns them all before that and lets the carrier go
         _ => 30000,
     };
 
@@ -133,6 +134,7 @@ internal static class CampaignWalks
                 case "exp_09": Exp09(bot); break;
                 case "exp_08": Exp08(bot); break;
                 case "dir_07": Dir07(bot); break;
+                case "lb_07": Lb07(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1540,6 +1542,33 @@ internal static class CampaignWalks
                 if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == mole)
                     where.Add(s.Units.Position[i].ToCell().X + "," + s.Units.Position[i].ToCell().Y + " hp " + s.Units.Health[i] + " " + s.Units.Mission[i]);
             throw new WalkFailure("dir_07 not won: moles at " + string.Join("; ", where));
+        }
+    }
+
+    /// <summary>
+    /// S49 lb_07 "A Name for the Brigadier": the war band holds the road west of the bridge, then attack-moves at the west-most fuel truck still
+    /// standing (the escort in the way is shot on the way); it never touches the envoy carrier, so the hidden bonus is paid when it drives out.
+    /// </summary>
+    private static void Lb07(MissionBot bot)
+    {
+        const int limit = 3600;
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            if (t % 60 == 0)
+            {
+                CellCoord? target = null;
+                int best = int.MaxValue;
+                for (int i = 1; i < s.Units.Capacity; i++)
+                {
+                    if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 1 || s.Units.Health[i] <= 0) continue;
+                    if (s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].Id != "auth_scraper") continue;
+                    CellCoord c = s.Units.Position[i].ToCell();
+                    if (c.X < best) { best = c.X; target = c; }
+                }
+                bot.OrderAll(CommandKind.AttackMove, target ?? NearestFoe(s, new CellCoord(28, 18), p => p == 1, 64) ?? new CellCoord(28, 18));
+            }
+            bot.Idle(20);
         }
     }
 }
