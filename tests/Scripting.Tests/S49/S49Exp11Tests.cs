@@ -86,8 +86,9 @@ public sealed class S49Exp11Tests
         var bot = new MissionBot(m);
         bot.Idle(10);
         Simulation s = m.Sim;
+        int depotType = SimRules.IndexOf(s.Setup.Rules.Buildings, "exp_landing_depot", v => v.Id);
         for (int i = 1; i < s.Buildings.Capacity; i++)
-            if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 0) s.Buildings.Health[i] = 0;
+            if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 0 && s.Buildings.TypeIndex[i] == depotType) s.Buildings.Health[i] = 0;
         Assert.True(bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 400, every: 5), bot.Diagnostics());
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
         Assert.Empty(m.Host.Errors);
@@ -116,7 +117,7 @@ public sealed class S49Exp11Tests
     public void A_bot_holds_the_anchorage_and_sees_the_tankers_out(int tier)
     {
         WalkResult r = CampaignWalks.Play(Mission, tier, MissionSession.Create(TestData.DataDir, Mission));
-        Assert.Null(r.Failure);
+        Assert.True(r.Failure is null, r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
         Assert.True(r.Won, r.Diagnostics);
@@ -127,7 +128,7 @@ public sealed class S49Exp11Tests
     public void Tier_5_runs_cleanly()
     {
         WalkResult r = CampaignWalks.Play(Mission, 5, MissionSession.Create(TestData.DataDir, Mission));
-        Assert.Null(r.Failure);
+        Assert.True(r.Failure is null, r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
     }

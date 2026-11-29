@@ -6,10 +6,10 @@
 
 local SPEAKER = "leader_exp_strand"
 local ALDERSEY = "leader_exp_aldersey"
-local AIR_EDGE = { x = 95, y = 40 }
-local AIR_EDGE_2 = { x = 95, y = 20 }
+local AIR_EDGE = { x = 88, y = 0 }
+local AIR_EDGE_2 = { x = 72, y = 0 }
 local SAIL_TO = { x = 91, y = 92 }
-local SAIL_TICKS = 6000
+local SAIL_TICKS = 7200
 
 function OnInit()
   Player.KeepAlive(1, true)
@@ -30,10 +30,10 @@ function OnInit()
 
   Mission.Timer("sail", SAIL_TICKS, TankersSail, "e11.timer.sail")
   Trigger.AfterDelay(600, AldersleyHint)
-  Trigger.AfterDelay(1500, RaidOne)
-  Trigger.AfterDelay(2800, RaidTwo)
-  Trigger.AfterDelay(4100, RaidThree)
-  if Mission.Difficulty() >= 4 then Trigger.AfterDelay(5000, RaidFour) end
+  Trigger.AfterDelay(2400, RaidOne)
+  Trigger.AfterDelay(3800, RaidTwo)
+  Trigger.AfterDelay(5200, RaidThree)
+  if Mission.Difficulty() >= 4 then Trigger.AfterDelay(6200, RaidFour) end
   Trigger.Every(20, Poll)
 end
 
@@ -74,7 +74,7 @@ function Pick(sizes)
   return sizes[Mission.Difficulty()]
 end
 
--- The dirigible raid: Great Dirigibles (radiation bombs) out of the east sea, sent at the anchorage; from tier 3 a Dirigible leads the first waves.
+-- The dirigible raid: Great Dirigibles (radiation bombs) down the east coast from the north, sent at the anchorage; from tier 3 a Dirigible leads the first waves.
 function Raid(size, lead, edge)
   local types = {}
   for i = 1, lead do types[#types + 1] = "dir_dirigible" end
@@ -91,21 +91,21 @@ function RaidOne()
   Media.MessageKey("e11.raid1")
   Dialogue.Say(SPEAKER, SPEAKER, "e11.radio.raid1")
   Camera.Focus("anchorage", 120)
-  Raid(Pick({ 2, 3, 4, 5, 7 }), Pick({ 0, 0, 1, 1, 2 }), AIR_EDGE)
+  Raid(Pick({ 2, 3, 4, 4, 5 }), Pick({ 0, 0, 1, 1, 1 }), AIR_EDGE)
 end
 
 function RaidTwo()
   if state.phase ~= "loading" then return end
   Media.MessageKey("e11.raid2")
   Dialogue.Say(ALDERSEY, ALDERSEY, "e11.radio.raid2")
-  Raid(Pick({ 2, 3, 5, 7, 10 }), Pick({ 0, 0, 1, 2, 2 }), AIR_EDGE_2)
+  Raid(Pick({ 2, 3, 5, 5, 6 }), Pick({ 0, 0, 1, 1, 2 }), AIR_EDGE_2)
 end
 
 function RaidThree()
   if state.phase ~= "loading" then return end
   Media.MessageKey("e11.raid3")
   Dialogue.Say(SPEAKER, SPEAKER, "e11.radio.raid3")
-  Raid(Pick({ 3, 4, 6, 8, 12 }), Pick({ 0, 0, 1, 2, 3 }), AIR_EDGE)
+  Raid(Pick({ 3, 4, 6, 6, 7 }), Pick({ 0, 0, 1, 2, 2 }), AIR_EDGE)
 end
 
 -- Tiers 4-5: one more flight in the last minutes before the tankers sail.
@@ -113,7 +113,7 @@ function RaidFour()
   if state.phase ~= "loading" then return end
   Media.MessageKey("e11.raid4")
   Dialogue.Say(SPEAKER, SPEAKER, "e11.radio.raid4")
-  Raid(Pick({ 0, 0, 0, 5, 8 }), 0, AIR_EDGE_2)
+  Raid(Pick({ 0, 0, 0, 3, 4 }), 0, AIR_EDGE_2)
 end
 
 -- The timer ends: the loading stops and the tankers sail for the open sea off the south-east corner.

@@ -71,7 +71,7 @@ internal static class CampaignWalks
         "exp_10" => 7200,    // S49: the launch leaves at tick 7200 (the launch timer), so a win is earlier than this
         "exp_07" => 9000,   // S49: a clean escort walk is home by about tick 3100 at tier 1; the squall timer is 6600-9000
         "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
-        "exp_11" => 6600,   // S49: the tankers sail at tick 6000 and reach the open sea well within 600 ticks; the mission ends at the win
+        "exp_11" => 8400,   // S49: the tankers sail at tick 7200 and reach the open sea well within 600 ticks; the mission ends at the win
         "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
         _ => 30000,
     };
@@ -1310,16 +1310,16 @@ internal static class CampaignWalks
     /// </summary>
     private static void Exp11(MissionBot bot)
     {
-        const int limit = 6600;
+        const int limit = 8400;
         CellCoord depot = ExpeditionMissionTestKit.BuildingCell(bot.Sim, "exp_landing_depot");
-        CellCoord[] spots = ExpeditionMissionTestKit.Spots(bot.Sim, depot, 2, 8, c => c.X >= 76 && c.X <= 85 && c.Y >= 76 && c.Y <= 85);
-        Need(bot.BuildAndPlace("exp_pile_house", spots, 900), bot, "pile house");
-        for (int k = 1; k <= 5; k++)
-            Need(bot.BuildAndPlace("exp_sam", spots, 900), bot, "SAM mount " + k);
-        Need(bot.BuildAndPlace("exp_flight_deck", spots, 1500), bot, "flight deck");
+        CellCoord[] spots = ExpeditionMissionTestKit.Spots(bot.Sim, depot, 2, 9, c => c.X >= 74 && c.X <= 85 && c.Y >= 74 && c.Y <= 85);
+        bot.Train("exp_flight_deck");   // a different queue from the defences: it finishes while the SAM Mounts go up and is placed in the loop below
+        for (int k = 1; k <= 6; k++)
+            Need(bot.BuildAndPlace("exp_sam", spots, 2000), bot, "SAM mount " + k);
         for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; guard++)
         {
             if (guard % 60 == 0 && bot.Count("exp_jet") < 4) bot.Train("exp_jet");
+            if (guard % 3 == 0 && bot.Count("exp_flight_deck") == 0) foreach (CellCoord c in spots) if (bot.TryPlace("exp_flight_deck", c)) break;
             bot.Idle(20);
         }
     }
