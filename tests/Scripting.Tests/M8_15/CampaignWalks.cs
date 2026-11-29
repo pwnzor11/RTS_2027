@@ -363,10 +363,11 @@ internal static class CampaignWalks
         for (int y = 8; y <= 22; y += 1)
             for (int x = 38; x <= 56; x += 1) spots.Add(new CellCoord(x, y));
         Need(bot.BuildAndPlace("auth_airfield", spots, 2500), bot, "airfield");
-        for (int i = 0; i < 2; i++) bot.Train("auth_interceptor");
-        for (int i = 0; i < 4; i++) bot.Train("auth_tank");
-        for (int i = 0; i < 4; i++) bot.Train("auth_rifleman");
-        Need(bot.RunUntil(() => bot.Count("auth_interceptor") >= 2 && bot.Count("auth_tank") >= 8, bot.Sim.Tick + 6000, 10), bot, "strike force");
+        // aircraft have their own queue (MissionBot.Train would send a vehicle order the factory cannot build)
+        int fighter = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "auth_interceptor", x => x.Id);
+        for (int i = 0; i < 2; i++) bot.Send(CommandKind.Build, default, default, (int)ProductionCategory.Aircraft, fighter);
+        for (int i = 0; i < 2; i++) bot.Train("auth_tank");
+        Need(bot.RunUntil(() => bot.Count("auth_interceptor") >= 2, bot.Sim.Tick + 5000, 10), bot, "interceptors");
 
         var targets = new CellCoord[] { new(40, 36), new(45, 37), new(48, 33), new(53, 37), new(58, 36), new(63, 37) };
         bool Standing(CellCoord c)
@@ -1533,24 +1534,6 @@ internal static class CampaignWalks
     }
 
     private static bool EnemyNear(Simulation s, CellCoord cell, int reach) => NearestEnemyUnit(s, cell, 1, reach) is not null;
-
-    /// <summary>Nearest soldier or vehicle (Manhattan) of the players for which <paramref name="accept"/> holds; within <paramref name="reach"/> cells.</summary>
-    private static CellCoord? NearestFoe(Simulation s, CellCoord from, Func<byte, bool> accept, int reach = int.MaxValue - 1)
-    {
-        CellCoord? best = null;
-        int bestD = reach + 1;
-        for (int i = 1; i < s.Units.Capacity; i++)
-            if (s.Units.Slots.IsIndexAlive(i) && accept(s.Units.Player[i])) Consider(s.Units.Position[i].ToCell());
-        for (int i = 1; i < s.Infantry.Capacity; i++)
-            if (s.Infantry.Slots.IsIndexAlive(i) && accept(s.Infantry.Player[i])) Consider(s.Infantry.Position[i].ToCell());
-        return best;
-
-        void Consider(CellCoord c)
-        {
-            int d = Math.Abs(c.X - from.X) + Math.Abs(c.Y - from.Y);
-            if (d < bestD) { bestD = d; best = c; }
-        }
-    }
 
     /// <summary>
     /// S49 (dir_07 "Shaft Seven"): queue conscripts and ashthrowers and hold the shaft head until the winch stops (tick 3000), then escort the two core
