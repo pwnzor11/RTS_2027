@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_03", "lb_10", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_03", "lb_10", "lb_12", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
 
@@ -79,6 +79,7 @@ internal static class CampaignWalks
         "auth_10" => 16000,   // S49: the salvage-barge timer ends the mission at tick 16000, so a winning walk must be done before it
         "auth_11" => 11000,   // S49: the western vault is armed at tick 10200 (the last timer), so a win is earlier than this
         "dir_09" => 20000,   // S49: scout the belt, hold the crossing 600 ticks, take the relays; the coast alarm is at tick 10800
+        "lb_12" => 15000,   // S49 C-12: the Drift is charged at tick 4800 and the eyes are down by about 8500 at tier 3; the relief wave is at 16000
         _ => 30000,
     };
 
@@ -143,6 +144,7 @@ internal static class CampaignWalks
                 case "auth_10": Auth10(bot); break;
                 case "auth_11": Auth11(bot); break;
                 case "dir_09": Dir09(bot); break;
+                case "lb_12": Lb12(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1717,6 +1719,49 @@ internal static class CampaignWalks
             }
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+    }
+
+    /// <summary>
+    /// S49 C-12 (lb_12 "The Second Drift"): the force waits in the camp (the patrol, if any, is met there), swings to the east flank out of the batteries'
+    /// reach before the Drift is charged, fires the Drift (Special command) at the anchorage the moment it is ready, then attack-moves onto the three eyes
+    /// in turn: the Plotting Room, then the Sonar Pickets. It never wastes a shot.
+    /// </summary>
+    private static void Lb12(MissionBot bot)
+    {
+        bot.Idle(5);
+        var camp = new CellCoord(47, 24);
+        var flank = new CellCoord(70, 76);
+        var anchor = new CellCoord(49, 87);
+        bool fired = false;
+        for (int t = 0; t < 14500 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            Simulation s = bot.Sim;
+            CellCoord? foe = s.Tick < 3000 || fired ? null : NearestFoe(s, camp, p => p == 1, 18);
+            if (!fired && s.Tick >= 1500 && foe is null) bot.OrderAll(CommandKind.Move, flank);
+            else if (!fired) bot.OrderAll(CommandKind.AttackMove, foe ?? camp);
+            if (!fired && s.Tick >= 4800)
+            {
+                int drift = SimRules.IndexOf(s.Setup.Rules.Buildings, "lb_second_drift", b => b.Id);
+                for (int i = 1; i < s.Buildings.Capacity && !fired; i++)
+                    if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 0 && s.Buildings.TypeIndex[i] == drift
+                        && s.CanFireSuperweapon(0, s.Buildings.Slots.IdOf(i), anchor))
+                    {
+                        bot.Send(CommandKind.Special, s.Buildings.Slots.IdOf(i), anchor, 0);
+                        fired = true;
+                    }
+            }
+            if (fired)
+            {
+                CellCoord? eye = null;
+                foreach (string id in new[] { "exp_plotting_room", "exp_picket" })
+                {
+                    EntityId? b = FindEnemyBuilding(s, id);
+                    if (b is { } e) { eye = s.Buildings.Cell[e.Index]; break; }
+                }
+                bot.OrderAll(CommandKind.AttackMove, eye ?? new CellCoord(49, 82));
+            }
+            bot.Idle(99);
         }
     }
 }
