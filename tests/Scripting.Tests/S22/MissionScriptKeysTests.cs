@@ -98,6 +98,9 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("dir_05", "d5.alarm2", "d5.radio.alarm2")]
     [InlineData("dir_08", "d8.report", "d8.radio.report")]   // S49: the informants report a lingering battalion
     [InlineData("dir_06", "d6.rail", "d6.radio.rail")]   // S48: tier 1 has no rail gang
+    [InlineData("dir_07", "d7.column2", "d7.radio.column2")]   // S49: tier 1 has one column only
+    [InlineData("dir_07", "d7.probe", "d7.radio.probe")]   // S49: tier 1 has no north probe
+    [InlineData("dir_07", "d7.chase", "d7.radio.chase")]   // S49: tier 1 has no chase column
     [InlineData("lb_06", "lb6.scouts", "lb6.radio.scouts")]
     [InlineData("lb_06", "lb6.late", "lb6.radio.late")]
     [InlineData("lb_09", "l9.half", "l9.radio.half")]

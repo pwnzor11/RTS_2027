@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_08", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
@@ -73,6 +73,7 @@ internal static class CampaignWalks
         "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
         "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
         "exp_08" => 9600,    // S49: the hover cells run dry at tick 9600 (tier 1) down to 7200 (tier 5), so a winning walk is done earlier
+        "dir_07" => 20000,   // S49: the winch stops at tick 3000, then the core goes down the road past the cut-off column
         _ => 30000,
     };
 
@@ -131,6 +132,7 @@ internal static class CampaignWalks
                 case "dir_08": Dir08(bot); break;
                 case "exp_09": Exp09(bot); break;
                 case "exp_08": Exp08(bot); break;
+                case "dir_07": Dir07(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1497,6 +1499,47 @@ internal static class CampaignWalks
         {
             int d = Math.Abs(c.X - from.X) + Math.Abs(c.Y - from.Y);
             if (d < bestD) { bestD = d; best = c; }
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_07 "Shaft Seven"): queue conscripts and ashthrowers and hold the shaft head until the winch stops (tick 3000), then escort the two core
+    /// moles down the road to the hatch yard (the whole shift moves with them).
+    /// </summary>
+    private static void Dir07(MissionBot bot)
+    {
+        var hold = new CellCoord(46, 19);
+        var route = new CellCoord(46, 42);
+        var yard = new CellCoord(46, 55);
+        var pill = new List<CellCoord>();
+        for (int y = 20; y <= 23; y++) for (int x = 40; x <= 48; x++) pill.Add(new CellCoord(x, y));
+        bot.BuildAndPlace("dir_pillbox", pill, 1500);
+        for (int guard = 0; guard < 20000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up
+                for (int i = 0; i < 5; i++) bot.Train("dir_conscript");
+                for (int i = 0; i < 2; i++) bot.Train("dir_ashthrower");
+            }
+            if (guard % 100 == 0)
+            {
+                bool hauling = bot.Done("hold");
+                int hauled = hauling ? bot.Sim.Tick - 3000 : 0;
+                CellCoord to = !hauling ? hold : hauled < 1600 ? route : yard;
+                bot.OrderAll(CommandKind.AttackMove, to);   // the moles are unarmed: an attack-move is a plain move for them
+            }
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+        if (bot.Host.Outcome == MissionOutcome.None)
+        {   // undecided at the limit: say where the core moles are: a stuck mole is the usual reason a walk does not finish
+            Simulation s = bot.Sim;
+            int mole = SimRules.IndexOf(s.Setup.Rules.Vehicles, "dir_mole", x => x.Id);
+            var where = new List<string>();
+            for (int i = 1; i < s.Units.Capacity; i++)
+                if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == mole)
+                    where.Add(s.Units.Position[i].ToCell().X + "," + s.Units.Position[i].ToCell().Y + " hp " + s.Units.Health[i] + " " + s.Units.Mission[i]);
+            throw new WalkFailure("dir_07 not won: moles at " + string.Join("; ", where));
         }
     }
 }
