@@ -283,3 +283,9 @@ scouting = 1
 harass = 1
 use_upgrades = 1
 adapt_build = 1
+
+# S51 (D-353, D-354): on layout 2 the Expedition builds no anti-air-only Sparker against a Directorate until it has seen Directorate aircraft.
+# Its Sparker/Glide Tank spend lost to mass Conscripts there (Dir v Exp 77 % with F1); this table moves only that cell of the balance table
+# (docs/balance/s51_layout2.md). Layout 1 and every other pairing keep the [faction.expedition] keys above.
+[matchup.layout2.expedition.directorate]
+aa_needs_air = 1

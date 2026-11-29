@@ -2595,3 +2595,20 @@ cells at Medium) is reported, not enforced; the 220 upper bound and resource par
 instead of ~0.4 s and the sweep test fell to 0/50 clean seeds. Map choice at Medium 2 players (the balance-measured maps) is unchanged:
 64 maps (4 biomes x 8 seeds, with and without the Expedition sea) hash the same before and after; Large and 4-player maps may now take an
 earlier attempt (not balance-measured). **Status:** lead's call (a check threshold, not a design value) — owner may overrule.
+
+### D-353 · 2026-11-29 · Session 51: layout + matchup scoped AI keys (Q-102 a)
+**Decision:** difficulty.toml may carry `[matchup.layout<1|2>.<faction>.<enemy>]` tables that set the per-faction keys `harass_min_army`,
+`siege_commit_ratio`, `aa_needs_air`, `retreat_floor_pct`, `aa_cap_before_air`, `mopup_hunt` for one faction only on maps of one generator layout
+and only when one of its enemies plays the named faction. The AI driver learns the map layout from the host that built the map (`ai match`,
+skirmish, save load, LAN takeover; 0 = unknown, e.g. a map file) and hands the adjusted keys to the AI at start. Games without a matching table
+are byte-identical (control C0 on the new build reproduced l2f1 on all 64 pieces). **Why:** owner's answer to Q-102 ("A"); the layout-1 guard
+(l1ai) showed a matchup-only override would also move layout 1 (aa_needs_air: Dir v Exp 46.5 -> 22.6 there). **Status:** decided by the owner;
+the shipped value follows the screen below.
+
+### D-354 · 2026-11-29 · Session 51: ship `[matchup.layout2.expedition.directorate] aa_needs_air = 1`
+**Decision:** on layout 2 the Expedition builds no anti-air-only Sparker against a Directorate until it has seen Directorate aircraft. Screen
+(job l2m2 on 64206eac, seeds 65-128, 512 games, paired with l2f1): Dir v Exp 77.1 -> 56.8 (`aa_cap_before_air` 4: 64.1, 2: 62.5). Decide on
+fresh seeds 1-64 (job l2md, 432 of 512 games at hand-off): 52.4 (F1 there: 79.5). Untouched rows: Auth v Exp under the same data reproduced
+l2f1 on all 32 pieces; the control without a table reproduced l2f1 on all 64 pieces; mirrors and layout 1 cannot be touched by the table.
+**Why:** Q-102 (a) / D-353; the s51 diagnosis (Sparker spend v mass Conscripts). **Status:** lead's tuning value within the owner's
+choice; reversible by deleting the table.

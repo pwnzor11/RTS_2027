@@ -916,3 +916,12 @@ l2ai, l2g, l1ai.
 **Problems / notes:** push access needed the owner's explicit ask in chat; a 25-minute local Map test run held the dotnet lock and blocked a
 helper (use the Windows CI or the cluster for long suites).
 **Next session should:** HANDOFF "Start here".
+
+## Session 51 part 2 · 2026-11-29 (Q-102 a: layout + matchup AI tables; Dir v Exp on layout 2 fixed)
+**Outcome:** owner chose Q-102 (a). New `[matchup.layout<n>.<faction>.<enemy>]` tables in difficulty.toml (D-353); the AI driver learns the map
+layout from its host and hands the adjusted faction keys to the AI. The first build missed the Recruit AI's own profile (fixed). Screen
+l2m2: `aa_needs_air` for the Expedition v Directorate on layout 2 moves Dir v Exp 77.1 -> 56.8 (decide on fresh seeds 52.4); control and
+untouched rows identical to l2f1. Shipped (D-354). l1ai showed the same key without layout scope would move layout 1 (46.5 -> 22.6).
+**Decisions:** D-353, D-354. **Questions:** Q-102 answered.
+**Helpers:** none (lead only: loader, driver, tests, cluster jobs bld52/bld52b, l2m2, l2md).
+**Next session should:** HANDOFF "Start here".

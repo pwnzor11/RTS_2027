@@ -21,7 +21,18 @@ public class MatchupKeysTests
         return path;
     }
 
-    private static string Shipped() => File.ReadAllText(DifficultyLoader.PathBesideRules(TestWorld.RulesDir));
+    /// <summary>The shipped file without its own <c>[matchup...]</c> tables (a second table of the same name would be a TOML error).</summary>
+    private static string Shipped()
+    {
+        var keep = new List<string>(); bool skip = false;
+        foreach (string line in File.ReadAllText(DifficultyLoader.PathBesideRules(TestWorld.RulesDir)).Replace("\r", "").Split('\n'))
+        {
+            string t = line.TrimStart();
+            if (t.StartsWith('[')) skip = t.StartsWith("[matchup.", StringComparison.Ordinal);
+            if (!skip) keep.Add(line);
+        }
+        return string.Join('\n', keep);
+    }
 
     private static FactionAiKeys Load(string extra)
     {
@@ -110,6 +121,7 @@ public class MatchupKeysTests
     {
         // S51 (D-353): the shipped override; see docs/balance/s51_layout2.md for the screen that chose its value.
         var keys = TestWorld.LoadedTiers[2].FactionKeys;
-        Assert.All(keys.Matchups, m => Assert.Equal((2, Exp, Dir), (m.Layout, m.Faction, m.Enemy)));
+        Assert.Equal(new MatchupOverride(2, Exp, Dir, AaNeedsAir: 1), Assert.Single(keys.Matchups));
+        Assert.False(keys.AaNeedsAir(Exp));   // everywhere else the Expedition keeps its capped Sparkers
     }
 }

@@ -1,32 +1,28 @@
-# Handoff: Session 52 — Q-102 (Dir v Exp override scope), read l1ai/l2g, owner play-checks
-Last commit: `docs: Session 51 handoff` on `integ-s51` (PR to main; Windows CI green on 304b146c, the run before the docs commit). Laptop folder:
-`git checkout main; git pull` after the merge.
-Where things stand: F1 ships in data/mapgen/biomes.toml (D-351); the resource-per-start lower bound is reported for tuned mains (D-352). Layout 2
-pooled (seeds 65-128): Auth v Dir 48.1, Auth v Exp 56.1, Auth v LB 51.1, Dir v LB 46.5, LB v Exp 50.6, Dir v Exp 77.1. Dir v Exp cause: the
-Expedition's Sparker spend (docs/balance/s51_layout2.md); global AI keys overshoot its other pairings, so Q-102 asks for an override scope.
-T-12 done. Save format 16, replay format 16. Decisions up to D-352. OPEN_QUESTIONS: Q-102 (🟡).
+# Handoff: Session 52 — land integ-s51 + integ-s52, owner play-checks, next balance or campaign work
+Last commit: `docs: Session 51 part 2 handoff (Q-102 a shipped)` on `integ-s52` (branched from integ-s51; PR #135 = integ-s51, PR for integ-s52
+opened on top of it). Laptop folder: `git checkout main; git pull` after the merges.
+Where things stand: layout 2 ships F1 (D-351) and the Expedition v Directorate matchup table (D-353, D-354). Layout 2 pooled (seeds 65-128):
+Auth v Dir 48.1, Auth v Exp 56.1, Auth v LB 51.1, Dir v LB 46.5, LB v Exp 50.6, Dir v Exp 56.8 (decide on seeds 1-64: 52.4). T-12 done.
+Save format 16, replay format 16. Decisions up to D-354. OPEN_QUESTIONS: none open (D-352, D-354 are the lead's calls: owner may overrule).
 
 ## Start here (session 52; shown to the user as the plan; nothing starts until they say go)
-1. **Land integ-s51** if the owner has not merged it yet (CI green).
-2. **Read l1ai and l2g** (cluster, `/work/out/l1ai`, `/work/out/l2g`, `tally51.py <dir>`): l1ai = layout 1, control C v AN on the 12 Expedition rows
-   (seeds 1-64) — tells whether a matchup-only override (no layout scope) would disturb layout 1; l2g = A4 on Auth/LB v Exp, layout 2.
-3. **Q-102 answer → build it.** For (a): a data table scoped to layout 2 and the Expedition-v-Directorate matchup (DifficultyLoader + the AI's
-   faction tuning lookup; defaults byte-identical: prove with two untouched rows game for game), then screen `aa_cap_before_air` 2/4/6 and
-   `aa_needs_air` on Dir v Exp layout-2 rows (chunks 8-15 pair with l2f1), decide on 512 games, check mirrors.
-4. **Owner play-checks** (USER_CHECKS sessions 44-51, esp. exp_07/09/12 tier 5 and the cliff missions).
-5. Smaller: C-03 choice-point alternatives, Field Manual campaign pages for the new missions, MissionBot.Train aircraft queue; maybe a data test
-   that no mission squad exceeds the 32-id Reinforce cap at any tier (auth_10 sits at exactly 32).
+1. **Land PR #135 (integ-s51) then the integ-s52 PR** (merge order matters: integ-s52 contains integ-s51). Windows CI must be green on both.
+2. **Owner play-checks** (USER_CHECKS sessions 44-51, esp. exp_07/09/12 tier 5, the cliff missions, and a layout-2 Expedition v Directorate
+   skirmish via a saved setup or `ai match`); confirm or overrule D-352 / D-354.
+3. Optional balance follow-ups: Auth v Exp on layout 2 is the highest remaining row (56.1); per-biome cells (Ash Dir v LB 33.6 in l2f1)
+   for a B-0x pass if the owner wants per-map balance on layout 2.
+4. Smaller: C-03 choice-point alternatives, Field Manual campaign pages for the new missions (and a note on layout 2), MissionBot.Train
+   aircraft queue, a data test that no mission squad exceeds the 32-id Reinforce cap at any tier.
 
 ## Half-finished work
-- Cluster job l1ai (layout-1 guard, 192 pieces) and l2g (A4 guard, 64 pieces) running at hand-off.
-- Branch `integ-s51-t12` (the T-12 helper's CI branch) is on origin: delete after the merge.
+- Nothing in code. Cluster job l2md (decide) had ~5 pieces left at hand-off (read with `tally51.py /work/out/l2md/r`; 432 games gave 52.4).
 
 ## Waiting on the user
-- Q-102 (scope of the Dir v Exp override). OK to merge integ-s51.
+- Merge PR #135 and the integ-s52 PR.
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Play-checks: USER_CHECKS sessions 44-51.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- **Delete branches**: integ-s51-t12, wp/s51-t12, wp/s51-auth10 (if pushed; the last two are local only).
+- **Delete branches** after the merges: integ-s51, integ-s52, integ-s51-t12 (origin); wp/s51-t12, wp/s51-auth10 (local only).
 
 ## How to run this session
 - Session 51 lessons:
@@ -44,6 +40,11 @@ T-12 done. Save format 16, replay format 16. Decisions up to D-352. OPEN_QUESTIO
   - Runner/scripts: k3s-cluster `claude/rts/s51/` (v51.sh layout 2 chunks 8-15, v51L.sh layout 1 chunks 0-7, v51G.sh, diag51.sh, tally51.py; inputs
     in/, inL/, inG/ uploaded to /work/in/s51d, s51L, s51G).
   - Do not run long local test filters (the sweep tests take ~12 min per biome set) while helpers wait on the dotnet lock.
+  - **An AI created before the driver starts keeps its construction profile:** anything the driver changes in the profile at Start must also
+    be taken by the AI in its own Start (RecruitAi.Start takes the matchup faction keys). Prove a new AI lever moves something with one local
+    `ai match --ledger 1` game before a cluster screen (build 6802a8ec's screen was a no-op).
+  - Paired controls on a new build: `pair52.py <var dir> <l2f1 dir> <tag> [row filter]` compares result rows piece for piece (C0 64/64, MN
+    Auth v Exp 32/32 identical = the default and untouched rows are byte-identical in play).
 - Session 50 lessons:
   - **Read HANDOFF from origin/main**, not the laptop folder: it was 48 commits behind (sessions 48-49). `git fetch` in the laptop folder leaves
     tmp_pack/tmp_idx files under .git/objects/pack (no delete permission in the bridge): harmless, but ask for delete permission if git complains.

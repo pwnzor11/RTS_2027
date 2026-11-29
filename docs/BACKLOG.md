@@ -57,8 +57,8 @@ auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the origin
 Done on integ-s51 (D-351, D-352): A-06 layout 2 F1 shipped (decide l2f1: five pairings 46-57); the resource-per-start check is reported for tuned
 mains (D-352, map generation back to ~0.4 s); T-12 fixed (Net UDP/discovery/clock-jump tests on a virtual clock with iteration caps, discovery rate
 limit reads time once per poll, Llm key-policy stub timeout 120 s; Windows CI green). auth_10 squad note: not reproduced (largest tier-5 squad is
-32, the Reinforce/CreateGroup cap is 32; no squad exceeds it). Open: layout-2 Directorate v Expedition (77; cause = the Expedition's Sparker
-spend, see docs/balance/s51_layout2.md and the Q in OPEN_QUESTIONS), C-03, C-04.
+32, the Reinforce/CreateGroup cap is 32; no squad exceeds it). Q-102 (a): layout + matchup AI tables (D-353) and
+the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 52). Open: C-03, C-04.
 
 ## 0. Before any of it: the balance gate and the freeze
 - **B-00 (first, small):** D-311 items 5-11 (production pause on a lost prerequisite, non-lethal Second Drift storm + no_build_threshold,
