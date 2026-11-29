@@ -90,6 +90,8 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("auth_06", "a6.raid2", "a6.radio.raid2")]
     [InlineData("auth_07", "a7.hunt1", "a7.radio.hunt1")]
     [InlineData("auth_07", "a7.hunt2", "a7.radio.hunt2")]
+    [InlineData("auth_08", "a8.moles1", "a8.radio.moles1")]
+    [InlineData("auth_08", "a8.moles2", "a8.radio.moles2")]
     [InlineData("dir_05", "d5.alarm1", "d5.radio.alarm1")]
     [InlineData("dir_05", "d5.alarm2", "d5.radio.alarm2")]
     [InlineData("dir_06", "d6.rail", "d6.radio.rail")]   // S48: tier 1 has no rail gang
