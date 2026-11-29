@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
@@ -78,6 +78,7 @@ internal static class CampaignWalks
         "auth_08" => 15000,   // S49: the 16000-tick shift-change timer ends the mission, so a winning walk must be done before it
         "auth_10" => 16000,   // S49: the salvage-barge timer ends the mission at tick 16000, so a winning walk must be done before it
         "auth_11" => 11000,   // S49: the western vault is armed at tick 10200 (the last timer), so a win is earlier than this
+        "dir_09" => 20000,   // S49: scout the belt, hold the crossing 600 ticks, take the relays; the coast alarm is at tick 10800
         _ => 30000,
     };
 
@@ -141,6 +142,7 @@ internal static class CampaignWalks
                 case "auth_08": Auth08(bot); break;
                 case "auth_10": Auth10(bot); break;
                 case "auth_11": Auth11(bot); break;
+                case "dir_09": Dir09(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1683,6 +1685,38 @@ internal static class CampaignWalks
             }
             if (stage < vaults.Length && t % 100 == 0) bot.OrderAll(CommandKind.AttackMove, vaults[stage]);
             bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_09 "The Glass Road"): queue conscripts, ashthrowers and sappers, walk the shift over the northern and southern candidates (fused glass), then
+    /// stand on the soft ground until the line is across, and take the three coast-watch relays one by one (centre, north, south).
+    /// </summary>
+    private static void Dir09(MissionBot bot)
+    {
+        var soft = new CellCoord(30, 37);
+        var home = new CellCoord(21, 46);
+        var relays = new[] { new CellCoord(40, 38), new CellCoord(36, 24), new CellCoord(36, 50) };
+        for (int i = 0; i < 6; i++) bot.Train("dir_conscript");
+        for (int guard = 0; guard < 20000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up (cheap conscripts, a few ashthrowers and sappers for the masts)
+                for (int i = 0; i < 4; i++) bot.Train("dir_conscript");
+                bot.Train("dir_sapper");
+                if (guard % 400 == 0) bot.Train("dir_ashthrower");
+            }
+            if (guard % 100 == 0)
+            {
+                if (guard < 400) bot.OrderAll(CommandKind.AttackMove, new CellCoord(26, 15));        // fused_n
+                else if (guard < 1000) bot.OrderAll(CommandKind.AttackMove, new CellCoord(18, 60));  // fused_s
+                else if (guard < 3000) bot.OrderAll(CommandKind.AttackMove, soft);                   // soft ground, hold it until the patrols are beaten
+                else if (guard < 10400) bot.OrderAll(CommandKind.AttackMove, relays[((guard - 3000) / 1200) % relays.Length]);
+                else if (guard < 12000) bot.OrderAll(CommandKind.AttackMove, home);                  // the alarm column (tick 10800) comes for the shaft
+                else bot.OrderAll(CommandKind.AttackMove, relays[((guard - 12000) / 1200) % relays.Length]);
+            }
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
         }
     }
 }

@@ -106,6 +106,7 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("dir_07", "d7.probe", "d7.radio.probe")]   // S49: tier 1 has no north probe
     [InlineData("dir_07", "d7.chase", "d7.radio.chase")]   // S49: tier 1 has no chase column
     [InlineData("lb_07", "l7.rear", "l7.radio.rear")]   // S49: tier 1 has no rear guard
+    [InlineData("dir_09", "d9.east", "d9.radio.east")]   // S49: tier 1 has no east column
     [InlineData("lb_06", "lb6.scouts", "lb6.radio.scouts")]
     [InlineData("lb_06", "lb6.late", "lb6.radio.late")]
     [InlineData("lb_09", "l9.half", "l9.radio.half")]
