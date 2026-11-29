@@ -41,7 +41,7 @@ internal static class CampaignWalks
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_08", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_09", "exp_03", "exp_10", "exp_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_09", "exp_03", "exp_10", "exp_12", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -71,6 +71,7 @@ internal static class CampaignWalks
         "exp_10" => 7200,    // S49: the launch leaves at tick 7200 (the launch timer), so a win is earlier than this
         "exp_07" => 9000,   // S49: a clean escort walk is home by about tick 3100 at tier 1; the squall timer is 6600-9000
         "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
+        "exp_12" => 12000,   // S49: guns silenced by about tick 2500, beach by 4000, the hold is 2400-3800 ticks after the beachhead stands
         "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
         _ => 30000,
     };
@@ -129,6 +130,7 @@ internal static class CampaignWalks
                 case "exp_07": Exp07(bot); break;
                 case "dir_08": Dir08(bot); break;
                 case "exp_09": Exp09(bot); break;
+                case "exp_12": Exp12(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1372,6 +1374,61 @@ internal static class CampaignWalks
                 }
             }
             bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_12 "The River Mouth": the destroyers take the shallows (the cruisers' eyes) and the cruisers sit in deep water, both attack-moving until the cliff guns are silent;
+    /// the landing craft unload on their own (the script); the army clears the beach, the flagship moves in and deploys, a Pile House and a Billet go up (the army keeps answering
+    /// the columns), then the army holds the beachhead.
+    /// </summary>
+    private static void Exp12(MissionBot bot)
+    {
+        const int limit = 20000;
+        int cruiser = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_cruiser", v => v.Id);
+        int destroyer = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_destroyer", v => v.Id);
+        int ship = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_command_ship", v => v.Id);
+        var cruiserSpots = new[] { new CellCoord(44, 92), new CellCoord(48, 92) };
+        var destroyerSpots = new[] { new CellCoord(44, 90), new CellCoord(50, 90) };
+        int c = 0, d = 0;
+        var cmds = new List<Command>();
+        Simulation s = bot.Sim;
+        for (int i = 1; i < s.Units.Capacity; i++)
+        {
+            if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0) continue;
+            int t = s.Units.TypeIndex[i];
+            if (t == cruiser) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, cruiserSpots[c++ % 2], (int)ActorKind.Vehicle));
+            else if (t == destroyer) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, destroyerSpots[d++ % 2], (int)ActorKind.Vehicle));
+        }
+
+        bot.Step(cmds);
+        Need(bot.RunUntilObjective("guns", 6000), bot, "guns");
+        // The beach: the landing craft unload on their own; the army attack-moves onto the strand until it is clear.
+        for (int t = 0; t < 4000 && !bot.Done("garrison") && !bot.Sim.GameOver; t++)
+        {
+            if (t % 60 == 0) ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, ExpeditionMissionTestKit.EnemyNear(bot.Sim, new CellCoord(48, 85), 12) ?? new CellCoord(48, 85));
+            bot.Idle();
+        }
+
+        Need(bot.Done("garrison"), bot, "garrison");
+        EntityId flagship = default;
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == ship) flagship = s.Units.Slots.IdOf(i);
+        Need(flagship != default, bot, "command ship");
+        bot.Send(CommandKind.Move, flagship, new CellCoord(49, 89), 0);
+        bot.RunUntil(() => { CellCoord p = bot.Sim.Units.Position[flagship.Index].ToCell(); return Math.Abs(p.X - 49) <= 1 && Math.Abs(p.Y - 89) <= 1; }, 1500, 10);
+        bot.Send(CommandKind.Deploy, flagship, new CellCoord(49, 89), 0);
+        Need(bot.RunUntil(() => bot.Count("exp_landing_depot") >= 1, 400, 5), bot, "depot");
+        CellCoord depot = ExpeditionMissionTestKit.BuildingCell(bot.Sim, "exp_landing_depot");
+        CellCoord[] spots = ExpeditionMissionTestKit.Spots(bot.Sim, depot, 3, 9, p => p.Y <= 86 && p.Y >= 76);
+        var hold = new CellCoord(48, 80);
+        Need(ExpeditionMissionTestKit.BuildDefending(bot, "exp_pile_house", spots, depot, hold), bot, "pile house");
+        Need(ExpeditionMissionTestKit.BuildDefending(bot, "exp_billet", spots, depot, hold), bot, "billet");
+        for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; guard++)
+        {
+            if (guard % 40 == 0) bot.Train("exp_marine");
+            if (guard % 60 == 0) ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, ExpeditionMissionTestKit.EnemyNear(bot.Sim, depot, 14) ?? hold);
+            else bot.Idle();
         }
     }
 
