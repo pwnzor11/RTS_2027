@@ -241,13 +241,14 @@ internal sealed partial class ProceduralBuilder
         // Main (v6, Q-69): the fields lie at the far end of the main, along the east wall, at least MainDist cells (Chebyshev) from the start, so the
         // harvest trip from the refinery is longer than with the old bands beside the start; MainBands 1 = one strip, 2 = a north and a south strip.
         Layout2Fields lf = BiomeCatalog.Layout2FieldsFor(_b);
-        int bx0 = Math.Max(ix0 + 2, a + lf.MainDist), bx1 = ix1;
+        int md = _sea && lf.MainDistSea > 0 ? lf.MainDistSea : lf.MainDist;   // S50 (M16-A-06): Expedition games may place the main fields at their own distance
+        int bx0 = Math.Max(ix0 + 2, a + md), bx1 = ix1;
         if (lf.MainBands <= 1)
-            PlaceField(Band(bx0, iy0 + 1, bx1, iy1 - 1, _rng.Next(100, 130) * fs / 100 * lf.MainCellsPct / 100, ZMain, lf.MainDist), gems ? 8 : 0);
+            PlaceField(Band(bx0, iy0 + 1, bx1, iy1 - 1, _rng.Next(100, 130) * fs / 100 * lf.MainCellsPct / 100, ZMain, md), gems ? 8 : 0);
         else
         {
-            PlaceField(Band(bx0, iy0, bx1, _y0 - 2, _rng.Next(56, 72) * fs / 100 * lf.MainCellsPct / 100, ZMain, lf.MainDist), 0);
-            PlaceField(Band(bx0, _y0 + 2, bx1, iy1, _rng.Next(56, 72) * fs / 100 * lf.MainCellsPct / 100, ZMain, lf.MainDist), gems ? 8 : 0);
+            PlaceField(Band(bx0, iy0, bx1, _y0 - 2, _rng.Next(56, 72) * fs / 100 * lf.MainCellsPct / 100, ZMain, md), 0);
+            PlaceField(Band(bx0, _y0 + 2, bx1, iy1, _rng.Next(56, 72) * fs / 100 * lf.MainCellsPct / 100, ZMain, md), gems ? 8 : 0);
         }
         if (_natural) PlaceField(MakeField(_natRect.X0, _natRect.Y0, _natRect.X1, _natRect.Y1, _rng.Next(36, 48) * fs / 100, ZPlaza, 8), 0);
         // Contested: the yard by the north deck (image: by the south deck) and the gravel bar of the ford.
