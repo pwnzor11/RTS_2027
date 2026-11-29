@@ -1,0 +1,163 @@
+# Directorate 10: Strangers on the Dunes (S49 C-12 wave A, design 22 section 3.2). Play position 9 of the Directorate campaign (act 3).
+# Build and destroy on the Glass Coast dunes: the caravans hunt the loudspeaker crawlers. Break the band camped at the old Tern Point railhead siding
+# and recover the speakers from the station yard. The first dirigibles fly over the dunes.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1]. Pre-placed actors are placed before tick 0 (setup log).
+# The sea wraps this map: land units cannot spawn on its edges, so every arrival uses Reinforce.Zone.
+
+[mission]
+title = "Strangers on the Dunes"
+map = "glass_coast_e1.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2029
+schema = 2
+act = 3
+
+par_seconds = 1200   # PENDING par from sweep (placeholder; the lead sets it from the cluster sweep)
+faction = "directorate"
+next = "dir_11"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+# dir_03's starts_with plus dir_03's unlocks (commissar, rad mortar, mast, mooring, dirigible).
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible"]
+
+[unlocks_on_win]
+tech = ["dir_redoubt", "dir_bunker"]
+
+[[players]]
+slot = 0
+name = "Directorate"
+role = "human"
+team = 0
+cash = 7500
+# Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible"]
+
+# The caravans: script-driven only (role "neutral" keeps the AI off them), hostile to everyone. Kept alive so an emptied camp never ends the mission by itself.
+[[players]]
+slot = 1
+name = "The Drift"
+role = "neutral"
+team = 1
+cash = 0
+faction = "left_behind"
+
+# The forward shift on the north-west shore (as in dir_03).
+[zones.camp]
+rect = [11, 10, 30, 20]
+
+# The shaft itself: where the caravan raids are sent.
+[zones.shaft_zone]
+rect = [11, 10, 13, 12]
+
+# The old Tern Point railhead: the siding (south) and the ruined station yard (north, ringed by concrete blocks).
+[zones.railhead]
+rect = [70, 20, 87, 35]
+
+[zones.station]
+rect = [77, 22, 84, 26]
+
+# The three places the loudspeaker crawlers were stripped and left. A citizen standing on a site gets the crawler running again.
+[zones.speaker1]
+rect = [78, 23, 79, 24]
+
+[zones.speaker2]
+rect = [82, 23, 83, 25]
+
+[zones.speaker3]
+rect = [80, 27, 82, 28]
+
+[zones.lb_spawn]
+rect = [16, 52, 22, 58]
+
+[zones.lb_relief]
+rect = [74, 34, 80, 35]
+
+# The forward shift on the north-west shore, with its bunk galleries.
+[[actors]]
+type = "dir_shaft"
+player = 0
+cell = [12, 11]
+tag = "shaft"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 0
+cell = [17, 11]
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 0
+cell = [12, 16]
+
+[[actors]]
+type = "dir_smelter_vent"
+player = 0
+cell = [24, 12]
+
+[[actors]]
+type = "dir_assembly_bore"
+player = 0
+cell = [23, 16]
+
+[[actors]]
+type = "dir_isotope_works"
+player = 0
+cell = [28, 12]
+
+[[actors]]
+type = "dir_bunk_gallery"
+player = 0
+cell = [12, 19]
+
+[[actors]]
+type = "dir_bunk_gallery"
+player = 0
+cell = [16, 14]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [20, 14]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [21, 15]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [20, 16]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [21, 17]
+
+# The camp at the railhead siding (primary). The garrison, the nests and the post are added by the script (counts by tier).
+[[actors]]
+type = "lb_dynamo_rig"
+player = 1
+cell = [74, 31]
+tag = "camp_power"
+
+[[actors]]
+type = "lb_muster_rig"
+player = 1
+cell = [77, 31]
+tag = "camp_muster"
+
+# The first dirigibles over the dunes: two scouts on the shift's mooring.
+[[actors]]
+type = "dir_dirigible"
+player = 0
+cell = [22, 12]
+
+[[actors]]
+type = "dir_dirigible"
+player = 0
+cell = [24, 14]

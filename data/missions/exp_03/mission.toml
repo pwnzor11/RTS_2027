@@ -14,7 +14,7 @@ act = 3
 # D-289: bot tier-3 median win x 2.5 (docs/balance/s37_balance.md)
 par_seconds = 900
 faction = "expedition"
-next = "exp_04"
+next = "exp_10"
 locale = "locale.toml"
 
 # Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;

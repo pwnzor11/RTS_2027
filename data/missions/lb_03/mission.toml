@@ -11,7 +11,7 @@ seed = 2027
 schema = 2
 act = 3
 faction = "left_behind"
-next = "lb_04"
+next = "lb_10"
 locale = "locale.toml"
 
 # lb_02 kit + what lb_02 unlocked (Tinker's Bench, harpoon wagons, tinkers, brutes).

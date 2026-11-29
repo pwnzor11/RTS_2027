@@ -12,7 +12,7 @@ act = 2
 # D-289: bot tier-3 median win x 2.5 (docs/balance/s37_balance.md)
 par_seconds = 900
 faction = "left_behind"
-next = "lb_03"
+next = "lb_07"
 locale = "locale.toml"
 
 # lb_01 kit + the Garage Rig it unlocked (and the vehicles that make a garage worth building) + the Lookout, the tier-2 gate that lets slingers be trained.

@@ -22,11 +22,11 @@ public sealed class CampaignAllowListTests
         yield return new object[] { "auth_01", new[] { "auth_factory" } };
         foreach (string m in new[] { "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04" })
             yield return new object[] { m, new[] { "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph" } };
-        foreach (string m in new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_11", "dir_12", "dir_04" })
+        foreach (string m in new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_10", "dir_11", "dir_12", "dir_04" })
             yield return new object[] { m, new[] { "dir_bore_head" } };
-        foreach (string m in new[] { "dir_02", "dir_07", "dir_09", "dir_03", "dir_11", "dir_12", "dir_04" })
+        foreach (string m in new[] { "dir_02", "dir_07", "dir_09", "dir_03", "dir_10", "dir_11", "dir_12", "dir_04" })
             yield return new object[] { m, new[] { "dir_bunk_gallery" } };
-        foreach (string m in new[] { "dir_02", "dir_07", "dir_09", "dir_03", "dir_11", "dir_12", "dir_04" })
+        foreach (string m in new[] { "dir_02", "dir_07", "dir_09", "dir_03", "dir_10", "dir_11", "dir_12", "dir_04" })
             yield return new object[] { m, new[] { "dir_cistern" } };            // A43 CAMPAIGN-02
         foreach (string m in new[] { "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_11", "exp_12", "exp_04" })
             yield return new object[] { m, new[] { "exp_tank_farm" } };          // A43 CAMPAIGN-02

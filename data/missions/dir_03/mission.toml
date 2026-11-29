@@ -11,7 +11,7 @@ seed = 2029
 schema = 2
 act = 3
 faction = "directorate"
-next = "dir_04"
+next = "dir_10"
 locale = "locale.toml"
 
 # Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
