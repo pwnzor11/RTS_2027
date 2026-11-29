@@ -17,7 +17,7 @@ namespace Rts.AI;
 public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
 {
     private DifficultyProfile _profile;
-    private readonly DifficultyProfile _baseProfile;   // M8-06: the profile the AI was created with; Init builds from it so a restored AI rebuilds identically
+    private DifficultyProfile _baseProfile;     // M8-06: the profile the AI was created with; Init builds from it so a restored AI rebuilds identically; S51 D-353: Start may swap in the layout + matchup faction keys
     private int _servedWaveSeq;   // M8-06: last AI.Wave sequence number served (saved)
     private readonly RecruitKnowledge _k = new();
     private readonly EconomyManager _economy = new();
@@ -251,6 +251,13 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     public void Start(AiContext ctx)
     {
         _ctx = ctx;
+        // S51 (D-353): the driver may hand over the layout + matchup version of the faction keys; the rest of the profile stays the one
+        // this AI was created with. Same instance (every game without a matching [matchup...] table) = nothing changes.
+        if (!ReferenceEquals(ctx.Profile.FactionKeys, _baseProfile.FactionKeys) && ctx.Profile.FactionKeys.Matchups.Count > 0)
+        {
+            _baseProfile = _baseProfile with { FactionKeys = ctx.Profile.FactionKeys };
+            _profile = _profile with { FactionKeys = ctx.Profile.FactionKeys };
+        }
         _military.Start(ctx);
         _scout.Start(ctx);
     }

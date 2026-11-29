@@ -57,6 +57,10 @@
 #   unit_reserve   0..100000: credits a unit purchase leaves in hand (0 = none; also allowed in a tier table)
 # s44 M16-M-03 (per faction, optional; only [faction.expedition] sets them): naval_min_tier 0..5 (0 = off), naval_cruisers 0..6, naval_carriers 0..4,
 #   naval_minelayers 0..3, naval_return_pct 0..100 (0 = off). See ExpeditionTactics / TierPlanner.ExtendBuild.
+# S51 (Q-102 a, D-353; optional): [matchup.layout<1|2>.<faction>.<enemy>] tables give <faction> other values of the per-faction keys
+#   harass_min_army, siege_commit_ratio, aa_needs_air, retreat_floor_pct, aa_cap_before_air, mopup_hunt only on maps of that generator layout and
+#   only when one of its enemies plays <enemy>; keys not named keep the faction's own value. Every other game (other layouts, other enemies,
+#   map files without generator data, campaign missions) is untouched.
 # D-167 (per faction, optional): tables [faction.authority], [faction.directorate], [faction.left_behind], [faction.expedition]
 #   harass_min_army         1..1000: army size before the raiding party (flag harass) is formed; missing key or table = 30.
 #                           Directorate 14, the others 30 (s13 ladder: Authority raiders pulled out of a small army cost it the wave)
