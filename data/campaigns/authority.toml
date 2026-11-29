@@ -39,6 +39,10 @@ id = "auth_03"
 requires = ["auth_09"]
 
 [[missions]]
+id = "auth_12"
+requires = ["auth_03"]   # s49: requires auth_11 at merge
+
+[[missions]]
 id = "auth_04"
 still = "still_authority_act4"
-requires = ["auth_03"]
+requires = ["auth_12"]

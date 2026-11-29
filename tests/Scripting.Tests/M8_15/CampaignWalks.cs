@@ -38,7 +38,7 @@ internal static class CampaignWalks
     /// <summary>The four campaigns in campaign order (data/campaigns/*.toml).</summary>
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
-        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
+        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_12", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_10", "exp_04" },
@@ -57,6 +57,7 @@ internal static class CampaignWalks
         "auth_04" => 16000,
         "auth_05" => 9000,   // S48: the 9600-tick "name read out" timer is the hard limit; a clean walk is done in about a third of it
         "auth_06" => 15000,   // S48: the grain-train timer ends the mission at tick 15000, so a winning walk must be done before it
+        "auth_12" => 14000,   // S49: the ash front (the visible timer) ends the mission at tick 14000, so a winning walk must be done before it
         "auth_09" => 4800,   // S49: four readings in about 1900 ticks at tier 3; the "light fails" timer ends the mission at 4800
         "auth_07" => 8000,   // S47 pilot: found by about tick 2000, hunted from found + 600, so a clean run is home well before this
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
@@ -101,6 +102,7 @@ internal static class CampaignWalks
                 case "auth_06": Auth06(bot); break;
                 case "auth_07": Auth07(bot); break;
                 case "auth_09": Auth09(bot); break;
+                case "auth_12": Auth12(bot); break;
                 case "auth_04": Auth04(bot); break;
                 case "dir_01": Dir01(bot); break;
                 case "dir_05": Dir05(bot); break;
@@ -330,6 +332,46 @@ internal static class CampaignWalks
                 if (alive) bot.Send(CommandKind.AttackMove, id, goal, (int)kind);
             }
             if (t % 600 == 0) { bot.Train("auth_tank"); bot.Train("auth_rifleman"); }
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 (auth_12 "The Ford"): raise an airfield and two interceptors (the air fight), train a second tank troop, then the whole force
+    /// attack-moves along the nest line from the first nest still standing, and once the line is down crosses the ford to the far bank.
+    /// </summary>
+    private static void Auth12(MissionBot bot)
+    {
+        const int limit = 12000;
+        var spots = new List<CellCoord>();
+        for (int y = 8; y <= 22; y += 1)
+            for (int x = 38; x <= 56; x += 1) spots.Add(new CellCoord(x, y));
+        Need(bot.BuildAndPlace("auth_airfield", spots, 2500), bot, "airfield");
+        for (int i = 0; i < 2; i++) bot.Train("auth_interceptor");
+        for (int i = 0; i < 4; i++) bot.Train("auth_tank");
+        for (int i = 0; i < 4; i++) bot.Train("auth_rifleman");
+        Need(bot.RunUntil(() => bot.Count("auth_interceptor") >= 2 && bot.Count("auth_tank") >= 8, bot.Sim.Tick + 6000, 10), bot, "strike force");
+
+        var targets = new CellCoord[] { new(40, 36), new(45, 37), new(48, 33), new(53, 37), new(58, 36), new(63, 37) };
+        bool Standing(CellCoord c)
+        {
+            Simulation s = bot.Sim;   // not a cached reference: the save/load test rebinds the bot to a loaded simulation
+            for (int i = 1; i < s.Buildings.Capacity; i++)
+                if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 1 && s.Buildings.Cell[i].Equals(c) && s.Buildings.Health[i] > 0) return true;
+            return false;
+        }
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            Simulation s = bot.Sim;
+            CellCoord goal = new CellCoord(52, 56);   // the far bank once the line is down
+            foreach (CellCoord c in targets)
+                if (Standing(c)) { goal = c; break; }
+            for (int i = 1; i < s.Units.Capacity; i++)
+                if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].Locomotion != Locomotion.Air)
+                    bot.Send(CommandKind.AttackMove, s.Units.Slots.IdOf(i), goal, (int)ActorKind.Vehicle);
+            for (int i = 1; i < s.Infantry.Capacity; i++)
+                if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) bot.Send(CommandKind.AttackMove, s.Infantry.Slots.IdOf(i), goal, (int)ActorKind.Infantry);
+            if (t % 800 == 0) { bot.Train("auth_tank"); bot.Train("auth_rifleman"); }
             bot.Idle(99);
         }
     }
