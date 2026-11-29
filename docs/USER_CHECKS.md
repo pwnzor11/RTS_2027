@@ -862,3 +862,10 @@ Back up `%APPDATA%\RTS_2027\campaign_*.toml` first if you want to keep progress 
   loses): tell me if they feel right at tier 5.
 - dir_07 tier 5: its first reinforcement wave is smaller than on tier 4 (6 v 7 of the first unit type) while the rest is stronger; say if it feels odd.
 - huntsman: replace the power brick (HP 65 W, 4.5 mm blue tip), set BIOS F10 → After Power Loss = Power On, reseat the NVMe drive.
+
+## Session 51 (2026-11-29)
+No save or replay format change. Layout-2 maps changed (F1), so old layout-2 replays will not verify (D-220: disposable).
+- Layout 2 (F1, D-351): `dotnet run --project src/Tools -c Release -- map report --biome rust_belt --size m --players 2 --seed 1 --layout 2`
+  finishes in about a second and lists `pass resource per start   ... (tuned mains: lower bound reported)`; the main fields sit farther from
+  the start than before (harvest distance "mean of the 60 nearest cells" about 24-26 path cells).
+- Windows CI: Net.Tests (UDP and discovery) pass on the runner again (T-12): the CI run of the s51 PR should be green in "Test".

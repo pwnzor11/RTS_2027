@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
-using System.Diagnostics;
 using System.Net;
 using Rts.Net;
 using Rts.Net.Udp;
@@ -10,17 +9,16 @@ namespace Rts.Net.Tests.Udp;
 /// <summary>
 /// M9-14 finding 1: the lobby and the match poll one transport; if the caller's clock jumps (the lobby's clock started at 0, the match's
 /// at app start) by more than the timeout between two polls, nobody may be dropped and the RTT must stay sane. Real sockets on 127.0.0.1;
-/// the transport clock is a virtual one the test moves, loops wait for a condition with a generous real-time deadline.
+/// the transport clock is a virtual one the test moves, loops wait for a condition and give up after an iteration count (T-12: never after wall time; the Windows CI runner stalls test processes for seconds).
 /// </summary>
 public sealed class UdpClockJumpTests
 {
-    private static readonly Stopwatch Real = Stopwatch.StartNew();
+    private const int MaxIterations = 10_000;   // 10 s of virtual time at 1 ms per iteration
     private long _now = 1_000;
 
     private bool Pump(Func<bool> done, params UdpTransport[] all)
     {
-        long deadline = Real.ElapsedMilliseconds + 10_000;
-        while (Real.ElapsedMilliseconds < deadline)
+        for (int i = 0; i < MaxIterations; i++)
         {
             _now += 1_000;
             foreach (UdpTransport t in all) t.Poll(_now);
