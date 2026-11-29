@@ -11,7 +11,6 @@
 local SPEAKER = "leader_lb_calloway_ross"
 local KELL = "leader_exp_kell"
 local GRANT_AT = 900         -- ticks until the Tinkers' plans for the air kit reach the camp
-local SORTIE_FIRST = 2400    -- ticks until the first gunship sortie leaves the Flight Deck
 local LIFT = 14400           -- ticks until the flight lifts the taken off again (the visible clock)
 local NEED_HOME = 4          -- the taken that must reach the camp
 local TAKEN = 6              -- the taken in all (the hidden bonus is all six)
@@ -46,13 +45,13 @@ function OnInit()
   Player.KeepAlive(1, true)
   AI.SetTier(1, Mission.Difficulty())
   AI.Defend(1, "base")
-  Actor.CreateGroup(Marines(Pick({ 2, 3, 4, 5, 6 })), 1, { x = 52, y = 13 }, { formation = "box" })
-  Actor.CreateGroup(Marines(Pick({ 3, 4, 5, 6, 8 })), 1, { x = 62, y = 13 }, { formation = "box" })
-  Actor.CreateGroup(Gunships(Pick({ 0, 0, 1, 1, 2 })), 1, { x = 62, y = 21 }, { formation = "line" })
+  Actor.CreateGroup(Marines(Pick({ 2, 3, 4, 6, 7 })), 1, { x = 52, y = 13 }, { formation = "box" })
+  Actor.CreateGroup(Marines(Pick({ 3, 4, 5, 7, 9 })), 1, { x = 62, y = 13 }, { formation = "box" })
+  if Pick({ 0, 0, 1, 1, 2 }) > 0 then Actor.CreateGroup(Gunships(Pick({ 0, 0, 1, 1, 2 })), 1, { x = 62, y = 21 }, { formation = "line" }) end
 
   Mission.Timer("lift", LIFT, FlightLifts, "l11.timer.lift")
   Trigger.AfterDelay(GRANT_AT, GrantAirKit)
-  Trigger.AfterDelay(SORTIE_FIRST, Sortie)
+  Trigger.AfterDelay(Pick({ 2400, 2400, 1800, 1500, 1200 }), Sortie)
   Trigger.AfterDelay(1800, HintRadio)
   Trigger.Every(20, CheckMission)
   Trigger.OnSeen("beacon", 0, BeaconSeen)
@@ -85,7 +84,7 @@ end
 
 -- Ticks between gunship sorties, by tier; and how many gunships a sortie has.
 function SortieGap()
-  local gaps = { 2800, 2500, 2200, 1900, 1700 }
+  local gaps = { 2800, 2500, 2100, 1900, 1500 }
   return gaps[Mission.Difficulty()]
 end
 
@@ -118,7 +117,7 @@ end
 function Sortie()
   if state.done or not Actor.Alive("deck") then return end
   state.sorties = state.sorties + 1
-  local tags = Actor.CreateGroup(Gunships(SortieSize()), 1, { x = 62, y = 21 }, { formation = "line", tagPrefix = "sortie" })
+  local tags = Actor.CreateGroup(Gunships(SortieSize()), 1, { x = 62, y = 21 }, { formation = "line", tagPrefix = "sortie" .. state.sorties .. "_" })
   for i, tag in pairs(tags) do Actor.Order(tag, "attackmove", Map.Center("home")) end
   if state.sorties == 1 then
     Media.MessageKey("l11.sortie")

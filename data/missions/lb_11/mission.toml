@@ -96,6 +96,19 @@ type = "lb_harpoon_post"
 player = 0
 cell = [38, 19]
 
+# The beacon base is placed first: Expedition buildings must stand inside the beachhead of the Landing Depot and the Landing Beacon.
+[[actors]]
+type = "exp_landing_depot"
+player = 1
+cell = [66, 12]
+tag = "depot"
+
+[[actors]]
+type = "exp_beacon"
+player = 1
+cell = [58, 12]
+tag = "beacon"
+
 # The pen: the people the flight lifted are held by the beacon's outer guard (two Seawall Emplacements; the script adds marines).
 [[actors]]
 type = "exp_pillbox"
@@ -110,18 +123,6 @@ cell = [56, 15]
 tag = "pen_pb2"
 
 # The beacon base: Landing Depot, Landing Beacon, power, a Billet, a Hover Yard, the Flight Deck and two SAM Mounts.
-[[actors]]
-type = "exp_landing_depot"
-player = 1
-cell = [66, 12]
-tag = "depot"
-
-[[actors]]
-type = "exp_beacon"
-player = 1
-cell = [58, 12]
-tag = "beacon"
-
 [[actors]]
 type = "exp_pile_house"
 player = 1

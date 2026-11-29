@@ -108,7 +108,7 @@ public sealed class S49Lb11Tests
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         m.Host.SetDifficulty(5);
         new MissionBot(m).RunUntil(() => m.Host.Outcome != MissionOutcome.None, 16000, every: 20);
-        Assert.Empty(m.Host.Errors);
+        Assert.True(!m.Host.Errors.Any(), string.Join(" | ", m.Host.Errors));
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
     }
 
