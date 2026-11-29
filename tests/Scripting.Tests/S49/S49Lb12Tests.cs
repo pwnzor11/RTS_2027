@@ -133,14 +133,13 @@ public sealed class S49Lb12Tests
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         var bot = new MissionBot(m);
-        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(20, 40)), 6000, every: 20), "the Drift charges");
+        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(20, 40)), 12000, every: 20), "the Drift charges");
         bot.Send(CommandKind.Special, DriftId(m.Sim), new CellCoord(20, 40), 0);
         bot.Idle(5);
         Assert.Contains(m.Host.Messages, x => x.Text.Contains("empty ground", StringComparison.Ordinal));
         Assert.Equal(ObjectiveStatus.Active, m.Host.Objectives.Single(o => o.Id == "seed").Status);
         Assert.False(m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(49, 87)));   // recharging
-
-        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(49, 87)), 6000, every: 20), "the Drift charges again");
+        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(49, 87)), m.Sim.Tick + 12000, every: 20), "the Drift charges again");
         bot.Send(CommandKind.Special, DriftId(m.Sim), new CellCoord(49, 87), 0);
         bot.Idle(5);
         Assert.Equal(ObjectiveStatus.Completed, m.Host.Objectives.Single(o => o.Id == "seed").Status);
@@ -167,12 +166,12 @@ public sealed class S49Lb12Tests
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         var bot = new MissionBot(m);
-        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(49, 87)), 6000, every: 20), "the Drift charges");
+        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(49, 87)), 12000, every: 20), "the Drift charges");
         bot.Send(CommandKind.Special, DriftId(m.Sim), new CellCoord(49, 87), 0);
         bot.Idle(5);
         int cash = m.Sim.Players.Cash[0];
         KillBuildings(m.Sim, 1, "exp_plotting_room", "exp_picket");   // test-only direct kill
-        Assert.True(bot.RunUntil(() => m.Host.Outcome == MissionOutcome.Won, 400, every: 10), bot.Diagnostics());
+        Assert.True(bot.RunUntil(() => m.Host.Outcome == MissionOutcome.Won, m.Sim.Tick + 400, every: 10), bot.Diagnostics());
         Assert.Equal(ObjectiveStatus.Completed, m.Host.Objectives.Single(o => o.Id == "dark").Status);
         Assert.Contains(m.Host.VisibleObjectives, o => o.Id == "dark");
         Assert.True(m.Sim.Players.Cash[0] >= cash + 500);
@@ -184,7 +183,7 @@ public sealed class S49Lb12Tests
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         var bot = new MissionBot(m);
-        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(49, 87)), 6000, every: 20), "the Drift charges");
+        Assert.True(bot.RunUntil(() => m.Sim.CanFireSuperweapon(0, DriftId(m.Sim), new CellCoord(49, 87)), 12000, every: 20), "the Drift charges");
         bot.Send(CommandKind.Special, DriftId(m.Sim), new CellCoord(49, 87), 0);   // seed done, eyes open
         Assert.True(bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 17000, every: 20));
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);

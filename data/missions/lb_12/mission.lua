@@ -78,9 +78,9 @@ function Marines(n, scouts)
   return types
 end
 
--- Extra marines at the anchorage by tier: 0,2,4,7,10.
+-- Extra marines at the anchorage by tier: 0,2,5,10,16.
 function ReinforceBeach()
-  local n = Pick({ 0, 2, 4, 7, 10 })
+  local n = Pick({ 0, 2, 5, 10, 16 })
   if n > 0 then Actor.CreateGroup(Marines(n, 0), 1, { x = 47, y = 76 }, { formation = "line" }) end
 end
 
@@ -107,7 +107,7 @@ function DriftFired(player, building, cell)
     Camera.Focus("anchor", 120)
     Trigger.AfterDelay(DARK_WINDOW, DarkOver)
     -- The fleet scrambles a reserve to the anchorage out on the plain (counts follow the tier).
-    local n = Pick({ 0, 2, 4, 6, 8 })
+    local n = Pick({ 0, 2, 4, 8, 14 })
     if n > 0 then
       Reinforce.Zone(1, Marines(n, Pick({ 0, 0, 0, 1, 2 })), "landing", Map.Center("anchor"))
       Media.MessageKey("l12.scramble")
@@ -150,7 +150,7 @@ end
 -- Tiers 3-5: a fleet patrol comes ashore at the landing and walks at the camp while the column is away.
 function Patrol()
   if state.done then return end
-  local n = Pick({ 0, 0, 3, 5, 7 })
+  local n = Pick({ 0, 0, 3, 7, 12 })
   if n <= 0 then return end
   state.patrol = true
   state.patrolTags = Reinforce.Zone(1, Marines(n, Pick({ 0, 0, 0, 1, 2 })), "landing", Map.Center("camp"))
