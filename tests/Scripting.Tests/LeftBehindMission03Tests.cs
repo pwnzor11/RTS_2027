@@ -27,7 +27,7 @@ public sealed class LeftBehindMission03Tests
         Assert.Equal("left_behind", m.Def.Faction);
         Assert.Equal(3, m.Def.Act);
         Assert.Equal(2, m.Def.Schema);
-        Assert.Equal("lb_04", m.Def.Next[0]);
+        Assert.Equal(CampaignOrder.Following(TestData.DataDir, m.Def.Id), m.Def.Next[0]);   // design 22 play order
         Assert.Single(m.Host.Timers);
     }
 

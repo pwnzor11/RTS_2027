@@ -56,14 +56,16 @@ public sealed class S49Exp07Tests
         Assert.Equal(2, m.Def.Act);
         Assert.Equal("exp_08", m.Def.Next[0]);
         Assert.Equal("glass_coast_e1.map.toml", m.Def.MapFile);
-        Assert.Equal(new[] { "exp_minelayer", "exp_picket" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "exp_minelayer", "exp_picket", "exp_up_sonar_nets" }, m.Def.UnlocksOnWin);   // Q5 (b): the reward upgrade is granted on win
         Assert.Equal(4, CountOf(m.Sim, 0, "exp_supply_tender"));
         Assert.Equal(2, CountOf(m.Sim, 0, "exp_destroyer"));
         Assert.Equal(2, CountOf(m.Sim, 0, "exp_launch"));
         Assert.Equal(2, CountOf(m.Sim, 1, "auth_howitzer"));
         Assert.True(CountOf(m.Sim, 2, "dir_rocket_truck") >= 5);
         string toml = File.ReadAllText(Path.Combine(TestData.DataDir, "campaigns", "expedition.toml"));
-        Assert.Contains("id = \"exp_07\"\nrequires = [\"exp_02\"]", toml.Replace("\r\n", "\n"));
+        string prevId = CampaignOrder.Previous(TestData.DataDir, Mission)!;
+        Assert.Contains("id = \"exp_07\"\nrequires = [\"" + prevId + "\"]", toml.Replace("\r\n", "\n"));
+        Assert.Equal("exp_08", CampaignOrder.Following(TestData.DataDir, Mission));
     }
 
     [Fact]
@@ -71,7 +73,8 @@ public sealed class S49Exp07Tests
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         HashSet<string> allow = m.Def.StartsWith.ToHashSet();
-        foreach (string id in new[] { "exp_shipyard", "exp_destroyer", "exp_launch", "exp_up_sonar_nets", "exp_up_veteran_drill" }) Assert.Contains(id, allow);
+        foreach (string id in new[] { "exp_shipyard", "exp_destroyer", "exp_launch", "exp_up_veteran_drill" }) Assert.Contains(id, allow);
+        Assert.DoesNotContain("exp_up_sonar_nets", allow);   // Q5 (b): gated up to and including its own mission
         foreach (string id in new[] { "exp_minelayer", "exp_picket" }) Assert.DoesNotContain(id, allow);
     }
 

@@ -47,7 +47,8 @@ public sealed class S49Lb11Tests
         string toml = File.ReadAllText(Path.Combine(TestData.DataDir, "campaigns", "left_behind.toml"));
         var ids = Regex.Matches(toml, "(?m)^id = \"([a-z0-9_]+)\"").Select(x => x.Groups[1].Value).ToList();
         Assert.True(ids.IndexOf("lb_11") == ids.IndexOf("lb_10") + 1, "lb_11 follows lb_10 in the campaign list");
-        Assert.Matches("(?s)id = \"lb_11\"\\s*requires = \\[\"lb_10\"\\]", toml);
+        string prevId = CampaignOrder.Previous(TestData.DataDir, Mission)!;
+        Assert.Matches("(?s)id = \"lb_11\"[^\\[]*requires = \\[\"" + prevId + "\"\\]", toml);
         Assert.Contains("open_after = [\"auth_02\", \"dir_02\"]", toml);
     }
 

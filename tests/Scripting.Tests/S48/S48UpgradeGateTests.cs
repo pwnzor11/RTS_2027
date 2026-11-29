@@ -92,7 +92,7 @@ public sealed class S48UpgradeGateTests
 
     /// <summary>Before the gate every upgrade of the human's faction was researchable wherever the human could own a researching building (listed
     /// in the allow-list, pre-placed, or named in the script). Computed from the data; each such mission must still list all of them in both the
-    /// player tech and starts_with, and every upgrade id it lists must be a real upgrade of that faction.</summary>
+    /// player tech and starts_with, except (D-341 Q5 b) the reward upgrades of its own and later missions, which it must not list; and every upgrade id it lists must be a real upgrade of that faction.</summary>
     [Theory]
     [MemberData(nameof(Missions))]
     public void Built_missions_still_allow_every_upgrade_they_allowed_before(string mission)
@@ -114,11 +114,22 @@ public sealed class S48UpgradeGateTests
         bool couldResearch = rules.Buildings.Any(b => b.Researches && b.Id.StartsWith(PrefixOf(faction), StringComparison.Ordinal)
                                                       && (tech.Contains(b.Id) || System.Text.RegularExpressions.Regex.IsMatch(text, "\\b" + b.Id + "\\b")));
         if (!couldResearch) return;
+        HashSet<string> gated = CampaignOrder.GatedUpgrades(TestData.DataDir, mission);   // D-341 Q5 (b): rewards of this mission or a later one
         foreach (string id in mine)
         {
-            Assert.Contains(id, tech);
-            Assert.Contains(id, starts);
+            if (gated.Contains(id))
+            {
+                Assert.DoesNotContain(id, tech);
+                Assert.DoesNotContain(id, starts);
+            }
+            else
+            {
+                Assert.Contains(id, tech);
+                Assert.Contains(id, starts);
+            }
         }
+        foreach (string id in gated.Where(upgradeIds.Contains))   // the reward is unlocked on win by exactly its own mission
+            Assert.Equal(CampaignOrder.Rewards.ContainsKey(mission) && CampaignOrder.Rewards[mission] == id, d.UnlocksOnWin.Contains(id));
     }
 
     private static string PrefixOf(string faction) => faction switch { "authority" => "auth_", "directorate" => "dir_", "left_behind" => "lb_", _ => "exp_" };

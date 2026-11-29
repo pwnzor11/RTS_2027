@@ -148,7 +148,7 @@ cell = [18, 46]
 [[actors]]
 type = "auth_tank"
 player = 0
-cell = [20, 46]
+cell = [20, 45]
 
 [[actors]]
 type = "auth_jeep"

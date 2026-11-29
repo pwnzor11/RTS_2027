@@ -55,8 +55,9 @@ public sealed class S49Auth10Tests
         Assert.Equal(prev.StartsWith.Concat(prev.UnlocksOnWin).OrderBy(x => x, StringComparer.Ordinal), d.StartsWith.OrderBy(x => x, StringComparer.Ordinal));
         var allow = new HashSet<string>(d.StartsWith);
         foreach (string t in d.Players.Single(p => p.Role == "human").Tech ?? Array.Empty<string>()) allow.Add(t);
-        foreach (string id in new[] { "auth_howitzer", "auth_airfield", "auth_signals_hq", "auth_up_composite_armour" }) Assert.Contains(id, allow);
-        foreach (string id in d.UnlocksOnWin) Assert.Contains(id, allow);
+        foreach (string id in new[] { "auth_howitzer", "auth_airfield", "auth_signals_hq" }) Assert.Contains(id, allow);
+        Assert.DoesNotContain("auth_up_composite_armour", allow);   // Q5 (b): the reward upgrade is gated up to and including its own mission
+        foreach (string id in d.UnlocksOnWin.Where(x => !CampaignOrder.Rewards.Values.Contains(x))) Assert.Contains(id, allow);
     }
 
     [Fact]
