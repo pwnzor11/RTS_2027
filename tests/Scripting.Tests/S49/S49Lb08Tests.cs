@@ -41,23 +41,26 @@ public sealed class S49Lb08Tests
         Assert.Equal("left_behind", m.Def.Faction);
         Assert.Equal(2, m.Def.Act);
         Assert.Equal("lb_09", m.Def.Next[0]);
-        Assert.Equal(new[] { "lb_scrap_wall" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "lb_scrap_wall", "lb_up_quick_pack" }, m.Def.UnlocksOnWin);   // Q5 (b): the reward upgrade is granted on win
 
         string toml = File.ReadAllText(Path.Combine(TestData.DataDir, "campaigns", "left_behind.toml"));
         var ids = Regex.Matches(toml, "(?m)^id = \"([a-z0-9_]+)\"").Select(x => x.Groups[1].Value).ToList();
-        Assert.True(ids.IndexOf("lb_08") > ids.IndexOf("lb_02") && ids.IndexOf("lb_08") < ids.IndexOf("lb_03"), string.Join(",", ids));
-        Assert.Matches("(?s)id = \"lb_08\"[^\\[]*requires = \\[\"lb_02\"\\]", toml);   // s49: requires lb_07 at merge
+        Assert.Equal(CampaignOrder.Of(TestData.DataDir, "left_behind"), ids);
+        Assert.Equal("lb_09", CampaignOrder.Following(TestData.DataDir, Mission));   // design 22 play order
+        string prevId = CampaignOrder.Previous(TestData.DataDir, Mission)!;
+        Assert.Matches("(?s)id = \"lb_08\"[^\\[]*requires = \\[\"" + prevId + "\"\\]", toml);
         Assert.Contains("open_after = [\"auth_02\", \"dir_02\"]", toml);
     }
 
     [Fact]
-    public void The_allow_list_is_lb_02s_end_kit_plus_the_tow_and_holds_the_reward_upgrade()
+    public void The_allow_list_is_the_previous_missions_end_kit_plus_the_tow_and_the_reward_is_not_granted_yet()
     {
         MissionDef eight = MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, Mission));
-        MissionDef two = MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, "lb_02"));
+        MissionDef two = MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, CampaignOrder.Previous(TestData.DataDir, Mission)!));   // the previous mission in play order (design 22: lb_07)
         var ends = new HashSet<string>(two.StartsWith.Concat(two.UnlocksOnWin)) { "lb_tow" };
         Assert.All(eight.StartsWith, t => Assert.Contains(t, ends));
-        Assert.Contains("lb_up_quick_pack", eight.StartsWith);   // the (Q5 b) reward upgrade is researchable here; the lead gates it from the earlier missions
+        Assert.DoesNotContain("lb_up_quick_pack", eight.StartsWith);   // Q5 (b): the reward upgrade is gated up to and including its own mission
+        Assert.Contains("lb_up_quick_pack", eight.UnlocksOnWin);
         var human = eight.Players.Single(p => p.Role == "human").Tech!;
         Assert.All(human, t => Assert.Contains(t, eight.StartsWith));
         Assert.DoesNotContain("lb_scrap_wall", eight.StartsWith);   // this mission's reward

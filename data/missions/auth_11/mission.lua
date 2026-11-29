@@ -27,6 +27,7 @@ function OnInit()
   Objective.Add("w", "a11.obj.w", true)
   Objective.AddHidden("cache", "a11.obj.cache", false)
   Objective.SetTarget("c", "vault_c")
+  Objective.SetTarget("cache", "cache")
   Objective.SetTarget("e", "vault_e")
   Objective.SetTarget("w", "vault_w")
 

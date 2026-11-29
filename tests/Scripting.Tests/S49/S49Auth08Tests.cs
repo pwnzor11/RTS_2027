@@ -39,7 +39,7 @@ public sealed class S49Auth08Tests
         Assert.Equal(2, m.Def.Act);
         Assert.Equal("auth_09", m.Def.Next[0]);
         Assert.Equal("rustbelt_mill.map.toml", m.Def.MapFile);
-        Assert.Equal(new[] { "auth_blockhouse", "auth_foam_truck" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "auth_blockhouse", "auth_foam_truck", "auth_up_sodium_lamps" }, m.Def.UnlocksOnWin);   // Q5 (b): the reward upgrade is granted on win
         Assert.Contains("auth_seismic_mortar", m.Def.StartsWith);   // auth_07's unlock carries over
         MissionDef prev = MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, "auth_07"));
         Assert.Equal(prev.StartsWith.Concat(prev.UnlocksOnWin).OrderBy(x => x, StringComparer.Ordinal), m.Def.StartsWith.OrderBy(x => x, StringComparer.Ordinal));
@@ -59,7 +59,7 @@ public sealed class S49Auth08Tests
         MissionDef d = MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, Mission));
         var allow = new HashSet<string>(d.StartsWith);
         foreach (string t in d.Players.Single(p => p.Role == "human").Tech ?? Array.Empty<string>()) allow.Add(t);
-        foreach (string id in d.UnlocksOnWin) Assert.Contains(id, allow);   // the kit it unlocks is buildable in it
+        foreach (string id in d.UnlocksOnWin.Where(x => !CampaignOrder.Rewards.Values.Contains(x))) Assert.Contains(id, allow);   // the kit it unlocks is buildable in it (reward upgrades are gated, Q5 b)
         Assert.All(d.StartsWith, id => Assert.DoesNotContain(id, d.UnlocksOnWin));
         Assert.DoesNotContain("auth_airfield", allow);
     }
