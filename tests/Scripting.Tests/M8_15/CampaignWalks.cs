@@ -41,7 +41,7 @@ internal static class CampaignWalks
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_11", "dir_12", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_09", "lb_03", "lb_10", "lb_11", "lb_12", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_12", "exp_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_11", "exp_12", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -85,6 +85,7 @@ internal static class CampaignWalks
         "auth_12" => 14000,   // S49: the ash front (the visible timer) ends the mission at tick 14000, so a winning walk must be done before it
         "exp_12" => 12000,   // S49: guns silenced by about tick 2500, beach by 4000, the hold is 2400-3800 ticks after the beachhead stands
         "dir_11" => 13000,   // S49 wave B: the carrier group arrives at tick 13000 (the "fleet" timer), so a win is earlier than this
+        "exp_11" => 8400,   // S49: the tankers sail at tick 7200 and reach the open sea well within 600 ticks; the mission ends at the win
         _ => 30000,
     };
 
@@ -155,6 +156,7 @@ internal static class CampaignWalks
                 case "auth_12": Auth12(bot); break;
                 case "exp_12": Exp12(bot); break;
                 case "dir_11": Dir11(bot); break;
+                case "exp_11": Exp11(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1971,6 +1973,26 @@ internal static class CampaignWalks
                 bot.OrderAll(CommandKind.AttackMove, guard < 2500 ? hold : targets[((guard - 2500) / 600) % targets.Length]);
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_11 "The Recall": raise power and SAM Mounts along the shore beside the anchorage, a Flight Deck and a few jets; the tankers load, sail on the timer
+    /// and the walk waits for the win (the marines hold the beach).
+    /// </summary>
+    private static void Exp11(MissionBot bot)
+    {
+        const int limit = 8400;
+        CellCoord depot = ExpeditionMissionTestKit.BuildingCell(bot.Sim, "exp_landing_depot");
+        CellCoord[] spots = ExpeditionMissionTestKit.Spots(bot.Sim, depot, 2, 9, c => c.X >= 74 && c.X <= 85 && c.Y >= 74 && c.Y <= 85);
+        bot.Train("exp_flight_deck");   // a different queue from the defences: it finishes while the SAM Mounts go up and is placed in the loop below
+        for (int k = 1; k <= 6; k++)
+            Need(bot.BuildAndPlace("exp_sam", spots, 2000), bot, "SAM mount " + k);
+        for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; guard++)
+        {
+            if (guard % 60 == 0 && bot.Count("exp_jet") < 4) bot.Train("exp_jet");
+            if (guard % 3 == 0 && bot.Count("exp_flight_deck") == 0) foreach (CellCoord c in spots) if (bot.TryPlace("exp_flight_deck", c)) break;
+            bot.Idle(20);
         }
     }
 }
