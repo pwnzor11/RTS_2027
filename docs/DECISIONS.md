@@ -2553,3 +2553,12 @@ every mission up to and including its reward mission and added to that mission's
 design left open are the helpers' (listed per mission in the session-49 log); tier-5 difficulty is not yet swept (several missions are
 walkovers for the bot at tier 5, some lose at tier 3). **Why:** owner asked to build the rest of the campaign (D-345). **Status:** assumed —
 confirm after the owner's play-checks; tier tuning follows the 12-seed cluster sweep.
+
+### D-348 · 2026-11-28 · Session 50: owner answers at the session-50 start (D-346, D-347 confirmed; layout 2 keeps I1)
+**Decision:** (1) D-346 (lb_06 salvage counter) and D-347 (campaign acts 2-4 as built) are confirmed. (2) Layout 2 (A-06): S1 (all soft
+shells) is dropped, it moved no pairing (l2v, 512 games per pairing paired with l2r0b chunks 0-7: Auth v Dir 28.5 -> 27.4). I1
+(`main_share = 4`, `main_cells_pct = 70`) is kept as the base candidate (Auth v Dir 28.5 -> 35.0, Dir v LB 79.9 -> 72.8, Dir v Exp 80.9 ->
+79.5). Next screens target the Directorate's lead on top of I1. No rule or AI key is layout-scoped, and a Directorate rule change would move
+the balanced layout 1, so the levers are layout-2 map keys aimed at its defensive advantage: natural expansion (`natural_pct` 0 / 100), farther
+main fields (`main_dist`), one field band (`main_bands`), and new width keys for lanes, gates and decks (session 50). **Why:** owner's answers
+in chat at the session-50 briefing ("keep I1 and test Directorate changes"). **Status:** decided by the owner; the lever choice is the lead's.
