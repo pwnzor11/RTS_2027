@@ -1,5 +1,5 @@
 # Handoff: Session 52 — land integ-s51 + integ-s52, owner play-checks, next balance or campaign work
-Last commit: `docs: Session 51 part 2 handoff (Q-102 a shipped)` on `integ-s52` (branched from integ-s51; PR #135 = integ-s51, PR for integ-s52
+Last commit: `feat(ai): ship the layout-2 Expedition v Directorate matchup table` (a7fb87b1, plus this docs fix) on `integ-s52` (branched from integ-s51; PR #135 = integ-s51, PR for integ-s52
 opened on top of it). Laptop folder: `git checkout main; git pull` after the merges.
 Where things stand: layout 2 ships F1 (D-351) and the Expedition v Directorate matchup table (D-353, D-354). Layout 2 pooled (seeds 65-128):
 Auth v Dir 48.1, Auth v Exp 56.1, Auth v LB 51.1, Dir v LB 46.5, LB v Exp 50.6, Dir v Exp 56.8 (decide on seeds 1-64: 52.4). T-12 done.

@@ -871,4 +871,4 @@ No save or replay format change. Layout-2 maps changed (F1), so old layout-2 rep
 - Windows CI: Net.Tests (UDP and discovery) pass on the runner again (T-12): the CI run of the s51 PR should be green in "Test".
 - Layout 2, Expedition v Directorate (D-354): `dotnet run --project src/Tools -c Release -- ai match --a tiered:3 --b tiered:3 --faction-a
   directorate --faction-b expedition --seeds 1 --first 65 --size 96 --layout 2 --biome rust_belt --ledger 1`: the Expedition ledger has no
-  `exp_sparker` line until the Directorate flies aircraft; the same command with `--layout 1` does list Sparkers.
+  `exp_sparker` line until the Directorate flies aircraft (without the table, seed 65 built 16).
