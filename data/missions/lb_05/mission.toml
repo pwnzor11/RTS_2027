@@ -20,7 +20,7 @@ locale = "locale.toml"
 # Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
 # the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
 [starts_with]
-tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_still_rig", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_still_rig", "lb_up_patchwork", "lb_up_salvage_rights"]
 
 [unlocks_on_win]
 tech = ["lb_buggy", "lb_gleaner"]
@@ -32,7 +32,7 @@ role = "human"
 team = 0
 cash = 2200
 # Only these may be built (production chain prerequisites still apply). Slingers come with the column; there is no Lookout to train more.
-tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_spike_nest", "lb_still_rig", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_spike_nest", "lb_still_rig", "lb_up_patchwork", "lb_up_salvage_rights"]
 
 # Nobody's Daughter: the well. Played by the built-in AI (tier follows the mission tier); the script adds guards and the counter-attack.
 [[players]]

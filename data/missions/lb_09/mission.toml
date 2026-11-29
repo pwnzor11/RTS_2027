@@ -19,7 +19,7 @@ locale = "locale.toml"
 # Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one.
 [starts_with]
 # S49 ASSUMED: lb_02's kit plus lb_02's unlocks plus the table unlocks of lb_07 and lb_08 (lb_tow, lb_scrap_wall; the two upgrades were already listed). lb_07 and lb_08 land in parallel.
-tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_scrap_wall", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_scrap_wall", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights"]
 
 [unlocks_on_win]
 tech = ["lb_dust_sail"]
@@ -31,7 +31,7 @@ role = "human"
 team = 0
 cash = 0
 # Only these may be built; there is no yard to build from, so this only keeps the allow-list honest.
-tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_scrap_wall", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_scrap_wall", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights"]
 
 # The Directorate crawlers and their escort are scripted (role "neutral" keeps the AI off; Player.KeepAlive in the script).
 [[players]]

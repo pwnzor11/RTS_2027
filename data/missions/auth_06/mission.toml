@@ -22,7 +22,7 @@ locale = "locale.toml"
 [starts_with]
 # What auth_01 ends with (its starts_with plus auth_turret) plus auth_05's unlocks (auth_engineer, auth_rocketeer).
 # S48: auth_05 lands from wp/s48-auth05; the lead fixes this at merge.
-tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_engineer", "auth_rocketeer", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_signals_net", "auth_up_sodium_lamps", "auth_up_tungsten_shot"]
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_engineer", "auth_rocketeer", "auth_grouting", "auth_up_convoy_drill"]
 
 [unlocks_on_win]
 # Design 22 section 3.1: the first full base. auth_02 starts with exactly these.
@@ -35,7 +35,7 @@ role = "human"
 team = 0
 cash = 4000
 # Only these may be built (production chain prerequisites still apply). The kit is usable in this mission; the win makes it permanent.
-tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_engineer", "auth_rocketeer", "auth_tank", "auth_scraper", "auth_silo", "auth_ration_hall", "auth_seismograph", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_signals_net", "auth_up_sodium_lamps", "auth_up_tungsten_shot"]
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_engineer", "auth_rocketeer", "auth_tank", "auth_scraper", "auth_silo", "auth_ration_hall", "auth_seismograph", "auth_grouting", "auth_up_convoy_drill"]
 
 [[players]]
 slot = 1

@@ -21,7 +21,7 @@ locale = "locale.toml"
 [starts_with]
 # auth_07's starts_with plus its unlock (auth_seismic_mortar) plus auth_08's table unlocks (auth_blockhouse, auth_foam_truck).
 # Nothing is buildable without a yard; this only keeps the allow-list honest.
-tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_signals_net", "auth_up_sodium_lamps", "auth_up_tungsten_shot"]
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_up_convoy_drill", "auth_up_sodium_lamps"]
 
 [unlocks_on_win]
 # Design 22 section 3.1: the Q5 (b) upgrade this mission rewards.
@@ -34,7 +34,7 @@ role = "human"
 team = 0
 cash = 0
 # Only these may be built (production chain prerequisites still apply). Nothing can be built here: no yard.
-tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_signals_net", "auth_up_sodium_lamps", "auth_up_tungsten_shot"]
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_up_convoy_drill", "auth_up_sodium_lamps"]
 
 # The Left Behind watchers: script-driven only (role "neutral" keeps the AI off them), hostile to the party. No base, kept alive by the script.
 [[players]]

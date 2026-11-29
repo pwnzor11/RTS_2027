@@ -19,10 +19,10 @@ locale = "locale.toml"
 # lb_02's end kit (its starts_with plus its unlocks) plus lb_07's unlock lb_tow. Q-94 / D-341 Q5 (b): every upgrade id of the faction stays listed (so no mission loses one);
 # lb_up_quick_pack is this mission's "(Q5 b)" reward upgrade (design 22): the lead removes it from the earlier missions.
 [starts_with]
-tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_salvage_rights"]
 
 [unlocks_on_win]
-tech = ["lb_scrap_wall"]
+tech = ["lb_scrap_wall", "lb_up_quick_pack"]
 
 [[players]]
 slot = 0
@@ -30,7 +30,7 @@ name = "The Drift"
 role = "human"
 team = 0
 cash = 800
-tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate"]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_salvage_rights"]
 
 # The Authority columns are driven by the script only (role "neutral" keeps the AI off them).
 [[players]]
