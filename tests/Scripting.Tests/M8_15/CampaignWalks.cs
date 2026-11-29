@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_12", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_11", "dir_12", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_09", "lb_03", "lb_10", "lb_11", "lb_12", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_12", "exp_04" },
     };
@@ -84,6 +84,7 @@ internal static class CampaignWalks
         "lb_11" => 14000,   // S49 C-12: the pen falls by about tick 4000 and the beacon by about 9000 at tier 3; the flight lifts the taken at 14400
         "auth_12" => 14000,   // S49: the ash front (the visible timer) ends the mission at tick 14000, so a winning walk must be done before it
         "exp_12" => 12000,   // S49: guns silenced by about tick 2500, beach by 4000, the hold is 2400-3800 ticks after the beachhead stands
+        "dir_11" => 13000,   // S49 wave B: the carrier group arrives at tick 13000 (the "fleet" timer), so a win is earlier than this
         _ => 30000,
     };
 
@@ -153,6 +154,7 @@ internal static class CampaignWalks
                 case "lb_11": Lb11(bot); break;
                 case "auth_12": Auth12(bot); break;
                 case "exp_12": Exp12(bot); break;
+                case "dir_11": Dir11(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1945,6 +1947,30 @@ internal static class CampaignWalks
             if (guard % 40 == 0) bot.Train("exp_marine");
             if (guard % 60 == 0) ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, ExpeditionMissionTestKit.EnemyNear(bot.Sim, depot, 14) ?? hold);
             else bot.Idle();
+        }
+    }
+
+    /// <summary>
+    /// S49 wave B (dir_11 "Fuel for the Fleet"): queue conscripts, ashthrowers and sappers (rocket trucks from the bore, if built), hold the plain while the first
+    /// boat lands, then attack-move the whole shift at the beachhead (the dredge works, the depot, the billet and the hover yard).
+    /// </summary>
+    private static void Dir11(MissionBot bot)
+    {
+        var hold = new CellCoord(46, 70);
+        var targets = new[] { new CellCoord(47, 80), new CellCoord(42, 79), new CellCoord(42, 86), new CellCoord(55, 83) };   // depot, billet, hover yard, dredge works
+        for (int guard = 0; guard < 13000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up
+                for (int i = 0; i < 5; i++) bot.Train("dir_conscript");
+                for (int i = 0; i < 2; i++) bot.Train("dir_ashthrower");
+                if (guard % 400 == 0) bot.Train("dir_sapper");
+            }
+            // gather first, then push on the beachhead in turns: depot, yard, works
+            if (guard % 100 == 0)
+                bot.OrderAll(CommandKind.AttackMove, guard < 2500 ? hold : targets[((guard - 2500) / 600) % targets.Length]);
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
         }
     }
 }
