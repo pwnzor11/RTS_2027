@@ -41,7 +41,7 @@ internal static class CampaignWalks
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_08", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_09", "exp_03", "exp_10", "exp_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -72,6 +72,7 @@ internal static class CampaignWalks
         "exp_07" => 9000,   // S49: a clean escort walk is home by about tick 3100 at tier 1; the squall timer is 6600-9000
         "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
         "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
+        "exp_08" => 9600,    // S49: the hover cells run dry at tick 9600 (tier 1) down to 7200 (tier 5), so a winning walk is done earlier
         _ => 30000,
     };
 
@@ -129,6 +130,7 @@ internal static class CampaignWalks
                 case "exp_07": Exp07(bot); break;
                 case "dir_08": Dir08(bot); break;
                 case "exp_09": Exp09(bot); break;
+                case "exp_08": Exp08(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1436,6 +1438,65 @@ internal static class CampaignWalks
             }
             if (cmds.Count > 0) bot.Step(cmds);
             bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_08 "The Hum": no base. The five Glide Tanks and the Survey Hover run the river in attack-move legs (mouth, ford, pond, R2 gap, valley, plateau),
+    /// the tanks then fire on the mast from the plateau while the Survey Hover waits at the foot of the pad.
+    /// </summary>
+    private static void Exp08(MissionBot bot)
+    {
+        const int limit = 9600;
+        CellCoord[] legs = { new(15, 80), new(15, 62), new(15, 50), new(15, 41), new(14, 34), new(14, 26), new(14, 19) };
+        string[] tanks = { "exp_glide_tank" };
+        string[] scout = { "exp_survey_hover" };
+        int leg = 0, lastLeg = 0;
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            // move on to the next leg when the tanks are close to this one (the scout trails the tanks)
+            CellCoord here = AverageCell(bot.Sim, "exp_glide_tank");
+            if (leg < legs.Length - 1 && Math.Abs(here.X - legs[leg].X) + Math.Abs(here.Y - legs[leg].Y) <= 6) leg++;
+            OrderTypes(bot, tanks, CommandKind.AttackMove, legs[leg]);
+            EntityId? mast = FindEnemyBuilding(bot.Sim, "dir_mast");
+            if (leg == legs.Length - 1) lastLeg++;
+            if (lastLeg > 0 && mast is not null && (lastLeg >= 6 || !EnemyNear(bot.Sim, new CellCoord(14, 18), 4)))   // clear the guard for six rounds, then fire on the mast
+                OrderAttack(bot, tanks, mast.Value);
+            OrderTypes(bot, scout, CommandKind.Move, lastLeg >= 6 ? new CellCoord(15, 13) : legs[Math.Max(0, leg - 1)]);
+            bot.Idle(99);
+        }
+    }
+
+    private static CellCoord AverageCell(Simulation s, string typeId)
+    {
+        int v = SimRules.IndexOf(s.Setup.Rules.Vehicles, typeId, x => x.Id);
+        int n = 0, sx = 0, sy = 0;
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == v)
+            {
+                CellCoord c = s.Units.Position[i].ToCell();
+                sx += c.X; sy += c.Y; n++;
+            }
+        return n == 0 ? new CellCoord(0, 0) : new CellCoord(sx / n, sy / n);
+    }
+
+    private static bool EnemyNear(Simulation s, CellCoord cell, int reach) => NearestEnemyUnit(s, cell, 1, reach) is not null;
+
+    /// <summary>Nearest soldier or vehicle (Manhattan) of the players for which <paramref name="accept"/> holds; within <paramref name="reach"/> cells.</summary>
+    private static CellCoord? NearestFoe(Simulation s, CellCoord from, Func<byte, bool> accept, int reach = int.MaxValue - 1)
+    {
+        CellCoord? best = null;
+        int bestD = reach + 1;
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && accept(s.Units.Player[i])) Consider(s.Units.Position[i].ToCell());
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+            if (s.Infantry.Slots.IsIndexAlive(i) && accept(s.Infantry.Player[i])) Consider(s.Infantry.Position[i].ToCell());
+        return best;
+
+        void Consider(CellCoord c)
+        {
+            int d = Math.Abs(c.X - from.X) + Math.Abs(c.Y - from.Y);
+            if (d < bestD) { bestD = d; best = c; }
         }
     }
 }

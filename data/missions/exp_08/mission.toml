@@ -1,0 +1,170 @@
+# Expedition 08: The Hum (S49 C-12 wave B, design 22 section 3.4). Play position 6 of the Expedition campaign (after exp_07, before exp_09), act 2. C-03 slot: this is the main path (destroy the mast).
+# Build and destroy raid, no base: a hover party up the river from the south bay of annex_foothills to the Directorate broadcast mast on the north-west plateau. First meeting with the Directorate; Larkin is heard on the mast.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (river_mouth, hover_landing, mast_plateau, mast_pad, mast_guard and spawn_w are copied from the header of annex_foothills.map.toml; the rest are this mission's own).
+# Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "The Hum"
+map = "annex_foothills.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 2
+par_seconds = 600   # PENDING par from sweep (placeholder; the lead sets it from the cluster sweep)
+faction = "expedition"
+next = "exp_09"   # s49: exp_09 is built in parallel
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later (exp_up_sonar_nets is exp_07's reward and is already listed).
+[starts_with]
+# exp_02's starts_with plus its unlocks (the quay and the sea kit) plus exp_07's unlocks (minelayer, picket). Nothing is buildable without a depot; this only keeps the allow-list honest.
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_minelayer", "exp_picket", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+
+[unlocks_on_win]
+# The mast's carrier tables give the fleet the first aircraft drawings.
+tech = ["exp_flight_deck", "exp_jet"]
+
+[[players]]
+slot = 0
+name = "Second Relief Fleet"
+role = "human"
+team = 0
+cash = 0
+# Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
+tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_tank_farm", "exp_skimmer", "exp_hover_yard", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_glide_tank", "exp_gun_battery", "exp_quay", "exp_landing_craft", "exp_launch", "exp_shipyard", "exp_destroyer", "exp_sparker", "exp_minelayer", "exp_picket", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_guided_shells", "exp_up_hardened_hulls", "exp_up_sonar_nets", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
+
+[[players]]
+slot = 1
+name = "Directorate mast garrison"
+role = "ai"
+team = 1
+cash = 0
+faction = "directorate"
+
+# The river where it meets the south bay (the start), the east bank beside it, the ford shallows, the source pond, the R2 river gap, the valley, the plateau and the mast.
+[zones.river_mouth]
+rect = [10, 84, 21, 95]
+
+[zones.hover_landing]
+rect = [20, 76, 28, 83]
+
+[zones.ford]
+rect = [10, 55, 21, 58]
+
+[zones.pond]
+rect = [8, 43, 23, 54]
+
+[zones.gap]
+rect = [10, 40, 21, 42]
+
+[zones.valley]
+rect = [8, 31, 20, 39]
+
+[zones.mast_plateau]
+rect = [4, 5, 25, 29]
+
+[zones.mast_guard]
+rect = [8, 7, 22, 19]
+
+[zones.mast_pad]
+rect = [13, 11, 17, 15]
+
+[zones.spawn_w]
+rect = [0, 50, 2, 58]
+
+# The party: five Glide Tanks and a Survey Hover, afloat in the river mouth.
+[[actors]]
+type = "exp_glide_tank"
+player = 0
+cell = [14, 90]
+tag = "glide1"
+
+[[actors]]
+type = "exp_glide_tank"
+player = 0
+cell = [16, 90]
+tag = "glide2"
+
+[[actors]]
+type = "exp_glide_tank"
+player = 0
+cell = [15, 92]
+tag = "glide3"
+
+[[actors]]
+type = "exp_glide_tank"
+player = 0
+cell = [17, 92]
+tag = "glide4"
+
+[[actors]]
+type = "exp_glide_tank"
+player = 0
+cell = [14, 93]
+tag = "glide5"
+
+[[actors]]
+type = "exp_survey_hover"
+player = 0
+cell = [16, 94]
+tag = "survey"
+
+# The Directorate broadcast mast on its clean pad, with its power vent, two rocket nests, two pillboxes, a rad mortar and a few troops. The script adds the rest by tier.
+[[actors]]
+type = "dir_mast"
+player = 1
+cell = [14, 12]
+tag = "mast"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [10, 13]
+tag = "mast_vent"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [11, 16]
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [19, 16]
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [13, 17]
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [16, 17]
+
+[[actors]]
+type = "dir_rad_mortar"
+player = 1
+cell = [9, 14]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [13, 16]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [15, 16]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [17, 16]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 1
+cell = [14, 15]
