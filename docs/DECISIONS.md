@@ -2570,3 +2570,11 @@ cannot produce there. exp_07, exp_09 and exp_12 keep their session-49 tier-5 val
 increases were unmeasured and were reverted; they need an owner play-check or a bot walk that engages. All other retuned missions meet the band in
 sw50 (docs/balance/s50_sw49.md). **Why:** the band is a 12-seed statistic and these missions have no seed variance for the bot. **Status:**
 assumed — confirm with the owner after play-checks.
+
+### D-350 · 2026-11-29 · Session 50: layout-2 candidate F1 (assumed — confirm after the decide)
+**Decision:** the layout-2 balance candidate is F1 = I1 + `main_dist = 10` + `main_dist_sea = 7` on all four biomes (data only, in
+data/mapgen/biomes.toml `[biome.<key>.layout2]`, not yet written to the shipped file). On seeds 1-64 (512 games per pairing, paired): Auth v Dir
+52.1, Dir v LB 51.0, Auth v LB 57.0, Auth v Exp 57.7, LB v Exp 52.4, Dir v Exp 79.5 (unchanged from I1: closer fields help the Directorate as
+much as the Expedition, farther ones hurt the Expedition against the others; no map lever tried moves it below 69). It ships only if the decide
+on fresh seeds (job l2f1: chunks 8-15, 24 rows + 16 mirrors) keeps five pairings near 40-60 and the mirrors fair; Directorate v Expedition on
+layout 2 stays an open item. **Why:** s50 screens (docs/balance/s50_layout2.md). **Status:** assumed — confirm.

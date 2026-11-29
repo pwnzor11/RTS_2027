@@ -852,3 +852,13 @@ missions between ones you have already won.
   is too easy in several missions; tell me which ones feel wrong at your usual tier.
 - lb_12 "The Second Drift": the superweapon is pre-placed and charges in about six minutes; check you can select and fire it at the south anchorage.
 - auth_12 "The Ford": interceptors build from the Airfield (the bot walk needed a manual aircraft order; check the sidebar offers them).
+
+## Session 50 (2026-11-28/29)
+Back up `%APPDATA%\RTS_2027\campaign_*.toml` first if you want to keep progress (no format change, but par times moved).
+- Par times: after winning an act-2 to act-4 mission, the Profile screen lists its par (e.g. dir_10 "par 28:00", lb_09 "par 3:00") and the
+  par medal follows it. lb_10 and exp_11 show no par (they end on a timer).
+- Tier 5 play-checks the bot cannot measure: exp_07, exp_09, exp_12 (the bot never fights their raids) — tell me if tier 5 feels too easy.
+- Tier 5 at the edge: auth_08, auth_10, dir_08, lb_09, exp_11 are set to the hardest the bot still wins (one more enemy unit and it always
+  loses): tell me if they feel right at tier 5.
+- dir_07 tier 5: its first reinforcement wave is smaller than on tier 4 (6 v 7 of the first unit type) while the rest is stronger; say if it feels odd.
+- huntsman: replace the power brick (HP 65 W, 4.5 mm blue tip), set BIOS F10 → After Power Loss = Power On, reseat the NVMe drive.

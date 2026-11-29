@@ -889,3 +889,16 @@ exp_07..12), campaign lists/stills/next regenerated in play order, the 16 Q5 b r
 duplicated list lines (fixed; see HANDOFF lessons). Tier tables are unswept: auth_08, auth_10, exp_07, exp_12, lb_12 are tier-5 walkovers in
 helper probes; dir_10 lost a tier-3 probe. Pars are placeholders. The laptop/cluster were unreachable for most of the session.
 **Next session should:** HANDOFF "Start here".
+
+## Session 50 · 2026-11-28/29 (sw49 read, every new mission tuned and given a par; layout-2 levers found; huntsman diagnosed)
+**Outcome:** owner confirmed D-346/D-347 and chose "keep I1, test Directorate levers" (D-348). sw49 (24 missions x 3 tiers x 12 seeds):
+tiers 1/3 in target everywhere, tier 5 off in 16. Four Sonnet helpers retuned tier 5 and set all pars; sw50 re-sweep: 8 of 13 retuned missions
+in band, five bot-deterministic missions at the hardest winnable setting (D-349), exp_07/09/12 tier-5 changes reverted (unmeasurable).
+Layout 2: S1 dropped; new data keys lane_extra/gate_extra/deck_extra and main_dist_sea (no map hash moved); main_dist 10 balances the
+Directorate land pairings, main_dist_sea 7 keeps the Expedition rows at I1; Directorate v Expedition stays ~80 (no map lever moves it).
+Candidate F1 (D-350) decide job l2f1 running at hand-off. huntsman: two sudden power losses under load, likely the power brick (owner told).
+**Decisions:** D-348..D-350. **Questions:** none new (D-349, D-350 assumed — confirm).
+**Helpers:** 5 Sonnet (width keys; four faction retunes). Lead: main_dist_sea, merges, cluster rounds l2w/l2x/l2y/l2z/l2f1, sw49/sw50.
+**Problems / notes:** the laptop folder was 48 commits behind; a fast build sat Pending behind series pods (fixed by a Pi build at 800m);
+Windows CI Net.Tests UDP fails 5-7 per run on integ-s50 and on main (Net passes 196/196 on Linux), so a merge needs the owner's OK.
+**Next session should:** HANDOFF "Start here".
