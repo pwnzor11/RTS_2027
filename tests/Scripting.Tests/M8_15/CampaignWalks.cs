@@ -65,7 +65,7 @@ internal static class CampaignWalks
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
-        "dir_11" => 11000,   // S49 wave B: the carrier group arrives at tick 11000 (the "fleet" timer), so a win is earlier than this
+        "dir_11" => 13000,   // S49 wave B: the carrier group arrives at tick 13000 (the "fleet" timer), so a win is earlier than this
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         "lb_10" => 16000,   // S49 C-12: the cores are cut loose at tick 10800; both hatches are down well before 14000 at tier 3
         "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
@@ -603,18 +603,18 @@ internal static class CampaignWalks
     private static void Dir11(MissionBot bot)
     {
         var hold = new CellCoord(46, 70);
-        var beach = new CellCoord(47, 80);
-        var works = new CellCoord(55, 83);
-        for (int guard = 0; guard < 11000 && !bot.Sim.GameOver; guard++)
+        var targets = new[] { new CellCoord(47, 80), new CellCoord(42, 79), new CellCoord(42, 86), new CellCoord(55, 83) };   // depot, billet, hover yard, dredge works
+        for (int guard = 0; guard < 13000 && !bot.Sim.GameOver; guard++)
         {
             if (guard % 200 == 0 && bot.Cash > 300)
             {   // the queues hold only a few items: keep topping them up
-                for (int i = 0; i < 3; i++) bot.Train("dir_conscript");
-                bot.Train("dir_ashthrower");
+                for (int i = 0; i < 5; i++) bot.Train("dir_conscript");
+                for (int i = 0; i < 2; i++) bot.Train("dir_ashthrower");
                 if (guard % 400 == 0) bot.Train("dir_sapper");
             }
-            // gather first, then push on the beachhead; once it is broken go for the works
-            if (guard % 100 == 0) bot.OrderAll(CommandKind.AttackMove, guard < 2500 ? hold : (bot.Done("beach") ? works : beach));
+            // gather first, then push on the beachhead in turns: depot, yard, works
+            if (guard % 100 == 0)
+                bot.OrderAll(CommandKind.AttackMove, guard < 2500 ? hold : targets[((guard - 2500) / 600) % targets.Length]);
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
         }

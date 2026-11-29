@@ -9,7 +9,7 @@ local THRALL = "leader_dir_thrall"
 local LUND = "leader_dir_lund"
 local SEA_EDGE = { x = 48, y = 95 }
 local SHORE = { x = 45, y = 88 }
-local FLEET_TICKS = 11000
+local FLEET_TICKS = 13000
 
 function OnInit()
   state.dredge = false
@@ -57,16 +57,16 @@ end
 
 -- The garrison, the SAM mounts and the turrets of the beachhead (the buildings are in mission.toml). The mounts and the battery need the pile houses' power.
 function PlaceGarrison()
-  local types = Marines(Pick({ 5, 7, 9, 12, 15 }))
+  local types = Marines(Pick({ 4, 6, 8, 11, 14 }))
   if Mission.Difficulty() >= 3 then types[#types + 1] = "exp_hoverlander" end
   if Mission.Difficulty() >= 5 then types[#types + 1] = "exp_hoverlander" end
   Actor.CreateGroup(types, 1, { x = 47, y = 77 })
   local sams = { { x = 42, y = 76 }, { x = 47, y = 75 }, { x = 53, y = 75 }, { x = 57, y = 78 }, { x = 51, y = 77 } }
-  for i = 1, Pick({ 2, 3, 3, 4, 5 }) do
+  for i = 1, Pick({ 2, 2, 3, 4, 5 }) do
     Actor.Create("exp_sam", 1, sams[i], "sam" .. i)
   end
   local pills = { { x = 44, y = 75 }, { x = 51, y = 74 }, { x = 56, y = 76 } }
-  for i = 1, Pick({ 0, 1, 2, 2, 3 }) do
+  for i = 1, Pick({ 0, 0, 1, 2, 3 }) do
     Actor.Create("exp_pillbox", 1, pills[i])
   end
   if Mission.Difficulty() >= 4 then Actor.Create("exp_gun_battery", 1, { x = 54, y = 86 }, "battery") end

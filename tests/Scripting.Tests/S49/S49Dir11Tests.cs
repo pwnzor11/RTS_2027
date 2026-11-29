@@ -74,7 +74,7 @@ public sealed class S49Dir11Tests
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         m.Host.SetDifficulty(1);
-        new MissionBot(m).RunUntil(() => m.Host.Outcome != MissionOutcome.None, 12000, every: 20);
+        new MissionBot(m).RunUntil(() => m.Host.Outcome != MissionOutcome.None, 14000, every: 20);
         Assert.Empty(m.Host.Errors);
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
     }
@@ -100,28 +100,5 @@ public sealed class S49Dir11Tests
         Assert.Null(r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
-    }
-}
-
-public sealed class S49Dir11Probe
-{
-    [Theory]
-    [InlineData(1)]
-    [InlineData(3)]
-    public void Probe(int tier)
-    {
-        var log = new System.Text.StringBuilder();
-        MissionSession m = MissionSession.Create(TestData.DataDir, "dir_11");
-        WalkResult r = CampaignWalks.Play("dir_11", tier, m, bot =>
-        {
-            Simulation s = bot.Sim;
-            if (s.Tick % 500 != 0) return;
-            int[] inf = new int[2], veh = new int[2], bld = new int[2];
-            for (int i = 1; i < s.Infantry.Capacity; i++) if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] < 2) inf[s.Infantry.Player[i]]++;
-            for (int i = 1; i < s.Units.Capacity; i++) if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] < 2) veh[s.Units.Player[i]]++;
-            for (int i = 1; i < s.Buildings.Capacity; i++) if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] < 2) bld[s.Buildings.Player[i]]++;
-            log.Append("t" + s.Tick + " me inf " + inf[0] + " veh " + veh[0] + " bld " + bld[0] + " | foe inf " + inf[1] + " veh " + veh[1] + " bld " + bld[1] + " cash " + bot.Cash + "\n");
-        });
-        Assert.Fail("PROBE tier " + tier + " won=" + r.Won + "\n" + log + r.Diagnostics);
     }
 }

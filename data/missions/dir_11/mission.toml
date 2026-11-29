@@ -30,7 +30,7 @@ slot = 0
 name = "Directorate"
 role = "human"
 team = 0
-cash = 6000
+cash = 9000
 # Only these may be built (production chain prerequisites still apply).
 tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_blackout_canisters", "dir_up_fervour", "dir_up_hot_cores", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible", "dir_redoubt", "dir_bunker"]
 
@@ -39,7 +39,7 @@ slot = 1
 name = "Expedition beachhead"
 role = "ai"
 team = 1
-cash = 2500
+cash = 1500
 faction = "expedition"
 
 # The forward shift on the plain north of the beachhead.
@@ -226,3 +226,9 @@ type = "exp_tank_farm"
 player = 1
 cell = [58, 84]
 tag = "tank2"
+
+# The dredge works'' free skimmer (a pre-placed works does not ship with one): the beachhead has an income, so its AI never sells the place off.
+[[actors]]
+type = "exp_skimmer"
+player = 1
+cell = [53, 86]
