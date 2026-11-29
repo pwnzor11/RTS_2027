@@ -1,6 +1,6 @@
 -- Expedition 12: The River Mouth (schema 2, S49 C-12 wave B, design 22 section 3.4). Voice on the radio: Commissioner Strand (leader_exp_strand).
 -- Rules of this sandbox: integers only, callbacks are TOP-LEVEL named functions, script data lives in the global `state`.
--- Flow: the cruisers shell the three cliff guns on the ridge (they need a spotter: the destroyers in the shallows, or soldiers ashore) -> H-hour: two landing craft bring the Ironbound and marines
+-- Flow: the cruisers shell the three cliff guns on the ridge (they fire only at what the team sees, and their own sight is 8: they must close to the edge of deep water) -> H-hour: two landing craft bring the Ironbound and marines
 -- to the beach -> clear the garrison off the beach -> deploy the Command Ship -> raise a Pile House and a Billet under fire -> hold the beachhead until the timer runs out.
 -- Player.KeepAlive keeps the Directorate team in the game, so only this script ends the mission. Pressure scales by unit count only (D-061).
 
@@ -36,14 +36,14 @@ function OnInit()
   AI.Defend(1, "landing")
   Player.KeepAlive(1, true)
   GarrisonExtras()
-  Mission.Timer("col1", Pick({ 4600, 4400, 4200, 3900, 3600 }), WaveOne, "e12.timer.col1")
+  Mission.Timer("col1", Pick({ 4600, 4400, 4200, 3800, 3000 }), WaveOne, "e12.timer.col1")
   Trigger.OnEnter("old_quarter", 0, QuarterReached)
   Trigger.Every(20, Poll)
 end
 
 -- Tiers 3-5 add riflemen of the Directorate to the beach itself. Unit count only.
 function GarrisonExtras()
-  local n = Pick({ 0, 0, 2, 5, 8 })
+  local n = Pick({ 0, 0, 2, 6, 16 })
   for i = 1, n do
     Actor.Create("dir_conscript", 1, { x = 40 + i * 2, y = 86 })
   end
@@ -124,7 +124,7 @@ function Landed()
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.landed")
   Camera.Focus("beachhead", 120)
   Mission.Timer("ship2", 1200, ShipTwo, "e12.timer.ship2")
-  Trigger.AfterDelay(Pick({ 7000, 6800, 6400, 6000, 5600 }), WaveTwo)
+  Trigger.AfterDelay(Pick({ 7000, 6800, 6400, 5600, 4200 }), WaveTwo)
 end
 
 function ShipTwo()
@@ -144,7 +144,7 @@ function CheckBeachhead()
     state.hold = true
     Media.MessageKey("e12.beachhead")
     Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.beachhead")
-    Mission.Timer("hold", Pick({ 2400, 2600, 3000, 3400, 3800 }), HoldDone, "e12.timer.hold")
+    Mission.Timer("hold", Pick({ 2400, 2600, 3000, 3600, 4600 }), HoldDone, "e12.timer.hold")
   end
 end
 
@@ -175,10 +175,15 @@ end
 
 -- Directorate columns come down the road from the north to the beachhead.
 function Wave(size)
-  local types = {}
-  for i = 1, size do types[#types + 1] = "dir_conscript" end
-  for i = 1, math.floor(size / 2) do types[#types + 1] = "dir_ashthrower" end
-  Reinforce.Zone(1, types, "road_n", HOLD)
+  -- one call takes at most 32 type ids: big columns come in chunks of 20 conscripts and 10 ashthrowers
+  while size > 0 do
+    local n = math.min(size, 20)
+    local types = {}
+    for i = 1, n do types[#types + 1] = "dir_conscript" end
+    for i = 1, math.floor(n / 2) do types[#types + 1] = "dir_ashthrower" end
+    Reinforce.Zone(1, types, "road_n", HOLD)
+    size = size - n
+  end
   state.waves = state.waves + 1
 end
 
@@ -187,19 +192,19 @@ function WaveOne()
   Media.MessageKey("e12.wave1")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.wave1")
   Camera.Focus("road_n", 120)
-  Wave(Pick({ 4, 4, 5, 7, 9 }))
+  Wave(Pick({ 4, 4, 5, 8, 20 }))
 end
 
 function WaveTwo()
   if state.phase == "done" then return end
   Media.MessageKey("e12.wave2")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.wave2")
-  Wave(Pick({ 5, 6, 7, 10, 13 }))
+  Wave(Pick({ 5, 6, 7, 11, 27 }))
   Trigger.AfterDelay(1500, WaveThree)
 end
 
 function WaveThree()
   if state.phase == "done" then return end
   Media.MessageKey("e12.wave3")
-  Wave(Pick({ 4, 5, 6, 9, 12 }))
+  Wave(Pick({ 4, 5, 6, 10, 23 }))
 end

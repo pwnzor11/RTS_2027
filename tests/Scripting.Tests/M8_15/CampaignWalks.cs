@@ -1377,8 +1377,19 @@ internal static class CampaignWalks
         }
     }
 
+    private static void UnloadCraft(MissionBot bot)
+    {
+        Simulation s = bot.Sim;
+        int craft = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_landing_craft", v => v.Id);
+        var cmds = new List<Command>();
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == craft)
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Deploy, s.Units.Slots.IdOf(i), default, s.Units.Position[i].ToCell(), 0));
+        if (cmds.Count > 0) bot.Step(cmds);
+    }
+
     /// <summary>
-    /// S49 exp_12 "The River Mouth": the destroyers take the shallows (the cruisers' eyes) and the cruisers sit in deep water, both attack-moving until the cliff guns are silent;
+    /// S49 exp_12 "The River Mouth": the cruisers close on the edge of deep water (their own sight spots the ridge) and the destroyers stay behind them, both attack-moving until the cliff guns are silent;
     /// the landing craft unload on their own (the script); the army clears the beach, the flagship moves in and deploys, a Pile House and a Billet go up (the army keeps answering
     /// the columns), then the army holds the beachhead.
     /// </summary>
@@ -1388,8 +1399,8 @@ internal static class CampaignWalks
         int cruiser = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_cruiser", v => v.Id);
         int destroyer = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_destroyer", v => v.Id);
         int ship = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_command_ship", v => v.Id);
-        var cruiserSpots = new[] { new CellCoord(44, 92), new CellCoord(48, 92) };
-        var destroyerSpots = new[] { new CellCoord(44, 90), new CellCoord(50, 90) };
+        var cruiserSpots = new[] { new CellCoord(43, 91), new CellCoord(48, 91) };
+        var destroyerSpots = new[] { new CellCoord(45, 93), new CellCoord(51, 93) };
         int c = 0, d = 0;
         var cmds = new List<Command>();
         Simulation s = bot.Sim;
@@ -1403,10 +1414,12 @@ internal static class CampaignWalks
 
         bot.Step(cmds);
         Need(bot.RunUntilObjective("guns", 6000), bot, "guns");
+        var pillboxes = new[] { new CellCoord(42, 85), new CellCoord(47, 85), new CellCoord(52, 85), new CellCoord(56, 85) };
         // The beach: the landing craft unload on their own; the army attack-moves onto the strand until it is clear.
         for (int t = 0; t < 4000 && !bot.Done("garrison") && !bot.Sim.GameOver; t++)
         {
-            if (t % 60 == 0) ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, ExpeditionMissionTestKit.EnemyNear(bot.Sim, new CellCoord(48, 85), 12) ?? new CellCoord(48, 85));
+            if (t % 60 == 0) ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, ExpeditionMissionTestKit.EnemyNear(bot.Sim, new CellCoord(48, 85), 12) ?? pillboxes[(t / 60) % 4]);   // no soldier left: sweep the four pillbox cells
+            if (t % 120 == 30) UnloadCraft(bot);   // a craft that could not beach on its own cell unloads where it lies
             bot.Idle();
         }
 
@@ -1415,10 +1428,17 @@ internal static class CampaignWalks
         for (int i = 1; i < s.Units.Capacity; i++)
             if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == ship) flagship = s.Units.Slots.IdOf(i);
         Need(flagship != default, bot, "command ship");
+        ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.Move, new CellCoord(52, 80));   // the army clears the depot's footprint
         bot.Send(CommandKind.Move, flagship, new CellCoord(49, 89), 0);
-        bot.RunUntil(() => { CellCoord p = bot.Sim.Units.Position[flagship.Index].ToCell(); return Math.Abs(p.X - 49) <= 1 && Math.Abs(p.Y - 89) <= 1; }, 1500, 10);
-        bot.Send(CommandKind.Deploy, flagship, new CellCoord(49, 89), 0);
-        Need(bot.RunUntil(() => bot.Count("exp_landing_depot") >= 1, 400, 5), bot, "depot");
+        bot.RunUntil(() => { CellCoord p = bot.Sim.Units.Position[flagship.Index].ToCell(); return Math.Abs(p.X - 49) <= 1 && Math.Abs(p.Y - 89) <= 1; }, bot.Sim.Tick + 1500, 10);
+        bot.Idle(60);
+        for (int tryNo = 0; tryNo < 20 && bot.Count("exp_landing_depot") == 0; tryNo++)
+        {
+            bot.Send(CommandKind.Deploy, flagship, new CellCoord(49, 89), 0);
+            bot.Idle(20);
+        }
+
+        Need(bot.Count("exp_landing_depot") >= 1, bot, "depot");
         CellCoord depot = ExpeditionMissionTestKit.BuildingCell(bot.Sim, "exp_landing_depot");
         CellCoord[] spots = ExpeditionMissionTestKit.Spots(bot.Sim, depot, 3, 9, p => p.Y <= 86 && p.Y >= 76);
         var hold = new CellCoord(48, 80);

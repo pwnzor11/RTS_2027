@@ -66,12 +66,12 @@ rect = [40, 60, 58, 64]
 [zones.old_quarter]
 rect = [24, 82, 32, 87]
 
-# The fleet: two cruisers in deep water (range 12 cells, they need a spotter), two destroyers in the shallows' edge (their eyes), the Command Ship behind them.
+# The fleet: two cruisers in deep water (range 12 cells; they fire only at what the team sees, and their own sight is 8), two destroyers behind them, the Command Ship behind them.
 # The Directorate garrison: three Rad Mortars on the ridge (range 9, the "cliff guns"), their vents (power), four pillboxes and a platoon on the beach.
 [[actors]]
 type = "exp_cruiser"
 player = 0
-cell = [41, 92]
+cell = [42, 92]
 tag = "cruiser1"
 
 [[actors]]
@@ -83,13 +83,13 @@ tag = "cruiser2"
 [[actors]]
 type = "exp_destroyer"
 player = 0
-cell = [43, 90]
+cell = [45, 93]
 tag = "destroyer1"
 
 [[actors]]
 type = "exp_destroyer"
 player = 0
-cell = [51, 90]
+cell = [52, 93]
 tag = "destroyer2"
 
 [[actors]]
@@ -107,7 +107,7 @@ tag = "gun1"
 [[actors]]
 type = "dir_rad_mortar"
 player = 1
-cell = [47, 81]
+cell = [47, 82]
 tag = "gun2"
 
 [[actors]]

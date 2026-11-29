@@ -1,7 +1,7 @@
 # Expedition 12 "The River Mouth" locale. Speaker: Commissioner Imelda Strand (leader_exp_strand).
 # Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
-"e12.start" = "Silence the cliff guns with the cruisers, then land. The destroyers in the shallows are the spotters."
-"e12.radio.start" = "Commander, this is Commissioner Strand. The Directorate holds the south landing with guns on the ridge. The cruisers will have to answer them from deep water. Please give them eyes."
+"e12.start" = "Silence the cliff guns with the cruisers, then land. The cruisers see only eight cells: they must close on the edge of deep water."
+"e12.radio.start" = "Commander, this is Commissioner Strand. The Directorate holds the south landing with guns on the ridge. The cruisers will have to answer them from the edge of deep water, and they can only hit what they can see."
 "e12.guns" = "The cliff guns are silent. The landing craft are going in."
 "e12.radio.guns" = "The ridge is quiet, Commander. The Ironbound are on their way in. Please clear the beach for the flagship."
 "e12.hhour" = "Two landing craft are sailing in with the Ironbound and the marines."

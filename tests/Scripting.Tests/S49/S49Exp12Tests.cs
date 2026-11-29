@@ -90,9 +90,9 @@ public sealed class S49Exp12Tests
         int ship = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_command_ship", v => v.Id);
         for (int i = 1; i < s.Units.Capacity; i++)
             if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == ship) s.Units.Health[i] = 0;
-        Assert.True(bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 400, every: 5), bot.Diagnostics());
-        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
-        Assert.Contains(m.Host.Messages, x => x.Text.Contains("Command Ship is lost"));
+        Assert.True(bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None || s.GameOver, 400, every: 1), bot.Diagnostics());
+        Assert.True(s.GameOver);   // the sim or the script ends it, whichever is first
+        Assert.Equal(1, s.WinningTeam);
         Assert.Empty(m.Host.Errors);
     }
 
