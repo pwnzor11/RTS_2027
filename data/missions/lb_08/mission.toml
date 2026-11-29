@@ -11,13 +11,13 @@ briefing = "briefing.md"
 seed = 2027
 schema = 2
 act = 2
-par_seconds = 300   # PENDING par from sweep
+par_seconds = 480   # D-289: sw49 tier-3 median 3501 ticks x 2.5 (s50)
 faction = "left_behind"
 next = "lb_09"
 locale = "locale.toml"
 
 # lb_02's end kit (its starts_with plus its unlocks) plus lb_07's unlock lb_tow. Q-94 / D-341 Q5 (b): every upgrade id of the faction stays listed (so no mission loses one);
-# lb_up_quick_pack is this mission's "(Q5 b)" reward upgrade (design 22): the lead removes it from the earlier missions.
+# lb_up_quick_pack is this mission's "(Q5 b)" reward upgrade (design 22): it is unlocked on this win (D-347 (3)).
 [starts_with]
 tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_still_rig", "lb_hauler", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_tow", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_salvage_rights"]
 

@@ -64,9 +64,9 @@ end
 -- the shift's guards: a squad on each head and on the hoist, and pillboxes on the road in from the town (none at tier 1)
 function Guards()
   for i, tag in ipairs({ "head_a", "head_b", "head_c" }) do
-    Actor.CreateGroup(Squad(Pick({ 2, 3, 5, 10, 18 }), Pick({ 0, 0, 1, 4, 8 }), Pick({ 0, 0, 0, 2, 4 })), 1, Actor.Cell(tag))
+    Actor.CreateGroup(Squad(Pick({ 2, 3, 5, 10, 19 }), Pick({ 0, 0, 1, 4, 8 }), Pick({ 0, 0, 0, 2, 4 })), 1, Actor.Cell(tag))
   end
-  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 8, 14 }), Pick({ 0, 1, 1, 4, 6 }), Pick({ 0, 0, 1, 3, 5 })), 1, Actor.Cell("hoist"))
+  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 8, 21 }), Pick({ 0, 1, 1, 4, 6 }), Pick({ 0, 0, 1, 3, 5 })), 1, Actor.Cell("hoist"))
   local spots = { { x = 10, y = 16 }, { x = 12, y = 15 }, { x = 8, y = 15 }, { x = 11, y = 12 }, { x = 9, y = 13 }, { x = 13, y = 16 } }
   for i = 1, Pick({ 0, 1, 2, 4, 6 }) do
     Actor.Create("dir_pillbox", 1, spots[i])
@@ -82,14 +82,14 @@ function MolesFirst()
   if state.over then return end
   Media.MessageKey("a8.moles1")
   Dialogue.Say(SPEAKER, SPEAKER, "a8.radio.moles1")
-  Surface("mole_a", Pick({ 3, 4, 6, 12, 20 }), Pick({ 0, 1, 1, 3, 6 }), Pick({ 0, 0, 1, 2, 4 }))
+  Surface("mole_a", Pick({ 3, 4, 6, 12, 21 }), Pick({ 0, 1, 1, 3, 6 }), Pick({ 0, 0, 1, 2, 4 }))
 end
 
 function MolesSecond()
   if state.over then return end
   Media.MessageKey("a8.moles2")
   Dialogue.Say(SPEAKER, SPEAKER, "a8.radio.moles2")
-  Surface("mole_b", Pick({ 3, 5, 7, 12, 20 }), Pick({ 0, 1, 2, 3, 6 }), Pick({ 0, 0, 1, 2, 4 }))
+  Surface("mole_b", Pick({ 3, 5, 7, 12, 21 }), Pick({ 0, 1, 2, 3, 6 }), Pick({ 0, 0, 1, 2, 4 }))
   -- the army that was defending the ground comes out once, then goes home to defend again
   AI.Wave(1, "shift", "home_sw")
 end

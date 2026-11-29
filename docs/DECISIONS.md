@@ -2553,3 +2553,28 @@ every mission up to and including its reward mission and added to that mission's
 design left open are the helpers' (listed per mission in the session-49 log); tier-5 difficulty is not yet swept (several missions are
 walkovers for the bot at tier 5, some lose at tier 3). **Why:** owner asked to build the rest of the campaign (D-345). **Status:** assumed —
 confirm after the owner's play-checks; tier tuning follows the 12-seed cluster sweep.
+
+### D-348 · 2026-11-28 · Session 50: owner answers at the session-50 start (D-346, D-347 confirmed; layout 2 keeps I1)
+**Decision:** (1) D-346 (lb_06 salvage counter) and D-347 (campaign acts 2-4 as built) are confirmed. (2) Layout 2 (A-06): S1 (all soft
+shells) is dropped, it moved no pairing (l2v, 512 games per pairing paired with l2r0b chunks 0-7: Auth v Dir 28.5 -> 27.4). I1
+(`main_share = 4`, `main_cells_pct = 70`) is kept as the base candidate (Auth v Dir 28.5 -> 35.0, Dir v LB 79.9 -> 72.8, Dir v Exp 80.9 ->
+79.5). Next screens target the Directorate's lead on top of I1. No rule or AI key is layout-scoped, and a Directorate rule change would move
+the balanced layout 1, so the levers are layout-2 map keys aimed at its defensive advantage: natural expansion (`natural_pct` 0 / 100), farther
+main fields (`main_dist`), one field band (`main_bands`), and new width keys for lanes, gates and decks (session 50). **Why:** owner's answers
+in chat at the session-50 briefing ("keep I1 and test Directorate changes"). **Status:** decided by the owner; the lever choice is the lead's.
+
+### D-349 · 2026-11-29 · Session 50: tier-5 targets for bot-deterministic missions (assumed — confirm)
+**Decision:** where the sweep bot's result does not depend on the seed and one extra enemy unit flips tier 5 from 12/12 to 0/12 (lb_09, auth_08,
+auth_10, dir_08, exp_11), tier 5 is set to the hardest setting the bot still wins (12/12 in the sweep), not to the D-234 band 4-9, which the bot
+cannot produce there. exp_07, exp_09 and exp_12 keep their session-49 tier-5 values: the bot's walk never meets their raids, so the helpers' large
+increases were unmeasured and were reverted; they need an owner play-check or a bot walk that engages. All other retuned missions meet the band in
+sw50 (docs/balance/s50_sw49.md). **Why:** the band is a 12-seed statistic and these missions have no seed variance for the bot. **Status:**
+assumed — confirm with the owner after play-checks.
+
+### D-350 · 2026-11-29 · Session 50: layout-2 candidate F1 (assumed — confirm after the decide)
+**Decision:** the layout-2 balance candidate is F1 = I1 + `main_dist = 10` + `main_dist_sea = 7` on all four biomes (data only, in
+data/mapgen/biomes.toml `[biome.<key>.layout2]`, not yet written to the shipped file). On seeds 1-64 (512 games per pairing, paired): Auth v Dir
+52.1, Dir v LB 51.0, Auth v LB 57.0, Auth v Exp 57.7, LB v Exp 52.4, Dir v Exp 79.5 (unchanged from I1: closer fields help the Directorate as
+much as the Expedition, farther ones hurt the Expedition against the others; no map lever tried moves it below 69). It ships only if the decide
+on fresh seeds (job l2f1: chunks 8-15, 24 rows + 16 mirrors) keeps five pairings near 40-60 and the mirrors fair; Directorate v Expedition on
+layout 2 stays an open item. **Why:** s50 screens (docs/balance/s50_layout2.md). **Status:** assumed — confirm.

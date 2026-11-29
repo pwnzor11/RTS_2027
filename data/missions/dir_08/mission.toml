@@ -12,7 +12,7 @@ seed = 2027
 schema = 2
 act = 2
 # D-289: bot tier-3 median win x 2.5.
-par_seconds = 300   # PENDING par from sweep
+par_seconds = 240   # D-289: sw49 tier-3 median 1511 ticks x 2.5 (s50)
 faction = "directorate"
 next = "dir_09"
 locale = "locale.toml"

@@ -13,7 +13,7 @@ seed = 2029
 schema = 2
 act = 3
 
-par_seconds = 1200   # PENDING par from sweep (placeholder; the lead sets it from the cluster sweep)
+par_seconds = 1680   # D-289: sw49 tier-3 median 13218 ticks x 2.5 (s50)
 faction = "directorate"
 next = "dir_11"
 locale = "locale.toml"

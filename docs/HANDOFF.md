@@ -1,35 +1,47 @@
-# Handoff: Session 50 — sweep and tune the 23 new missions, read the layout-2 screens, owner play-checks
-Last commit: see `git log -1 origin/main` after PR #133 (integ-s49) lands; if it has not, `docs: Session 49 checkpoint` on `integ-s49`. Laptop folder: `git checkout main; git pull`.
-Where things stand: session 49 built the whole campaign: every faction has 12 missions (acts 1-4, docs/design/22 §3), the map annex_foothills,
-the Q5 b reward-upgrade gate, campaign order/stills/next in play order, and lb_06's salvage-only goal through an opt-in sim counter (D-346).
-Save format 16, replay format 16. Decisions up to D-347. OPEN_QUESTIONS: none open (D-346, D-347 assumed — confirm).
+# Handoff: Session 51 — read the layout-2 decide (F1), Directorate v Expedition on layout 2, owner play-checks, land integ-s50
+Last commit: `docs: Session 50 handoff` on `integ-s50` (PR to main; Windows CI green except the known Net.Tests UDP failures, T-12, which main
+also has: merging needs the owner's OK). Laptop folder: `git checkout main; git pull` (after the merge).
+Where things stand: session 50 swept and tuned all 24 new missions (sw49, sw50; pars set, D-349) and found the layout-2 levers: `main_dist = 10`
+balances the Directorate's land pairings, the new `main_dist_sea = 7` keeps the Expedition rows at I1 (candidate F1, D-350). Directorate v
+Expedition on layout 2 stays ~80 (no map lever moves it). Save format 16, replay format 16. Decisions up to D-350. OPEN_QUESTIONS: none open
+(D-349, D-350 assumed — confirm).
 
-## Start here (session 50; shown to the user as the plan; nothing starts until they say go)
-1. **Cluster sweep sw49** (24 missions x tiers 1/3/5 x 12 seeds = 216 pieces; script `tools/measure/s49_sw49.sh` (copy it to k3s-cluster/claude/rts/s49/; a copy of sw48b), COMMIT =
-   the merged main commit; build first with bld48c.sh pattern). Set every new mission's par (D-289: tier-3 median win x 2.5) and retune tier tables
-   toward D-222/D-234 (t1 >= 10/12, t3 >= 8/12, t5 4-9/12). Known from helper probes: tier-5 walkovers auth_08, auth_10, exp_07, exp_12, lb_12
-   (probably more); dir_10 lost a tier-3 probe; lb_06 now wins ~5/6 at t5. One Sonnet helper per faction for retunes; single-seed probes on the
-   cloud box answer tier questions in seconds.
-2. **Layout 2 screens**: read job l2v (S1 soft shells, I1 income; 2 x 24 rows x 8 chunks, paired with l2r0b chunks 0-7) with
-   `/work/in/s49/t49.py /work/out/l2v`. R0: starts fair (mirror max 57.4 %), Directorate dominates (D v E 80.5, D v LB 78.6, A v D 25.4 pooled).
-3. **Owner play-checks** (USER_CHECKS session 49), confirm D-346 and D-347; retune what the owner flags.
-4. Smaller: C-03 choice-point alternatives (positions 6 and 10), T-12 (Windows-safe), the Field Manual campaign pages for the new missions,
-   lb_12 pre-placed superweapon UI check, MissionBot.Train sends aircraft to the vehicle queue (auth_12's walk works around it).
+## Start here (session 51; shown to the user as the plan; nothing starts until they say go)
+1. **Land integ-s50** (PR) once the owner OKs the Net.Tests T-12 failure (or T-12 is fixed first).
+2. **Read the F1 decide** (job l2f1, out `/work/out/l2f1`, tag F1: 24 rows + 16 mirrors x 128 games on seeds 65-128). If five pairings stay near
+   40-60 and the mirrors fair (max ~57 %), write the F1 keys into data/mapgen/biomes.toml `[biome.<key>.layout2]`, re-pin map hashes
+   (MapGenLayout2KeysTests, Layout2Tests, Ocean/biome pins), USER_CHECKS.
+3. **Directorate v Expedition on layout 2 (~80 %)**: find out why first (traces of a few games: what kills the Expedition, income per
+   faction with `--income 1`, the sea-skin beach behind the mains), then a lever that only touches Expedition games (sea keys) or the pairing.
+4. **Owner play-checks** (USER_CHECKS sessions 44-50, especially exp_07/09/12 tier 5 and the cliff missions); confirm D-349, D-350.
+5. Smaller: T-12 (Windows UDP tests), C-03 choice-point alternatives, Field Manual campaign pages for the new missions, MissionBot.Train
+   aircraft queue, auth_10 RaidEast/RaidLast Lua error when a squad exceeds ~30 units (helper note, s50).
 
 ## Half-finished work
-- PR #133 (integ-s49 -> main) was opened at the checkpoint; merge when Windows CI is green (the lead merges).
-- Cluster job l2v submitted at the start of session 49 (job outputs on /work/out/l2v); never read (laptop offline). sw49 not submitted.
-- Pars of all 23 new missions are placeholders marked `# PENDING par from sweep`; lb_06's old par (120 s) is too short now (wins ~2000-2300 ticks).
-- Stale helper comments in some mission.toml files still say "the lead gates it" for upgrades that are now gated.
+- Cluster job l2f1 (F1 decide) running at hand-off; l2z (S5/S7/S8/X2) finishing (read; S8 and X2 partial at hand-off).
+- F1 keys are not in the shipped biomes.toml yet (data patches in k3s-cluster `claude/rts/s50/in5/patch/F1.py`).
 
 ## Waiting on the user
-- Power-cycle **huntsman** (NotReady all session). queen stays cordoned for Tdarr until you say.
-- Play-checks: USER_CHECKS sessions 44-49; confirm D-346, D-347.
+- OK to merge integ-s50 despite the Net.Tests UDP failures (main has them too).
+- huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
+- Play-checks: USER_CHECKS sessions 44-50; confirm D-349, D-350.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- **Delete branches** (the session's GitHub access cannot): integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, and
-  integ-s49 after the merge.
+- **Delete branches**: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, and the s50 wp/* branches if pushed.
 
 ## How to run this session
+- Session 50 lessons:
+  - **Read HANDOFF from origin/main**, not the laptop folder: it was 48 commits behind (sessions 48-49). `git fetch` in the laptop folder leaves
+    tmp_pack/tmp_idx files under .git/objects/pack (no delete permission in the bridge): harmless, but ask for delete permission if git complains.
+  - **Bot-deterministic missions:** many story missions give the same bot result on every seed with a one-unit cliff between 12/12 and 0/12; the
+    D-234 band cannot be hit there (D-349). Probe 1-2 seeds, find the cliff, step back one unit. Missions whose bot walk never meets the tier-5
+    force (exp_07/09/12) cannot be tuned by the bot at all: do not accept large unmeasured increases from helpers.
+  - Four helpers editing MissionParTests.cs (timer list, withPar count) conflict at merge: the timer-mission count is computed now (`timers`).
+  - A control on a new build (C1) reproduced l2v I1 game for game: a map-generator build that leaves defaults byte-identical needs no new control.
+  - Layout-2 runner variants: v50.sh (build d16844), v50b.sh (waits for .built), v50e.sh (fresh chunks 8-15 via FIRST=1+(CH+8)*8).
+    Pairing scripts: k3s-cluster laptop /tmp/p50.py, p51.py, p52.py (lost on a laptop reboot; the pattern is in docs/balance/s50_layout2.md).
+  - A `--fast` build stayed Pending while series pods filled huntsman/prince and series pods waited for it: delete it and submit
+    `--arch any --cpu 800m --mem 2Gi` (sneezy built Tools + Scripting.Tests in ~4 min).
+  - Windows CI Net.Tests UDP fails 5-7 tests per run now on every branch, main included (T-12); Linux runs pass 196/196.
 - Session 49 lessons:
   - **Account usage limit:** 16-20 Sonnet helpers at once hit the account's 5-hour limit twice. Run at most ~8 helpers at a time on long
     packages; stopped helpers resume from their worktrees with SendMessage after the reset.

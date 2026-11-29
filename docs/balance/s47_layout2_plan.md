@@ -54,6 +54,8 @@ Levers that exist (all produce layout-2 maps only; layout-1 hashes verified unch
 `[biome.<key>.layout2]` in `data/mapgen/biomes.toml`, optional; each key absent = today's value; table absent = today's map byte for byte.
 Keys (ranges validated, listed in problems like the other biome keys): `main_dist` 1..20 (7), `main_bands` 1..2 (2), `main_share` 1..16 (2), `main_cells_pct` 20..200 (100),
 `natural_pct` 0..100 (40), `shell_soft` 0..12 (8; Mountains 0 and must stay 0), `shell_gates2` 0..12 (2; Mountains 7); `shell_soft + shell_gates2 <= 12`, the rest is the one-ramp walled main.
+S50 (M16-A-06) width keys, integers, cells ADDED after the random draws in `InitRot2` (RNG stream unchanged; absent = 0 = byte-for-byte the same map):
+`lane_extra` 0..8 (0) is added to both lane widths `_wL1` and `_wL2`; `gate_extra` 0..6 (0) to both main gate widths `_gapE` and `_gapS`; `deck_extra` 0..4 (0) to the river deck width `_bridgeW`.
 The seed roll `_rng.Next(12)` is unchanged, so only the thresholds move. Reader: `BiomeCatalog.Layout2FieldsFor` (replaces the hard-coded switch; `Layout2Defaults` keeps the old values),
 used by `ProceduralBuilder.Rot2.cs` / `Zones.cs`. Test: `tests/Sim.Tests/Map/MapGenLayout2KeysTests.cs` (defaults equal v6 values; overrides parse; bad values listed;
 24 map hashes, 4 biomes x seeds 1-3 x layout 1 and 2, captured before the change, still equal). Shipped biomes.toml has no layout2 table.

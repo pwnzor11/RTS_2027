@@ -86,7 +86,7 @@ function FirstColumn()
   if state.done then return end
   Media.MessageKey("d7.column1")
   Dialogue.Say(SPEAKER, SPEAKER, "d7.radio.column1")
-  Reinforce.Zone(1, Troops(Pick({ 2, 3, 5, 7, 10 }), Pick({ 0, 0, 1, 1, 2 }), Pick({ 0, 0, 0, 1, 1 })), "auth_camp", Map.Center("shaft_seven"))
+  Reinforce.Zone(1, Troops(Pick({ 2, 3, 5, 7, 6 }), Pick({ 0, 0, 1, 1, 2 }), Pick({ 0, 0, 0, 1, 1 })), "auth_camp", Map.Center("shaft_seven"))
   Camera.Focus("auth_camp", 120)
   Trigger.AfterDelay(700, SecondColumn)
 end

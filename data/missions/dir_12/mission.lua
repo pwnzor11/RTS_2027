@@ -58,9 +58,9 @@ end
 
 -- The pickets: one on the north end of the causeway, one on the south end, one on the south bank near the head site.
 function PlacePickets()
-  Picket(Troops(Pick({ 2, 2, 2, 3, 5 }), Pick({ 0, 0, 0, 1, 2 }), 0), { x = 53, y = 43 })
-  Picket(Troops(Pick({ 1, 1, 2, 3, 5 }), Pick({ 0, 0, 1, 1, 2 }), 0), { x = 54, y = 51 })
-  Picket(Troops(Pick({ 0, 1, 1, 2, 4 }), Pick({ 0, 0, 0, 1, 2 }), 0), { x = 60, y = 61 })
+  Picket(Troops(Pick({ 2, 2, 2, 3, 4 }), Pick({ 0, 0, 0, 1, 1 }), 0), { x = 53, y = 43 })
+  Picket(Troops(Pick({ 1, 1, 2, 3, 4 }), Pick({ 0, 0, 1, 1, 1 }), 0), { x = 54, y = 51 })
+  Picket(Troops(Pick({ 0, 1, 1, 2, 3 }), Pick({ 0, 0, 0, 1, 1 }), 0), { x = 60, y = 61 })
 end
 
 -- A tier can leave a picket empty.
@@ -78,7 +78,7 @@ function Patrol()
   if state.over then return end
   Media.MessageKey("d12.patrol")
   Dialogue.Say(SPEAKER, SPEAKER, "d12.radio.patrol")
-  Reinforce.Zone(1, Troops(Pick({ 2, 2, 3, 4, 6 }), Pick({ 0, 0, 0, 1, 2 }), 0), "spawn", Map.Center("south_bank"))
+  Reinforce.Zone(1, Troops(Pick({ 2, 2, 3, 4, 5 }), Pick({ 0, 0, 0, 1, 1 }), 0), "spawn", Map.Center("south_bank"))
 end
 
 -- One poll covers the crossing, the hatch, the seal and every lose check.
@@ -123,12 +123,12 @@ end
 function Sortie()
   Media.MessageKey("d12.sortie")
   Dialogue.Say(SPEAKER, SPEAKER, "d12.radio.sortie")
-  Reinforce.Zone(1, Troops(Pick({ 2, 3, 4, 5, 8 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 0, 0, 1 })), "spawn", Map.Center("head_site"))
+  Reinforce.Zone(1, Troops(Pick({ 2, 3, 4, 5, 6 }), Pick({ 0, 0, 0, 1, 1 }), Pick({ 0, 0, 0, 0, 1 })), "spawn", Map.Center("head_site"))
 end
 
 -- The hatch stands: the line is sealed when it has stood for the visible clock. Two counter-waves come at it.
 function StartSeal()
-  Mission.Timer("seal", Pick({ 900, 1000, 1100, 1200, 1400 }), Sealed, "d12.timer.seal")
+  Mission.Timer("seal", Pick({ 900, 1000, 1100, 1200, 1300 }), Sealed, "d12.timer.seal")
   Trigger.AfterDelay(Pick({ 200, 200, 180, 160, 120 }), CounterWave)
   Trigger.AfterDelay(Pick({ 520, 500, 480, 440, 400 }), CounterWave)
 end
@@ -138,7 +138,7 @@ function CounterWave()
   state.waves = state.waves + 1
   Media.MessageKey("d12.wave")
   Dialogue.Say(SPEAKER, SPEAKER, "d12.radio.wave")
-  Reinforce.Zone(1, Troops(Pick({ 2, 3, 4, 5, 8 }), Pick({ 0, 0, 1, 1, 2 }), Pick({ 0, 0, 0, 1, 2 })), "spawn", Map.Center("head_site"))
+  Reinforce.Zone(1, Troops(Pick({ 2, 3, 4, 5, 6 }), Pick({ 0, 0, 1, 1, 1 }), Pick({ 0, 0, 0, 1, 1 })), "spawn", Map.Center("head_site"))
   Camera.Focus("head_site", 120)
 end
 

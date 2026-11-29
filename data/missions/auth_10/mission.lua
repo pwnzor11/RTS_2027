@@ -38,8 +38,8 @@ function OnInit()
   Guards()
 
   Mission.Timer("barge", 16000, BargeLeaves, "a10.timer.barge")
-  Trigger.AfterDelay(Pick({ 5400, 5400, 4800, 3800, 2800 }), RaidNorth)
-  Trigger.AfterDelay(Pick({ 10200, 9600, 8600, 7000, 5200 }), RaidEast)
+  Trigger.AfterDelay(Pick({ 5400, 5400, 4800, 3800, 2500 }), RaidNorth)
+  Trigger.AfterDelay(Pick({ 10200, 9600, 8600, 7000, 4800 }), RaidEast)
   if Mission.Difficulty() >= 4 then
     Trigger.AfterDelay(Pick({ 0, 0, 0, 8600, 4000 }), RaidLast)
   end
@@ -78,7 +78,7 @@ end
 function Guards()
   local camps = { "camp_a", "camp_b", "camp_c" }
   for i, tag in ipairs(camps) do
-    Actor.CreateGroup(LbSquad(Pick({ 2, 2, 3, 6, 12 }), Pick({ 0, 1, 1, 4, 8 }), Pick({ 0, 0, 1, 3, 8 })), 2, Actor.Cell(tag))
+    Actor.CreateGroup(LbSquad(Pick({ 2, 2, 3, 6, 14 }), Pick({ 0, 1, 1, 4, 9 }), Pick({ 0, 0, 1, 3, 9 })), 2, Actor.Cell(tag))
   end
   local nests = {
     { { x = 57, y = 35 }, { x = 55, y = 35 }, { x = 59, y = 36 } },
@@ -91,7 +91,7 @@ function Guards()
     end
   end
   for i, tag in ipairs({ "salv_a", "salv_b" }) do
-    Actor.CreateGroup(DirSquad(Pick({ 2, 3, 4, 7, 14 }), Pick({ 0, 0, 1, 4, 8 }), 0), 1, Actor.Cell(tag))
+    Actor.CreateGroup(DirSquad(Pick({ 2, 3, 4, 7, 23 }), Pick({ 0, 0, 1, 4, 9 }), 0), 1, Actor.Cell(tag))
   end
   local spots = { { x = 51, y = 55 }, { x = 54, y = 51 }, { x = 54, y = 57 } }
   for i = 1, Pick({ 0, 1, 1, 2, 3 }) do
@@ -104,7 +104,7 @@ function RaidNorth()
   if state.over then return end
   Media.MessageKey("a10.raid1")
   Dialogue.Say(SPEAKER, SPEAKER, "a10.radio.raid1")
-  Reinforce.Zone(2, LbSquad(Pick({ 3, 4, 5, 9, 14 }), Pick({ 2, 2, 3, 6, 9 }), Pick({ 0, 0, 1, 3, 5 })), "spawn_n", Map.Center("home"))
+  Reinforce.Zone(2, LbSquad(Pick({ 3, 4, 5, 9, 16 }), Pick({ 2, 2, 3, 6, 10 }), Pick({ 0, 0, 1, 3, 6 })), "spawn_n", Map.Center("home"))
 end
 
 function RaidEast()

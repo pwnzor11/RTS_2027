@@ -9,7 +9,7 @@ local RETUNE_HOLD = 160   -- ticks a Tinker has to stand beside the broken crawl
 
 function OnInit()
   state.over = false
-  state.crawlers = Pick({ 3, 3, 4, 6, 8 })
+  state.crawlers = Pick({ 3, 3, 4, 6, 7 })
   state.killed = 0
   state.hold = 0
   state.retuned = false
@@ -36,7 +36,7 @@ function OnInit()
     Actor.Create("dir_agitprop", 1, { x = 73 + ((i - 1) % 3) * 2, y = 11 + ((i - 1) - (i - 1) % 3) * 2 / 3 }, "crawler" .. i)
     Actor.Order("crawler" .. i, "move", rigs)
   end
-  state.escort = Pick({ 2, 3, 5, 14, 26 })
+  state.escort = Pick({ 2, 3, 5, 14, 24 })
   for i = 1, state.escort do
     local t = "dir_conscript"
     if i % 3 == 0 then t = "dir_ashthrower" end
@@ -44,7 +44,7 @@ function OnInit()
     Actor.Order("esc" .. i, "attackmove", rigs)
   end
   -- a standing picket around the broken crawler
-  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 8, 14 }), Pick({ 0, 0, 1, 4, 8 })), 1, { x = 52, y = 49 })
+  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 8, 10 }), Pick({ 0, 0, 1, 4, 5 })), 1, { x = 52, y = 49 })
 
   Mission.Timer("air", CLOCK, OnTheAir, "l9.timer.air")
   Trigger.AfterDelay(600, Hint)

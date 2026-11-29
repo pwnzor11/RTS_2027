@@ -13,4 +13,9 @@ namespace Rts.Data.MapGen;
 /// <param name="MainBands">Number of main-field patches: 1 (one strip along the east wall) or 2 (a north and a south strip).</param>
 /// <param name="ShellSoft">S47 (A-06): twelfths of the seeds whose main has a soft shell (leaky, no ramp). Default 8 (Mountains 0: its mains are always walled).</param>
 /// <param name="ShellGates2">S47 (A-06): twelfths of the seeds with a walled main and two gates; the rest of the twelve (12 - soft - gates2) is the walled main with one east ramp. Default 2 (Mountains 7).</param>
-public sealed record Layout2Fields(int MainDist, int MainBands, int MainShare = 8, int MainCellsPct = 100, int NaturalPct = 40, int ShellSoft = 8, int ShellGates2 = 2);
+/// <param name="LaneExtra">S50 (M16-A-06): cells added to both lane widths (_wL1, _wL2) after the random draw, 0..8 (default 0).</param>
+/// <param name="GateExtra">S50 (M16-A-06): cells added to both main gate widths (_gapE, _gapS) after the random draw, 0..6 (default 0).</param>
+/// <param name="MainDistSea">S50 (M16-A-06): MainDist used instead when an Expedition is in the match (sea behind the mains), 0 = same as MainDist (default). A per-faction lever: only Expedition games change.</param>
+/// <param name="DeckExtra">S50 (M16-A-06): cells added to the river deck width (_bridgeW) after the random draw, 0..4 (default 0).</param>
+public sealed record Layout2Fields(int MainDist, int MainBands, int MainShare = 8, int MainCellsPct = 100, int NaturalPct = 40, int ShellSoft = 8, int ShellGates2 = 2,
+    int LaneExtra = 0, int GateExtra = 0, int DeckExtra = 0, int MainDistSea = 0);

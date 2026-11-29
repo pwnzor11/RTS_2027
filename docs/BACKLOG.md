@@ -47,6 +47,12 @@ every campaign has 12 missions); Q5 b reward upgrades gated on their reward miss
 opt-in salvage counter (Player.TrackSalvage / Player.Salvaged; lb_06 goal 800 salvage). Open: C-12 sweep and tier tuning (pars are placeholders),
 C-03 choice-point alternatives, C-04 co-op; A-06 layout 2 (R0 read: Directorate dominates; S1/I1 screens l2v unread); T-12; everything else below.
 
+## Status after session 50 (2026-11-29)
+Done on integ-s50 (D-348..D-350): C-12 sweep and tuning (sw49/sw50: pars for every new mission, tier-5 retune; bot-deterministic missions at the
+hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check); A-06 layout 2: S1 dropped, I1 kept, width keys and
+`main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
+auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
+
 ## 0. Before any of it: the balance gate and the freeze
 - **B-00 (first, small):** D-311 items 5-11 (production pause on a lost prerequisite, non-lethal Second Drift storm + no_build_threshold,
   Bore not a base, refused order keeps the queue, AI rebuild while broke, mop-up without respond_to_attacks, Directorate anti-air) live on

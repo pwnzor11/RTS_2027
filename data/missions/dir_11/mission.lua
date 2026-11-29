@@ -38,8 +38,8 @@ function OnInit()
   Trigger.Every(20, Poll)
   Trigger.AfterDelay(900, LundRadio)
   Trigger.AfterDelay(1500, SamRadio)
-  Trigger.AfterDelay(Pick({ 3000, 2800, 2600, 2400, 2200 }), ShipOne)
-  Trigger.AfterDelay(Pick({ 6200, 6000, 5600, 5200, 4800 }), ShipTwo)
+  Trigger.AfterDelay(Pick({ 3000, 2800, 2600, 2400, 2600 }), ShipOne)
+  Trigger.AfterDelay(Pick({ 6200, 6000, 5600, 5200, 5600 }), ShipTwo)
   -- the visible clock: the carrier group comes up from the south edge
   Mission.Timer("fleet", FLEET_TICKS, FleetArrives, "d11.timer.fleet")
 end
@@ -57,16 +57,16 @@ end
 
 -- The garrison, the SAM mounts and the turrets of the beachhead (the buildings are in mission.toml). The mounts and the battery need the pile houses' power.
 function PlaceGarrison()
-  local types = Marines(Pick({ 4, 6, 8, 11, 14 }))
+  local types = Marines(Pick({ 4, 6, 8, 11, 10 }))
   if Mission.Difficulty() >= 3 then types[#types + 1] = "exp_hoverlander" end
   if Mission.Difficulty() >= 5 then types[#types + 1] = "exp_hoverlander" end
   Actor.CreateGroup(types, 1, { x = 47, y = 77 })
   local sams = { { x = 42, y = 76 }, { x = 47, y = 75 }, { x = 53, y = 75 }, { x = 57, y = 78 }, { x = 51, y = 77 } }
-  for i = 1, Pick({ 2, 2, 3, 4, 5 }) do
+  for i = 1, Pick({ 2, 2, 3, 4, 3 }) do
     Actor.Create("exp_sam", 1, sams[i], "sam" .. i)
   end
   local pills = { { x = 44, y = 75 }, { x = 51, y = 74 }, { x = 56, y = 76 } }
-  for i = 1, Pick({ 0, 0, 1, 2, 3 }) do
+  for i = 1, Pick({ 0, 0, 1, 2, 1 }) do
     Actor.Create("exp_pillbox", 1, pills[i])
   end
   if Mission.Difficulty() >= 4 then Actor.Create("exp_gun_battery", 1, { x = 54, y = 86 }, "battery") end
@@ -102,13 +102,13 @@ function ShipOne()
   if state.done then return end
   Media.MessageKey("d11.ship")
   Dialogue.Say(THRALL, THRALL, "d11.radio.ship")
-  Shipment(Pick({ 3, 4, 5, 6, 8 }))
+  Shipment(Pick({ 3, 4, 5, 6, 5 }))
 end
 
 function ShipTwo()
   if state.done then return end
   Media.MessageKey("d11.ship")
-  Shipment(Pick({ 4, 5, 6, 7, 8 }))
+  Shipment(Pick({ 4, 5, 6, 7, 6 }))
 end
 
 -- One poll covers the objective checks and the win check.

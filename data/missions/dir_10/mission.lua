@@ -62,19 +62,19 @@ end
 
 -- The garrison, nests and post of the railhead siding (the generator, muster rig, garage rig and still rig are in mission.toml).
 function PlaceCamp()
-  Actor.CreateGroup(Band(Pick({ 2, 2, 2, 4, 7 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 0, 0, 2 })), 1, { x = 78, y = 29 })
+  Actor.CreateGroup(Band(Pick({ 2, 2, 2, 4, 4 }), Pick({ 0, 0, 0, 1, 1 }), Pick({ 0, 0, 0, 0, 0 })), 1, { x = 78, y = 29 })
   local nests = { { x = 72, y = 29 }, { x = 76, y = 28 }, { x = 82, y = 29 }, { x = 86, y = 33 } }
-  for i = 1, Pick({ 0, 0, 0, 1, 2 }) do
+  for i = 1, Pick({ 0, 0, 0, 1, 1 }) do
     Actor.Create("lb_spike_nest", 1, nests[i])
   end
   if Pick({ 0, 0, 0, 1, 1 }) > 0 then Actor.Create("lb_harpoon_post", 1, { x = 75, y = 33 }) end
-  if Pick({ 0, 0, 0, 0, 2 }) > 1 then Actor.Create("lb_harpoon_post", 1, { x = 85, y = 31 }) end
+  if Pick({ 0, 0, 0, 0, 1 }) > 1 then Actor.Create("lb_harpoon_post", 1, { x = 85, y = 31 }) end
 end
 
 -- The hidden bonus: a lone lookout on the dune crest and a scavenger or two.
 function PlaceLookout()
   Actor.Create("lb_lookout", 1, { x = 58, y = 33 }, "lookout")
-  local n = Pick({ 0, 1, 1, 2, 3 })
+  local n = Pick({ 0, 1, 1, 2, 2 })
   if n > 0 then Actor.CreateGroup(Band(n, 0, 0), 1, { x = 59, y = 35 }) end
 end
 
@@ -162,7 +162,7 @@ function Picket()
   if state.done then return end
   Media.MessageKey("d10.picket")
   Dialogue.Say(SPEAKER, SPEAKER, "d10.radio.picket")
-  Reinforce.Zone(1, Band(Pick({ 2, 3, 4, 5, 7 }), Pick({ 0, 0, 1, 2, 3 }), 0), "lb_spawn", Map.Center("shaft_zone"))
+  Reinforce.Zone(1, Band(Pick({ 2, 3, 4, 5, 4 }), Pick({ 0, 0, 1, 2, 2 }), 0), "lb_spawn", Map.Center("shaft_zone"))
 end
 
 -- After the strike the caravans keep coming: a band out of the south-west dunes every 4800 ticks from tick 12000, a little larger each time (capped).
@@ -170,13 +170,13 @@ function Wave()
   if state.done or Mission.Tick() < 12000 then return end
   state.waves = (state.waves or 0) + 1
   local extra = math.min(state.waves, 2)
-  Reinforce.Zone(1, Band(Pick({ 1, 1, 1, 2, 6 }) + extra, Pick({ 0, 0, 0, 1, 3 }), Pick({ 0, 0, 0, 0, 2 })), "lb_spawn", Map.Center("shaft_zone"))
+  Reinforce.Zone(1, Band(Pick({ 1, 1, 1, 2, 2 }) + extra, Pick({ 0, 0, 0, 1, 1 }), Pick({ 0, 0, 0, 0, 0 })), "lb_spawn", Map.Center("shaft_zone"))
 end
 
 -- A rig brings more of the band up to the siding (tier 2 and up).
 function Relief()
   if state.done or state.camp then return end
-  local types = Band(Pick({ 0, 1, 1, 3, 6 }), Pick({ 0, 0, 0, 0, 2 }), 0)
+  local types = Band(Pick({ 0, 1, 1, 3, 3 }), Pick({ 0, 0, 0, 0, 0 }), 0)
   if #types == 0 then return end   -- tier 1 has no relief
   Media.MessageKey("d10.relief")
   Dialogue.Say(SPEAKER, SPEAKER, "d10.radio.relief")
@@ -188,7 +188,7 @@ function Hunt()
   if state.done then return end
   Media.MessageKey("d10.hunt")
   Dialogue.Say(SPEAKER, SPEAKER, "d10.radio.hunt")
-  Reinforce.Zone(1, Band(Pick({ 3, 4, 6, 8, 10 }), Pick({ 1, 2, 3, 4, 6 }), Pick({ 0, 0, 1, 2, 3 })), "lb_spawn", Map.Center("shaft_zone"))
+  Reinforce.Zone(1, Band(Pick({ 3, 4, 6, 8, 8 }), Pick({ 1, 2, 3, 4, 4 }), Pick({ 0, 0, 1, 2, 2 })), "lb_spawn", Map.Center("shaft_zone"))
   Camera.Focus("camp", 120)
 end
 
