@@ -20,7 +20,7 @@ public sealed class CampaignAllowListTests
     public static IEnumerable<object[]> Grants()
     {
         yield return new object[] { "auth_01", new[] { "auth_factory" } };
-        foreach (string m in new[] { "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_04" })
+        foreach (string m in new[] { "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04" })
             yield return new object[] { m, new[] { "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph" } };
         foreach (string m in new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_12", "dir_04" })
             yield return new object[] { m, new[] { "dir_bore_head" } };

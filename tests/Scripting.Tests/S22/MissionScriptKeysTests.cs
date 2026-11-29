@@ -96,6 +96,8 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("auth_05", "a5.patrol", "a5.radio.patrol")]
     [InlineData("auth_06", "a6.raid1", "a6.radio.raid1")]
     [InlineData("auth_06", "a6.raid2", "a6.radio.raid2")]
+    [InlineData("auth_12", "a12.raid", "a12.radio.raid")]
+    [InlineData("auth_12", "a12.air1", "a12.radio.air1")]
     [InlineData("auth_10", "a10.raid1", "a10.radio.raid1")]
     [InlineData("auth_10", "a10.raid2", "a10.radio.raid2")]
     [InlineData("auth_07", "a7.hunt1", "a7.radio.hunt1")]

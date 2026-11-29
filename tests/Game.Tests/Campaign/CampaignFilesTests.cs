@@ -95,6 +95,7 @@ public sealed class CampaignFilesTests : IDisposable
         // S49: play order per docs/design/22 §3 (the built missions; acts 2-4 land in waves).
         Assert.Equal(new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04" }
             .Where(id => Directory.Exists(Path.Combine(DataDir, "missions", id))), def.Missions.Select(m => m.Id));
+        Assert.Equal(new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04" }, def.Missions.Select(m => m.Id));   // s12: acts 1-4; S47: the pilot auth_07 sits before auth_03
         Assert.True(Directory.Exists(Path.Combine(DataDir, "missions", "auth_01")));
         Assert.True(File.Exists(EndingDef.PathOf(DataDir, "authority")));
         Assert.Equal("authority_ending", def.Ending);
