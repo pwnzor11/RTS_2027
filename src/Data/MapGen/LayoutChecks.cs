@@ -37,6 +37,23 @@ public static class LayoutChecks
     private const int Cap = 20;
 
     /// <summary>Runs every check on <paramref name="map"/> (with its ruin features in <paramref name="meta"/>) and returns the lines.</summary>
+    /// <summary>S51 (D-352): true when a biome's <c>[biome.&lt;key&gt;.layout2]</c> table makes the mains poorer than the v6 defaults (fewer main
+    /// cells or farther main fields, as D-350 F1 does). Other tables (width keys, shell mix) keep the full check.</summary>
+    internal static bool TunedMains(BiomeParams biome, bool sea)
+    {
+        if (biome.Layout2 is not { } l) return false;
+        Layout2Fields d = BiomeCatalog.Layout2Defaults(biome.Key);
+        int dist = sea && l.MainDistSea > 0 ? l.MainDistSea : l.MainDist;   // the distance this map is built with (S50 main_dist_sea)
+        return l.MainCellsPct < d.MainCellsPct || dist > d.MainDist;
+    }
+
+    private static bool TunedLayout2(string biomeKey, bool sea)
+    {
+        foreach (BiomeParams b in BiomeCatalog.Default)
+            if (b.Key == biomeKey) return TunedMains(b, sea);
+        return false;
+    }
+
     public static IReadOnlyList<LayoutCheck> Evaluate(MapData map, MapMeta? meta)
     {
         ArgumentNullException.ThrowIfNull(map);
@@ -56,7 +73,7 @@ public static class LayoutChecks
     }
 
     /// <summary>The checks on a map in the generator's canonical frame (not turned); <paramref name="rot2"/> selects the half-turn skeleton.</summary>
-    internal static IReadOnlyList<LayoutCheck> EvaluateCanonical(MapData map, MapMeta? meta, bool rot2)
+    internal static IReadOnlyList<LayoutCheck> EvaluateCanonical(MapData map, MapMeta? meta, bool rot2, bool? tunedMains = null)
     {
         int n = map.Width, total = n * n;
         var res = new List<LayoutCheck>();
@@ -184,7 +201,11 @@ public static class LayoutChecks
                     cells30[s]++; money30[s] += map.Density[i] * (map.Overlay[i] == OverlayKind.Pitchblende ? 2 : 1);
                 }
         long cMin = cells30.Min(), cMax = cells30.Max();
-        res.Add(new LayoutCheck("resource per start", $"{cMin}..{cMax} cells within {radius} path cells; money {money30.Min()}..{money30.Max()}", cMin >= (int)(100 * f) && cMax <= 220, $"{(int)(100 * f)}..220 cells (the lower bound scales with min(1, side/96))"));
+        // S51 (D-352): a biome with a tuned [biome.<k>.layout2] table (D-350 F1: farther, smaller mains) is balanced by measured play, not by the
+        // design-16 cell count: the lower bound is reported only there, so every attempt is not rejected for it (map selection is unchanged).
+        bool tuned = tunedMains ?? (meta is { Biome: { } bk } && TunedLayout2(bk, meta.ConvoyEdge.Count > 0));   // the generator passes its own biome's table
+        res.Add(new LayoutCheck("resource per start", $"{cMin}..{cMax} cells within {radius} path cells; money {money30.Min()}..{money30.Max()}" + (tuned ? " (tuned mains: lower bound reported)" : ""),
+            (tuned || cMin >= (int)(100 * f)) && cMax <= 220, $"{(int)(100 * f)}..220 cells (the lower bound scales with min(1, side/96); reported only for a tuned layout-2 table)"));
         res.Add(new LayoutCheck("resource parity", $"cells {cMin}/{cMax}, money {money30.Min()}/{money30.Max()}", cMin == cMax && money30.Min() == money30.Max(), "equal across starts"));
         long allMoney = 0; for (int i = 0; i < fc; i++) allMoney += money[i];
         res.Add(new LayoutCheck("money per start", $"{allMoney / k} (layout 1 target {MoneyTarget(n, k == 2 ? 2 : 4)})", true, "reported"));

@@ -141,7 +141,7 @@ public static class MapGenerator
         MapData full = builder.Build(p.Name ?? DefaultName(p), orbit);
         if (p.Stamps) full = StampPass.Run(full, rot2 ? MapSymmetry.Rot2 : MapSymmetry.MirrorDiag, orbit, builder.Features, biome.Key, AttemptSeed(p.Seed, 0));   // M12-13
         var meta = WithMarkers(new MapMeta(biome.Key, rot2 ? MapSymmetry.Rot2 : MapSymmetry.MirrorDiag, orbit.Length, null, builder.Features.ToArray()), full, p);
-        failure = FirstFailure(full, meta) ?? LayoutChecks.FirstFailure(LayoutChecks.EvaluateCanonical(full, meta, rot2));
+        failure = FirstFailure(full, meta) ?? LayoutChecks.FirstFailure(LayoutChecks.EvaluateCanonical(full, meta, rot2, LayoutChecks.TunedMains(biome, p.OceanEdges != OceanEdges.None)));
         return FinishZoned(p, biome, n, full, builder, rot2, t);
     }
 
@@ -252,7 +252,7 @@ public static class MapGenerator
                 judged = new MapData(name, full.Theater, n, n, full.Template.ToArray(), full.Land.ToArray(), full.HeightLevel.ToArray(),
                     full.Overlay.ToArray(), full.Density.ToArray(), three);
             }
-            int fails = LayoutChecks.EvaluateCanonical(judged, fullMeta, rot2).Count(c => !c.Pass);
+            int fails = LayoutChecks.EvaluateCanonical(judged, fullMeta, rot2, LayoutChecks.TunedMains(biome, p.OceanEdges != OceanEdges.None)).Count(c => !c.Pass);   // S51 D-352
             if (fails < bestFails) { bestFails = fails; bestMap = full; bestBuilder = builder; bestAttempt = attempt; }
             if (fails == 0) break;
         }

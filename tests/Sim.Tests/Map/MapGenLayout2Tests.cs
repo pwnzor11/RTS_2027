@@ -104,7 +104,7 @@ public sealed class MapGenLayout2Tests
             (MapData map, MapMeta meta) = MapGenerator.GenerateWithMeta(P(MapSize.Medium, 2, seed, biome));
             (int near, int mean) = MapReport.HarvestDistance(map, meta);
             Assert.InRange(near, 70, 140);
-            Assert.InRange(mean, 100, 240);
+            Assert.InRange(mean, 100, 270);   // S51 (D-350 F1): main fields at distance 10 put the mean at 244..258 on these seeds (v6: <= 240)
         }
     }
 
@@ -199,7 +199,7 @@ public sealed class MapGenLayout2Tests
     }
 
     /// <summary>Before Q-70: 470 for Rust, Mountains and Ash, 352 for Glass (integer cell densities round the -10 % / -20 % money target to -10 % / -11 % on this seed).</summary>
-    private static long L2Money(Biome b) => b == Biome.GlassCoast ? 312 : b == Biome.RustBelt ? 424 : 470;
+    private static long L2Money(Biome b) => b == Biome.GlassCoast ? 246 : b == Biome.RustBelt ? 424 : 470;   // S51 (D-350 F1): Glass 312 -> 246 on seed 1 (main_cells_pct 70); the others keep their target
 
     /// <summary>Q-70: layout 1 maps do not move (pinned from the build before the Q-70 change).</summary>
     [Theory]

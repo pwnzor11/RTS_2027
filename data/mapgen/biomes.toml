@@ -73,6 +73,13 @@ dead_target_permille = 30
 kinds = ["tree:3", "wreck:3", "block:3", "pylon:1"]
 yard_kinds = ["wreck:3", "block:3", "pylon:1"]
 
+# D-350 F1 (session 51 decide l2f1): farther mains; Expedition games keep the I1 distance
+[biome.rust_belt.layout2]
+main_share = 4
+main_cells_pct = 70
+main_dist = 10
+main_dist_sea = 7
+
 [biome.glass_coast]
 theater = "glasscoast"
 base_land = "clear"
@@ -114,6 +121,13 @@ yard_max = 8
 dead_target_permille = 30
 kinds = ["snag:3", "wreck:2", "block:2", "pylon:1"]
 yard_kinds = ["wreck:3", "block:3", "pylon:1"]
+
+# D-350 F1 (session 51 decide l2f1): farther mains; Expedition games keep the I1 distance
+[biome.glass_coast.layout2]
+main_share = 4
+main_cells_pct = 70
+main_dist = 10
+main_dist_sea = 7
 
 [biome.mountains]
 theater = "mountains"
@@ -158,6 +172,13 @@ dead_target_permille = 30
 kinds = ["tree:4", "snag:2", "wreck:1", "block:2"]
 yard_kinds = ["wreck:3", "block:2"]
 
+# D-350 F1 (session 51 decide l2f1): farther mains; Expedition games keep the I1 distance
+[biome.mountains.layout2]
+main_share = 4
+main_cells_pct = 70
+main_dist = 10
+main_dist_sea = 7
+
 [biome.ash_plains]
 theater = "ashplains"
 base_land = "ash"
@@ -200,3 +221,10 @@ yard_max = 8
 dead_target_permille = 30
 kinds = ["tree:4", "wreck:3", "pylon:1", "block:1"]
 yard_kinds = ["wreck:3", "block:2", "pylon:1"]
+
+# D-350 F1 (session 51 decide l2f1): farther mains; Expedition games keep the I1 distance
+[biome.ash_plains.layout2]
+main_share = 4
+main_cells_pct = 70
+main_dist = 10
+main_dist_sea = 7
