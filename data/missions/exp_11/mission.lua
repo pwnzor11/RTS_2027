@@ -113,7 +113,7 @@ function RaidFour()
   if state.phase ~= "loading" then return end
   Media.MessageKey("e11.raid4")
   Dialogue.Say(SPEAKER, SPEAKER, "e11.radio.raid4")
-  Raid(Pick({ 0, 0, 0, 3, 4 }), 0, AIR_EDGE_2)
+  Raid(Pick({ 0, 0, 0, 3, 14 }), 0, AIR_EDGE_2)
 end
 
 -- The timer ends: the loading stops and the tankers sail for the open sea off the south-east corner.

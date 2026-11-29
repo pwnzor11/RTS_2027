@@ -66,14 +66,15 @@ public sealed class MissionParTests : IDisposable
         int s48 = new[] { "auth_05", "auth_06", "dir_05", "dir_06", "dir_08", "lb_05", "lb_06", "exp_05", "exp_06" }
             .Count(id => Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, id)));
         int s49 = new[] { "lb_06", "auth_08", "auth_09", "auth_10", "auth_11", "auth_12", "dir_07", "dir_08", "dir_09", "dir_10", "dir_11", "dir_12", "lb_07", "lb_08", "lb_09", "lb_10", "lb_11", "lb_12", "exp_07", "exp_08", "exp_09", "exp_10", "exp_11", "exp_12" }.Count(id => id != "lb_06" && Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, id)));   // S49 (C-12 acts 2-4): every new mission ships a par (placeholder until its sweep)
+        int timers = Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, "exp_11")) ? 1 : 0;   // s50: exp_11 ends on a timer, so it has no par (D-289)
         int overlap = new[] { "dir_08" }.Count(id => Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, id)));   // dir_08 is in both lists above (S48 wave 1 and S49)
-        Assert.Equal(13 + s48 + s49 - overlap, withPar);   // S47: 12 measured pars plus auth_07 (sw47a); S48: plus the eight wave-1 pars (sw48b)
+        Assert.Equal(13 + s48 + s49 - overlap - timers, withPar);   // S47: 12 measured pars plus auth_07 (sw47a); S48: plus the eight wave-1 pars (sw48b)
     }
 
     [Fact]
     public void The_timer_missions_have_no_par()
     {
-        foreach (string id in new[] { "auth_02", "dir_03", "dir_04", "lb_03" })
+        foreach (string id in new[] { "auth_02", "dir_03", "dir_04", "lb_03", "exp_11" })
             Assert.Equal(0, MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, id)).ParSeconds);
     }
 

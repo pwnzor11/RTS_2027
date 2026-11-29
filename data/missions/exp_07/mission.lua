@@ -48,13 +48,13 @@ end
 function NestExtras()
   local south = { 57, 61, 65, 69, 58, 62, 66, 60, 56, 64 }
   local mid = { 40, 45, 48, 41, 46, 36, 39, 44 }
-  local n = Pick({ 0, 2, 4, 7, 10 })
+  local n = Pick({ 0, 2, 4, 7, 20 })
   for i = 1, n do
-    Actor.Create("dir_rocket_truck", 2, { x = 10, y = south[i] })
+    Actor.Create("dir_rocket_truck", 2, { x = 10 + 2 * math.floor((i - 1) / #south), y = south[(i - 1) % #south + 1] })
   end
-  local m = Pick({ 0, 1, 3, 5, 8 })
+  local m = Pick({ 0, 1, 3, 5, 16 })
   for i = 1, m do
-    Actor.Create("dir_rocket_truck", 2, { x = 9, y = mid[i] })
+    Actor.Create("dir_rocket_truck", 2, { x = 9 + 2 * math.floor((i - 1) / #mid), y = mid[(i - 1) % #mid + 1] })
   end
   local guns = { 23, 32, 22 }
   local g = Pick({ 0, 0, 0, 1, 3 })
@@ -132,7 +132,7 @@ end
 function Sortie()
   if state.sortie then return end
   state.sortie = true
-  local n = Pick({ 1, 2, 2, 3, 4 })
+  local n = Pick({ 1, 2, 2, 3, 12 })
   local types = {}
   for i = 1, n do types[i] = "dir_rocket_truck" end
   Reinforce.Zone(2, types, "nests_mid", SORTIE_DEST)
