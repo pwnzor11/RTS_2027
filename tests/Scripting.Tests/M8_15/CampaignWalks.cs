@@ -41,7 +41,7 @@ internal static class CampaignWalks
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_08", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
-        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_09", "exp_03", "exp_10", "exp_04" },
+        ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_09", "exp_03", "exp_10", "exp_11", "exp_04" },
     };
 
     /// <summary>Every mission id, campaign by campaign (S47: the 16 built ones plus the pilot auth_07; S48: plus the C-12 wave-1 missions).</summary>
@@ -71,6 +71,7 @@ internal static class CampaignWalks
         "exp_10" => 7200,    // S49: the launch leaves at tick 7200 (the launch timer), so a win is earlier than this
         "exp_07" => 9000,   // S49: a clean escort walk is home by about tick 3100 at tier 1; the squall timer is 6600-9000
         "dir_08" => 9600,   // S49: the order clock is 7200-9600 ticks by tier; a clean walk is at the far hatch in about a third of it
+        "exp_11" => 6600,   // S49: the tankers sail at tick 6000 and reach the open sea well within 600 ticks; the mission ends at the win
         "exp_09" => 5400,    // S49: the weather window closes at tick 5400, so a win is earlier than this
         _ => 30000,
     };
@@ -129,6 +130,7 @@ internal static class CampaignWalks
                 case "exp_07": Exp07(bot); break;
                 case "dir_08": Dir08(bot); break;
                 case "exp_09": Exp09(bot); break;
+                case "exp_11": Exp11(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1298,6 +1300,26 @@ internal static class CampaignWalks
                 }
             }
             if (cmds.Count > 0) bot.Step(cmds);
+            bot.Idle(20);
+        }
+    }
+
+    /// <summary>
+    /// S49 exp_11 "The Recall": raise power and SAM Mounts along the shore beside the anchorage, a Flight Deck and a few jets; the tankers load, sail on the timer
+    /// and the walk waits for the win (the marines hold the beach).
+    /// </summary>
+    private static void Exp11(MissionBot bot)
+    {
+        const int limit = 6600;
+        CellCoord depot = ExpeditionMissionTestKit.BuildingCell(bot.Sim, "exp_landing_depot");
+        CellCoord[] spots = ExpeditionMissionTestKit.Spots(bot.Sim, depot, 2, 8, c => c.X >= 76 && c.X <= 85 && c.Y >= 76 && c.Y <= 85);
+        Need(bot.BuildAndPlace("exp_pile_house", spots, 900), bot, "pile house");
+        for (int k = 1; k <= 5; k++)
+            Need(bot.BuildAndPlace("exp_sam", spots, 900), bot, "SAM mount " + k);
+        Need(bot.BuildAndPlace("exp_flight_deck", spots, 1500), bot, "flight deck");
+        for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; guard++)
+        {
+            if (guard % 60 == 0 && bot.Count("exp_jet") < 4) bot.Train("exp_jet");
             bot.Idle(20);
         }
     }

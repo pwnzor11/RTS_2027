@@ -119,6 +119,10 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("exp_06", "e6.wave2", "e6.radio.wave2")]
     [InlineData("exp_06", "e6.ship2", "e6.radio.ship2")]
     [InlineData("exp_10", "e10.watch", "e10.radio.watch")]
+    [InlineData("exp_11", "e11.raid1", "e11.radio.raid1")]
+    [InlineData("exp_11", "e11.raid2", "e11.radio.raid2")]
+    [InlineData("exp_11", "e11.raid3", "e11.radio.raid3")]
+    [InlineData("exp_11", "e11.raid4", "e11.radio.raid4")]
     [InlineData("exp_07", "e7.cliffs", "e7.radio.cliffs")]
     public void Previously_silent_arrivals_have_a_message_and_a_radio_line(string id, string message, string radio)
     {

@@ -1,0 +1,27 @@
+# Expedition 11 "The Recall" locale. Speakers: Commissioner Imelda Strand (leader_exp_strand), Fleet Admiral Corvin Aldersey (leader_exp_aldersey).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"e11.start" = "The tankers are loading in the anchorage. Raise SAM Mounts and a Flight Deck, and hold it."
+"e11.radio.start" = "Commander, this is Commissioner Strand. The tankers load until the tide turns. The Directorate will come for them out of the east. We would be grateful if you would keep the anchorage."
+"e11.hint" = "The Admiral has a word about the Commissioner's telex tray."
+"e11.radio.aldersey" = "Admiral Aldersey. The signals room tells me the Commissioner's tray was full at dawn. She tells me it was routine. I did not ask what the routine was. Fuel first, Commander."
+"e11.raid1" = "Directorate airships out of the east!"
+"e11.radio.raid1" = "Airships, Commander, low on the wind from the east. They are going for the tankers. Mounts and jets, please."
+"e11.raid2" = "A second flight of airships from the north-east!"
+"e11.radio.raid2" = "Aldersey here. A second flight, from the north-east. The tankers cannot manoeuvre while they load. You will have to keep the sky clear for them."
+"e11.raid3" = "A third flight, heavier than the others!"
+"e11.radio.raid3" = "Another flight, and larger. The tide turns soon, Commander. Hold the anchorage a little longer."
+"e11.raid4" = "A last flight of airships, in from the north-east!"
+"e11.radio.raid4" = "A last flight, Commander. They have been saving it. Keep the mounts manned."
+"e11.sail" = "The tide has turned. The tankers are sailing."
+"e11.radio.sail" = "The tide has turned and the tankers are casting off. See them into the open sea, Commander."
+"e11.lost.tankers" = "Too many tankers are lost. The fleet cannot sail."
+"e11.lost.depot" = "The Landing Depot has fallen. The anchorage is lost."
+"e11.win" = "The tankers are in the open sea. The anchorage held."
+"e11.radio.win" = "The tankers are away, Commander. The fleet will have its fuel. I have some telexes to answer."
+"e11.radio.win2" = "Aldersey. Well held. I will ask the Commissioner what she means to do with the fuel. I do not think she will tell me."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"e11.obj.hold" = "Hold the anchorage until the tankers sail"
+"e11.obj.sail" = "See at least three tankers into the open sea"
+"e11.obj.full" = "Lose no tanker"
+"e11.timer.sail" = "Tankers sail"
