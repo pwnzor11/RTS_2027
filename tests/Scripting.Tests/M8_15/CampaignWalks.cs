@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_12", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_03", "lb_10", "lb_12", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_09", "lb_03", "lb_10", "lb_11", "lb_12", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
 
@@ -81,6 +81,7 @@ internal static class CampaignWalks
         "auth_11" => 11000,   // S49: the western vault is armed at tick 10200 (the last timer), so a win is earlier than this
         "dir_09" => 20000,   // S49: scout the belt, hold the crossing 600 ticks, take the relays; the coast alarm is at tick 10800
         "lb_12" => 15000,   // S49 C-12: the Drift is charged at tick 4800 and the eyes are down by about 8500 at tier 3; the relief wave is at 16000
+        "lb_11" => 14000,   // S49 C-12: the pen falls by about tick 4000 and the beacon by about 9000 at tier 3; the flight lifts the taken at 14400
         _ => 30000,
     };
 
@@ -147,6 +148,7 @@ internal static class CampaignWalks
                 case "auth_11": Auth11(bot); break;
                 case "dir_09": Dir09(bot); break;
                 case "lb_12": Lb12(bot); break;
+                case "lb_11": Lb11(bot); break;
                 default: throw new ArgumentException("no walk for " + missionId, nameof(missionId));
             }
         }
@@ -1803,6 +1805,25 @@ internal static class CampaignWalks
                 }
                 bot.OrderAll(CommandKind.AttackMove, eye ?? new CellCoord(49, 82));
             }
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 C-12 (lb_11 "The Ones Who Flew"): the strike force (everything but the scavengers, who are the camp's) attack-moves on the pen until it is held,
+    /// then on the beacon base, and comes home to the camp when gunships are over it; the freed walk home by themselves. It never builds rotors,
+    /// kites or flak nets and never collects the hidden "all six home" bonus on purpose.
+    /// </summary>
+    private static void Lb11(MissionBot bot)
+    {
+        bot.Idle(5);
+        var pen = new CellCoord(52, 13);
+        var beacon = new CellCoord(63, 15);
+        string[] strike = { "lb_rolling_fort", "lb_harpoon_wagon", "lb_drifter_brute", "lb_slinger", "lb_hook_runner", "lb_buggy", "lb_tinker" };
+        for (int t = 0; t < 13500 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            CellCoord target = bot.Done("pen") ? beacon : pen;
+            OrderTypes(bot, strike, CommandKind.AttackMove, target);
             bot.Idle(99);
         }
     }

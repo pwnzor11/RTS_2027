@@ -1,0 +1,155 @@
+# Left Behind 11: The Ones Who Flew (S49 C-12, design 22 section 3.3). Play position 10 of the Left Behind campaign (act 4), Glass Coast, north shore. C-03: the main path (take them back).
+# Build-and-destroy against the Expedition's north-shore beacon: free the people the flight lifted, bring them home, break the beacon and its Flight Deck, and meet gunships with the first rotors, kites and flak nets.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
+# Map: glass_coast_e1 (96x96, sea on every edge, open dunes between x 10 and 85, beach rows 8-9 in the north). Camp in the north-west, the beacon on the north shore east of it.
+
+[mission]
+title = "The Ones Who Flew"
+map = "glass_coast_e1.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 4
+par_seconds = 600   # PENDING par from sweep (D-289)
+faction = "left_behind"
+next = "lb_12"
+locale = "locale.toml"
+
+# lb_10's starts_with plus what lb_10 unlocked (lb_up_scrap_plate, already listed: the faction's upgrades stay listed in every mission).
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one.
+# The Rotor, the Kite and the Flak Net are this mission's reward: the script grants them on the field (Tech.GrantMany) once the first gunships are seen coming.
+[starts_with]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post"]
+
+[unlocks_on_win]
+tech = ["lb_rotor", "lb_kite", "lb_flak_net"]
+
+[[players]]
+slot = 0
+name = "The Drift"
+role = "human"
+team = 0
+cash = 2500
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post"]
+
+# The Expedition's north-shore beacon: a landing depot, a Flight Deck and a beacon. Played by the built-in AI (tier follows the mission tier); the script adds guards and the gunship sorties.
+[[players]]
+slot = 1
+name = "Expedition beacon"
+role = "ai"
+team = 1
+cash = 1500
+faction = "expedition"
+
+[zones.home]
+rect = [22, 12, 36, 24]
+
+[zones.pen]
+rect = [49, 11, 56, 16]
+
+[zones.base]
+rect = [57, 10, 72, 20]
+
+[zones.deck]
+rect = [59, 15, 66, 22]
+
+# The camp: Mother Rig down with power, a yard, a Muster Rig, a Lookout and a Rotor Pad. Two Harpoon Posts watch the east.
+[[actors]]
+type = "lb_mother_rig"
+player = 0
+cell = [28, 17]
+tag = "rig"
+
+[[actors]]
+type = "lb_dynamo_rig"
+player = 0
+cell = [33, 16]
+
+[[actors]]
+type = "lb_yard"
+player = 0
+cell = [24, 17]
+
+[[actors]]
+type = "lb_muster_rig"
+player = 0
+cell = [28, 22]
+
+[[actors]]
+type = "lb_rotor_pad"
+player = 0
+cell = [33, 18]
+
+[[actors]]
+type = "lb_lookout"
+player = 0
+cell = [31, 12]
+
+[[actors]]
+type = "lb_harpoon_post"
+player = 0
+cell = [38, 15]
+
+[[actors]]
+type = "lb_harpoon_post"
+player = 0
+cell = [38, 19]
+
+# The beacon base is placed first: Expedition buildings must stand inside the beachhead of the Landing Depot and the Landing Beacon.
+[[actors]]
+type = "exp_landing_depot"
+player = 1
+cell = [66, 12]
+tag = "depot"
+
+[[actors]]
+type = "exp_beacon"
+player = 1
+cell = [58, 12]
+tag = "beacon"
+
+# The pen: the people the flight lifted are held by the beacon's outer guard (two Seawall Emplacements; the script adds marines).
+[[actors]]
+type = "exp_pillbox"
+player = 1
+cell = [55, 11]
+tag = "pen_pb1"
+
+[[actors]]
+type = "exp_pillbox"
+player = 1
+cell = [56, 15]
+tag = "pen_pb2"
+
+# The beacon base: Landing Depot, Landing Beacon, power, a Billet, a Hover Yard, the Flight Deck and two SAM Mounts.
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [70, 12]
+
+[[actors]]
+type = "exp_billet"
+player = 1
+cell = [60, 21]
+
+[[actors]]
+type = "exp_hover_yard"
+player = 1
+cell = [68, 18]
+
+[[actors]]
+type = "exp_flight_deck"
+player = 1
+cell = [61, 17]
+tag = "deck"
+
+[[actors]]
+type = "exp_sam"
+player = 1
+cell = [62, 15]
+
+[[actors]]
+type = "exp_sam"
+player = 1
+cell = [68, 16]

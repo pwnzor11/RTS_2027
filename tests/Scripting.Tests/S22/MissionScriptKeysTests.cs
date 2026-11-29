@@ -80,6 +80,8 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("lb_10", "l10.west", "l10.radio.west")]
     [InlineData("lb_12", "l12.scramble", "l12.radio.shot")]
     [InlineData("lb_12", "l12.patrol", "l12.radio.patrol")]
+    [InlineData("lb_11", "l11.sortie", "l11.radio.sortie")]
+    [InlineData("lb_11", "l11.pen.free", "l11.radio.pen")]
     [InlineData("lb_04", "lb4.landing2", "lb4.radio.landing2")]
     [InlineData("exp_03", "e3.auth2", "e3.radio.auth2")]
     [InlineData("exp_04", "e4.col2", "e4.radio.col2")]

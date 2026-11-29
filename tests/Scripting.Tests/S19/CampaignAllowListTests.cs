@@ -31,9 +31,9 @@ public sealed class CampaignAllowListTests
         foreach (string m in new[] { "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_04" })
             yield return new object[] { m, new[] { "exp_tank_farm" } };          // A43 CAMPAIGN-02
         yield return new object[] { "auth_04", new[] { "auth_airfield", "auth_interceptor", "auth_bomber" } };   // A43 CAMPAIGN-03
-        foreach (string m in new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_12", "lb_04" })
+        foreach (string m in new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_11", "lb_12", "lb_04" })
             yield return new object[] { m, new[] { "lb_still_rig" } };
-        foreach (string m in new[] { "lb_02", "lb_07", "lb_08", "lb_09", "lb_03", "lb_10", "lb_12", "lb_04" })
+        foreach (string m in new[] { "lb_02", "lb_07", "lb_08", "lb_09", "lb_03", "lb_10", "lb_11", "lb_12", "lb_04" })
             yield return new object[] { m, new[] { "lb_hauler" } };
     }
 
