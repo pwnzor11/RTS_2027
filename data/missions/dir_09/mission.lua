@@ -67,10 +67,10 @@ end
 -- The pickets and turrets of the three relays (the masts and generators are in mission.toml). Turrets need the generator's power.
 function PlaceRelays()
   Actor.CreateGroup(Troops(Pick({ 1, 1, 2, 3, 4 }), Pick({ 0, 0, 0, 0, 1 }), 0), 1, Map.Center("relay_n"))
-  Actor.CreateGroup(Troops(Pick({ 2, 2, 2, 3, 5 }), Pick({ 0, 0, 0, 1, 1 }), 0), 1, Map.Center("relay_c"))
+  Actor.CreateGroup(Troops(Pick({ 2, 2, 2, 3, 3 }), Pick({ 0, 0, 0, 1, 1 }), 0), 1, Map.Center("relay_c"))
   Actor.CreateGroup(Troops(Pick({ 1, 1, 2, 3, 4 }), Pick({ 0, 0, 0, 0, 1 }), 0), 1, Map.Center("relay_s"))
   local spots = { { x = 38, y = 36 }, { x = 41, y = 36 }, { x = 38, y = 18 }, { x = 38, y = 55 } }
-  for i = 1, Pick({ 0, 0, 1, 2, 2 }) do
+  for i = 1, Pick({ 0, 0, 1, 1, 1 }) do
     Actor.Create("auth_turret", 1, spots[i])
   end
   local n = Pick({ 0, 1, 1, 2, 2 })
@@ -169,13 +169,13 @@ function PatrolNorth()
   if state.done then return end
   Media.MessageKey("d9.patrol")
   Dialogue.Say(SPEAKER, SPEAKER, "d9.radio.patrol")
-  Reinforce.Zone(1, Troops(Pick({ 2, 3, 4, 5, 7 }), Pick({ 0, 0, 1, 1, 2 }), 0), "spawn_n", Map.Center("soft"))
+  Reinforce.Zone(1, Troops(Pick({ 2, 3, 4, 5, 6 }), Pick({ 0, 0, 1, 1, 1 }), 0), "spawn_n", Map.Center("soft"))
 end
 
 -- A column out of the east comes for the line (tier 2 and up).
 function PatrolEast()
   if state.done then return end
-  local types = Troops(Pick({ 0, 0, 1, 3, 5 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 0, 0, 1 }))
+  local types = Troops(Pick({ 0, 0, 1, 3, 4 }), Pick({ 0, 0, 0, 1, 1 }), Pick({ 0, 0, 0, 0, 1 }))
   if #types == 0 then return end   -- tier 1 has no east column
   Media.MessageKey("d9.east")
   Dialogue.Say(SPEAKER, SPEAKER, "d9.radio.east")
