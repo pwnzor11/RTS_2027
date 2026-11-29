@@ -32,7 +32,12 @@ id = "auth_03"
 still = "still_authority_act3"
 requires = ["auth_07"]
 
+# S49 (C-12 wave A): "Tern Point" is play position 9 (after auth_03, before auth_04). auth_11 (position 10) requires it later.
+[[missions]]
+id = "auth_10"
+requires = ["auth_03"]   # s49: the planned play-order predecessor auth_09 does not exist yet; the lead fixes the chain at merge
+
 [[missions]]
 id = "auth_04"
 still = "still_authority_act4"
-requires = ["auth_03"]
+requires = ["auth_10"]
