@@ -42,10 +42,10 @@ function OnInit()
   Trigger.OnAllDestroyed(0, FlightLost)
   Trigger.AfterDelay(240, Recall)
   Trigger.AfterDelay(450, BandOne)
-  Trigger.AfterDelay(Pick({ 1500, 1500, 1500, 1500, 700 }), PatrolOne)
-  Trigger.AfterDelay(Pick({ 1800, 1800, 1800, 1800, 900 }), Fighters)
-  Trigger.AfterDelay(Pick({ 2700, 2700, 2700, 2700, 1000 }), BandTwo)
-  Trigger.AfterDelay(Pick({ 3600, 3600, 3600, 3600, 1300 }), PatrolTwo)
+  Trigger.AfterDelay(1500, PatrolOne)
+  Trigger.AfterDelay(1800, Fighters)
+  Trigger.AfterDelay(2700, BandTwo)
+  Trigger.AfterDelay(3600, PatrolTwo)
   Trigger.Every(10, Poll)
 end
 
@@ -105,7 +105,7 @@ function BandOne()
   Media.MessageKey("e9.band")
   Dialogue.Say(KELL, KELL, "e9.radio.band")
   Camera.Focus("east_dunes", 100)
-  Reinforce.Zone(1, Band(Pick({ 2, 3, 4, 6, 10 }), Pick({ 0, 1, 2, 3, 4 }), 0), "east_dunes", Map.Center("pocket"))
+  Reinforce.Zone(1, Band(Pick({ 2, 3, 4, 6, 7 }), Pick({ 0, 1, 2, 3, 3 }), 0), "east_dunes", Map.Center("pocket"))
 end
 
 function PatrolOne()
@@ -113,13 +113,13 @@ function PatrolOne()
   Media.MessageKey("e9.patrol")
   Dialogue.Say(KELL, KELL, "e9.radio.patrol")
   Camera.Focus("north_dunes", 100)
-  Reinforce.Zone(2, Patrol(Pick({ 2, 3, 4, 6, 12 }), Pick({ 0, 1, 1, 2, 4 }), 0), "north_dunes", Map.Center("pocket"))
+  Reinforce.Zone(2, Patrol(Pick({ 2, 3, 4, 6, 8 }), Pick({ 0, 1, 1, 2, 3 }), 0), "north_dunes", Map.Center("pocket"))
 end
 
 -- Authority fighters out of the east: from tier 2 up (unit count only).
 function Fighters()
   if state.over then return end
-  local n = Pick({ 0, 1, 1, 2, 4 })
+  local n = Pick({ 0, 1, 1, 2, 2 })
   if n == 0 then return end
   Media.MessageKey("e9.fighters")
   Dialogue.Say(KELL, KELL, "e9.radio.fighters")
@@ -132,14 +132,14 @@ function BandTwo()
   if state.over then return end
   Media.MessageKey("e9.band2")
   Dialogue.Say(KELL, KELL, "e9.radio.band2")
-  Reinforce.Zone(1, Band(Pick({ 2, 3, 4, 6, 12 }), Pick({ 0, 0, 1, 2, 4 }), Pick({ 0, 0, 1, 1, 3 })), "east_dunes", Map.Center("pocket"))
+  Reinforce.Zone(1, Band(Pick({ 2, 3, 4, 6, 8 }), Pick({ 0, 0, 1, 2, 3 }), Pick({ 0, 0, 1, 1, 2 })), "east_dunes", Map.Center("pocket"))
 end
 
 function PatrolTwo()
   if state.over then return end
   Media.MessageKey("e9.patrol2")
   Dialogue.Say(KELL, KELL, "e9.radio.patrol2")
-  Reinforce.Zone(2, Patrol(Pick({ 2, 3, 4, 6, 13 }), 0, Pick({ 0, 0, 1, 2, 4 })), "north_dunes", Map.Center("pocket"))
+  Reinforce.Zone(2, Patrol(Pick({ 2, 3, 4, 6, 9 }), 0, Pick({ 0, 0, 1, 2, 3 })), "north_dunes", Map.Center("pocket"))
 end
 
 -- One poll covers the win and the lose checks. A rider's cell is its transport's cell (Actor.Cell reads the synced position), so a lifted survivor over the strip counts.

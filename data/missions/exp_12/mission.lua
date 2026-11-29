@@ -36,14 +36,14 @@ function OnInit()
   AI.Defend(1, "landing")
   Player.KeepAlive(1, true)
   GarrisonExtras()
-  Mission.Timer("col1", Pick({ 4600, 4400, 4200, 3800, 2200 }), WaveOne, "e12.timer.col1")
+  Mission.Timer("col1", Pick({ 4600, 4400, 4200, 3800, 3000 }), WaveOne, "e12.timer.col1")
   Trigger.OnEnter("old_quarter", 0, QuarterReached)
   Trigger.Every(20, Poll)
 end
 
 -- Tiers 3-5 add riflemen of the Directorate to the beach itself. Unit count only.
 function GarrisonExtras()
-  local n = Pick({ 0, 0, 2, 6, 24 })
+  local n = Pick({ 0, 0, 2, 6, 16 })
   for i = 1, n do
     Actor.Create("dir_conscript", 1, { x = 40 + i * 2, y = 86 })
   end
@@ -124,7 +124,7 @@ function Landed()
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.landed")
   Camera.Focus("beachhead", 120)
   Mission.Timer("ship2", 1200, ShipTwo, "e12.timer.ship2")
-  Trigger.AfterDelay(Pick({ 7000, 6800, 6400, 5600, 3400 }), WaveTwo)
+  Trigger.AfterDelay(Pick({ 7000, 6800, 6400, 5600, 4200 }), WaveTwo)
 end
 
 function ShipTwo()
@@ -192,19 +192,19 @@ function WaveOne()
   Media.MessageKey("e12.wave1")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.wave1")
   Camera.Focus("road_n", 120)
-  Wave(Pick({ 4, 4, 5, 8, 40 }))
+  Wave(Pick({ 4, 4, 5, 8, 20 }))
 end
 
 function WaveTwo()
   if state.phase == "done" then return end
   Media.MessageKey("e12.wave2")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.wave2")
-  Wave(Pick({ 5, 6, 7, 11, 50 }))
+  Wave(Pick({ 5, 6, 7, 11, 27 }))
   Trigger.AfterDelay(1500, WaveThree)
 end
 
 function WaveThree()
   if state.phase == "done" then return end
   Media.MessageKey("e12.wave3")
-  Wave(Pick({ 4, 5, 6, 10, 45 }))
+  Wave(Pick({ 4, 5, 6, 10, 23 }))
 end
