@@ -66,6 +66,7 @@ public static class GameLoader
         SimSetup setup = SkirmishGame.MakeSetup(rules, settings, map, meta);
         Simulation sim = Simulation.Load(input, setup);
         AiDriver? ai = BuildAi(rulesDir, header.Ai);
+        if (ai is not null) ai.MapLayout = SkirmishGame.MapLayoutOf(settings, meta);   // S51 D-353: the same layout + matchup AI keys as the new game
         return new LoadedGame(header, sim, map, ai, null, rulesDir, NoteFor(header), GameSaveFile.ReadStatsBlock(input));
     }
 

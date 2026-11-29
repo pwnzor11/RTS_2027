@@ -76,11 +76,12 @@ public static class DifficultyLoader
 
         var problems = new List<RulesProblem>();
         foreach (var kv in root)
-            if (kv.Key != FactionTable && Array.IndexOf(TierIds.ToArray(), kv.Key) < 0)
+            if (kv.Key != FactionTable && kv.Key != MatchupTable && Array.IndexOf(TierIds.ToArray(), kv.Key) < 0)
                 problems.Add(new RulesProblem(file, kv.Key, "unknown tier id (expected recruit, regular, veteran, elite or commissar)"));
 
         var overrides = new List<(int Faction, int Tier, TomlTable Table, string Id)>();
         FactionAiKeys factionKeys = ParseFactions(root, file, problems, overrides);
+        factionKeys = factionKeys with { Matchups = ParseMatchups(root, file, problems) };   // S51 D-353
         var result = new List<DifficultyProfile>();
         for (int t = 0; t < TierIds.Count; t++)
         {
@@ -98,6 +99,50 @@ public static class DifficultyLoader
 
     /// <summary>Name of the optional per-faction table group: <c>[faction.directorate]</c> etc.</summary>
     public const string FactionTable = "faction";
+
+    /// <summary>S51 (D-353): name of the optional matchup table group: <c>[matchup.layout2.expedition.directorate]</c> etc.</summary>
+    public const string MatchupTable = "matchup";
+
+    /// <summary>S51 (D-353): the per-faction keys a matchup table may set.</summary>
+    public static readonly IReadOnlyList<string> MatchupKeys = ["harass_min_army", "siege_commit_ratio", "aa_needs_air", "retreat_floor_pct", "aa_cap_before_air", "mopup_hunt"];
+
+    private static IReadOnlyList<MatchupOverride> ParseMatchups(TomlTable root, string file, List<RulesProblem> problems)
+    {
+        var list = new List<MatchupOverride>();
+        if (!root.TryGetValue(MatchupTable, out object? raw)) return list;
+        if (raw is not TomlTable group) { problems.Add(new RulesProblem(file, MatchupTable, "expected a [table]")); return list; }
+        foreach (var lk in group)
+        {
+            string lid = MatchupTable + "." + lk.Key;
+            int layout = lk.Key switch { "layout1" => 1, "layout2" => 2, _ => 0 };
+            if (layout == 0) { problems.Add(new RulesProblem(file, lid, "unknown layout (expected layout1 or layout2)")); continue; }
+            if (lk.Value is not TomlTable byFaction) { problems.Add(new RulesProblem(file, lid, "expected a [table]")); continue; }
+            foreach (var fk in byFaction)
+            {
+                string fid = lid + "." + fk.Key;
+                int f = Array.IndexOf(FactionIds.ToArray(), fk.Key);
+                if (f < 0) { problems.Add(new RulesProblem(file, fid, "unknown faction id (expected authority, directorate, left_behind or expedition)")); continue; }
+                if (fk.Value is not TomlTable byEnemy) { problems.Add(new RulesProblem(file, fid, "expected a [table]")); continue; }
+                foreach (var ek in byEnemy)
+                {
+                    string id = fid + "." + ek.Key;
+                    int e = Array.IndexOf(FactionIds.ToArray(), ek.Key);
+                    if (e < 0) { problems.Add(new RulesProblem(file, id, "unknown enemy faction id (expected authority, directorate, left_behind or expedition)")); continue; }
+                    if (ek.Value is not TomlTable t) { problems.Add(new RulesProblem(file, id, "expected a [table]")); continue; }
+                    foreach (var key in t)
+                        if (Array.IndexOf(MatchupKeys.ToArray(), key.Key) < 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key (a matchup table may set: " + string.Join(", ", MatchupKeys) + ")"));
+                    list.Add(new MatchupOverride(layout, FactionEnum[f], FactionEnum[e],
+                        HarassMinArmy: OptN(t, id, "harass_min_army", 1, 1000, file, problems),
+                        SiegeCommit: OptN(t, id, "siege_commit_ratio", 0, 10000, file, problems),
+                        AaNeedsAir: OptN(t, id, "aa_needs_air", 0, 1, file, problems),
+                        RetreatFloor: OptN(t, id, "retreat_floor_pct", 0, 100, file, problems),
+                        AaCapBeforeAir: OptN(t, id, "aa_cap_before_air", 0, 100, file, problems),
+                        MopupHunt: OptN(t, id, "mopup_hunt", 0, 1, file, problems)));
+                }
+            }
+        }
+        return list;
+    }
 
     /// <summary>Faction ids allowed under <c>[faction.*]</c>.</summary>
     public static readonly IReadOnlyList<string> FactionIds = ["authority", "directorate", "left_behind", "expedition"];
@@ -289,6 +334,10 @@ public static class DifficultyLoader
         }
         return r;
     }
+
+    /// <summary>S51: an optional key that stays null when missing (a matchup table only overrides what it names).</summary>
+    private static int? OptN(TomlTable t, string id, string key, int min, int max, string file, List<RulesProblem> problems) =>
+        t.ContainsKey(key) ? Int(t, id, key, min, max, file, problems) : null;
 
     private static int? Opt(TomlTable t, string id, string key, int min, int max, int fallback, string file, List<RulesProblem> problems) =>
         t.ContainsKey(key) ? Int(t, id, key, min, max, file, problems) : fallback;

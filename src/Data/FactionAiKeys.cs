@@ -46,6 +46,29 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
     /// <summary>S29 (BAL-S29): the optional per-faction build levers, indexed like <c>DifficultyLoader.FactionIds</c> (authority, directorate, left_behind, expedition); null = all defaults.</summary>
     public FactionTuning[]? Tuning { get; init; }
 
+    /// <summary>S51 (Q-102 a, D-353): the optional <c>[matchup.layout&lt;n&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c> overrides of difficulty.toml; empty = none.
+    /// They change nothing until a host calls <see cref="ForMatch"/> with the game's map layout and the factions a slot plays against.</summary>
+    public IReadOnlyList<MatchupOverride> Matchups { get; init; } = Array.Empty<MatchupOverride>();
+
+    /// <summary>S51 (D-353): these keys with every matchup override applied that names <paramref name="layout"/>, <paramref name="faction"/> and
+    /// one of <paramref name="enemies"/> (Faction enum values, like <see cref="HarassMinArmy"/>). Later table rows win over earlier ones;
+    /// with no matching row the same instance comes back, so games outside the override play exactly as before.</summary>
+    public FactionAiKeys ForMatch(int layout, int faction, IReadOnlyCollection<int> enemies)
+    {
+        FactionAiKeys k = this;
+        foreach (MatchupOverride m in Matchups)
+        {
+            if (m.Layout != layout || m.Faction != faction || !enemies.Contains(m.Enemy)) continue;
+            if (m.HarassMinArmy is int h) k = faction switch { 0 => k with { HarassAuthority = h }, 1 => k with { HarassDirectorate = h }, 3 => k with { HarassLeftBehind = h }, 4 => k with { HarassExpedition = h }, _ => k };
+            if (m.SiegeCommit is int c) k = faction switch { 0 => k with { CommitAuthority = c }, 1 => k with { CommitDirectorate = c }, 3 => k with { CommitLeftBehind = c }, 4 => k with { CommitExpedition = c }, _ => k };
+            if (m.AaNeedsAir is int a) k = faction switch { 0 => k with { AaAuthority = a }, 1 => k with { AaDirectorate = a }, 3 => k with { AaLeftBehind = a }, 4 => k with { AaExpedition = a }, _ => k };
+            if (m.RetreatFloor is int r) k = faction switch { 0 => k with { RetreatFloorAuthority = r }, 1 => k with { RetreatFloorDirectorate = r }, 3 => k with { RetreatFloorLeftBehind = r }, 4 => k with { RetreatFloorExpedition = r }, _ => k };
+            if (m.AaCapBeforeAir is int ac) k = faction switch { 0 => k with { AaCapAuthority = ac }, 1 => k with { AaCapDirectorate = ac }, 3 => k with { AaCapLeftBehind = ac }, 4 => k with { AaCapExpedition = ac }, _ => k };
+            if (m.MopupHunt is int mh) k = faction switch { 0 => k with { HuntAuthority = mh }, 1 => k with { HuntDirectorate = mh }, 3 => k with { HuntLeftBehind = mh }, 4 => k with { HuntExpedition = mh }, _ => k };
+        }
+        return k;
+    }
+
     /// <summary>S29: the build levers of a faction (<paramref name="faction"/> is the <c>Faction</c> enum value: 0 Authority, 1 Directorate, 3 LeftBehind, 4 Expedition).</summary>
     public FactionTuning TuningOf(int faction)
     {
@@ -92,3 +115,9 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
         0 => HuntAuthority, 1 => HuntDirectorate, 3 => HuntLeftBehind, 4 => HuntExpedition, _ => 0,
     } == 1;
 }
+
+/// <summary>S51 (Q-102 a, D-353): one <c>[matchup.layout&lt;n&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c> table: per-faction AI keys that apply only on maps of
+/// generator layout <paramref name="Layout"/> when <paramref name="Faction"/> plays against <paramref name="Enemy"/> (Faction enum values:
+/// 0 Authority, 1 Directorate, 3 Left Behind, 4 Expedition). A null key leaves the faction's own value.</summary>
+public sealed record MatchupOverride(int Layout, int Faction, int Enemy, int? HarassMinArmy = null, int? SiegeCommit = null, int? AaNeedsAir = null,
+    int? RetreatFloor = null, int? AaCapBeforeAir = null, int? MopupHunt = null);

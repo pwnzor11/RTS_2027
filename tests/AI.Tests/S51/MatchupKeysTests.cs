@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.AI;
+using Rts.Data;
+using Rts.Sim;
+using Rts.Sim.Core;
+using Rts.Sim.Map;
+using Rts.Sim.Rules;
+using Rts.Sim.View;
+
+namespace AI.Tests.S51;
+
+/// <summary>S51 (Q-102 a, D-353): <c>[matchup.layout&lt;n&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c> tables in difficulty.toml give a faction other AI keys only
+/// on one map layout against one enemy faction; every other game keeps the faction's own keys.</summary>
+public class MatchupKeysTests
+{
+    private static string Write(string text)
+    {
+        string path = Path.Combine(Path.GetTempPath(), $"diff_{Guid.NewGuid():N}.toml");
+        File.WriteAllText(path, text);
+        return path;
+    }
+
+    private static string Shipped() => File.ReadAllText(DifficultyLoader.PathBesideRules(TestWorld.RulesDir));
+
+    private static FactionAiKeys Load(string extra)
+    {
+        string path = Write(Shipped() + "\n" + extra + "\n");
+        try { return DifficultyLoader.Load(path)[2].FactionKeys; }
+        finally { File.Delete(path); }
+    }
+
+    private const int Auth = (int)Faction.Authority, Dir = (int)Faction.Directorate, Lb = (int)Faction.LeftBehind, Exp = (int)Faction.Expedition;
+
+    [Fact]
+    public void TableIsReadAndAppliesOnlyToItsLayoutFactionAndEnemy()
+    {
+        FactionAiKeys k = Load("[matchup.layout2.expedition.directorate]\naa_cap_before_air = 4\naa_needs_air = 1");
+        MatchupOverride m = Assert.Single(k.Matchups);
+        Assert.Equal(new MatchupOverride(2, Exp, Dir, AaNeedsAir: 1, AaCapBeforeAir: 4), m);
+        int baseCap = k.AaCapBeforeAir(Exp);
+
+        FactionAiKeys hit = k.ForMatch(2, Exp, [Dir]);
+        Assert.Equal(4, hit.AaCapBeforeAir(Exp));
+        Assert.True(hit.AaNeedsAir(Exp));
+        Assert.Equal(k.HarassMinArmy(Exp), hit.HarassMinArmy(Exp));   // a key the table does not name keeps the faction's value
+        Assert.Equal(k.RetreatFloor(Exp), hit.RetreatFloor(Exp));
+
+        Assert.Same(k, k.ForMatch(1, Exp, [Dir]));          // other layout
+        Assert.Same(k, k.ForMatch(2, Exp, [Auth, Lb]));     // other enemies
+        Assert.Same(k, k.ForMatch(2, Dir, [Exp]));          // the other side of the pairing
+        Assert.Same(k, k.ForMatch(0, Exp, [Dir]));          // unknown layout (a map file)
+        Assert.Equal(4, k.ForMatch(2, Exp, [Auth, Dir]).AaCapBeforeAir(Exp));   // free-for-all: any Directorate enemy
+        Assert.Equal(baseCap, k.AaCapBeforeAir(Exp));       // the loaded keys themselves are untouched
+    }
+
+    [Theory]
+    [InlineData("[matchup.layout3.expedition.directorate]\naa_needs_air = 1", "matchup.layout3")]
+    [InlineData("[matchup.layout2.navy.directorate]\naa_needs_air = 1", "matchup.layout2.navy")]
+    [InlineData("[matchup.layout2.expedition.pirates]\naa_needs_air = 1", "matchup.layout2.expedition.pirates")]
+    [InlineData("[matchup.layout2.expedition.directorate]\naa_needs_air = 2", "matchup.layout2.expedition.directorate.aa_needs_air")]
+    [InlineData("[matchup.layout2.expedition.directorate]\nbore_max = 2", "matchup.layout2.expedition.directorate.bore_max")]
+    public void BadTablesAreListed(string extra, string key)
+    {
+        string path = Write(Shipped() + "\n" + extra + "\n");
+        try
+        {
+            var ex = Assert.Throws<RulesException>(() => DifficultyLoader.Load(path));
+            Assert.Contains(ex.Problems, p => p.Key == key);
+        }
+        finally { File.Delete(path); }
+    }
+
+    private sealed class Capture : IAiPlayer
+    {
+        public AiContext? Context;
+        public string Id => "capture";
+        public void Start(AiContext ctx) => Context = ctx;
+        public void Think(PlayerView view, ICommandSink sink) { }
+    }
+
+    private static (Capture Exp, Capture Dir) Start(int layout, FactionAiKeys keys)
+    {
+        MapData map = TestWorld.FlatSim().Setup.Map;
+        var sim = new Simulation(new SimSetup(1, map, 2, TestWorld.Rules.Sim, TestWorld.Rules.RulesHash) { Factions = [Faction.Expedition, Faction.Directorate] });
+        var profile = DifficultyProfile.Default with { FactionKeys = keys };
+        var (e, d) = (new Capture(), new Capture());
+        var driver = new AiDriver(1) { MapLayout = layout };
+        driver.Add(0, e, profile);
+        driver.Add(1, d, profile);
+        driver.Collect(sim, new List<Command>());
+        return (e, d);
+    }
+
+    [Fact]
+    public void TheDriverAppliesTheTableOnlyOnItsLayoutAndOnlyToTheNamedFaction()
+    {
+        FactionAiKeys k = Load("[matchup.layout2.expedition.directorate]\naa_cap_before_air = 4");
+        (Capture e2, Capture d2) = Start(2, k);
+        Assert.Equal(4, e2.Context!.Profile.FactionKeys.AaCapBeforeAir(Exp));
+        Assert.Same(k, d2.Context!.Profile.FactionKeys);
+        (Capture e1, _) = Start(1, k);
+        Assert.Same(k, e1.Context!.Profile.FactionKeys);
+        (Capture e0, _) = Start(0, k);
+        Assert.Same(k, e0.Context!.Profile.FactionKeys);
+    }
+
+    [Fact]
+    public void ShippedFileHasTheLayout2ExpeditionVersusDirectorateTableOnly()
+    {
+        // S51 (D-353): the shipped override; see docs/balance/s51_layout2.md for the screen that chose its value.
+        var keys = TestWorld.LoadedTiers[2].FactionKeys;
+        Assert.All(keys.Matchups, m => Assert.Equal((2, Exp, Dir), (m.Layout, m.Faction, m.Enemy)));
+    }
+}

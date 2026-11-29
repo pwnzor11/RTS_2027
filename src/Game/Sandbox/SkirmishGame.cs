@@ -235,7 +235,7 @@ public sealed class SkirmishGame : IDisposable
         if (neutral) MapFeatures.Place(sim, meta, (byte)players);
 
         string aiId = ChooseAiId();
-        var driver = new AiDriver(settings.SimSeed);
+        var driver = new AiDriver(settings.SimSeed) { MapLayout = MapLayoutOf(settings, meta) };   // S51 D-353
         var saved = new List<SavedAi>();
         foreach ((byte player, SkirmishSlot slot) in settings.AiPlayers)
         {
@@ -257,6 +257,9 @@ public sealed class SkirmishGame : IDisposable
     /// The SimSetup of a skirmish (M4-INT2: shared by <see cref="Create(string, SkirmishSettings, Settings)"/> and the save loader, so a loaded game has the
     /// same players, teams and factions): one sim player per open slot, plus a neutral player on team 255 after them when the map has features.
     /// </summary>
+    /// <summary>S51 (D-353): generator layout of the skirmish map (1 or 2), for the layout + matchup scoped AI keys; 0 for a map without generator data.</summary>
+    internal static int MapLayoutOf(SkirmishSettings settings, MapMeta meta) => meta.Generator?.Layout ?? settings.Map.Generated?.Layout ?? 0;
+
     public static SimSetup MakeSetup(RuleSet rules, SkirmishSettings settings, MapData map, MapMeta meta)
     {
         int players = settings.PlayerCount;
