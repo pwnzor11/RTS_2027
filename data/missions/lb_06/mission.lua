@@ -29,11 +29,11 @@ function OnInit()
   Player.KeepAlive(1, true)
 
   -- the picket at the east end of the train guards the engine car
-  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 7 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 1, 1, 2 })), 1, { x = 60, y = 32 })
+  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 9 }), Pick({ 0, 0, 0, 1, 3 }), Pick({ 0, 0, 1, 1, 3 })), 1, { x = 60, y = 32 })
 
   Mission.Timer("crews", CREWS_DELAY, CrewsArrive, "lb6.timer.crews")
   Trigger.AfterDelay(900, Hint)
-  Trigger.AfterDelay(Pick({ 2700, 2200, 1800, 1700, 1500 }), Scouts)   -- S49: the higher tiers send the scouts while the haulers are still stripping
+  Trigger.AfterDelay(Pick({ 2700, 2200, 1800, 1700, 1400 }), Scouts)   -- S49: the higher tiers send the scouts while the haulers are still stripping
   Trigger.AfterDelay(2700, Half)
   Trigger.AfterDelay(4500, Late)
   Trigger.Every(20, CheckBank)
@@ -68,7 +68,7 @@ function Scouts()
   if state.over then return end
   Media.MessageKey("lb6.scouts")
   Dialogue.Say(SPEAKER, SPEAKER, "lb6.radio.scouts")
-  Reinforce.Edge(1, Squad(Pick({ 2, 3, 4, 6, 8 }), Pick({ 0, 0, 1, 1, 2 }), Pick({ 0, 0, 1, 1, 2 })), { x = 29 + Random.Next(5), y = 0 }, Map.Center("survey_camp"))
+  Reinforce.Edge(1, Squad(Pick({ 2, 3, 4, 6, 9 }), Pick({ 0, 0, 1, 1, 2 }), Pick({ 0, 0, 1, 1, 2 })), { x = 29 + Random.Next(5), y = 0 }, Map.Center("survey_camp"))
 end
 
 function Half()
