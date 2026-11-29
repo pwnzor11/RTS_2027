@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_11", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_10", "exp_04" },
     };
@@ -65,6 +65,7 @@ internal static class CampaignWalks
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
+        "dir_11" => 11000,   // S49 wave B: the carrier group arrives at tick 11000 (the "fleet" timer), so a win is earlier than this
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         "lb_10" => 16000,   // S49 C-12: the cores are cut loose at tick 10800; both hatches are down well before 14000 at tier 3
         "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
@@ -107,6 +108,7 @@ internal static class CampaignWalks
                 case "dir_06": Dir06(bot); break;
                 case "dir_02": Dir02(bot); break;
                 case "dir_03": Dir03(bot); break;
+                case "dir_11": Dir11(bot); break;
                 case "dir_04": Dir04(bot); break;
                 case "lb_05": Lb05(bot); break;
                 case "lb_01": Lb01(bot); break;
@@ -569,6 +571,30 @@ internal static class CampaignWalks
             }
             // hold the pad until the patrol, the rail gang and the survey column (tick 6000) are beaten, then take the camp
             if (guard % 100 == 0) bot.OrderAll(CommandKind.AttackMove, guard >= 7000 ? camp : hold);
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+    }
+
+    /// <summary>
+    /// S49 wave B (dir_11 "Fuel for the Fleet"): queue conscripts, ashthrowers and sappers (rocket trucks from the bore, if built), hold the plain while the first
+    /// boat lands, then attack-move the whole shift at the beachhead (the dredge works, the depot, the billet and the hover yard).
+    /// </summary>
+    private static void Dir11(MissionBot bot)
+    {
+        var hold = new CellCoord(46, 70);
+        var beach = new CellCoord(47, 80);
+        var works = new CellCoord(55, 83);
+        for (int guard = 0; guard < 11000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up
+                for (int i = 0; i < 3; i++) bot.Train("dir_conscript");
+                bot.Train("dir_ashthrower");
+                if (guard % 400 == 0) bot.Train("dir_sapper");
+            }
+            // gather first, then push on the beachhead; once it is broken go for the works
+            if (guard % 100 == 0) bot.OrderAll(CommandKind.AttackMove, guard < 2500 ? hold : (bot.Done("beach") ? works : beach));
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
         }

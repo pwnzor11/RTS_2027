@@ -1,0 +1,26 @@
+# Directorate 11 "Fuel for the Fleet" locale. Speakers: Commissar Thrall (leader_dir_thrall), Dr. Perpetua Lund (leader_dir_lund).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"d11.start" = "Destroy the Expedition's dredge works and its beachhead on the south shore before the carrier group arrives."
+"d11.radio.start" = "Commander, this is Commissar Thrall. The Office of Return asked us to leave the fleet alone. I have written that down. The fleet has put a dredge on our ash. Remove it, and remove what stands around it, before their carriers come in."
+"d11.radio.lund" = "Lund, Isotope Works. A question for the Commissar, Commander, and you may listen. The fleet wants the ash. The reactors want the ash. What is the fuel for?"
+"d11.radio.thrall2" = "Doctor. That is not a question for the shift. Commander, the carriers are on the clock in front of you."
+"d11.radio.sam" = "The Expedition has mounted SAM mounts along the north edge of the beachhead. The mounts look up. The dirigibles carry Blackout and nothing else. Use the cloud, or use the ground, Commander."
+"d11.ship" = "A landing craft is coming in to the south shore."
+"d11.radio.ship" = "A landing craft, Commander, with marines. They are the fleet's first reply. Do not let it be the only one."
+"d11.dredge" = "The dredge works is down."
+"d11.radio.dredge" = "The dredge is down and the ash stays where it fell. Lund will want to know. She is not to be told yet."
+"d11.beach" = "The beachhead is broken."
+"d11.radio.beach" = "The depot, the billet and the yard are gone. The fleet has nowhere to stand."
+"d11.sams" = "Every SAM mount on the shore is silent."
+"d11.fleet" = "The carrier group is in. The shore is theirs."
+"d11.radio.fleet" = "The carriers are on the water, Commander, and the works still stands. I have written that down as well."
+"d11.lost.fleet" = "The carrier group has arrived. The shift is cut off."
+"d11.win" = "The dredge is down and the beachhead is broken. The carriers have turned for the water."
+"d11.radio.win" = "Well done, Commander. The Director is pleased. The Commissar is pleased, which he will not say twice. It is cold on the shore tonight."
+"d11.lost" = "The shaft is lost. The shift is cut off."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"d11.obj.dredge" = "Destroy the Expedition's dredge works on the ash field"
+"d11.obj.beach" = "Destroy the landing depot, the billet and the hover yard"
+"d11.obj.sams" = "Silence every SAM mount on the north edge of the beachhead"
+"d11.timer.fleet" = "Carrier group"
