@@ -1,0 +1,31 @@
+# Left Behind 12 "The Second Drift" locale. Speakers: Jessup Calloway-Ross (leader_lb_calloway_ross), war-captain of the caravans;
+# Speaker Marrow Tindall (leader_lb_tindall); Air Marshal Perpetua Kell (leader_exp_kell), cameo on the fleet net.
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"l12.start" = "Seed the Second Drift's storm over the fleet's anchorage, then break its eyes: the Plotting Room and both Sonar Pickets."
+"l12.radio.start" = "Commander, Calloway-Ross. The Second Drift is charging in the camp. When it is ready, put the storm on their anchorage and go in under it."
+"l12.radio.tindall" = "Speaker Tindall. It buries a beach for forty seconds and kills no one. That is the only kind of weapon I will ask you to use."
+"l12.radio.hint" = "Their eyes are the Plotting Room and two Sonar Pickets by the water. The Drift charges in a little over four minutes. Be at the shore when it is ready."
+"l12.shot" = "The Second Drift is on the anchorage. The dust is standing."
+"l12.radio.shot" = "It is down. Go in under it, Commander. Forty seconds of dust, then they see you again."
+"l12.radio.kell" = "All stations, Kell. The anchorage has gone dark. We are blind to the beach. Hold your guns."
+"l12.scramble" = "The fleet is sending a reserve to the anchorage."
+"l12.wasted" = "The storm is on empty ground."
+"l12.radio.wasted" = "That went on nothing. The Drift needs four minutes to charge again. Put it on the anchorage."
+"l12.eye.down" = "One of the fleet's eyes is out."
+"l12.eyes.down" = "The Plotting Room and both Sonar Pickets are down."
+"l12.radio.eyes" = "They cannot see the coast. When the Banner lands, their ships will be firing at a rumour."
+"l12.dark" = "Done under the dust. The crates from the anchorage are ours."
+"l12.radio.dark" = "Done while the dust held. Nobody saw you. Take the crates, and tell the Drift how it is done."
+"l12.patrol" = "A fleet patrol has come ashore on the plain."
+"l12.radio.patrol" = "A patrol is walking at the camp. The posts will hold a while. Do not stay long."
+"l12.win" = "The fleet is blind. The Second Drift is the Banner's."
+"l12.radio.win" = "They are blind, and they do not know it yet. The Second Drift is ours. After this, nobody asks anyone first."
+"l12.lost.drift" = "The Second Drift is lost before it fired. The raid is called off."
+"l12.lost.rig" = "The Mother Rig is lost. The caravan scatters."
+"l12.lost.fleet" = "The second relief wave has reached the coast with its eyes open."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"l12.obj.seed" = "Fire the Second Drift on the fleet's anchorage"
+"l12.obj.eyes" = "Break the fleet's eyes: the Plotting Room and both Sonar Pickets"
+"l12.obj.dark" = "Break the eyes while the dust still holds"
+"l12.timer.fleet" = "The second relief wave reaches the coast"

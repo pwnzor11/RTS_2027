@@ -50,7 +50,12 @@ requires = ["lb_09"]
 id = "lb_10"
 requires = ["lb_03"]
 
+# s49 (C-12): "The Second Drift" is play position 11 (design 22 section 3.3), right before the finale.
+[[missions]]
+id = "lb_12"
+requires = ["lb_10"]   # s49: requires lb_11 at merge
+
 [[missions]]
 id = "lb_04"
 still = "still_left_behind_act4"
-requires = ["lb_10"]
+requires = ["lb_12"]

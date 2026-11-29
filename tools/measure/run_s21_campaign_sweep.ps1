@@ -38,7 +38,7 @@ if (-not (Test-Path (Join-Path $root 'RTS_2027.slnx'))) { throw "Run this from t
 
 # The tiers each mission's walk supports (tests/Scripting.Tests/M8_15/CampaignWalks.cs, Tiers()).
 $missions = 'auth_01','auth_05','auth_06','auth_02','auth_07','auth_03','auth_04','dir_01','dir_05','dir_06','dir_02','dir_03','dir_04','lb_01','lb_05','lb_06','lb_02','lb_08','lb_03','lb_04','exp_01','exp_05','exp_06','exp_02','exp_03','exp_04'
-$missions = 'auth_01','auth_05','auth_06','auth_02','auth_07','auth_03','auth_04','dir_01','dir_05','dir_06','dir_02','dir_03','dir_04','lb_01','lb_05','lb_06','lb_02','lb_03','lb_10','lb_04','exp_01','exp_05','exp_06','exp_02','exp_03','exp_04'
+$missions = 'auth_01','auth_05','auth_06','auth_02','auth_07','auth_03','auth_04','dir_01','dir_05','dir_06','dir_02','dir_03','dir_04','lb_01','lb_05','lb_06','lb_02','lb_03','lb_10','lb_12','lb_04','exp_01','exp_05','exp_06','exp_02','exp_03','exp_04'
 $missions = 'auth_01','auth_05','auth_06','auth_02','auth_07','auth_09','auth_03','auth_04','dir_01','dir_05','dir_06','dir_02','dir_03','dir_04','lb_01','lb_05','lb_06','lb_02','lb_03','lb_04','exp_01','exp_05','exp_06','exp_02','exp_03','exp_04'
 $missions = 'auth_01','auth_05','auth_06','auth_02','auth_07','auth_03','auth_04','dir_01','dir_05','dir_06','dir_02','dir_03','dir_04','lb_01','lb_05','lb_06','lb_02','lb_09','lb_03','lb_04','exp_01','exp_05','exp_06','exp_02','exp_03','exp_04'
 $missions = 'auth_01','auth_05','auth_06','auth_02','auth_07','auth_03','auth_04','dir_01','dir_05','dir_06','dir_02','dir_03','dir_04','lb_01','lb_05','lb_06','lb_02','lb_03','lb_04','exp_01','exp_05','exp_06','exp_02','exp_03','exp_10','exp_04'
