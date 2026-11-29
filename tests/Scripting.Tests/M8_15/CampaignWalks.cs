@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_10", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
@@ -63,6 +63,7 @@ internal static class CampaignWalks
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
+        "dir_10" => 20000,   // S49: the caravan strike leaves at tick 5400; the band is broken and the speakers recovered after it
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         _ => 30000,
     };
@@ -100,6 +101,7 @@ internal static class CampaignWalks
                 case "dir_06": Dir06(bot); break;
                 case "dir_02": Dir02(bot); break;
                 case "dir_03": Dir03(bot); break;
+                case "dir_10": Dir10(bot); break;
                 case "dir_04": Dir04(bot); break;
                 case "lb_05": Lb05(bot); break;
                 case "lb_01": Lb01(bot); break;
@@ -569,6 +571,37 @@ internal static class CampaignWalks
     private static void Dir03(MissionBot bot) => DirRaid(bot,
         new[] { new CellCoord(30, 40), new CellCoord(55, 30), new CellCoord(52, 44), new CellCoord(36, 44) },
         new[] { new CellCoord(44, 49), new CellCoord(66, 25), new CellCoord(58, 52), new CellCoord(44, 49) });
+
+    /// <summary>
+    /// S49 (dir_10 "Strangers on the Dunes"): train a garrison, hold the shift until the caravan strike (tick 5400) and the pickets are beaten,
+    /// attack-move on the railhead siding, then walk the shift over the three speaker sites in the station yard.
+    /// </summary>
+    private static void Dir10(MissionBot bot)
+    {
+        var hold = new CellCoord(15, 13);   // by the shaft: the caravan raids go for it
+        var sweep = new[] { new CellCoord(78, 30), new CellCoord(74, 31), new CellCoord(84, 31), new CellCoord(80, 34), new CellCoord(78, 29) };
+        var sites = new[] { new CellCoord(78, 24), new CellCoord(82, 24), new CellCoord(81, 27) };
+        int campDone = -1;
+        var yard = new List<CellCoord>();
+        for (int y = 9; y <= 16; y++) for (int x = 13; x <= 20; x++) yard.Add(new CellCoord(x, y));
+        for (int i = 0; i < 4; i++) bot.BuildAndPlace("dir_pillbox", yard, 1500);   // the caravan raids come for the shaft while the shift is away
+        for (int guard = 0; guard < 20000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up
+                for (int i = 0; i < 5; i++) bot.Train("dir_conscript");
+                if (guard % 400 == 0) bot.Train("dir_sapper");
+            }
+            if (campDone < 0 && bot.Done("camp")) campDone = guard;
+            if (guard % 100 == 0)
+            {
+                if (campDone >= 0) bot.OrderAll(CommandKind.Move, sites[Math.Min(sites.Length - 1, (guard - campDone) / 400)]);
+                else bot.OrderAll(CommandKind.AttackMove, guard >= 8500 ? sweep[(guard - 8500) / 500 % sweep.Length] : hold);
+            }
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+    }
 
     private static void Dir04(MissionBot bot)
     {
