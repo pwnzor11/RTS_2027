@@ -69,9 +69,11 @@ public sealed class LlmKeyPolicyTests
         Assert.False(KeyPolicy.MaySendKey(url, "http://plain.example"));
     }
 
-    private static LlmConfig OpenAi(string url) => new(LlmProviderKind.OpenAiCompatible, url, "m", 5);
+    // S51 (T-12 class): the stub handler answers at once, so the timeout is not under test; 5 s fired on the loaded Windows CI runner, whose test
+    // processes stall for several seconds (run 46296725514). 120 s keeps a real hang visible.
+    private static LlmConfig OpenAi(string url) => new(LlmProviderKind.OpenAiCompatible, url, "m", 120);
 
-    private static LlmConfig Anthropic(string url) => new(LlmProviderKind.Anthropic, url, "m", 5);
+    private static LlmConfig Anthropic(string url) => new(LlmProviderKind.Anthropic, url, "m", 120);
 
     [Fact]
     public async Task OpenAi_compatible_never_sends_a_key_to_a_plain_http_lan_server()
