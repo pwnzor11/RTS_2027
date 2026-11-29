@@ -15,14 +15,17 @@ public class UdpTransportTests
 
     private static bool Pump(Func<bool> done, params UdpTransport[] all)
     {
-        long deadline = Now + 10_000_000;
+        long start = Now, deadline = start + 10_000_000;
+        long iterations = 0;
         while (Now < deadline)
         {
+            iterations++;
             foreach (UdpTransport t in all) t.Poll(Now);
             if (done()) return true;
             Thread.Yield();
         }
-        return false;
+        throw new Xunit.Sdk.XunitException($"T12 diag: pump timed out after {iterations} iterations, {(Now - start) / 1000} ms; " +
+            string.Join("; ", all.Select(t => $"[{(t.LocalPeer)} peers={t.Peers.Count} errs={t.SocketErrorCount} last={t.LastSocketError}]")));
     }
 
     private static NetMessage.Hello Hi(string name) => new(NetProtocol.Version, "test", 42UL, name, false);
