@@ -103,6 +103,8 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("lb_09", "l9.close", "l9.radio.close")]
     [InlineData("dir_01", "d1.wave2", "d1.radio.wave2")]
     [InlineData("dir_02", "d2.convoy2", "d2.radio.convoy2")]
+    [InlineData("dir_12", "d12.patrol", "d12.radio.patrol")]
+    [InlineData("dir_12", "d12.wave", "d12.radio.wave")]
     [InlineData("dir_04", "d4.wave2", "d4.radio.wave2")]
     [InlineData("dir_04", "d4.wave3", "d4.radio.wave3")]
     [InlineData("exp_01", "e1.wave2", "e1.radio.wave2")]

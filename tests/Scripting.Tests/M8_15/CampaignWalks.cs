@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_12", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_10", "exp_04" },
     };
@@ -65,6 +65,7 @@ internal static class CampaignWalks
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
+        "dir_12" => 9600,   // S49: the dawn clock (tier 1) ends the mission at tick 9600 unless a hatch stands; a clean walk is sealed well before
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         "lb_10" => 16000,   // S49 C-12: the cores are cut loose at tick 10800; both hatches are down well before 14000 at tier 3
         "lb_09" => 5000,   // S49: the crawlers are on the air at tick 4200; a clean raid runs them down well before
@@ -107,6 +108,7 @@ internal static class CampaignWalks
                 case "dir_06": Dir06(bot); break;
                 case "dir_02": Dir02(bot); break;
                 case "dir_03": Dir03(bot); break;
+                case "dir_12": Dir12(bot); break;
                 case "dir_04": Dir04(bot); break;
                 case "lb_05": Lb05(bot); break;
                 case "lb_01": Lb01(bot); break;
@@ -603,6 +605,45 @@ internal static class CampaignWalks
     private static void Dir03(MissionBot bot) => DirRaid(bot,
         new[] { new CellCoord(30, 40), new CellCoord(55, 30), new CellCoord(52, 44), new CellCoord(36, 44) },
         new[] { new CellCoord(44, 49), new CellCoord(66, 25), new CellCoord(58, 52), new CellCoord(44, 49) });
+
+    /// <summary>
+    /// S49 dir_12 "Order Seven": the escort walks over the causeway (the Bores follow by burrowing to the south end), fights its way to the head site, and the first Bore breaks through
+    /// into a hatch there; everyone then holds the head site until the line is sealed.
+    /// </summary>
+    private static void Dir12(MissionBot bot)
+    {
+        const int limit = 9600;
+        var landing = new CellCoord(54, 55);
+        var site = new CellCoord(60, 60);
+        var hatchCell = new CellCoord(60, 59);
+        int bore = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "dir_bore", v => v.Id);
+        bool deployed = false;
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            Simulation s = bot.Sim;
+            var cmds = new List<Command>();
+            bool crossed = bot.Done("cross");
+            if (t % 60 == 0)
+            {
+                for (int i = 1; i < s.Units.Capacity; i++)
+                {
+                    if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0) continue;
+                    EntityId id = s.Units.Slots.IdOf(i);
+                    if (s.Units.TypeIndex[i] == bore)
+                    {
+                        if (crossed && !deployed) { cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Deploy, id, default, hatchCell, 0)); deployed = true; }
+                        else if (!crossed) cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, id, default, landing, (int)ActorKind.Vehicle));
+                    }
+                    else cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, id, default, crossed ? site : landing, (int)ActorKind.Vehicle));
+                }
+                for (int i = 1; i < s.Infantry.Capacity; i++)
+                    if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0)
+                        cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.AttackMove, s.Infantry.Slots.IdOf(i), default, crossed ? site : landing, (int)ActorKind.Infantry));
+            }
+            if (cmds.Count > 0) bot.Step(cmds);
+            bot.Idle(20);
+        }
+    }
 
     private static void Dir04(MissionBot bot)
     {

@@ -76,15 +76,16 @@ public sealed class CampaignServiceTests : IDisposable
     public void Mission_states_are_next_then_completed_then_unlock_the_following_one()
     {
         CampaignService s = Service();
-        Assert.Equal(new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" }, s.Campaign("directorate").Missions.Select(m => m.Id));
-        Assert.Equal(new[] { CampaignMissionState.Next, CampaignMissionState.Locked, CampaignMissionState.Locked, CampaignMissionState.Locked, CampaignMissionState.Locked, CampaignMissionState.Locked },
-            s.Missions("directorate").Select(m => m.State));
+        string[] dirIds = s.Campaign("directorate").Missions.Select(m => m.Id).ToArray();   // S49: computed, every package adds ids to this list
+        Assert.Equal("dir_01", dirIds[0]);
+        Assert.Equal("dir_04", dirIds[^1]);
+        Assert.Contains("dir_12", dirIds);
+        Assert.Equal(dirIds.Select((_, i) => i == 0 ? CampaignMissionState.Next : CampaignMissionState.Locked), s.Missions("directorate").Select(m => m.State));
         Assert.All(s.Missions("directorate"), m => Assert.Equal(Directory.Exists(Path.Combine(DataDir, "missions", m.Id)), m.Exists));   // written or placeholder
         Assert.True(s.Missions("authority").First(m => m.Id == "auth_01").Exists);
 
         Write(s, "directorate", CampaignProgress.New("directorate").WithWin("dir_01", 1, Array.Empty<string>()));
-        Assert.Equal(new[] { CampaignMissionState.Completed, CampaignMissionState.Next, CampaignMissionState.Locked, CampaignMissionState.Locked, CampaignMissionState.Locked, CampaignMissionState.Locked },
-            s.Missions("directorate").Select(m => m.State));
+        Assert.Equal(dirIds.Select((_, i) => i == 0 ? CampaignMissionState.Completed : i == 1 ? CampaignMissionState.Next : CampaignMissionState.Locked), s.Missions("directorate").Select(m => m.State));
         Assert.Equal(CampaignMissionState.Locked, s.StateOf("directorate", "dir_09", CampaignProgress.New("directorate")));
     }
 

@@ -30,7 +30,12 @@ id = "dir_03"
 still = "still_directorate_act3"
 requires = ["dir_02"]
 
+# s49: requires dir_11 at merge (play position 11 follows dir_11; dir_10 and dir_11 are built in parallel).
+[[missions]]
+id = "dir_12"
+requires = ["dir_03"]
+
 [[missions]]
 id = "dir_04"
 still = "still_directorate_act4"
-requires = ["dir_03"]
+requires = ["dir_12"]
