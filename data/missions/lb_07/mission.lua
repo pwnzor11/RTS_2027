@@ -27,6 +27,7 @@ function OnInit()
   Objective.Add("fuel", "l7.obj.fuel", true)
   Objective.AddHidden("envoy", "l7.obj.envoy", false)
   Objective.SetTarget("fuel", "ambush")
+  Objective.SetTarget("envoy", "line")
   Media.MessageKey("l7.start")
   Dialogue.Say(SPEAKER, SPEAKER, "l7.radio.start")
   Dialogue.Say(TINDALL, TINDALL, "l7.radio.tindall")
@@ -70,17 +71,17 @@ end
 function EscortTypes()
   local types = {}
   Repeat(types, "auth_jeep", Pick({ 1, 1, 1, 2, 2 }))
-  Repeat(types, "auth_rifleman", Pick({ 2, 3, 4, 5, 7 }))
+  Repeat(types, "auth_rifleman", Pick({ 2, 3, 4, 5, 6 }))
   Repeat(types, "auth_marksman", Pick({ 0, 0, 0, 1, 1 }))
-  Repeat(types, "auth_rocketeer", Pick({ 0, 0, 0, 0, 1 }))
-  Repeat(types, "auth_tank", Pick({ 0, 0, 0, 0, 1 }))
+  Repeat(types, "auth_rocketeer", Pick({ 0, 0, 0, 0, 0 }))
+  Repeat(types, "auth_tank", Pick({ 0, 0, 0, 0, 0 }))
   return types
 end
 
 function RearTypes()
   local types = {}
-  Repeat(types, "auth_jeep", Pick({ 0, 0, 1, 1, 2 }))
-  Repeat(types, "auth_rifleman", Pick({ 0, 2, 3, 4, 6 }))
+  Repeat(types, "auth_jeep", Pick({ 0, 0, 1, 1, 1 }))
+  Repeat(types, "auth_rifleman", Pick({ 0, 2, 3, 3, 4 }))
   return types
 end
 
