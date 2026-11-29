@@ -12,7 +12,7 @@ briefing = "briefing.md"
 seed = 2027
 schema = 2
 act = 2
-par_seconds = 900   # PENDING par from sweep (placeholder; D-289: tier-3 median win x 2.5, set by the lead)
+par_seconds = 480   # D-289: sw49 tier-3 median 3784 ticks x 2.5 (s50)
 faction = "authority"
 next = "auth_09"
 locale = "locale.toml"
@@ -24,7 +24,7 @@ locale = "locale.toml"
 tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_grouting", "auth_up_convoy_drill"]
 
 [unlocks_on_win]
-# Design 22 section 3.1 (D-337 Q4). The (Q5 b) upgrade auth_up_sodium_lamps is listed in starts_with (all upgrades are, Q-94); the lead gates it.
+# Design 22 section 3.1 (D-337 Q4). The (Q5 b) upgrade auth_up_sodium_lamps is listed in starts_with (all upgrades are, Q-94).
 tech = ["auth_blockhouse", "auth_foam_truck", "auth_up_sodium_lamps"]
 
 [[players]]
