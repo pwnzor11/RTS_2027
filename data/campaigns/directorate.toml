@@ -21,6 +21,11 @@ id = "dir_02"
 still = "still_directorate_act2"
 requires = ["dir_06"]
 
+# S49 (C-12 wave B): "Shaft Seven" is play position 5 (design 22 section 3.2). dir_08 will require it; dir_03 keeps requiring dir_02 until the chain is fixed at merge.
+[[missions]]
+id = "dir_07"
+requires = ["dir_02"]
+
 [[missions]]
 id = "dir_03"
 still = "still_directorate_act3"

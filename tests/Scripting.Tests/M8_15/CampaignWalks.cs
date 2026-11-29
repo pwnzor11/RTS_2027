@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
@@ -63,6 +63,7 @@ internal static class CampaignWalks
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
+        "dir_07" => 20000,   // S49: the winch stops at tick 3000, then the core goes down the road past the cut-off column
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         _ => 30000,
     };
@@ -99,6 +100,7 @@ internal static class CampaignWalks
                 case "dir_05": Dir05(bot); break;
                 case "dir_06": Dir06(bot); break;
                 case "dir_02": Dir02(bot); break;
+                case "dir_07": Dir07(bot); break;
                 case "dir_03": Dir03(bot); break;
                 case "dir_04": Dir04(bot); break;
                 case "lb_05": Lb05(bot); break;
@@ -537,6 +539,47 @@ internal static class CampaignWalks
             if (guard % 100 == 0) bot.OrderAll(CommandKind.AttackMove, guard >= 7000 ? camp : hold);
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_07 "Shaft Seven"): queue conscripts and ashthrowers and hold the shaft head until the winch stops (tick 3000), then escort the two core
+    /// moles down the road to the hatch yard (the whole shift moves with them).
+    /// </summary>
+    private static void Dir07(MissionBot bot)
+    {
+        var hold = new CellCoord(46, 19);
+        var route = new CellCoord(46, 42);
+        var yard = new CellCoord(46, 55);
+        var pill = new List<CellCoord>();
+        for (int y = 20; y <= 23; y++) for (int x = 40; x <= 48; x++) pill.Add(new CellCoord(x, y));
+        bot.BuildAndPlace("dir_pillbox", pill, 1500);
+        for (int guard = 0; guard < 20000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up
+                for (int i = 0; i < 5; i++) bot.Train("dir_conscript");
+                for (int i = 0; i < 2; i++) bot.Train("dir_ashthrower");
+            }
+            if (guard % 100 == 0)
+            {
+                bool hauling = bot.Done("hold");
+                int hauled = hauling ? bot.Sim.Tick - 3000 : 0;
+                CellCoord to = !hauling ? hold : hauled < 1600 ? route : yard;
+                bot.OrderAll(CommandKind.AttackMove, to);   // the moles are unarmed: an attack-move is a plain move for them
+            }
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+        if (bot.Host.Outcome == MissionOutcome.None)
+        {   // undecided at the limit: say where the core moles are: a stuck mole is the usual reason a walk does not finish
+            Simulation s = bot.Sim;
+            int mole = SimRules.IndexOf(s.Setup.Rules.Vehicles, "dir_mole", x => x.Id);
+            var where = new List<string>();
+            for (int i = 1; i < s.Units.Capacity; i++)
+                if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == mole)
+                    where.Add(s.Units.Position[i].ToCell().X + "," + s.Units.Position[i].ToCell().Y + " hp " + s.Units.Health[i] + " " + s.Units.Mission[i]);
+            throw new WalkFailure("dir_07 not won: moles at " + string.Join("; ", where));
         }
     }
 
