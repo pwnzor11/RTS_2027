@@ -41,3 +41,20 @@ byte-identical (test MainDistSea_ParsesAndOnlyChangesExpeditionMaps).
 
 ## Round 4 (job l2z on 3b50e60e): Expedition rows only, all on I1 + D2
 X2 = control (D2 on the new build), S5/S7/S8 = `main_dist_sea` 5/7/8. 12 rows x 128 games each.
+
+Results (S5/S7 512 games per pairing; S8 partial at hand-off, 144-256; base = D2 from l2w/l2y on the same seeds):
+| variant | Auth v Exp | Dir v Exp | LB v Exp |
+|---|---|---|---|
+| I1 | 57.7 | 79.5 | 52.4 |
+| D2 | 66.1 | 72.9 | 58.8 |
+| D2 + main_dist_sea 5 | 59.6 | 81.2 | 50.1 |
+| **D2 + main_dist_sea 7 (= F1)** | **57.7** | **79.5** | **52.4** |
+| D2 + main_dist_sea 8 (partial) | 61.9 | 81.2 | 54.5 |
+| DL (D2 + lanes +4, no sea key) | 62.1 | 69.1 | 63.3 |
+
+main_dist_sea 7 reproduces I1's Expedition rows exactly (Expedition games then use I1's map), a consistency check. Closer fields help the
+Expedition against Authority and Left Behind but help the Directorate more; farther ones (D2, DL) help the Expedition against the Directorate
+only. Directorate v Expedition therefore needs a lever of its own (D-350). DL also gave Auth v Dir 52.1, Dir v LB 49.0, Auth v LB 56.1.
+
+## Decide (job l2f1 on 3b50e60e, running at hand-off)
+F1 on all 24 rows + 16 mirror rows, chunks 8-15 (seeds 65-128), 128 games per row. Read with the p50 pattern (tag F1, `/work/out/l2f1`).
