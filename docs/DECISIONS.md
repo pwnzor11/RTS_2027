@@ -2562,3 +2562,11 @@ shells) is dropped, it moved no pairing (l2v, 512 games per pairing paired with 
 the balanced layout 1, so the levers are layout-2 map keys aimed at its defensive advantage: natural expansion (`natural_pct` 0 / 100), farther
 main fields (`main_dist`), one field band (`main_bands`), and new width keys for lanes, gates and decks (session 50). **Why:** owner's answers
 in chat at the session-50 briefing ("keep I1 and test Directorate changes"). **Status:** decided by the owner; the lever choice is the lead's.
+
+### D-349 · 2026-11-29 · Session 50: tier-5 targets for bot-deterministic missions (assumed — confirm)
+**Decision:** where the sweep bot's result does not depend on the seed and one extra enemy unit flips tier 5 from 12/12 to 0/12 (lb_09, auth_08,
+auth_10, dir_08, exp_11), tier 5 is set to the hardest setting the bot still wins (12/12 in the sweep), not to the D-234 band 4-9, which the bot
+cannot produce there. exp_07, exp_09 and exp_12 keep their session-49 tier-5 values: the bot's walk never meets their raids, so the helpers' large
+increases were unmeasured and were reverted; they need an owner play-check or a bot walk that engages. All other retuned missions meet the band in
+sw50 (docs/balance/s50_sw49.md). **Why:** the band is a 12-seed statistic and these missions have no seed variance for the bot. **Status:**
+assumed — confirm with the owner after play-checks.
