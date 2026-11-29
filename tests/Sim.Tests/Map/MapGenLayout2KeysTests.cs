@@ -152,4 +152,26 @@ public sealed class MapGenLayout2KeysTests
                 Assert.NotNull(Gen("lane_extra = 8\ngate_extra = 6\ndeck_extra = 4", b, seed, 2));
             }
     }
+
+    [Fact]
+    public void MainDistSea_ParsesAndOnlyChangesExpeditionMaps()
+    {
+        Assert.Equal(0, BiomeCatalog.Layout2FieldsFor("rust_belt").MainDistSea);
+        Layout2Fields f = BiomeCatalog.Parse(ShippedText() + "\n[biome.rust_belt.layout2]\nmain_dist_sea = 6\n", "test.toml")[(int)Biome.RustBelt].Layout2!;
+        Assert.Equal(6, f.MainDistSea);
+        RulesException e = Assert.Throws<RulesException>(() => BiomeCatalog.Parse(ShippedText() + "\n[biome.rust_belt.layout2]\nmain_dist_sea = 21\n", "test.toml"));
+        Assert.Contains("0..20", e.Message);
+        int changed = 0;
+        foreach (Biome b in All)
+            for (ulong seed = 1; seed <= 3; seed++)
+            {
+                Assert.Equal(Pins[(b, seed, 2)], MapHasher.Compute(Gen("main_dist_sea = 10", b, seed, 2)));   // no Expedition: unchanged
+                var biomes = BiomeCatalog.Parse(ShippedText() + $"\n[biome.{BiomeCatalog.For(b).Key}.layout2]\n", "test.toml");
+                MapGenParams sea = P(b, seed, 2) with { OceanEdges = OceanEdges.North | OceanEdges.South };
+                var plain = MapGenerator.Generate(sea, biomes[(int)b]);
+                var withKey = MapGenerator.Generate(sea, BiomeCatalog.Parse(ShippedText() + $"\n[biome.{BiomeCatalog.For(b).Key}.layout2]\nmain_dist_sea = 10\n", "test.toml")[(int)b]);
+                if (MapHasher.Compute(plain) != MapHasher.Compute(withKey)) changed++;
+            }
+        Assert.True(changed > 0);
+    }
 }
