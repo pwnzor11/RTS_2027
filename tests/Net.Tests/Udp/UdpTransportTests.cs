@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
-using System.Diagnostics;
 using System.Net;
 using Rts.Net;
 using Rts.Net.Udp;
@@ -10,22 +9,24 @@ namespace Rts.Net.Tests.Udp;
 /// <summary>Real sockets on 127.0.0.1 with ephemeral ports. Loops only wait for a condition and fail after a generous deadline.</summary>
 public class UdpTransportTests
 {
-    private static readonly Stopwatch Clock = Stopwatch.StartNew();
-    private static long Now => Clock.ElapsedTicks * 1_000_000 / Stopwatch.Frequency;
+    // T-12: the pump runs on a virtual clock that the test advances and gives up after an iteration count, never after wall time. On the
+    // shared Windows CI runner a whole test process can stall for seconds (the Sim and AI suites run beside it); a wall-clock deadline or a
+    // wall-clock transport timeout then fires although nothing is wrong. Everything here is one thread on loopback, so a stall only
+    // delays the test; it cannot change the order of events.
+    private const long StepMicros = 100;
+    private const int MaxIterations = 100_000;   // 10 s of virtual time
+    private long _now = 1_000_000;
 
-    private static bool Pump(Func<bool> done, params UdpTransport[] all)
+    private bool Pump(Func<bool> done, params UdpTransport[] all)
     {
-        long start = Now, deadline = start + 10_000_000;
-        long iterations = 0;
-        while (Now < deadline)
+        for (int i = 0; i < MaxIterations; i++)
         {
-            iterations++;
-            foreach (UdpTransport t in all) t.Poll(Now);
+            _now += StepMicros;
+            foreach (UdpTransport t in all) t.Poll(_now);
             if (done()) return true;
             Thread.Yield();
         }
-        throw new Xunit.Sdk.XunitException($"T12 diag: pump timed out after {iterations} iterations, {(Now - start) / 1000} ms; " +
-            string.Join("; ", all.Select(t => $"[{(t.LocalPeer)} peers={t.Peers.Count} errs={t.SocketErrorCount} last={t.LastSocketError}]")));
+        return false;
     }
 
     private static NetMessage.Hello Hi(string name) => new(NetProtocol.Version, "test", 42UL, name, false);
@@ -171,7 +172,7 @@ public class UdpTransportTests
             rng.NextBytes(junk);
             raw.Send(junk, junk.Length, target);
         }
-        for (int i = 0; i < 2000; i++) host.Poll(Now);
+        for (int i = 0; i < 2000; i++) host.Poll(_now += StepMicros);
         Assert.Empty(host.Peers);
         Assert.False(host.TryReceive(out _, out _));
     }

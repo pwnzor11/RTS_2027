@@ -71,12 +71,6 @@ public sealed class UdpTransport : INetTransport
     /// <summary>The bound local endpoint (use it to learn an ephemeral port chosen with port 0).</summary>
     public IPEndPoint LocalEndPoint => (IPEndPoint)_socket.LocalEndPoint!;
 
-    /// <summary>Diagnostics: how many socket errors receive or send swallowed, and the last one (T-12).</summary>
-    public int SocketErrorCount { get; private set; }
-
-    /// <summary>Diagnostics: the last swallowed socket error (T-12).</summary>
-    public SocketError LastSocketError { get; private set; }
-
     /// <summary>Opens a host on <paramref name="port"/> (0 = any free port). <paramref name="timeoutMs"/> is the silence limit; <paramref name="pendingTimeoutMs"/> how long a peer may stay pending (not accepted or rejected).</summary>
     public static UdpTransport Host(int port, int timeoutMs = NetProtocol.TimeoutMs, IPAddress? bindAddress = null, int pendingTimeoutMs = DefaultPendingTimeoutMs)
     {
@@ -273,7 +267,7 @@ public sealed class UdpTransport : INetTransport
                 if (!_socket.Poll(0, SelectMode.SelectRead)) return;
                 n = _socket.ReceiveFrom(_recvBuf, 0, _recvBuf.Length, SocketFlags.None, ref from);
             }
-            catch (SocketException e) { SocketErrorCount++; LastSocketError = e.SocketErrorCode; continue; }   // e.g. ICMP port unreachable surfaced as a reset: ignore, the timeout handles it
+            catch (SocketException) { continue; }   // e.g. ICMP port unreachable surfaced as a reset: ignore, the timeout handles it
             catch (ObjectDisposedException) { return; }
             var ep = (IPEndPoint)from;
             Peer? peer = _peers.Find(x => x.EndPoint.Equals(ep));
@@ -348,7 +342,7 @@ public sealed class UdpTransport : INetTransport
         {
             if (!peer.Channel.TryBuildPacket(now, _sendBuf, out int len)) return;
             try { _socket.SendTo(_sendBuf, 0, len, SocketFlags.None, peer.EndPoint); }
-            catch (SocketException e) { SocketErrorCount++; LastSocketError = e.SocketErrorCode; return; }
+            catch (SocketException) { return; }
             catch (ObjectDisposedException) { return; }
         }
     }
