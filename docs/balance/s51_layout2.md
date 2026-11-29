@@ -35,3 +35,15 @@ So the lever is the Expedition's army mix against cheap infantry, an AI matter, 
 ## Screen (job l2ai, AI data on top of F1, Dir v Exp rows on chunks 8-15, paired with l2f1)
 A4 `aa_cap_before_air = 4`, AN `aa_needs_air = 1`, RF `retreat_floor_pct = 20`, NR = AN + RF; AN also on Auth v Exp and LB v Exp.
 Results: below.
+
+| variant (l2ai, 512 games per pairing unless noted) | Dir v Exp | Auth v Exp | LB v Exp |
+|---|---|---|---|
+| F1 (l2f1, same seeds) | 77.1 | 56.1 | 50.6 |
+| A4 `aa_cap_before_air = 4` | 64.1 | ~40 (l2g, partial 176) | ~38 (l2g, partial 160) |
+| AN `aa_needs_air = 1` | 56.8 | 20.7 (464) | 20.1 (448) |
+| RF `retreat_floor_pct = 20` | 73.7 | | |
+| NR = AN + RF | 45.5 | | |
+
+Layout-1 guard (job l1ai, seeds 1-64, control C v AN, still running at hand-off): control Dir v Exp 46.9 (208 games), Auth v Exp 60.9 (64),
+LB v Exp 45.1 (112). Reading: Sparkers are an Expedition-wide drag that its other strengths offset against the Authority and Left Behind; only
+the layout-2 Directorate pairing exposes it. No global AI key fits; Q-102 asks for the scope of an override.

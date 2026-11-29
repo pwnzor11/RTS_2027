@@ -53,6 +53,13 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after session 51 (2026-11-29)
+Done on integ-s51 (D-351, D-352): A-06 layout 2 F1 shipped (decide l2f1: five pairings 46-57); the resource-per-start check is reported for tuned
+mains (D-352, map generation back to ~0.4 s); T-12 fixed (Net UDP/discovery/clock-jump tests on a virtual clock with iteration caps, discovery rate
+limit reads time once per poll, Llm key-policy stub timeout 120 s; Windows CI green). auth_10 squad note: not reproduced (largest tier-5 squad is
+32, the Reinforce/CreateGroup cap is 32; no squad exceeds it). Open: layout-2 Directorate v Expedition (77; cause = the Expedition's Sparker
+spend, see docs/balance/s51_layout2.md and the Q in OPEN_QUESTIONS), C-03, C-04.
+
 ## 0. Before any of it: the balance gate and the freeze
 - **B-00 (first, small):** D-311 items 5-11 (production pause on a lost prerequisite, non-lethal Second Drift storm + no_build_threshold,
   Bore not a base, refused order keeps the queue, AI rebuild while broke, mop-up without respond_to_attacks, Directorate anti-air) live on
@@ -198,7 +205,7 @@ auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the origin
 | T-09 | (done s43) README §5 accounting corrected | s43 README | fixed at wrap-up | S | no |
 | T-10 | Branches `integ-s40/41/42` still to delete | HANDOFF | | S | yes |
 | T-11 | Booklet `resolve_rules.py` has a stale key list: the s47 Field Manual rebuild reports 34 unknown keys | s47 booklet rebuild (abf9b4e) | tools/booklet resolve_rules.py own key list | S | no |
-| T-12 | Flaky `Net.Tests` UDP and discovery tests on the Windows runner (failed twice on docs-only pushes, passed on rerun) | s47 CI | Windows CI only; no repro on Linux | S | no |
+| T-12 | ~~Flaky `Net.Tests` UDP and discovery tests on the Windows runner~~ done s51: wall-clock deadlines in tests stalled on the loaded runner; virtual clock + iteration caps | s47 CI | Windows CI only; no repro on Linux | S | no |
 
 ## 8. Balance follow-ups (8 rows)
 | id | what | where parked | evidence still not done | size | owner? |

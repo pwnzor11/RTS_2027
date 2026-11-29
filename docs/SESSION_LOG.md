@@ -902,3 +902,17 @@ Candidate F1 (D-350) decide job l2f1 running at hand-off. huntsman: two sudden p
 **Problems / notes:** the laptop folder was 48 commits behind; a fast build sat Pending behind series pods (fixed by a Pi build at 800m);
 Windows CI Net.Tests UDP fails 5-7 per run on integ-s50 and on main (Net passes 196/196 on Linux), so a merge needs the owner's OK.
 **Next session should:** HANDOFF "Start here".
+
+## Session 51 · 2026-11-29 (F1 shipped; Directorate v Expedition cause found; T-12 fixed)
+**Outcome:** owner confirmed D-349 and chose "ship F1 now, fix Dir v Exp separately" (D-351). l2f1 decide: five pairings 46.5-56.1, Dir v Exp
+77.1; F1 written to biomes.toml. Shipping it exposed the design-16 resource-per-start check failing every attempt (2-4 s per map): reported only
+for tuned mains now (D-352; Medium 2-player maps unchanged, 64 hashes). Dir v Exp diagnosis (ledger, income, traces, duels): economy level; the
+Expedition's Sparker/Glide Tank spend loses to mass Conscripts. Expedition AI keys fix it but are global and overshoot (Q-102). T-12: Net tests
+on a virtual clock with iteration caps, discovery rate limit reads time once per poll, Llm stub timeout 120 s, clock-jump test; Windows CI green.
+auth_10 squad error not reproduced (squads cap at 32 = the API cap).
+**Decisions:** D-351, D-352. **Questions:** Q-102 (scope of a Dir v Exp AI override).
+**Helpers:** Sonnet (T-12, two Windows CI rounds), Haiku (auth_10 probe). Lead: F1 tally/ship, LayoutChecks, test re-pins, cluster diag51b,
+l2ai, l2g, l1ai.
+**Problems / notes:** push access needed the owner's explicit ask in chat; a 25-minute local Map test run held the dotnet lock and blocked a
+helper (use the Windows CI or the cluster for long suites).
+**Next session should:** HANDOFF "Start here".
