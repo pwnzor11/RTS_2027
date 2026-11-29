@@ -10,7 +10,7 @@ briefing = "briefing.md"
 seed = 2027
 schema = 2
 act = 2
-par_seconds = 900   # PENDING par from sweep (D-289)
+par_seconds = 240   # D-289: sw49 tier-3 median 1752 ticks x 2.5 (s50)
 faction = "left_behind"
 # lb_08 (Kettle Flat) is built in parallel (S49) and follows this mission directly.
 next = "lb_08"

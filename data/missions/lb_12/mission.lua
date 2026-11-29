@@ -11,7 +11,7 @@ local TINDALL = "leader_lb_tindall"
 local KELL = "leader_exp_kell"
 local FLEET_DEADLINE = 16000   -- ticks until the second relief wave reaches the coast with its eyes open
 local DARK_WINDOW = 2400       -- ticks after a good shot during which the raid still counts as "under cover"
-local PATROL_AT = 9000         -- ticks until the fleet sends a patrol at the camp (tiers 3-5)
+local PATROL_AT = 9000         -- ticks until the fleet sends a patrol at the camp (tiers 3-4); tier 5 sends it at 5500
 
 function OnInit()
   state.shot = false
@@ -45,7 +45,7 @@ function OnInit()
 
   Mission.Timer("fleet", FLEET_DEADLINE, FleetArrives, "l12.timer.fleet")
   Trigger.AfterDelay(1800, HintRadio)
-  Trigger.AfterDelay(PATROL_AT, Patrol)
+  Trigger.AfterDelay(Pick({ PATROL_AT, PATROL_AT, PATROL_AT, PATROL_AT, 5500 }), Patrol)
   Trigger.Every(20, CheckMission)
   Trigger.OnSuperweaponFired(0, DriftFired)
   Trigger.OnDestroyed("drift", DriftDown)
@@ -78,9 +78,9 @@ function Marines(n, scouts)
   return types
 end
 
--- Extra marines at the anchorage by tier: 0,2,5,10,16.
+-- Extra marines at the anchorage by tier: 0,2,5,10,30.
 function ReinforceBeach()
-  local n = Pick({ 0, 2, 5, 10, 16 })
+  local n = Pick({ 0, 2, 5, 10, 30 })
   if n > 0 then Actor.CreateGroup(Marines(n, 0), 1, { x = 47, y = 76 }, { formation = "line" }) end
 end
 
@@ -107,7 +107,7 @@ function DriftFired(player, building, cell)
     Camera.Focus("anchor", 120)
     Trigger.AfterDelay(DARK_WINDOW, DarkOver)
     -- The fleet scrambles a reserve to the anchorage out on the plain (counts follow the tier).
-    local n = Pick({ 0, 2, 4, 8, 14 })
+    local n = Pick({ 0, 2, 4, 8, 27 })
     if n > 0 then
       Reinforce.Zone(1, Marines(n, Pick({ 0, 0, 0, 1, 2 })), "landing", Map.Center("anchor"))
       Media.MessageKey("l12.scramble")
@@ -150,7 +150,7 @@ end
 -- Tiers 3-5: a fleet patrol comes ashore at the landing and walks at the camp while the column is away.
 function Patrol()
   if state.done then return end
-  local n = Pick({ 0, 0, 3, 7, 12 })
+  local n = Pick({ 0, 0, 3, 7, 24 })
   if n <= 0 then return end
   state.patrol = true
   state.patrolTags = Reinforce.Zone(1, Marines(n, Pick({ 0, 0, 0, 1, 2 })), "landing", Map.Center("camp"))
