@@ -57,6 +57,9 @@ public static class BiomeCatalog
         return Layout2Defaults(biomeKey);
     }
 
+    /// <summary>The layout 2 values of an explicit biome parameter set (its own table, else the built-in defaults); lets tests and tools generate with a modified biome.</summary>
+    public static Layout2Fields Layout2FieldsFor(BiomeParams biome) => biome.Layout2 ?? Layout2Defaults(biome.Key);
+
     /// <summary>The built-in layout 2 values of a biome (what layout 2 used before the toml keys existed).</summary>
     public static Layout2Fields Layout2Defaults(string biomeKey) => biomeKey == "mountains"
         ? new Layout2Fields(7, 2, 2, 100, 40, 0, 7)
@@ -169,7 +172,7 @@ public static class BiomeCatalog
             ymin, ymax, Int("dead_target_permille", 0, 1000), Kinds("kinds"), Kinds("yard_kinds"));
     }
 
-    private static readonly string[] Layout2Keys = ["main_dist", "main_bands", "main_share", "main_cells_pct", "natural_pct", "shell_soft", "shell_gates2"];
+    private static readonly string[] Layout2Keys = ["main_dist", "main_bands", "main_share", "main_cells_pct", "natural_pct", "shell_soft", "shell_gates2", "lane_extra", "gate_extra", "deck_extra"];
 
     /// <summary>Optional <c>[biome.&lt;key&gt;.layout2]</c> table: each key absent keeps the built-in default; null when the table is absent.</summary>
     private static Layout2Fields? ParseLayout2(string key, TomlTable biome, string prefix, string file, List<RulesProblem> problems)
@@ -191,7 +194,8 @@ public static class BiomeCatalog
         if (soft + gates2 > 12) problems.Add(new RulesProblem(file, pre + "shell_soft", "shell_soft + shell_gates2 must not exceed 12"));
         if (key == "mountains" && soft > 0) problems.Add(new RulesProblem(file, pre + "shell_soft", "mountains mains are always walled: shell_soft must be 0"));
         return new Layout2Fields(Int("main_dist", d.MainDist, 1, 20), Int("main_bands", d.MainBands, 1, 2), Int("main_share", d.MainShare, 1, 16),
-            Int("main_cells_pct", d.MainCellsPct, 20, 200), Int("natural_pct", d.NaturalPct, 0, 100), soft, gates2);
+            Int("main_cells_pct", d.MainCellsPct, 20, 200), Int("natural_pct", d.NaturalPct, 0, 100), soft, gates2,
+            Int("lane_extra", d.LaneExtra, 0, 8), Int("gate_extra", d.GateExtra, 0, 6), Int("deck_extra", d.DeckExtra, 0, 4));
     }
 
     private static BiomeParams? ParseOne(string key, TomlTable t, string file, List<RulesProblem> problems)

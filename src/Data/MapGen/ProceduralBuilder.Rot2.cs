@@ -35,12 +35,13 @@ internal sealed partial class ProceduralBuilder
         _y0 = Math.Clamp(sum - _sa, Math.Max(_hh + 11, n * 19 / 100), Math.Max(y0Max, Math.Max(_hh + 11, n * 19 / 100)));
         _ye = _y0 + _rng.Next(-3, 4);
         int mr = _rng.Next(12);
-        Layout2Fields shell = BiomeCatalog.Layout2FieldsFor(_b.Key);   // twelfths: soft shell, then two gates, the rest one ramp (defaults 8/2/2; Mountains 0/7/5)
+        Layout2Fields shell = BiomeCatalog.Layout2FieldsFor(_b);   // twelfths: soft shell, then two gates, the rest one ramp (defaults 8/2/2; Mountains 0/7/5)
         _mode = mr < shell.ShellSoft ? 0 : mr < shell.ShellSoft + shell.ShellGates2 ? 2 : 1;   // 0 soft shell, 2 walled main with two gates (east and south), 1 walled main with one east ramp
         _wL1 = _rng.Next(6, 9); _wL2 = _rng.Next(13, 17); _bridgeW = _rng.Next(3, 6);
         _gapE = _rng.Next(4, 7); _gapS = _rng.Next(4, 7);
+        _wL1 += shell.LaneExtra; _wL2 += shell.LaneExtra; _bridgeW += shell.DeckExtra; _gapE += shell.GateExtra; _gapS += shell.GateExtra;   // S50 (M16-A-06): added after the draws, the RNG stream is unchanged
         _gx2 = _sa + _rng.Next(-3, 7);
-        _natural = _rng.Next(100) < BiomeCatalog.Layout2FieldsFor(_b.Key).NaturalPct;
+        _natural = _rng.Next(100) < BiomeCatalog.Layout2FieldsFor(_b).NaturalPct;
         // The river: knots in the top half, mirrored with the sign flipped, then smoothed (odd smoothing keeps it odd).
         var o = new int[n];
         int k1 = n / 6, k2 = n / 3, mid = (n - 1) / 2;
@@ -239,7 +240,7 @@ internal sealed partial class ProceduralBuilder
         int ix0 = a - _iw, ix1 = a + _ie, iy0 = _y0 - _hh, iy1 = _y0 + _hh;
         // Main (v6, Q-69): the fields lie at the far end of the main, along the east wall, at least MainDist cells (Chebyshev) from the start, so the
         // harvest trip from the refinery is longer than with the old bands beside the start; MainBands 1 = one strip, 2 = a north and a south strip.
-        Layout2Fields lf = BiomeCatalog.Layout2FieldsFor(_b.Key);
+        Layout2Fields lf = BiomeCatalog.Layout2FieldsFor(_b);
         int bx0 = Math.Max(ix0 + 2, a + lf.MainDist), bx1 = ix1;
         if (lf.MainBands <= 1)
             PlaceField(Band(bx0, iy0 + 1, bx1, iy1 - 1, _rng.Next(100, 130) * fs / 100 * lf.MainCellsPct / 100, ZMain, lf.MainDist), gems ? 8 : 0);
