@@ -32,7 +32,7 @@ function OnInit()
   AI.Defend(1, "auth_camp")
 
   -- three patrol beats along the long way; each group walks between two cells of its own zone
-  state.groups[1] = Actor.CreateGroup(Riflemen(Pick({ 1, 1, 2, 2, 2 })), 1, Map.Center("patrol_a"), { tagPrefix = "pa" })
+  state.groups[1] = Actor.CreateGroup(Riflemen(Pick({ 1, 1, 2, 2, 3 })), 1, Map.Center("patrol_a"), { tagPrefix = "pa" })
   state.groups[2] = Actor.CreateGroup(Riflemen(Pick({ 1, 2, 2, 3, 3 })), 1, Map.Center("patrol_b"), { tagPrefix = "pb" })
   state.groups[3] = Actor.CreateGroup(Riflemen(Pick({ 1, 2, 2, 3, 4 })), 1, Map.Center("patrol_c"), { tagPrefix = "pc" })
 
@@ -95,7 +95,7 @@ function Reported()
   state.reported = true
   Media.MessageKey("d8.report")
   Dialogue.Say(THRALL, THRALL, "d8.radio.report")
-  Reinforce.Edge(1, Riflemen(Pick({ 2, 3, 4, 5, 6 })), { x = 0, y = 50 + Random.Next(9) }, Map.Center("far_hatch"))
+  Reinforce.Edge(1, Riflemen(Pick({ 2, 3, 4, 5, 8 })), { x = 0, y = 50 + Random.Next(9) }, Map.Center("far_hatch"))
 end
 
 -- Home = every living soldier of the battalion stands at the far hatch, with at least MIN_ALIVE of them left.
