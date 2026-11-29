@@ -565,9 +565,9 @@ internal static class CampaignWalks
                 if (guard < 400) bot.OrderAll(CommandKind.AttackMove, new CellCoord(26, 15));        // fused_n
                 else if (guard < 1000) bot.OrderAll(CommandKind.AttackMove, new CellCoord(18, 60));  // fused_s
                 else if (guard < 3000) bot.OrderAll(CommandKind.AttackMove, soft);                   // soft ground, hold it until the patrols are beaten
-                else if (guard < 10400) bot.OrderAll(CommandKind.AttackMove, relays[((guard - 3000) / 2400) % relays.Length]);
+                else if (guard < 10400) bot.OrderAll(CommandKind.AttackMove, relays[((guard - 3000) / 1200) % relays.Length]);
                 else if (guard < 12000) bot.OrderAll(CommandKind.AttackMove, home);                  // the alarm column (tick 10800) comes for the shaft
-                else bot.OrderAll(CommandKind.AttackMove, relays[((guard - 12000) / 2100) % relays.Length]);
+                else bot.OrderAll(CommandKind.AttackMove, relays[((guard - 12000) / 1200) % relays.Length]);
             }
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
