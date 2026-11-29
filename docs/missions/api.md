@@ -182,7 +182,7 @@ Use it for income checks: `Player.Cash` alone misses credits that sit in storage
 | Function | Arguments | Returns | Checks | Status |
 |---|---|---|---|---|
 | `Player.TrackSalvage(player)` | slot | nothing; switches the counter on for that player (call once in OnInit; sim state, hashed and saved) | player valid | implemented (S49) |
-| `Player.Salvaged(player)` | slot | integer (0 until `Player.TrackSalvage` was called): credits banked from wreck salvage only (hauler or other salvager income that reached the bank; ash and pitchblende harvesting never count) | player valid; read-only | implemented (S49) |
+| `Player.Salvaged(player)` | slot | integer (0 until `Player.TrackSalvage` was called): credits delivered from wreck salvage only (hauler or other salvager income at the dock, counted even when the storage is full; ash and pitchblende harvesting never count) | player valid; read-only | implemented (S49) |
 
 Cumulative, so unlike `Player.Funds` it does not drop when the player spends. Only a tracked player's salvage is counted, and the flag and counter are written only when set, so every game that never calls `Player.TrackSalvage` keeps its bytes. lb_06 uses it for "salvage 1200".
 

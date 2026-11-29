@@ -403,7 +403,7 @@ internal static class HarvestMission
                     pay = sim.HandicapIncome(player, pay);   // S19 (M13-15)
                     int space = Math.Max(0, sim.StorageCap(player) - sim.Players.Stored[player]);
                     sim.Players.Stored[player] += Math.Min(pay, space);   // the overflow is lost
-                    if (salvPart > 0 && pay0 > 0) sim.Players.SalvageIncome[player] += (int)((long)Math.Min(pay, space) * salvPart / pay0);
+                    if (salvPart > 0 && pay0 > 0) sim.Players.SalvageIncome[player] += (int)((long)pay * salvPart / pay0);   // counted when delivered, even if the storage is full (the overflow is lost, the salvage was still done)
                     sim.OnStatsHarvested(player, Math.Min(pay, space));   // M4-06
                     eco.Timer[i] = sim.Tick + Math.Max(1, er.UnloadTicksPerUnit);
                     if (eco.Cargo[i] > 0) return Math.Max(1, er.UnloadTicksPerUnit);
