@@ -24,6 +24,20 @@ Reading: farther main fields are the first lever that moves the Directorate's le
 natural expansion and choke widths move pairings by 2-6 points only. Directorate v Expedition stays above 70 on every biome with every map
 lever so far: it needs its own lever (the Expedition is fine against Authority 57 and Left Behind 52 under I1).
 
-## Next (job l2y, submitted at 09:15 UTC)
-D2 on the 12 non-Directorate rows (completes D2 on all 24), D9 (`main_dist = 9`, 24 rows) and DL (D2 + `lane_extra = 4`, 24 rows). Then: the
-best D-variant on all 24 rows + the 16 mirror rows (start fairness) at 512 games per pairing, and a Directorate v Expedition lever.
+## Round 3 (jobs l2x finish, l2y)
+| variant | Auth v Dir | Dir v Exp | Dir v LB | Auth v Exp | Auth v LB | LB v Exp |
+|---|---|---|---|---|---|---|
+| I1 (base) | 35.0 | 79.5 | 72.8 | 57.7 | 58.1 | 52.4 |
+| G3 gates +3 | 33.1 | 81.8 | 67.9 | | | |
+| W1 lanes +4, gates +3, decks +2 | 37.1 | 79.4 | 64.6 | | | |
+| D9 main_dist 9 | 40.7 | 75.3 | 63.4 | 63.9 | 56.8 | 56.5 |
+| **D2 main_dist 10 (all 24 rows)** | **52.1** | **72.9** | **51.0** | 66.1 | 57.0 | 58.8 |
+| DL D2 + lanes +4 | running | | | | | |
+
+Reading: D2 balances the Directorate's two land matchups but hurts the Expedition in all three of its pairings (income-bound, its harvest
+trip grows most). The Expedition needs its own lever. Layout 2 already knows when an Expedition plays (sea behind every main), so the new key
+`main_dist_sea` (session 50, 0 = same as main_dist) sets the main-field distance for Expedition games only; maps without an Expedition stay
+byte-identical (test MainDistSea_ParsesAndOnlyChangesExpeditionMaps).
+
+## Round 4 (job l2z on 3b50e60e): Expedition rows only, all on I1 + D2
+X2 = control (D2 on the new build), S5/S7/S8 = `main_dist_sea` 5/7/8. 12 rows x 128 games each.
