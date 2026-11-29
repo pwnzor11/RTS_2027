@@ -1,0 +1,31 @@
+# Authority 11 "The Buried Warheads" locale. Speakers: Brigadier Wrenfield (leader_auth_wrenfield), Lieutenant Dray (leader_auth_dray),
+# Thrall on the enemy net (leader_dir_thrall).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"a11.start" = "Disarm the three warhead vaults on the north bank before the bore crews arm them."
+"a11.radio.start" = "Wrenfield. Three holes in the ground and a clock over each. Engineers on the vaults, guns around them."
+"a11.radio.dray" = "Dray. The nearest is the one below the old gantry in the middle. The others lie east and west along the river."
+"a11.crew" = "A Directorate bore crew is closing on the vault."
+"a11.radio.thrall" = "Bore crews. The Authority has found our holes. Be at them first, and be loud about it."
+"a11.radio.crew" = "They listen to the same ground we do. Keep the engineer on the lid and hold the crew off."
+"a11.first" = "The first vault is locked."
+"a11.radio.first" = "One. Do not stand about admiring it. Two more clocks are still running."
+"a11.second" = "The second vault is locked."
+"a11.radio.second" = "Dray. The last one is the oldest. I was small when they closed it. Please hurry."
+"a11.win" = "All three vaults are disarmed."
+"a11.radio.third" = "Dray. It is done. I would like to sit down now, if that is allowed."
+"a11.radio.win" = "It is allowed. Good work, all of you. Now the river."
+"a11.cache" = "A crate of launch-site drawings is recovered."
+"a11.radio.cache" = "Dray. Those are the site drawings. That is how they found their way down. Perhaps now we will."
+"a11.lost.armed" = "A vault is armed. The count is over."
+"a11.radio.armed" = "Bore crews. It is armed. Withdraw and let the ground do the rest."
+"a11.lost.dray" = "Lieutenant Dray is dead. Nobody else knows the way down."
+"a11.lost.column" = "The column is lost. Nobody is left to hold the vaults."
+
+# Objective and timer labels
+"a11.obj.c" = "Disarm the central vault"
+"a11.obj.e" = "Disarm the eastern vault"
+"a11.obj.w" = "Disarm the western vault"
+"a11.obj.cache" = "Recover the launch-site drawings by the tenement"
+"a11.timer.vault_c" = "Central vault armed"
+"a11.timer.vault_e" = "Eastern vault armed"
+"a11.timer.vault_w" = "Western vault armed"

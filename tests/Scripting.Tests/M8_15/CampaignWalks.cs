@@ -38,7 +38,7 @@ internal static class CampaignWalks
     /// <summary>The four campaigns in campaign order (data/campaigns/*.toml).</summary>
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
-        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
+        ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_11", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_10", "exp_04" },
@@ -57,6 +57,7 @@ internal static class CampaignWalks
         "auth_04" => 16000,
         "auth_05" => 9000,   // S48: the 9600-tick "name read out" timer is the hard limit; a clean walk is done in about a third of it
         "auth_06" => 15000,   // S48: the grain-train timer ends the mission at tick 15000, so a winning walk must be done before it
+        "auth_11" => 11000,   // S49: the western vault is armed at tick 10200 (the last timer), so a win is earlier than this
         "auth_09" => 4800,   // S49: four readings in about 1900 ticks at tier 3; the "light fails" timer ends the mission at 4800
         "auth_07" => 8000,   // S47 pilot: found by about tick 2000, hunted from found + 600, so a clean run is home well before this
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
@@ -101,6 +102,7 @@ internal static class CampaignWalks
                 case "auth_06": Auth06(bot); break;
                 case "auth_07": Auth07(bot); break;
                 case "auth_09": Auth09(bot); break;
+                case "auth_11": Auth11(bot); break;
                 case "auth_04": Auth04(bot); break;
                 case "dir_01": Dir01(bot); break;
                 case "dir_05": Dir05(bot); break;
@@ -331,6 +333,29 @@ internal static class CampaignWalks
             }
             if (t % 600 == 0) { bot.Train("auth_tank"); bot.Train("auth_rifleman"); }
             bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 (auth_11 "The Buried Warheads"): the whole column (the three engineers are in it) attack-moves to the central, then the eastern, then the
+    /// western vault; the next vault is ordered once the previous one is disarmed.
+    /// </summary>
+    private static void Auth11(MissionBot bot)
+    {
+        const int limit = 11000;
+        var vaults = new[] { new CellCoord(47, 28), new CellCoord(79, 30), new CellCoord(14, 30) };
+        var ids = new[] { "c", "e", "w" };
+        int stage = 0;
+        bot.OrderAll(CommandKind.AttackMove, vaults[0]);
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            while (stage < vaults.Length && bot.Host.Objectives.Single(o => o.Id == ids[stage]).Status == ObjectiveStatus.Completed)
+            {
+                stage++;
+                if (stage < vaults.Length) bot.OrderAll(CommandKind.AttackMove, vaults[stage]);
+            }
+            if (stage < vaults.Length && t % 100 == 0) bot.OrderAll(CommandKind.AttackMove, vaults[stage]);
+            bot.Idle(20);
         }
     }
 
