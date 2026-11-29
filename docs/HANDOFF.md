@@ -5,7 +5,7 @@ the Q5 b reward-upgrade gate, campaign order/stills/next in play order, and lb_0
 Save format 16, replay format 16. Decisions up to D-347. OPEN_QUESTIONS: none open (D-346, D-347 assumed — confirm).
 
 ## Start here (session 50; shown to the user as the plan; nothing starts until they say go)
-1. **Cluster sweep sw49** (24 missions x tiers 1/3/5 x 12 seeds = 216 pieces; script in `k3s-cluster/claude/rts/s49/sw49.sh`, copy of sw48b, COMMIT =
+1. **Cluster sweep sw49** (24 missions x tiers 1/3/5 x 12 seeds = 216 pieces; script `tools/measure/s49_sw49.sh` (copy it to k3s-cluster/claude/rts/s49/; a copy of sw48b), COMMIT =
    the merged main commit; build first with bld48c.sh pattern). Set every new mission's par (D-289: tier-3 median win x 2.5) and retune tier tables
    toward D-222/D-234 (t1 >= 10/12, t3 >= 8/12, t5 4-9/12). Known from helper probes: tier-5 walkovers auth_08, auth_10, exp_07, exp_12, lb_12
    (probably more); dir_10 lost a tier-3 probe; lb_06 now wins ~5/6 at t5. One Sonnet helper per faction for retunes; single-seed probes on the
