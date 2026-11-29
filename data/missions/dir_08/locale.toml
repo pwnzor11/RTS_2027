@@ -1,0 +1,26 @@
+# Directorate 08 "A Redistribution of Effort" locale. Speakers: the Voice (leader_dir_larkin) and Thrall (leader_dir_thrall, on the net).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+# The weather report only hints (D-341 Q9): it never says why the battalion should go the long way.
+"d8.start" = "The battalion is to be redistributed. Listen to the broadcast, then bring the twelve to the far hatch."
+"d8.radio.order" = "This is the Voice. Order of the day: the battalion in the south-east yard, having declined to advance, is redistributed. The redistribution takes effect when the order clock runs out. That is all. It is read once."
+"d8.radio.weather" = "And now the weather. Ash on the short road and the ridge, clear skies in the far south-west basin. Anyone listening should bring the family home the long way: north from the yard, west through the pass, then round the ridge and down to the hatch. The long way is the dry way. Good night."
+"d8.radio.pass" = "Weather, for anyone still listening: the wind is turning west. The pass is open. Keep to the road, and keep your family together."
+"d8.radio.basin" = "Weather: the ridge is behind you and the basin is clear. Walk, do not run. Walkers are rarely counted."
+"d8.watch" = "Commissariat handsets near the basin. The informants will report the battalion if it lingers."
+"d8.report" = "An informant has reported the battalion. The Authority is sending riflemen to the far hatch."
+"d8.radio.report" = "Thrall, on the net: a good citizen has been present. The battalion is in the basin, and the tenancy is informed. Hold the line, Commissariat. Nobody is redistributed twice."
+"d8.silenced" = "The informants are silent. Nobody will report the battalion."
+"d8.radio.silenced" = "The handsets have gone quiet. A good citizen is always present, and a better one is never noticed. Make that so."
+"d8.notebook" = "The informants' notebook is recovered from the post."
+"d8.radio.notebook" = "A notebook, in a careful hand. Names, and the hours they were seen. Burn it, or read it. Either way, nobody will be counted from it."
+"d8.win" = "The battalion is at the far hatch. The order has nobody to redistribute."
+"d8.radio.win" = "They are home. Count them, Commander, and count them twice. The order is read, and it has found no one. Sleep now."
+"d8.broken" = "The battalion is broken. Too few are left to be called a battalion."
+"d8.late" = "The order clock has run out. The redistribution takes effect."
+"d8.lost" = "The battalion is lost. Nobody is left to bring home."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"d8.obj.far" = "Bring the battalion to the far hatch"
+"d8.obj.alive" = "Keep at least six of the twelve alive"
+"d8.obj.notebook" = "Silence the informants and recover their notebook"
+"d8.timer.order" = "Redistribution"

@@ -1,0 +1,157 @@
+# Directorate 07: Shaft Seven (S49 C-12 wave B, design 22 section 3.2). Play position 5 of the Directorate campaign (act 2).
+# Defend: hold the flooded shaft head while two moles haul the reactor core out, then bring the core down the road to the hatch yard.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1], copied from the header of data/maps/annex_foothills.map.toml. Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "Shaft Seven"
+map = "annex_foothills.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2030
+schema = 2
+act = 2
+par_seconds = 1200   # PENDING par from sweep
+faction = "directorate"
+next = "dir_08"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+# What dir_02 ends with: its starts_with plus its unlocks (dir_isotope_works, dir_mole, dir_rocket_nest). dir_volunteer is this mission's reward.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_bore_head", "dir_bunk_gallery", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_up_blackout_canisters", "dir_up_fervour", "dir_up_hot_cores", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing"]
+
+[unlocks_on_win]
+tech = ["dir_volunteer", "dir_up_tunnel_bracing"]
+
+[[players]]
+slot = 0
+name = "Directorate"
+role = "human"
+team = 0
+cash = 6500
+# Only these may be built (production chain prerequisites still apply). The script can Tech.Grant more.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_bore_head", "dir_bunk_gallery", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_up_blackout_canisters", "dir_up_fervour", "dir_up_hot_cores", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing"]
+
+[[players]]
+slot = 1
+name = "Authority"
+role = "ai"
+team = 1
+cash = 1500
+
+[zones.dir_plateau]
+rect = [36, 10, 58, 28]
+
+[zones.shaft_seven]
+rect = [42, 14, 47, 19]
+
+[zones.shaft_pool]
+rect = [49, 15, 52, 18]
+
+[zones.core_route]
+rect = [44, 31, 49, 52]
+
+[zones.core_exit]
+rect = [43, 53, 50, 58]
+
+[zones.auth_plateau]
+rect = [70, 10, 90, 30]
+
+[zones.auth_camp]
+rect = [73, 12, 83, 22]
+
+[zones.spawn_n]
+rect = [62, 0, 70, 2]
+
+[zones.spawn_e]
+rect = [93, 44, 95, 52]
+
+# The forward shift on the shaft-head plateau: the shaft, a vent, a muster hatch, a smelter vent, an assembly bore (for moles) and two bunk galleries.
+[[actors]]
+type = "dir_shaft"
+player = 0
+cell = [40, 24]
+tag = "shaft"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 0
+cell = [37, 24]
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 0
+cell = [40, 27]
+
+[[actors]]
+type = "dir_smelter_vent"
+player = 0
+cell = [43, 27]
+
+[[actors]]
+type = "dir_assembly_bore"
+player = 0
+cell = [37, 27]
+
+[[actors]]
+type = "dir_bunk_gallery"
+player = 0
+cell = [44, 23]
+
+[[actors]]
+type = "dir_bunk_gallery"
+player = 0
+cell = [47, 23]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [44, 20]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [46, 21]
+
+# Two pillboxes guard the head's south side.
+[[actors]]
+type = "dir_pillbox"
+player = 0
+cell = [43, 21]
+
+[[actors]]
+type = "dir_pillbox"
+player = 0
+cell = [47, 21]
+
+# The flooded shaft head: the hold point. If it falls before the core is out, the shift is lost.
+[[actors]]
+type = "dir_shaft"
+player = 0
+cell = [44, 16]
+tag = "head"
+
+# Authority camp on the north-east plateau, the column's origin. KeepAlive in the script keeps the team in the game.
+[[actors]]
+type = "auth_conyard"
+player = 1
+cell = [80, 17]
+tag = "enemy_yard"
+
+[[actors]]
+type = "auth_power"
+player = 1
+cell = [85, 17]
+
+[[actors]]
+type = "auth_barracks"
+player = 1
+cell = [80, 26]
+
+# The camp's ration silo (hidden bonus).
+[[actors]]
+type = "auth_silo"
+player = 1
+cell = [76, 20]
+tag = "camp_silo"

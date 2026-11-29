@@ -1,0 +1,233 @@
+# Authority 10: Tern Point (S49, C-12 wave A; design 22 section 3.1). Play position 9 of the Authority campaign, act 3, build-and-destroy on tern_point.
+# The coast road is open and raiders strike it from the old Tern Point railhead, where the 1990 convoy never returned. Left Behind bands and a
+# Directorate salvage team hold the stranded trains. Raise the beach base, break the three camps on the sidings and the salvage post on the platform
+# before the salvage barge leaves; hidden bonus: the platform ledger (the list of names).
+# Zones are inclusive cell rectangles [x0, y0, x1, y1], copied from the map's header comment (data/maps/tern_point.map.toml) except the ledger.
+# Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+title = "Tern Point"
+map = "tern_point.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 3
+par_seconds = 600   # PENDING par from sweep (placeholder)
+faction = "authority"
+next = "auth_11"   # not built yet (wave B)
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# auth_up_composite_armour is this mission's "(Q5 b)" reward and is still listed here until the lead removes it from the earlier missions.
+[starts_with]
+# What auth_03 ends with: its starts_with plus its unlocks.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_signals_net", "auth_up_sodium_lamps", "auth_up_tungsten_shot"]
+
+[unlocks_on_win]
+# Design 22 section 3.1: the (Q5 b) reward upgrade.
+tech = ["auth_up_composite_armour"]
+
+[[players]]
+slot = 0
+name = "Authority"
+role = "human"
+team = 0
+cash = 5000
+# Only these may be built (production chain prerequisites still apply). The kit is usable in this mission; the win makes the upgrade permanent.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_grouting", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_signals_net", "auth_up_sodium_lamps", "auth_up_tungsten_shot"]
+
+# The Directorate salvage team on the platform. Its guards are the pressure (unit counts and the AI tier only, D-061).
+[[players]]
+slot = 1
+name = "Directorate"
+role = "ai"
+team = 1
+cash = 0
+faction = "directorate"
+
+# The Left Behind bands on the sidings: script-driven only (role "neutral" keeps the AI off them). Same team as the salvage team, so the two
+# never fight each other; hostile to the Authority.
+[[players]]
+slot = 2
+name = "The Railhead Bands"
+role = "neutral"
+team = 1
+cash = 0
+faction = "left_behind"
+
+[zones.home]
+rect = [8, 36, 28, 49]
+
+[zones.railhead]
+rect = [47, 32, 62, 47]
+
+[zones.platform]
+rect = [44, 48, 50, 60]
+
+# The platform office at the south end of the platform: where the ledger is (hidden bonus).
+[zones.ledger]
+rect = [46, 57, 50, 58]
+
+[zones.spawn_n]
+rect = [24, 0, 48, 1]
+
+[zones.spawn_e]
+rect = [62, 8, 63, 44]
+
+[zones.spawn_s]
+rect = [46, 62, 63, 63]
+
+# The beach yard and its production.
+[[actors]]
+type = "auth_conyard"
+player = 0
+cell = [15, 38]
+tag = "yard"
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [12, 38]
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [12, 41]
+
+[[actors]]
+type = "auth_ration_hall"
+player = 0
+cell = [9, 38]
+
+[[actors]]
+type = "auth_ration_hall"
+player = 0
+cell = [9, 35]
+
+[[actors]]
+type = "auth_refinery"
+player = 0
+cell = [20, 38]
+
+[[actors]]
+type = "auth_barracks"
+player = 0
+cell = [15, 42]
+
+[[actors]]
+type = "auth_factory"
+player = 0
+cell = [19, 42]
+
+[[actors]]
+type = "auth_scraper"
+player = 0
+cell = [24, 43]
+
+[[actors]]
+type = "auth_scraper"
+player = 0
+cell = [26, 43]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [14, 46]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [16, 46]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [18, 46]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [20, 46]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [22, 46]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [9, 44]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [10, 44]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [11, 44]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [12, 44]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [13, 44]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [14, 44]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [10, 45]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [11, 45]
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [13, 45]
+
+# The three Left Behind camps on the sidings (the stranded trains stand between them).
+[[actors]]
+type = "lb_yard"
+player = 2
+cell = [56, 35]
+tag = "camp_a"
+
+[[actors]]
+type = "lb_yard"
+player = 2
+cell = [59, 41]
+tag = "camp_b"
+
+[[actors]]
+type = "lb_yard"
+player = 2
+cell = [52, 44]
+tag = "camp_c"
+
+# The Directorate salvage post on the platform.
+[[actors]]
+type = "dir_cistern"
+player = 1
+cell = [52, 52]
+tag = "salv_a"
+
+[[actors]]
+type = "dir_mast"
+player = 1
+cell = [51, 58]
+tag = "salv_b"

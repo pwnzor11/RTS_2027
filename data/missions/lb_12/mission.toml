@@ -1,0 +1,238 @@
+# Left Behind 12: The Second Drift (S49 C-12, design 22 section 3.3). Play position 11 of the Left Behind campaign (act 4), Ash Plains coast (ash_reckoning).
+# Build-and-destroy: the camp holds one Second Drift. Seed its storm over the Expedition anchorage, then raid the fleet's eyes (the Plotting Room and two
+# Sonar Pickets) under cover. Uses Trigger.OnSuperweaponFired (S45 C-05). Blinds the fleet before lb_04's counter-landing.
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`; same map and camp as lb_04). Pre-placed actors are placed before tick 0 (setup log).
+# Map: ash_reckoning (96x96, mirror_y). Sea at the north and south edges; the Drift camp is in the north, the fleet's anchorage on the south shore.
+
+[mission]
+title = "The Second Drift"
+map = "ash_reckoning.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 4
+par_seconds = 900   # PENDING par from sweep (D-289)
+faction = "left_behind"
+# s49: play position 12 is lb_04 (the finale); the campaign list sets the order.
+next = "lb_04"
+locale = "locale.toml"
+
+# lb_03's starts_with plus what lb_03 unlocked (rotor pad, rolling fort, veilwalker, organ, harpoon post) plus lb_up_scrap_plate (lb_10's reward, already listed)
+# plus what lb_11 unlocks (rotor, kite, flak net; lb_11 is built in parallel). The Second Drift itself is NOT in the build list: the camp starts with the one
+# that this mission pays out (the win unlocks it for lb_04).
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later (this mission's reward: lb_up_grapple).
+[starts_with]
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post", "lb_rotor", "lb_kite", "lb_flak_net"]
+
+# The Second Drift and the grapple upgrade (Q5 b).
+[unlocks_on_win]
+tech = ["lb_second_drift", "lb_up_grapple"]
+
+[[players]]
+slot = 0
+name = "The Drift"
+role = "human"
+team = 0
+cash = 2500
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_grapple", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post", "lb_rotor", "lb_kite", "lb_flak_net"]
+
+# The Second Relief Fleet's anchorage: played by the built-in AI at the mission tier; the script adds the scramble and the patrol.
+[[players]]
+slot = 1
+name = "Second Relief Fleet"
+role = "ai"
+team = 1
+cash = 800
+faction = "expedition"
+
+[zones.camp]
+rect = [38, 10, 56, 26]
+
+[zones.landing]
+rect = [44, 60, 50, 62]
+
+[zones.beach]
+rect = [36, 74, 58, 87]
+
+# The storm must be seeded here: the anchorage and the shore around it (a shot anywhere else is a wasted shot).
+[zones.anchor]
+rect = [42, 83, 56, 91]
+
+# The fleet's eyes: the Plotting Room and the two Sonar Pickets.
+[zones.eyes]
+rect = [40, 79, 59, 88]
+
+[zones.flank]
+rect = [68, 70, 76, 80]
+
+# The camp: Mother Rig down with power, a yard, a Muster Rig, a Garage Rig, a Lookout, the Bench, a Rotor Pad and the one Second Drift.
+[[actors]]
+type = "lb_mother_rig"
+player = 0
+cell = [44, 13]
+tag = "rig"
+
+[[actors]]
+type = "lb_dynamo_rig"
+player = 0
+cell = [48, 13]
+
+[[actors]]
+type = "lb_dynamo_rig"
+player = 0
+cell = [52, 12]
+
+[[actors]]
+type = "lb_yard"
+player = 0
+cell = [48, 16]
+
+[[actors]]
+type = "lb_muster_rig"
+player = 0
+cell = [40, 18]
+
+[[actors]]
+type = "lb_garage_rig"
+player = 0
+cell = [50, 19]
+
+[[actors]]
+type = "lb_lookout"
+player = 0
+cell = [46, 19]
+
+[[actors]]
+type = "lb_bench"
+player = 0
+cell = [53, 16]
+
+[[actors]]
+type = "lb_rotor_pad"
+player = 0
+cell = [56, 17]
+
+[[actors]]
+type = "lb_second_drift"
+player = 0
+cell = [42, 22]
+tag = "drift"
+
+# A few posts on the south face of the camp for whatever the fleet sends while the column is away.
+[[actors]]
+type = "lb_spike_nest"
+player = 0
+cell = [44, 27]
+
+[[actors]]
+type = "lb_spike_nest"
+player = 0
+cell = [50, 27]
+
+[[actors]]
+type = "lb_harpoon_post"
+player = 0
+cell = [47, 28]
+
+# The fleet's anchorage: a Landing Depot with its houses, billet and hover yard; the Anchorage on the water; two gun batteries on the north face
+# (range eight cells, powered); and the eyes: a Plotting Room (radar) and two Sonar Pickets.
+[[actors]]
+type = "exp_landing_depot"
+player = 1
+cell = [46, 81]
+tag = "depot"
+
+[[actors]]
+type = "exp_anchorage"
+player = 1
+cell = [47, 89]
+tag = "anchorage"
+
+[[actors]]
+type = "exp_beacon"
+player = 1
+cell = [55, 84]
+
+[[actors]]
+type = "exp_beacon"
+player = 1
+cell = [60, 84]
+
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [62, 82]
+tag = "pile1"
+
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [65, 82]
+tag = "pile2"
+
+[[actors]]
+type = "exp_billet"
+player = 1
+cell = [42, 84]
+
+[[actors]]
+type = "exp_hover_yard"
+player = 1
+cell = [50, 84]
+
+[[actors]]
+type = "exp_plotting_room"
+player = 1
+cell = [54, 80]
+tag = "plot"
+
+[[actors]]
+type = "exp_picket"
+player = 1
+cell = [41, 86]
+tag = "pick1"
+
+[[actors]]
+type = "exp_picket"
+player = 1
+cell = [57, 86]
+tag = "pick2"
+
+[[actors]]
+type = "exp_gun_battery"
+player = 1
+cell = [40, 77]
+tag = "battery1"
+
+[[actors]]
+type = "exp_gun_battery"
+player = 1
+cell = [53, 77]
+tag = "battery2"
+
+[[actors]]
+type = "exp_pillbox"
+player = 1
+cell = [45, 78]
+
+[[actors]]
+type = "exp_pillbox"
+player = 1
+cell = [49, 78]
+
+[[actors]]
+type = "exp_marine"
+player = 1
+cell = [44, 79]
+
+[[actors]]
+type = "exp_marine"
+player = 1
+cell = [47, 79]
+
+[[actors]]
+type = "exp_marine"
+player = 1
+cell = [50, 79]
