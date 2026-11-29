@@ -761,7 +761,7 @@ internal static class CampaignWalks
 
     /// <summary>
     /// S48 lb_06 "Salvage Rights": the war band attack-moves east along the train lane (shooting the cars open) while the haulers are sent to
-    /// the nearest live wreck whenever they are idle; the walk ends when the script banks 1000 ash and wins.
+    /// the nearest live wreck whenever they are idle (S49: and wait by the train until the first wreck, since only salvage counts); the walk ends when the script banks 1000 ash and wins.
     /// </summary>
     private static void Lb06(MissionBot bot)
     {
@@ -782,7 +782,7 @@ internal static class CampaignWalks
                     CellCoord c = s.Units.Position[i].ToCell();
                     if (c.X < best) { best = c.X; car = c; }
                 }
-                bot.OrderAll(CommandKind.AttackMove, car ?? new CellCoord(43, 28));
+                bot.OrderAll(CommandKind.AttackMove, car ?? new CellCoord(47, 26));   // S49: the band waits east of the Yard dock, not on its lanes
             }
             if (t % 40 == 0)
             {
@@ -801,6 +801,7 @@ internal static class CampaignWalks
                         if (dx * dx + dy * dy < bestD) { bestD = dx * dx + dy * dy; best = w; }
                     }
                     if (best != 0) bot.Send(CommandKind.Harvest, s.Units.Slots.IdOf(i), new CellCoord(s.Salvage.CellX[best], s.Salvage.CellY[best]), (int)ActorKind.Vehicle);
+                    else if (k != MissionKind.Move) bot.Send(CommandKind.Move, s.Units.Slots.IdOf(i), new CellCoord(47, 34), (int)ActorKind.Vehicle);   // S49: wait by the train (an idle hauler would drive off to the pit; ash does not count)
                 }
             }
             bot.Idle(20);

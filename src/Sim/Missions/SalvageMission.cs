@@ -66,6 +66,7 @@ internal static class SalvageMission
         {
             eco.Cargo[i] += (d + unitValue - 1) / unitValue;
             eco.CargoValue[i] += credit;
+            if (sim.Players.TrackSalvage[player]) eco.SalvageValue[i] += credit;   // S49 (Q-100 c)
             if (eco.Cargo[i] >= cap) return ToDock(sim, store, kind, i);
         }
         else
@@ -73,6 +74,7 @@ internal static class SalvageMission
             int space = Math.Max(0, sim.StorageCap(player) - sim.Players.Stored[player]);
             int paid = Math.Min(sim.HandicapIncome(player, credit), space);   // the overflow is lost, as for an unload; S19 (M13-15): handicap
             sim.Players.Stored[player] += paid;
+            if (sim.Players.TrackSalvage[player]) sim.Players.SalvageIncome[player] += sim.HandicapIncome(player, credit);   // S49 (Q-100 c)
             sim.OnStatsHarvested(player, paid);
         }
         return Simulation.SalvageDrainTicks;

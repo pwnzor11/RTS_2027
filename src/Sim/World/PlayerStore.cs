@@ -23,6 +23,8 @@ public sealed class PlayerStore : ISimStatePart
         Team = new byte[Count];
         Cash = new int[Count];
         Stored = new int[Count];
+        SalvageIncome = new int[Count];
+        TrackSalvage = new bool[Count];
         PowerOut = new int[Count];
         PowerUse = new int[Count];
         Defeated = new bool[Count];
@@ -55,6 +57,10 @@ public sealed class PlayerStore : ISimStatePart
     public readonly byte[] Team;
     public readonly int[] Cash;
     public readonly int[] Stored;
+    /// <summary>S49 (Q-100 c): credits stored from wreck salvage only (hauler or salvager pays), counted when they reach the bank. Read by Lua Player.Salvaged. Written only when nonzero (flag bit 2 of the Defeated byte).</summary>
+    public readonly int[] SalvageIncome;
+    /// <summary>S49 (Q-100 c): mission hook (Lua Player.TrackSalvage). Only a tracked player's salvage is counted (and carried per hopper), so every other game keeps its bytes. Flag bit 3 of the Defeated byte.</summary>
+    public readonly bool[] TrackSalvage;
     public readonly int[] PowerOut;
     public readonly int[] PowerUse;
     public readonly bool[] Defeated;
@@ -83,7 +89,8 @@ public sealed class PlayerStore : ISimStatePart
         for (int p = 0; p < Count; p++)
         {
             w.Write(Team[p]); w.Write(Cash[p]); w.Write(Stored[p]);
-            w.Write(PowerOut[p]); w.Write(PowerUse[p]); w.Write((byte)((Defeated[p] ? 1 : 0) | (KeepAlive[p] ? 2 : 0)));   // S47 C-06: bit 1 = KeepAlive
+            w.Write(PowerOut[p]); w.Write(PowerUse[p]); w.Write((byte)((Defeated[p] ? 1 : 0) | (KeepAlive[p] ? 2 : 0) | (SalvageIncome[p] != 0 ? 4 : 0) | (TrackSalvage[p] ? 8 : 0)));   // S47 C-06: bit 1 = KeepAlive; S49: bit 2 = SalvageIncome follows
+            if (SalvageIncome[p] != 0) w.Write(SalvageIncome[p]);
         }
         for (int p = 0; p < Count; p++) { w.Write((byte)Faction[p]); w.Write(Upgrades[p]); }   // M3-01, appended
         if (_hasHandicap) for (int p = 0; p < Count; p++) w.Write(HandicapPercent[p]);   // S19 (M13-15): only when on, so other games keep their bytes
@@ -101,8 +108,9 @@ public sealed class PlayerStore : ISimStatePart
             Cash[p] = r.ReadInt32(); Stored[p] = r.ReadInt32();
             PowerOut[p] = r.ReadInt32(); PowerUse[p] = r.ReadInt32();
             byte flags = r.ReadByte();
-            if (flags > 3) throw new InvalidDataException("players flags.");
+            if (flags > 15) throw new InvalidDataException("players flags.");
             Defeated[p] = (flags & 1) != 0; KeepAlive[p] = (flags & 2) != 0;
+            SalvageIncome[p] = (flags & 4) != 0 ? r.ReadInt32() : 0; TrackSalvage[p] = (flags & 8) != 0;
         }
         for (int p = 0; p < Count; p++)
         {
