@@ -21,10 +21,15 @@ id = "dir_02"
 still = "still_directorate_act2"
 requires = ["dir_06"]
 
+# S49 (C-12 wave A): "The Glass Road" is play position 7 (first of act 3, so the act-3 still moves here); dir_07 and dir_08 (wave B) sit before it.
+[[missions]]
+id = "dir_09"
+still = "still_directorate_act3"
+requires = ["dir_02"]   # s49: requires dir_08 at merge
+
 [[missions]]
 id = "dir_03"
-still = "still_directorate_act3"
-requires = ["dir_02"]
+requires = ["dir_09"]
 
 [[missions]]
 id = "dir_04"

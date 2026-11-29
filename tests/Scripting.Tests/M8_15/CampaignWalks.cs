@@ -39,7 +39,7 @@ internal static class CampaignWalks
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_03", "auth_04" },
-        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" },
+        ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_09", "dir_03", "dir_04" },
         ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_03", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_03", "exp_04" },
     };
@@ -63,6 +63,7 @@ internal static class CampaignWalks
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
         "dir_01" or "exp_01" or "lb_01" => 20000,
+        "dir_09" => 20000,   // S49: scout the belt, hold the crossing 600 ticks, take the relays; the coast alarm is at tick 10800
         "dir_06" => 20000,   // S48: build, hold the pad against the survey column (tick 6000), then clear the camp
         _ => 30000,
     };
@@ -99,6 +100,7 @@ internal static class CampaignWalks
                 case "dir_05": Dir05(bot); break;
                 case "dir_06": Dir06(bot); break;
                 case "dir_02": Dir02(bot); break;
+                case "dir_09": Dir09(bot); break;
                 case "dir_03": Dir03(bot); break;
                 case "dir_04": Dir04(bot); break;
                 case "lb_05": Lb05(bot); break;
@@ -535,6 +537,38 @@ internal static class CampaignWalks
             }
             // hold the pad until the patrol, the rail gang and the survey column (tick 6000) are beaten, then take the camp
             if (guard % 100 == 0) bot.OrderAll(CommandKind.AttackMove, guard >= 7000 ? camp : hold);
+            bot.Idle();
+            if (bot.Host.Outcome == MissionOutcome.Won) break;
+        }
+    }
+
+    /// <summary>
+    /// S49 (dir_09 "The Glass Road"): queue conscripts, ashthrowers and sappers, walk the shift over the northern and southern candidates (fused glass), then
+    /// stand on the soft ground until the line is across, and take the three coast-watch relays one by one (centre, north, south).
+    /// </summary>
+    private static void Dir09(MissionBot bot)
+    {
+        var soft = new CellCoord(30, 37);
+        var home = new CellCoord(21, 46);
+        var relays = new[] { new CellCoord(40, 38), new CellCoord(36, 24), new CellCoord(36, 50) };
+        for (int i = 0; i < 6; i++) bot.Train("dir_conscript");
+        for (int guard = 0; guard < 20000 && !bot.Sim.GameOver; guard++)
+        {
+            if (guard % 200 == 0 && bot.Cash > 300)
+            {   // the queues hold only a few items: keep topping them up (cheap conscripts, a few ashthrowers and sappers for the masts)
+                for (int i = 0; i < 4; i++) bot.Train("dir_conscript");
+                bot.Train("dir_sapper");
+                if (guard % 400 == 0) bot.Train("dir_ashthrower");
+            }
+            if (guard % 100 == 0)
+            {
+                if (guard < 400) bot.OrderAll(CommandKind.AttackMove, new CellCoord(26, 15));        // fused_n
+                else if (guard < 1000) bot.OrderAll(CommandKind.AttackMove, new CellCoord(18, 60));  // fused_s
+                else if (guard < 3000) bot.OrderAll(CommandKind.AttackMove, soft);                   // soft ground, hold it until the patrols are beaten
+                else if (guard < 10400) bot.OrderAll(CommandKind.AttackMove, relays[((guard - 3000) / 2400) % relays.Length]);
+                else if (guard < 12000) bot.OrderAll(CommandKind.AttackMove, home);                  // the alarm column (tick 10800) comes for the shaft
+                else bot.OrderAll(CommandKind.AttackMove, relays[((guard - 12000) / 2100) % relays.Length]);
+            }
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
         }
