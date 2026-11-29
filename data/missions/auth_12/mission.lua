@@ -40,7 +40,7 @@ function OnInit()
   Guards()
 
   Mission.Timer("front", 14000, AshFront, "a12.timer.front")
-  Trigger.AfterDelay(Pick({ 3600, 3300, 3000, 2400, 2200 }), RaidWest)
+  Trigger.AfterDelay(Pick({ 3600, 3300, 3000, 2800, 2600 }), RaidWest)
   Trigger.AfterDelay(Pick({ 6600, 6300, 6000, 5400, 5000 }), AirOne)
   Trigger.AfterDelay(Pick({ 10800, 10200, 9600, 8400, 7800 }), AirTwo)
   Trigger.Every(40, CheckBuild)
@@ -74,9 +74,9 @@ end
 -- the line's guards: a squad on each nest, and a picket on the far bank of the ford
 function Guards()
   for i, tag in ipairs({ "n1", "n2", "n3", "n4", "n5", "n6" }) do
-    Actor.CreateGroup(Squad(Pick({ 1, 1, 2, 3, 4 }), Pick({ 0, 0, 1, 1, 2 }), 0), 1, Actor.Cell(tag))
+    Actor.CreateGroup(Squad(Pick({ 1, 1, 2, 2, 3 }), Pick({ 0, 0, 1, 1, 1 }), 0), 1, Actor.Cell(tag))
   end
-  local across = Squad(Pick({ 0, 2, 3, 4, 6 }), Pick({ 0, 0, 1, 1, 2 }), 0)
+  local across = Squad(Pick({ 0, 2, 3, 3, 4 }), Pick({ 0, 0, 1, 1, 1 }), 0)
   if #across > 0 then Actor.CreateGroup(across, 1, { x = 52, y = 56 }) end
 end
 
@@ -84,7 +84,7 @@ function RaidWest()
   if state.over then return end
   Media.MessageKey("a12.raid")
   Dialogue.Say(SPEAKER, SPEAKER, "a12.radio.raid")
-  Reinforce.Zone(1, Squad(Pick({ 3, 4, 6, 8, 12 }), Pick({ 0, 1, 1, 2, 4 }), Pick({ 0, 0, 0, 1, 2 })), "spawn_w", Map.Center("home"))
+  Reinforce.Zone(1, Squad(Pick({ 3, 4, 6, 8, 10 }), Pick({ 0, 1, 1, 2, 3 }), Pick({ 0, 0, 0, 1, 1 })), "spawn_w", Map.Center("home"))
 end
 
 -- the dirigibles come in off the line and drift over the yard, blacking out whatever they pass; interceptors and flak bring them down
