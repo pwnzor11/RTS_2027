@@ -20,20 +20,20 @@ public sealed class CampaignAllowListTests
     public static IEnumerable<object[]> Grants()
     {
         yield return new object[] { "auth_01", new[] { "auth_factory" } };
-        foreach (string m in new[] { "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_12", "auth_04" })
+        foreach (string m in new[] { "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04" })
             yield return new object[] { m, new[] { "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph" } };
-        foreach (string m in new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04" })
+        foreach (string m in new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_03", "dir_04" })
             yield return new object[] { m, new[] { "dir_bore_head" } };
-        foreach (string m in new[] { "dir_02", "dir_03", "dir_04" })
+        foreach (string m in new[] { "dir_02", "dir_07", "dir_03", "dir_04" })
             yield return new object[] { m, new[] { "dir_bunk_gallery" } };
-        foreach (string m in new[] { "dir_02", "dir_03", "dir_04" })
+        foreach (string m in new[] { "dir_02", "dir_07", "dir_03", "dir_04" })
             yield return new object[] { m, new[] { "dir_cistern" } };            // A43 CAMPAIGN-02
-        foreach (string m in new[] { "exp_06", "exp_02", "exp_07", "exp_03", "exp_04" })
+        foreach (string m in new[] { "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_04" })
             yield return new object[] { m, new[] { "exp_tank_farm" } };          // A43 CAMPAIGN-02
         yield return new object[] { "auth_04", new[] { "auth_airfield", "auth_interceptor", "auth_bomber" } };   // A43 CAMPAIGN-03
         foreach (string m in new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" })
             yield return new object[] { m, new[] { "lb_still_rig" } };
-        foreach (string m in new[] { "lb_02", "lb_08", "lb_09", "lb_03", "lb_10", "lb_04" })
+        foreach (string m in new[] { "lb_02", "lb_07", "lb_08", "lb_09", "lb_03", "lb_10", "lb_04" })
             yield return new object[] { m, new[] { "lb_hauler" } };
     }
 
@@ -54,9 +54,10 @@ public sealed class CampaignAllowListTests
         }
     }
 
+    // S49: every campaign mission in play order that has a folder (acts 1-4 are built in waves).
     public static IEnumerable<object[]> AllMissions() =>
-        new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_12", "auth_04", "dir_01", "dir_05", "dir_06", "dir_02", "dir_03", "dir_04", "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_03", "exp_10", "exp_04",
-                "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_09", "lb_03", "lb_10", "lb_04" }.Select(m => new object[] { m });
+        new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_08", "auth_09", "auth_03", "auth_10", "auth_11", "auth_12", "auth_04", "dir_01", "dir_05", "dir_06", "dir_02", "dir_07", "dir_08", "dir_09", "dir_03", "dir_10", "dir_11", "dir_12", "dir_04", "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_08", "exp_09", "exp_03", "exp_10", "exp_11", "exp_12", "exp_04", "lb_01", "lb_05", "lb_06", "lb_02", "lb_07", "lb_08", "lb_09", "lb_03", "lb_10", "lb_11", "lb_12", "lb_04" }
+            .Where(m => Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, m))).Select(m => new object[] { m });
 
     /// <summary>A43 CAMPAIGN-03: an allowed building that the rules use as a unit prerequisite must have at least one allowed unit to build
     /// from it (no dead Airfield), and every allowed unit's prerequisites are allowed too.</summary>

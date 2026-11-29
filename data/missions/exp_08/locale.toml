@@ -1,0 +1,27 @@
+# Expedition 08 "The Hum" locale. Speakers: Commissioner Imelda Strand (leader_exp_strand) by telex; Odette Larkin (leader_dir_larkin), heard on the mast.
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"e8.start" = "Five Glide Tanks and a Survey Hover are afloat in the river mouth. The mast is six hours inland."
+"e8.radio.start" = "Commander, this is Commissioner Strand. The river runs north towards the mast. We would be grateful if you would follow it, and be quiet about it."
+"e8.met" = "Troops on the valley floor. They are not Authority."
+"e8.radio.met" = "Those are not Authority colours, Commander. That will be the Directorate. Please do not stop to introduce yourselves."
+"e8.plateau" = "The party is on the plateau. The mast stands ahead."
+"e8.radio.plateau" = "You are on the plateau. The mast should be in plain sight. Break it, Commander."
+"e8.heard" = "A voice is on the air. It is reading the order of the day."
+"e8.radio.larkin" = "Larkin, on the mast: Good morning, everyone. Here is the order of the day, and then the weather. Light ash to the south, clearing by evening. If you are on the east road, take the long way home."
+"e8.radio.heard" = "Strand here. That is a woman's voice, Commander, and a kind one. I do not like how far it carries."
+"e8.relief" = "Directorate troops are coming up from the west."
+"e8.radio.relief" = "The mast has called for help, Commander. A column is coming from the west. Do not wait for it."
+"e8.listened" = "The Survey Hover has the carrier. The Office of Return has what it came for."
+"e8.radio.listened" = "The Office has the carrier, Commander. It will want a quiet room and a great many hours."
+"e8.win" = "The mast is down. The air is quiet."
+"e8.radio.larkin_end" = "Larkin, on the mast: And that is all for -"
+"e8.radio.win" = "The hum has stopped, Commander. The Air Arm may have its flight deck. Bring the hovers home if you can."
+"e8.lost.cells" = "The cells are dry. The party is stranded."
+"e8.lost.party" = "The hover party is lost. The raid has failed."
+
+# Objective and timer labels
+"e8.obj.plateau" = "Reach the plateau above the valley"
+"e8.obj.mast" = "Destroy the Directorate broadcast mast"
+"e8.obj.listen" = "Bring the Survey Hover to the foot of the mast before it falls"
+"e8.timer.cells" = "Hover cells run dry"
+"e8.timer.relief" = "Directorate relief column"

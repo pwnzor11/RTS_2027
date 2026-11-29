@@ -94,11 +94,20 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("auth_06", "a6.raid2", "a6.radio.raid2")]
     [InlineData("auth_12", "a12.raid", "a12.radio.raid")]
     [InlineData("auth_12", "a12.air1", "a12.radio.air1")]
+    [InlineData("auth_10", "a10.raid1", "a10.radio.raid1")]
+    [InlineData("auth_10", "a10.raid2", "a10.radio.raid2")]
     [InlineData("auth_07", "a7.hunt1", "a7.radio.hunt1")]
     [InlineData("auth_07", "a7.hunt2", "a7.radio.hunt2")]
+    [InlineData("auth_08", "a8.moles1", "a8.radio.moles1")]
+    [InlineData("auth_08", "a8.moles2", "a8.radio.moles2")]
     [InlineData("dir_05", "d5.alarm1", "d5.radio.alarm1")]
     [InlineData("dir_05", "d5.alarm2", "d5.radio.alarm2")]
+    [InlineData("dir_08", "d8.report", "d8.radio.report")]   // S49: the informants report a lingering battalion
     [InlineData("dir_06", "d6.rail", "d6.radio.rail")]   // S48: tier 1 has no rail gang
+    [InlineData("dir_07", "d7.column2", "d7.radio.column2")]   // S49: tier 1 has one column only
+    [InlineData("dir_07", "d7.probe", "d7.radio.probe")]   // S49: tier 1 has no north probe
+    [InlineData("dir_07", "d7.chase", "d7.radio.chase")]   // S49: tier 1 has no chase column
+    [InlineData("lb_07", "l7.rear", "l7.radio.rear")]   // S49: tier 1 has no rear guard
     [InlineData("lb_06", "lb6.scouts", "lb6.radio.scouts")]
     [InlineData("lb_06", "lb6.late", "lb6.radio.late")]
     [InlineData("lb_09", "l9.half", "l9.radio.half")]
@@ -111,11 +120,18 @@ public sealed partial class MissionScriptKeysTests
     [InlineData("exp_02", "e2.wave2", "e2.radio.wave2")]
     [InlineData("exp_05", "e5.band", "e5.radio.band")]
     [InlineData("exp_05", "e5.band2", "e5.radio.band2")]
+    [InlineData("exp_09", "e9.band", "e9.radio.band")]
+    [InlineData("exp_09", "e9.patrol", "e9.radio.patrol")]
+    [InlineData("exp_09", "e9.fighters", "e9.radio.fighters")]
+    [InlineData("exp_09", "e9.band2", "e9.radio.band2")]
+    [InlineData("exp_09", "e9.patrol2", "e9.radio.patrol2")]
     [InlineData("exp_06", "e6.wave1", "e6.radio.wrenfield")]
     [InlineData("exp_06", "e6.wave2", "e6.radio.wave2")]
     [InlineData("exp_06", "e6.ship2", "e6.radio.ship2")]
     [InlineData("exp_10", "e10.watch", "e10.radio.watch")]
     [InlineData("exp_07", "e7.cliffs", "e7.radio.cliffs")]
+    [InlineData("exp_08", "e8.met", "e8.radio.met")]
+    [InlineData("exp_08", "e8.relief", "e8.radio.relief")]
     public void Previously_silent_arrivals_have_a_message_and_a_radio_line(string id, string message, string radio)
     {
         string dir = Path.Combine(TestData.DataDir, "missions", id);
