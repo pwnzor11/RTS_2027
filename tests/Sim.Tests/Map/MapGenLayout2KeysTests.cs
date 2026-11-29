@@ -102,4 +102,54 @@ public sealed class MapGenLayout2KeysTests
                 }
         Assert.NotEmpty(Pins);
     }
+
+    [Fact]
+    public void WidthKeys_ParseAndDefaultToZero()
+    {
+        Assert.Equal(0, BiomeCatalog.Layout2FieldsFor("rust_belt").LaneExtra);
+        string text = ShippedText() + "\n[biome.rust_belt.layout2]\nlane_extra = 8\ngate_extra = 6\ndeck_extra = 4\n";
+        Layout2Fields f = BiomeCatalog.Parse(text, "test.toml")[(int)Biome.RustBelt].Layout2!;
+        Assert.Equal(new Layout2Fields(7, 2, 2, 100, 40, 8, 2, 8, 6, 4), f);
+    }
+
+    [Theory]
+    [InlineData("lane_extra = 9", "0..8")]
+    [InlineData("lane_extra = -1", "0..8")]
+    [InlineData("gate_extra = 7", "0..6")]
+    [InlineData("deck_extra = 5", "0..4")]
+    public void WidthKeys_OutOfRange_AreListed(string body, string expected)
+    {
+        string text = ShippedText() + "\n[biome.ash_plains.layout2]\n" + body + "\n";
+        RulesException e = Assert.Throws<RulesException>(() => BiomeCatalog.Parse(text, "test.toml"));
+        Assert.Contains(expected, e.Message);
+    }
+
+    private static MapData Gen(string body, Biome b, ulong seed, int layout)
+    {
+        var biomes = BiomeCatalog.Parse(ShippedText() + $"\n[biome.{BiomeCatalog.For(b).Key}.layout2]\n{body}\n", "test.toml");
+        return MapGenerator.Generate(P(b, seed, layout), biomes[(int)b]);
+    }
+
+    [Fact]
+    public void LaneExtra_ChangesLayout2Only()
+    {
+        int changed = 0;
+        foreach (Biome b in All)
+            for (ulong seed = 1; seed <= 3; seed++)
+            {
+                Assert.Equal(Pins[(b, seed, 1)], MapHasher.Compute(Gen("lane_extra = 4", b, seed, 1)));
+                if (MapHasher.Compute(Gen("lane_extra = 4", b, seed, 2)) != Pins[(b, seed, 2)]) changed++;
+            }
+        Assert.True(changed > 0);
+    }
+
+    [Fact]
+    public void MaxWidths_GenerateOnEveryBiome_Size96()
+    {
+        foreach (Biome b in All)
+            for (ulong seed = 1; seed <= 6; seed++)
+            {
+                Assert.NotNull(Gen("lane_extra = 8\ngate_extra = 6\ndeck_extra = 4", b, seed, 2));
+            }
+    }
 }
