@@ -837,3 +837,18 @@ Back up nothing: no save or replay format changed (save 16, replay 16).
 - **New maps:** skirmish map list or map editor: "The Mill Town" (rail across the middle, ruined town north of it, wrecked train east of it,
   homes in two corners) and "Tern Point" (sea and beach in the south-west, railhead and platform in the south-east).
 - **Net tests (T-12):** nothing to check: the test fix failed on Windows CI and was reverted; T-12 stays open.
+
+## Session 49 (2026-11-28/29)
+Back up `%APPDATA%\RTS_2027\campaign_*.toml` first: the campaign lists changed (12 missions each), so old progress files may show new locked
+missions between ones you have already won.
+- Campaign menus: each faction lists 12 missions in this order: 01, 05, 06, 02, 07, 08, 09, 03, 10, 11, 12, 04. The act cards open act 2 at
+  mission 4, act 3 at mission 7 and act 4 at mission 10.
+- Upgrades (Q5 b): in Authority "Shaft Four" (auth_08) Sodium Lamps cannot be researched until you win it; in later Authority missions it can.
+  Same pattern for the 16 reward upgrades (docs/DECISIONS.md D-347).
+- lb_06 "Salvage Rights": let the haulers fill the Yard from the pit: the objective "Salvage 800 ash from the train and bank it at the Yard"
+  does not move. Shoot the train cars and strip the wrecks: it completes.
+- Play-check the act-2 to act-4 missions, one per faction to start: auth_08 "Shaft Four", dir_07 "Shaft Seven" (new map annex_foothills),
+  lb_07 "A Name for the Brigadier", exp_08 "The Hum" (hover raid up the river on annex_foothills). The difficulty is not tuned yet: tier 5
+  is too easy in several missions; tell me which ones feel wrong at your usual tier.
+- lb_12 "The Second Drift": the superweapon is pre-placed and charges in about six minutes; check you can select and fire it at the south anchorage.
+- auth_12 "The Ford": interceptors build from the Airfield (the bot walk needed a manual aircraft order; check the sidebar offers them).

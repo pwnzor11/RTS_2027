@@ -41,6 +41,12 @@ remain); the Q-94 upgrade gate; M-28b (splash, stealth, blackout, sonar on a liv
 T-11 (resolve_rules key list current, `--strict`); Field Manual rebuilt (Rust Belt sea edge, "Ash resist" on unit pages). T-12: the test-side
 fix failed on Windows CI (it also broke the handshake test) and was reverted; still open. New: Q-100 (lb_06 goal), Q-101 (balance aim).
 
+## Status after session 49 (2026-11-29)
+Done on integ-s49 (D-345..D-347, PR #133): C-12 waves A/B: map annex_foothills and the 23 remaining missions (acts 2-4 of all four campaigns;
+every campaign has 12 missions); Q5 b reward upgrades gated on their reward missions; campaign lists, stills and `next` in play order; Q-100 via an
+opt-in salvage counter (Player.TrackSalvage / Player.Salvaged; lb_06 goal 800 salvage). Open: C-12 sweep and tier tuning (pars are placeholders),
+C-03 choice-point alternatives, C-04 co-op; A-06 layout 2 (R0 read: Directorate dominates; S1/I1 screens l2v unread); T-12; everything else below.
+
 ## 0. Before any of it: the balance gate and the freeze
 - **B-00 (first, small):** D-311 items 5-11 (production pause on a lost prerequisite, non-lethal Second Drift storm + no_build_threshold,
   Bore not a base, refused order keeps the queue, AI rebuild while broke, mop-up without respond_to_attacks, Directorate anti-air) live on

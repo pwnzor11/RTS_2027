@@ -1,34 +1,47 @@
-# Handoff: Session 49 — owner checks of campaign wave 1, then act 2 (annex_foothills) and the layout-2 read
-Last commit: `docs: Session 48 handoff` on `integ-s48` (PR to main, merged by the lead once Windows CI is green). Laptop folder: `git checkout main; git pull`.
-Where things stand: session 48 landed f1 (D-340, PR #131) and built campaign wave 1 on integ-s48: the Q-94 upgrade gate, maps rustbelt_mill and
-tern_point, the eight act-1 missions (play positions 2 and 3 of every campaign), pars from sweep sw48b; M-28b; T-11; the Field Manual rebuilt.
-Save format 16, replay format 16. Decisions up to D-344. OPEN_QUESTIONS: Q-100 (lb_06 goal, 🟡), Q-101 (balance aim, ⚪).
+# Handoff: Session 50 — sweep and tune the 23 new missions, read the layout-2 screens, owner play-checks
+Last commit: see `git log -1 origin/main` after PR #133 (integ-s49) lands; if it has not, `docs: Session 49 checkpoint` on `integ-s49`. Laptop folder: `git checkout main; git pull`.
+Where things stand: session 49 built the whole campaign: every faction has 12 missions (acts 1-4, docs/design/22 §3), the map annex_foothills,
+the Q5 b reward-upgrade gate, campaign order/stills/next in play order, and lb_06's salvage-only goal through an opt-in sim counter (D-346).
+Save format 16, replay format 16. Decisions up to D-347. OPEN_QUESTIONS: none open (D-346, D-347 assumed — confirm).
 
-## Start here (session 49; shown to the user as the plan; nothing starts until they say go)
-1. **Owner review of wave 1** (USER_CHECKS session 48): play-check the eight missions, answer Q-100 and Q-101, confirm D-343/D-344. Retune what the
-   owner flags (one Sonnet helper per mission, the s48 brief docs/process/s48_mission_brief.md; re-sweep on the cluster). Too-easy tier 5 cases:
-   auth_05, auth_06, exp_05, exp_06, lb_05, lb_06 win 12/12 at tier 5 (meets D-222, not the D-234 4-9 window).
-2. **Layout 2 R0 read** (jobs l2r0b 24 rows x 128 games, l2m 16 mirror rows; build d16844b): tally per pairing and mirror start share
-   (docs/balance/s47_layout2_plan.md §4 gate), then the S1/I1 shell-mix and field variants.
-3. **Campaign wave 2 = act 2** (C-12): the annex_foothills map (96x96, mountains) first, then auth_08 (C-03 slot), dir_07, dir_08 (C-03), lb_07, lb_08
-   (C-03), exp_07, exp_08 (C-03) per docs/design/22 §3; reward upgrades come off the earlier missions' lists as each reward mission lands (Q5 b).
-   auth_07 `next = "auth_08"` points at it.
-4. Smaller: T-12 (a Windows-safe fix: the s48 attempt failed on CI), lb_06 per Q-100, M-28b aura recompute if wanted, per-biome keys (Q-101 c).
+## Start here (session 50; shown to the user as the plan; nothing starts until they say go)
+1. **Cluster sweep sw49** (24 missions x tiers 1/3/5 x 12 seeds = 216 pieces; script in `k3s-cluster/claude/rts/s49/sw49.sh`, copy of sw48b, COMMIT =
+   the merged main commit; build first with bld48c.sh pattern). Set every new mission's par (D-289: tier-3 median win x 2.5) and retune tier tables
+   toward D-222/D-234 (t1 >= 10/12, t3 >= 8/12, t5 4-9/12). Known from helper probes: tier-5 walkovers auth_08, auth_10, exp_07, exp_12, lb_12
+   (probably more); dir_10 lost a tier-3 probe; lb_06 now wins ~5/6 at t5. One Sonnet helper per faction for retunes; single-seed probes on the
+   cloud box answer tier questions in seconds.
+2. **Layout 2 screens**: read job l2v (S1 soft shells, I1 income; 2 x 24 rows x 8 chunks, paired with l2r0b chunks 0-7) with
+   `/work/in/s49/t49.py /work/out/l2v`. R0: starts fair (mirror max 57.4 %), Directorate dominates (D v E 80.5, D v LB 78.6, A v D 25.4 pooled).
+3. **Owner play-checks** (USER_CHECKS session 49), confirm D-346 and D-347; retune what the owner flags.
+4. Smaller: C-03 choice-point alternatives (positions 6 and 10), T-12 (Windows-safe), the Field Manual campaign pages for the new missions,
+   lb_12 pre-placed superweapon UI check, MissionBot.Train sends aircraft to the vehicle queue (auth_12's walk works around it).
 
 ## Half-finished work
-- Cluster at hand-off: l2r0b and l2m (layout 2 R0) still running (`k3s-cluster/claude/rts/s48/l2r0.sh`, `l2m.sh`; out `/work/out/l2r0b`, `/work/out/l2m`).
-  Screens s48a (complete), s48b (stopped), sweep sw48b (complete; dir_05 t5 re-checked on the cloud box after the retune).
-- lb_06's bank goal is met by ash harvesting (Q-100). tern_point/rustbelt_mill zones live in the map header comments only (no map-file zones).
-- Locale prefix of lb_06 is `lb6.` (design 22 §2 says `l6`); harmless, rename if touched again.
+- PR #133 (integ-s49 -> main) was opened at the checkpoint; merge when Windows CI is green (the lead merges).
+- Cluster job l2v submitted at the start of session 49 (job outputs on /work/out/l2v); never read (laptop offline). sw49 not submitted.
+- Pars of all 23 new missions are placeholders marked `# PENDING par from sweep`; lb_06's old par (120 s) is too short now (wins ~2000-2300 ticks).
+- Stale helper comments in some mission.toml files still say "the lead gates it" for upgrades that are now gated.
 
 ## Waiting on the user
-- Power-cycle **huntsman** (still NotReady). queen stays cordoned for Tdarr until you say.
-- Play-checks: USER_CHECKS sessions 44-48; answer Q-100, Q-101; confirm D-343, D-344.
+- Power-cycle **huntsman** (NotReady all session). queen stays cordoned for Tdarr until you say.
+- Play-checks: USER_CHECKS sessions 44-49; confirm D-346, D-347.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- **Delete branches** (the session's GitHub access cannot): integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, integ-s48 (after merge), and the
-  wp/s48-* helper branches if any were pushed (none were).
+- **Delete branches** (the session's GitHub access cannot): integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, and
+  integ-s49 after the merge.
 
 ## How to run this session
+- Session 49 lessons:
+  - **Account usage limit:** 16-20 Sonnet helpers at once hit the account's 5-hour limit twice. Run at most ~8 helpers at a time on long
+    packages; stopped helpers resume from their worktrees with SendMessage after the reset.
+  - **The 2-CPU box is the bottleneck:** with more than ~8 helpers the dotnet lock queued 12-19 deep (20-30 min per test run). Tell helpers to
+    keep builds few and filters narrow; run 12-seed sweeps on the cluster.
+  - **Lead merge tooling** (kept in the session only; rebuild from this note): resolve conflicted mission-id lists as an ordered union in play
+    order, treating a run of ids as one token (`"a", "b"` vs `"a", "b", "c"` are the same line); never concatenate both sides of a list hunk
+    (that produced 7 stacked `$missions =` lines and broken `AllMissions`). For CampaignWalks.cs take ours and inject the branch's rows and
+    any methods missing by name (check name, not signature: a duplicate NearestFoe broke the build). Regenerate the campaign files, the sweep
+    list and `next` links from the folders in play order instead of merging them.
+  - Tests that pin campaign order, previous/next missions or upgrade sets should compute them from data (tests/Scripting.Tests/CampaignOrder.cs).
+  - Check an owner answer against the code before building on it: Q-100 (b) assumed a harvester search radius that does not exist.
 - Session 48 lessons:
   - **Parallel mission packages and shared test files:** a generic "keep both sides" conflict merge interleaves C# methods (CampaignWalks.cs
     bot walks) and duplicates dictionary rows. Merge the list files with an ordered-union script, but for CampaignWalks.cs take the
