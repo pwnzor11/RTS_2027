@@ -1,0 +1,33 @@
+# Left Behind 11 "The Ones Who Flew" locale. Speakers: Jessup Calloway-Ross (leader_lb_calloway_ross), war-captain of the caravans;
+# Air Marshal Perpetua Kell (leader_exp_kell), on the Expedition net.
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"l11.start" = "Free the taken from the pen at the beacon's west gate, walk them home, and break the beacon and its Flight Deck."
+"l11.radio.start" = "Commander, Calloway-Ross. The Expedition's flight lifted people off a stranded rig in the summer. That is theft by any name. Take them back."
+"l11.radio.hint" = "The pen is behind two Seawall Emplacements, west of the beacon. Brutes and forts take emplacements. Slingers take marines."
+"l11.kit" = "The Tinkers' plans for the air kit have reached the camp: the Rotor, the Kite and the Flak Net can be built."
+"l11.radio.kit" = "Plans from the Tinkers. Rotors, kites, flak nets. The Rotor Pad is down. Build what you need, Commander, and do not wait for a quiet hour."
+"l11.radio.kell" = "North Shore, Marshal Kell. Whoever is on this net and is not the Expedition: the people on that pen were counted on and counted off. I will count them again."
+"l11.sortie" = "Gunships are coming off the Flight Deck."
+"l11.radio.sortie" = "Gunships on the camp. Nets and rotors, Commander. They have not met either before."
+"l11.pen.free" = "The pen is ours. The taken are walking out."
+"l11.radio.pen" = "The pen is open. They are walking home. Do not let anything fly at them."
+"l11.radio.kellpen" = "Calloway-Ross. That was a rescue. I will say so on every net I have."
+"l11.home" = "The taken are in the camp."
+"l11.radio.home" = "They are in the camp. Say their names to Tindall. Now finish the beacon."
+"l11.all" = "Every one of the taken is home."
+"l11.radio.all" = "Six went and six came back. Write it large. The Expedition will not."
+"l11.beacon.down" = "The Landing Beacon and the Flight Deck are down."
+"l11.radio.beacon" = "No beacon, no deck, no sorties. Nothing flies from that shore again."
+"l11.win" = "The north shore is ours and the taken are home."
+"l11.radio.win" = "They are home. The fleet will want to answer that. Let it come."
+"l11.radio.kellwin" = "Calloway-Ross. I counted them off and you counted them on. We differ on the word for it."
+"l11.lost.rig" = "The Mother Rig is lost. The caravan scatters."
+"l11.lost.taken" = "Too few of the taken are left alive to bring home."
+"l11.lost.time" = "The flight has lifted the taken off again. They are gone."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"l11.obj.pen" = "Break the pen's guard and hold the pen west of the beacon"
+"l11.obj.home" = "Bring four of the taken home to the camp"
+"l11.obj.beacon" = "Break the Landing Beacon and the Flight Deck"
+"l11.obj.all" = "Bring all six of the taken home"
+"l11.timer.lift" = "The flight lifts the taken off again"

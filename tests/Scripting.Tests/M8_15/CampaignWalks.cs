@@ -40,7 +40,7 @@ internal static class CampaignWalks
     {
         ["authority"] = new[] { "auth_01", "auth_05", "auth_06", "auth_02", "auth_07", "auth_09", "auth_03", "auth_04" },
         ["directorate"] = new[] { "dir_01", "dir_05", "dir_06", "dir_02", "dir_08", "dir_03", "dir_04" },
-        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_04" },
+        ["left_behind"] = new[] { "lb_01", "lb_05", "lb_06", "lb_02", "lb_08", "lb_03", "lb_10", "lb_11", "lb_04" },
         ["expedition"] = new[] { "exp_01", "exp_05", "exp_06", "exp_02", "exp_07", "exp_09", "exp_03", "exp_10", "exp_04" },
     };
 
@@ -61,6 +61,7 @@ internal static class CampaignWalks
         "auth_07" => 8000,   // S47 pilot: found by about tick 2000, hunted from found + 600, so a clean run is home well before this
         "dir_05" => 7000,   // S48: three plants in about 3000 ticks and the walk home; the dawn timer is 5400
         "lb_05" => 20000,   // S48 C-12: both holds are down by about tick 9000 at tier 3; the Gathering leaves at 21600
+        "lb_11" => 14000,   // S49 C-12: the pen falls by about tick 4000 and the beacon by about 9000 at tier 3; the flight lifts the taken at 14400
         "lb_08" => 11000,   // S49 C-12: all four rigs and both late rigs are off the Flat by about tick 4000; the main column closes it at 12000
         "lb_06" => 8000,   // S48: the crews arrive at tick 5400; a clean walk banks the ash well before
         "exp_05" => 4800,    // S48: the launch leaves at tick 4800 (the tide timer), so a win is earlier than this
@@ -124,6 +125,7 @@ internal static class CampaignWalks
                 case "exp_03": Exp03(bot); break;
                 case "exp_04": Exp04(bot); break;
                 case "lb_10": Lb10(bot); break;
+                case "lb_11": Lb11(bot); break;
                 case "lb_09": Lb09(bot); break;
                 case "exp_10": Exp10(bot); break;
                 case "exp_07": Exp07(bot); break;
@@ -1214,6 +1216,25 @@ internal static class CampaignWalks
             if (foe is null && bot.Sim.Tick >= 3200 && !bot.Done("north")) target = north;
             else if (foe is null && bot.Sim.Tick >= 5000 && !bot.Done("west")) target = west;
             bot.OrderAll(CommandKind.AttackMove, target);
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S49 C-12 (lb_11 "The Ones Who Flew"): the strike force (everything but the scavengers, who are the camp's) attack-moves on the pen until it is held,
+    /// then on the beacon base, and comes home to the camp when gunships are over it; the freed walk home by themselves. It never builds rotors,
+    /// kites or flak nets and never collects the hidden "all six home" bonus on purpose.
+    /// </summary>
+    private static void Lb11(MissionBot bot)
+    {
+        bot.Idle(5);
+        var pen = new CellCoord(52, 13);
+        var beacon = new CellCoord(63, 15);
+        string[] strike = { "lb_rolling_fort", "lb_harpoon_wagon", "lb_drifter_brute", "lb_slinger", "lb_hook_runner", "lb_buggy", "lb_tinker" };
+        for (int t = 0; t < 13500 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            CellCoord target = bot.Done("pen") ? beacon : pen;
+            OrderTypes(bot, strike, CommandKind.AttackMove, target);
             bot.Idle(99);
         }
     }

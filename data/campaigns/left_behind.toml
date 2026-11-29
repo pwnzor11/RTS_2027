@@ -51,6 +51,10 @@ id = "lb_10"
 requires = ["lb_03"]
 
 [[missions]]
+id = "lb_11"
+requires = ["lb_10"]
+
+[[missions]]
 id = "lb_04"
 still = "still_left_behind_act4"
-requires = ["lb_10"]
+requires = ["lb_11"]
