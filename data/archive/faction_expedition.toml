@@ -85,3 +85,22 @@ lifts. Hulls carry a number, a name and a thin ribbon of the home port's colour 
 Its signal flag is a white pennant. Its slogan, the opening line of every fleet telex, is: RETURN WITH THE TIDE.
 '''
 unlock = "open"
+
+[[entry]]
+id = "faction_exp_mast_log"
+category = "Faction"
+faction = "expedition"
+title = "What the Mast Carried"
+subtitle = "Receiver log of the Survey Hover, May 2001"
+body = '''
+The Survey Hover's receivers ran at the foot of the mast for two and a half minutes, and the Office of Return has
+kept the log. Most of it is the Directorate's evening service: an order of the day read once, then the weather, then
+a roll of names and numbers for a population that the fleet's own surveys could not find. The reader is the same
+woman each time. The orders are in a firm, warm voice. The weather is in a slightly different one, and it is
+accurate to the hour: the listeners checked it against the fleet's own barometers.
+
+Twice in the log she follows a bulletin with a song for children, and calls it a bulletin. The Office has marked those
+passages. It has not marked the 1996 carrier tone, which is also on the tape, under everything else, and has not
+changed.
+'''
+unlock = "campaign:exp_08b"

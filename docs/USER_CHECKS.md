@@ -886,3 +886,12 @@ No save or replay format change. Campaign progress files gain a `[choice]` table
   The new teasers carry the DRAFT stamp until you approve the whole book.
 - Campaign tech: missions late in play order (e.g. auth_03 "The Coast Road", dir_04, lb_04, exp_04) now list the units unlocked earlier in
   their own start kit (D-356); a normal play-through already had them.
+
+## Session 54 (2026-11-30)
+No save or replay format change. A campaign mission's saved state gains the campaign's choices (tail version 6) only when a choice was made.
+- Endings (DRAFT text, D-086): finish a campaign having taken option B at mission 6 (dir_08b, lb_08b) or mission 10 (exp_11b): slide 2 of
+  that faction's ending shows the new caption; with option A it shows the approved caption, same picture either way.
+- Archive: after winning exp_08b "Listen", the Expedition section has "What the Mast Carried".
+- After exp_11b: exp_12 and exp_04 show "HALF THE FLEET HAS SAILED FOR HOME."; exp_12 starts with one destroyer and one marine landing craft
+  fewer, exp_04 gets one landing-craft shipment fewer (the 9000-tick one). Both should still feel winnable (Q-106).
+- Par medals: auth_11b 4:00, dir_08b 22:00, lb_11b 4:00, exp_08b 11:00 (the debrief's "Par time" medal).

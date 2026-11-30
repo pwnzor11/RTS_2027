@@ -1966,6 +1966,7 @@ internal static partial class CampaignWalks
     private static void Exp12(MissionBot bot)
     {
         const int limit = 20000;
+        bot.Idle(2);   // S54 C-03: the second destroyer is created by OnInit (tick 1), so let it run before the fleet is ordered
         int cruiser = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_cruiser", v => v.Id);
         int destroyer = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_destroyer", v => v.Id);
         int ship = SimRules.IndexOf(bot.Sim.Setup.Rules.Vehicles, "exp_command_ship", v => v.Id);

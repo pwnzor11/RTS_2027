@@ -1,37 +1,39 @@
-# Handoff: Session 54 — owner play-checks of the C-03 choices, C-03 consequences (Q-103), pars for the alternatives
-Last commit: `docs: Session 53 handoff` on `integ-s53` (PR #137 to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
+# Handoff: Session 55 — owner approval of the ending drafts, play-checks, land integ-s54
+Last commit: `docs: Session 54 handoff` on `integ-s54` (PR #138 to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
 after the merge.
-Where things stand: layout 2 ships F1 plus two Expedition matchup tables (D-354 v Directorate, D-357 v Authority); all six layout-2 pairings
-46-57 on both seed sets. Every campaign has its two C-03 choice slots (missions 6 and 10) with an alternative mission each (D-355, D-358);
-choices are recorded but nothing reacts to them yet (Q-103). Field Manual Part V covers the 12-mission campaigns (8 pages carry the DRAFT
-stamp). Save format 16, replay format 16. Decisions up to D-358. OPEN_QUESTIONS: Q-103 (🟡), Q-104, Q-105 (⚪).
+Where things stand: every C-03 choice now has consequences: three ending slides vary, an Archive entry unlocks after exp_08b (owner-approved, D-361),
+exp_12 and exp_04 field fewer ships after exp_11b, and mission scripts can read any choice (`Mission.Chose`). Four alternatives have pars.
+Full campaign sweep sw54 is the baseline (docs/balance/s54_campaign_sweep.md). Save format 16, replay format 16, mission-state tail 6.
+Decisions up to D-361. OPEN_QUESTIONS: Q-106 (⚪).
 
-## Start here (session 54; shown to the user as the plan; nothing starts until they say go)
-1. **Land PR #137** if it is still open (Windows CI green).
-2. **Owner answers** Q-103..Q-105 and play-checks (USER_CHECKS sessions 44-53, especially one C-03 alternative per faction); confirm D-355,
-   D-358 (and D-356, D-357 if wanted).
-3. **C-03 consequences** (Q-103 a, if chosen): ending slides read the progress `[choice]` table (a condition key in <faction>_ending.toml),
-   exp_12 / exp_04 read it for the fleet size, an Archive entry after exp_08b. One code package (ending loader + Lua read of the choice) plus
-   data per faction.
-4. **Pars for the eight alternatives** after the owner's play-checks (D-289; timer missions get none), and a full 12-seed sweep of all
-   campaign missions on the integration build (the s53 starts_with change touched 18 missions' kits; bot walks should not move).
-5. **T-13:** audit the remaining wall-clock asserts in tests (Stopwatch in PropTests, PlacementTests, PathServiceTests, S47SpatialTests,
-   MapGenDeterminismTests, WallPlacementAndSaveTests, LobbyUdp/Handover): two of them (decal bake, Llm reply parser) failed on shared Windows
-   runners in s53; use best-of-N with a generous budget, or iteration caps.
-6. Smaller: per-biome layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6 per the s52 handoff), MissionBot.Train aircraft queue, C-04 co-op design.
+## Start here (session 55; shown to the user as the plan; nothing starts until they say go)
+1. **Land PR #138** if it is still open (Windows CI green).
+2. Q-106 (fleet loss size after exp_11b). The ending captions and Archive entry are approved (D-361).
+3. **Play-checks:** USER_CHECKS sessions 44-54 (one alternative per faction; exp_12/exp_04 after exp_11b).
+4. Next build candidates (owner to pick): C-04 co-op design; T-14 (mission replays carry the tier and choices: replay format 17); per-biome
+   layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6 per the s52 handoff); MissionBot.Train aircraft queue; Field Manual note for layout 2
+   once the skirmish screen gets a layout row (design 16).
 
 ## Half-finished work
-- Nothing. The tier-5 confirm sweep sw53b (code state 6f8e19c, built as a69369c) is read: dir_08b 5/12, dir_11b 7/12, exp_08b 11/12,
-  lb_11b 12/12 (docs/balance/s53_layout2.md, campaign table).
+- Nothing.
 
 ## Waiting on the user
-- PR #137 (merge after CI), Q-103..Q-105, play-checks (USER_CHECKS sessions 44-53).
+- Merge PR #138; Q-106; play-checks (USER_CHECKS 44-54).
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- **Delete branches** after the merge: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, integ-s51,
-  integ-s52, integ-s51-t12, integ-s53 (origin); wp/s53-* are local to the cloud box only.
+- **Delete branches**: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, integ-s51, integ-s52,
+  integ-s51-t12, integ-s53, and integ-s54 after its merge.
 
 ## How to run this session
+- Session 54 lessons:
+  - **Merging PRs:** the session's safety check refused the lead's merge call until the owner asked for the merge in chat; ask in the briefing.
+  - **Grep tests before changing a data field:** adding par_seconds broke four S53 tests that pinned 0 (`grep -rn ParSeconds tests`).
+  - **Full campaign sweep is cheap:** 56 missions x 3 tiers x 12 seeds = 504 pieces in ~45 min (claude/rts/s54/sw54.sh, bld54.sh); compare each
+    row with the earlier sweeps' lines on /work/out (sw47a/b, sw49, sw50, sw53, sw53b).
+  - Mission replays are watch-only (S18 GS-03): a value a mission reads at start (tier, choices) lives in the mission state, not the replay
+    header; a replay reruns at tier 3 with no choices (T-14).
+  - Lua has no actor removal: make an actor conditional by spawning it in OnInit instead of mission.toml; walks/tests that count it need a
+    2-tick wait.
 - Session 53 lessons:
   - **Unlanded branches:** the laptop's HANDOFF was two sessions old; `git fetch` showed integ-s51/s52 waiting as PRs. Always fetch and compare
     `origin/integ-*` with main before briefing.

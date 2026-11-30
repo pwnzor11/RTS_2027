@@ -40,6 +40,8 @@ public sealed partial class MissionHost : ISimExtension
     private const int ArrivalsFormatVersion = 4;
     /// <summary>M11-05: version 4 plus the objective targets. Written only while some objective has a target.</summary>
     private const int TargetsFormatVersion = 5;
+    /// <summary>S54 C-03 (D-359): version 5 plus the campaign choices (sorted won mission ids). Written only when some choice is set.</summary>
+    private const int ChoicesFormatVersion = 6;
 
     private readonly string _source;
     private readonly Script _script;
@@ -67,6 +69,8 @@ public sealed partial class MissionHost : ISimExtension
     private readonly AiHookState[] _aiHooks;
     // M8-03 addition (version-3 tail): difficulty tier 1..5 for Mission.Difficulty().
     private int _difficulty = DefaultDifficulty;
+    // S54 C-03 (D-359) addition (version-6 tail): the won mission id of every decided campaign choice slot, sorted ordinal, for Mission.Chose(id).
+    private string[] _choices = Array.Empty<string>();
 
     // Outputs for the game layer: not state, not hashed, not saved (plan 3.7).
     private readonly List<MissionDialogue> _dialogue = new();
@@ -339,11 +343,12 @@ public sealed partial class MissionHost : ISimExtension
     internal void WriteState(BinaryWriter w)
     {
         // Each version appends to the one before, and each is written only when its state is in use, so older layouts keep their bytes.
-        bool v5 = HasObjectiveTarget();                         // M11-05 objective targets
+        bool v6 = _choices.Length > 0;                          // S54 C-03 campaign choices
+        bool v5 = v6 || HasObjectiveTarget();                   // M11-05 objective targets
         bool v4 = v5 || _arrivals.Count > 0;                    // M8-04 arrivals
         bool v3 = v4 || _difficulty != DefaultDifficulty;       // M8-03 difficulty tier
         bool v2 = v3 || HasVersion2State();
-        w.Write(v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
+        w.Write(v6 ? ChoicesFormatVersion : v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
         w.Write(SourceHash);
         w.Write(_initDone); w.Write(_halted); w.Write((byte)_outcome);
         w.Write(_rng); w.Write(_counter); w.Write(_messageSeq);
@@ -381,6 +386,7 @@ public sealed partial class MissionHost : ISimExtension
         if (v3) w.Write(_difficulty);   // ---- version 3 tail (M8-03) ----
         if (v4) WriteArrivals(w);       // ---- version 4 tail (M8-04) ----
         if (v5) foreach (MissionObjective o in _objectives) { w.Write((byte)o.Target.Kind); w.Write(o.Target.Name ?? ""); w.Write(o.Target.X); w.Write(o.Target.Y); }   // ---- version 5 tail (M11-05) ----
+        if (v6) { w.Write(_choices.Length); foreach (string c in _choices) w.Write(c); }   // ---- version 6 tail (S54 C-03) ----
     }
 
     private bool HasObjectiveTarget()
@@ -401,7 +407,7 @@ public sealed partial class MissionHost : ISimExtension
     internal void ReadState(BinaryReader r)
     {
         int version = r.ReadInt32();
-        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
+        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion or ChoicesFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
         if (r.ReadUInt64() != SourceHash) throw new InvalidDataException("mission state: the save was made with a different mission script");
         _initDone = r.ReadBoolean(); _halted = r.ReadBoolean(); _outcome = (MissionOutcome)r.ReadByte();
         _rng = r.ReadUInt64(); _counter = r.ReadInt32(); _messageSeq = r.ReadInt32();
@@ -439,6 +445,7 @@ public sealed partial class MissionHost : ISimExtension
         _arrivals.Clear();
         Array.Fill(_aiHooks, AiHookState.None);
         _difficulty = DefaultDifficulty;
+        _choices = Array.Empty<string>();
         if (version < FormatVersion) return;
         for (int n = r.ReadInt32(), i = 0; i < n; i++) _timers.Add(new MissionTimer(r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadString(), r.ReadBoolean()));
         for (int i = 0; i < _objectives.Count; i++) _objectives[i] = _objectives[i] with { Hidden = r.ReadBoolean() };
@@ -449,5 +456,11 @@ public sealed partial class MissionHost : ISimExtension
         if (version >= TargetsFormatVersion)
             for (int i = 0; i < _objectives.Count; i++)
                 _objectives[i] = _objectives[i] with { Target = new ObjectiveTarget((ObjectiveTargetKind)r.ReadByte(), r.ReadString(), r.ReadInt32(), r.ReadInt32()) };   // M11-05
+        if (version >= ChoicesFormatVersion)
+        {
+            var list = new string[r.ReadInt32()];
+            for (int i = 0; i < list.Length; i++) list[i] = r.ReadString();
+            _choices = list;   // S54 C-03
+        }
     }
 }

@@ -225,31 +225,43 @@ public sealed class PropTests
         ulong seed = MapHasher.Compute(map);
         PropPlanner.Plan(map, pal, seed);   // warm up
 
-        long t0 = Stopwatch.GetTimestamp();
-        PropInstance[] plan = PropPlanner.Plan(map, pal, seed);
-        double planMs = Stopwatch.GetElapsedTime(t0).TotalMilliseconds;
-        double atlasMs = Time(() => new ProceduralPropAtlas(pal));
+        // S54 T-13: best of N; CI runners stall for seconds
+        double planMs = double.MaxValue, atlasMs = double.MaxValue;
+        PropInstance[] plan = null!;
+        for (int rep = 0; rep < 3; rep++)
+        {
+            long t0 = Stopwatch.GetTimestamp();
+            plan = PropPlanner.Plan(map, pal, seed);
+            planMs = Math.Min(planMs, Stopwatch.GetElapsedTime(t0).TotalMilliseconds);
+            atlasMs = Math.Min(atlasMs, Time(() => new ProceduralPropAtlas(pal)));
+        }
         Assert.True(plan.Length > 0);
-        Assert.True(planMs < 1000, $"prop plan took {planMs:0} ms");
-        Assert.True(atlasMs < 1000, $"atlas took {atlasMs:0} ms");
+        Assert.True(planMs < 1000, $"prop plan took {planMs:0} ms at best of three");
+        Assert.True(atlasMs < 1000, $"atlas took {atlasMs:0} ms at best of three");
 
         // One frame's work is: find the first row, walk the props in view. Do it for a 30 x 17 cell view 2000 times.
-        long t1 = Stopwatch.GetTimestamp();
+        // S54 T-13: best of N; CI runners stall for seconds
+        double perFrameUs = double.MaxValue;
         long visited = 0;
-        for (int i = 0; i < 2000; i++)
+        for (int rep = 0; rep < 3; rep++)
         {
-            int y0 = i * 7 % (map.Height - 17), x0 = i * 13 % (map.Width - 30);
-            for (int j = PropPlanner.FirstAtRow(plan, y0 - 1); j < plan.Length; j++)
+            long t1 = Stopwatch.GetTimestamp();
+            visited = 0;
+            for (int i = 0; i < 2000; i++)
             {
-                PropInstance p = plan[j];
-                if (p.CellY > y0 + 18) break;
-                if (p.CellX >= x0 - 1 && p.CellX <= x0 + 31) visited++;
+                int y0 = i * 7 % (map.Height - 17), x0 = i * 13 % (map.Width - 30);
+                for (int j = PropPlanner.FirstAtRow(plan, y0 - 1); j < plan.Length; j++)
+                {
+                    PropInstance p = plan[j];
+                    if (p.CellY > y0 + 18) break;
+                    if (p.CellX >= x0 - 1 && p.CellX <= x0 + 31) visited++;
+                }
             }
+            perFrameUs = Math.Min(perFrameUs, Stopwatch.GetElapsedTime(t1).TotalMilliseconds * 1000 / 2000);
         }
 
-        double perFrameUs = Stopwatch.GetElapsedTime(t1).TotalMilliseconds * 1000 / 2000;
         Assert.True(visited > 0);
-        Assert.True(perFrameUs < 2000, $"culling one frame took {perFrameUs:0} us (budget 2000 us; a 60 fps frame is 16667 us)");
+        Assert.True(perFrameUs < 2000, $"culling one frame took {perFrameUs:0} us at best of three (budget 2000 us; a 60 fps frame is 16667 us)");
     }
 
     private static double Time(Action a)

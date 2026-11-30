@@ -30,6 +30,7 @@ public sealed class ApiContractTests
         ("Mission.AllPrimaryDone", "", null),
         ("Mission.AnyPrimaryFailed", "", null),
         ("Mission.Difficulty", "", null),
+        ("Mission.Chose", "'exp_11b'", null),   // S54 C-03
         ("Tech.GrantMany", "0, {'auth_wall'}", "0, {'no_such_type'}"),
         ("Tech.List", "0", "9"),
         ("Reinforce.Zone", "0, {'auth_rifleman'}, 'z', {x=30, y=30}", "0, {'auth_rifleman'}, 'nozone', {x=30, y=30}"),

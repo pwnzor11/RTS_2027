@@ -47,7 +47,7 @@ public sealed class S53Lb11bTests
         Assert.Equal(a.StartsWith, b.StartsWith);
         Assert.Equal(a.UnlocksOnWin, b.UnlocksOnWin);
         Assert.Equal(a.Players.Single(p => p.Role == "human").Tech, b.Players.Single(p => p.Role == "human").Tech);
-        Assert.Equal(0, b.ParSeconds);   // it ends on a clock (D-289)
+        Assert.Equal(240, b.ParSeconds);   // S54: par from sweep sw54 (D-289)
     }
 
     [Fact]

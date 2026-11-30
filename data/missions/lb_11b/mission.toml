@@ -6,12 +6,13 @@
 #   - CLOCK: the fleet's tender comes in on the "tender" clock and restocks everything; if the stores and tanks still stand when it runs out the mission is lost.
 #   - PRESSURE: the Flight Deck sends gunship sorties at the camp until the stores and tanks are gone (the air kit is granted on the field as in lb_11: rotors, kites, flak nets). Marines guard both dumps.
 #   - Hidden bonus: ground the flight, i.e. break the Flight Deck as well (+500 cash).
-# Tiers 1-5 scale guards, sorties and the AI tier by unit count only (D-061). No par_seconds: the mission ends on the clock (D-289).
+# Tiers 1-5 scale guards, sorties and the AI tier by unit count only (D-061). Par from sweep sw54 (D-289): the bot burns the stores far inside the clock.
 # Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
 # Map: glass_coast_e1 (96x96, sea on every edge, open dunes between x 10 and 85, beach rows 8-9 in the north). Camp in the north-west, the beacon base on the north shore east of it.
 
 [mission]
 choice_label = "Let them go and raid the fleet's stores."
+par_seconds = 240   # D-289: sw54 tier-3 median 1781 ticks x 2.5 (s54)
 title = "Fleet Stores"
 map = "glass_coast_e1.map.toml"
 script = "mission.lua"
@@ -19,7 +20,6 @@ briefing = "briefing.md"
 seed = 2027
 schema = 2
 act = 4
-# no par_seconds: the mission ends on the tender clock (D-289)
 faction = "left_behind"
 next = "lb_12"
 locale = "locale.toml"

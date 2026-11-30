@@ -2648,3 +2648,29 @@ option A's map, act, next, starts_with and unlocks_on_win; none has a par yet (s
 D-234 / D-349. (3) Part V lists all 12 missions per campaign in play order, two pages per faction, with a "Choice:" line on the slots.
 **Why:** owner's answers in session 53; D-030, D-341 Q7, D-355. **Status:** (1) decided by the owner; (2) and (3) assumed — confirm after
 play-checks; open items Q-103..Q-105.
+
+### D-359 · 2026-11-30 · Session 54: owner answers Q-103, Q-104, Q-105 (all as recommended)
+**Decision:** Q-103 (a): one package builds the C-03 consequences: ending slides read the choice (existing `completed` condition on option A
+or option B), the Expedition's exp_12 and exp_04 field fewer ships after exp_11b (mission scripts can read the campaign's choices through a new
+`Mission.Chose(id)`; the choices are part of the mission state so saves and replays reproduce), an Archive entry unlocked by exp_08b
+(`campaign:exp_08b`); auth_12 stays as is. Q-104 (a): the unsaid story details stay unsaid until those endings and the Archive entry say them.
+Q-105 (a): the four s53 build choices stand (dir_11b sinks tankers; lb_08b rear guard; exp_08b neutral mast and Pioneer; exp_11b briefing by
+Aldersey). New ending captions and the Archive text are drafts for owner approval (D-086). The owner also merged PR #137 (session 53).
+**Why:** owner, session-54 start. **Status:** decided by the owner.
+
+### D-360 · 2026-11-30 · Session 54: C-03 consequences built; pars for the alternatives; T-13
+**Decision:** (1) `Mission.Chose(id)` (MissionHost): the won mission id of every decided C-03 slot is handed to a campaign mission at start
+(CampaignService.Start, from progress `[choice]`), sorted, and kept in the mission state (tail version 6, written only when choices exist, so
+missions without choices keep their old bytes); save and replay formats unchanged (mission replays are watch-only, S18 GS-03). (2) After
+exp_11b: exp_12 loses its second destroyer and its second marine landing craft (6 marines), exp_04 loses its 9000-tick landing-craft
+shipment (8 marines); both show "HALF THE FLEET HAS SAILED FOR HOME."; both cruisers stay (one cruiser alone could not silence the cliff guns).
+(3) Ending variants (D-086 drafts, owner to approve): directorate slide 02 (dir_08 / dir_08b), left_behind 02 (lb_08 / lb_08b), expedition
+02 (exp_11 / exp_11b); Archive entry "What the Mast Carried" (`campaign:exp_08b`). (4) Pars from sweep sw54 (D-289): auth_11b 240, dir_08b
+1320, lb_11b 240, exp_08b 660; auth_08b, lb_08b, exp_11b and dir_11b end on a clock or the convoy schedule and get none. (5) T-13: wall-clock
+test asserts take the best of N with budgets about 25x the usual time. (6) Full campaign sweep sw54 (56 missions): no row moved by 2 or more.
+**Why:** D-359. **Status:** (1), (4), (5) lead's calls; (2) assumed — confirm (Q-106: smaller than "half"); (3) waits for owner approval.
+
+### D-361 · 2026-11-30 · Session 54: owner approves the C-03 ending captions and the Archive entry
+**Decision:** the three option-B ending captions (ending.directorate.02b, ending.left_behind.02b, ending.expedition.02b) and the Archive entry
+"What the Mast Carried" are approved as written (D-086); the `# DRAFT s54` markers are removed. **Why:** owner, "Text approved".
+**Status:** decided by the owner.

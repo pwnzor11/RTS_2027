@@ -139,6 +139,8 @@ public sealed class CampaignService
         IReadOnlyList<string> allow = AllowListFor(def, progress);
         MissionGame game = MissionGame.Create(rulesDir, missionId, difficulty, d => WithAllowList(d, allow));
         game.Host.SetDifficulty(Math.Clamp(difficulty, 1, 5));   // M8-03: the script's Mission.Difficulty(); set before the first Step (OnInit runs on tick 1)
+        if (progress.Choices is { Count: > 0 })
+            game.Host.SetCampaignChoices(progress.Choices.Values);   // S54 C-03 (D-359): the script's Mission.Chose(id); the "mission" state part saves it
         return new CampaignStart(game, faction, allow, difficulty);
     }
 

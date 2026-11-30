@@ -9,11 +9,12 @@
 #   - LISTEN: once the mast is the fleet's, the Survey Hover's receivers run a listening count of 3000 ticks, advancing only while the hover stands on mast_pad (it pauses, never resets). The
 #     Directorate now counts the mast as an enemy building and counter-attacks from the west edge in four columns (the old relief timers stop at the capture); the party must hold the
 #     plateau. Lose: the mast falls, the hover is lost, the whole party is lost, or the cells run dry. Win: the count completes. What the mast carries is never said in the script.
-# No par_seconds: the mission ends on the listening count, not on speed (D-289). Pressure scales by unit count only (D-061); no squad is larger than 32 units at any tier.
+# Par from sweep sw54 (D-289): the capture time varies; the listening count is fixed. Pressure scales by unit count only (D-061); no squad is larger than 32 units at any tier.
 # Zones are inclusive cell rectangles [x0, y0, x1, y1] (copied from exp_08). Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
 choice_label = "Take the mast and listen."
+par_seconds = 660   # D-289: sw54 tier-3 median 5231 ticks x 2.5 (s54)
 title = "Listen"
 map = "annex_foothills.map.toml"
 script = "mission.lua"
@@ -21,7 +22,6 @@ briefing = "briefing.md"
 seed = 2027
 schema = 2
 act = 2
-# no par_seconds: the mission ends on the listening count, not on the player's speed (D-289)
 faction = "expedition"
 next = "exp_09"   # s49: exp_09 is built in parallel
 locale = "locale.toml"

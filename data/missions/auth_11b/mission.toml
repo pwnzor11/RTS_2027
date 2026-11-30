@@ -9,11 +9,12 @@
 #   - WIN: all three batteries are down. Lose: the clock, Lieutenant Dray, or the whole column.
 #   - Hidden bonus: the crate of launch-site drawings by the old tenement (zone cache), as in auth_11.
 # Tiers 1-5 scale guards, relief squads and the AI tier by unit count only (Pick tables, D-061); no squad is larger than 32 units at any tier.
-# No par_seconds: the lead sets pars after the sweep. Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
+# Par from sweep sw54 (D-289). Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
 # The map is ringed by sea in the south; every reinforcement uses a land zone (Reinforce.Zone), never an edge cell.
 
 [mission]
 choice_label = "Leave the vaults and strike the device."
+par_seconds = 240   # D-289: sw54 tier-3 median 1883 ticks x 2.5 (s54)
 title = "Strike the Device"
 map = "ash_reckoning.map.toml"
 script = "mission.lua"
