@@ -4,6 +4,7 @@
 # Zones are inclusive cell rectangles [x0, y0, x1, y1]; the first six are copied from the annex_foothills header, "watch" is this mission's own. Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
+choice_label = "Bring the battalion home the long way."
 title = "A Redistribution of Effort"
 map = "annex_foothills.map.toml"
 script = "mission.lua"
