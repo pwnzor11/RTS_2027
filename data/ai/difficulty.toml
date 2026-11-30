@@ -299,3 +299,12 @@ aa_needs_air = 1
 # Auth v Exp 56.1 -> 48.4 (seeds 65-128, l2ae) and 57.7 -> 49.8 (seeds 1-64, l2aed); docs/balance/s53_layout2.md.
 [matchup.layout2.expedition.authority]
 aa_cap_before_air = 7
+
+# S55 (D-367): per-biome cells on layout 2 (docs/balance/s55_layout2_biomes.md). Ash Plains Directorate v Left Behind 36.3 -> 53.0 (256 games,
+# seeds 1-128): the Left Behind calls its waves home below 15 % health against the Directorate there.
+[matchup.layout2.ash_plains.left_behind.directorate]
+retreat_floor_pct = 15
+
+# Mountains Authority v Directorate 39.1 -> 54.3: the Directorate calls its waves home below 40 % health against the Authority there.
+[matchup.layout2.mountains.directorate.authority]
+retreat_floor_pct = 40

@@ -2721,3 +2721,9 @@ RecruitAi.Start; before, no matchup key ever reached the Authority, Directorate 
 Expedition does not, which is why D-354/D-357 worked). Shipped tables are Expedition-only, so shipped play is unchanged. The s55 screen l2bs (old
 six keys) was identical to the baseline because of this bug; per-key CLI proofs (scratch on the helper branch) list which levers move Ash Dir v LB
 and Mountains Auth v Dir. **Why:** per-biome layout-2 pass (D-362). **Status:** lead's call (bug fix + data surface; no shipped value).
+
+### D-367 · 2026-11-30 · Session 55: ship two biome-scoped layout-2 tables
+**Decision:** `[matchup.layout2.ash_plains.left_behind.directorate] retreat_floor_pct = 15` (Ash Plains Directorate v Left Behind 36.3 -> 53.0)
+and `[matchup.layout2.mountains.directorate.authority] retreat_floor_pct = 40` (Mountains Authority v Directorate 39.1 -> 54.3), 256 games each on
+seeds 1-128, paired with the l2b55 baseline (controls identical piece for piece). Every layout-2 biome cell is now within 40-60.
+docs/balance/s55_layout2_biomes.md. **Why:** owner chose the per-biome pass (D-362). **Status:** lead's tuning values; reversible.

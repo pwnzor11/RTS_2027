@@ -47,3 +47,36 @@ biome path works (an Expedition table with aa_needs_air / aa_cap / retreat / har
 at tier 3: Directorate and Authority waves never retreat at tier 3 (retreat_health_pct 0 and no built-in floor), so retreat_floor_pct and
 siege_commit_ratio do nothing, and harass_min_army and mopup_hunt did not move a single game in 128. Lesson: prove each key moves the target
 pairing with one CLI game before a screen (S51 lesson, now per key and per faction). Next: matchup tables accept the faction build levers.
+
+## Proven-key screen l2bt / l2bu / l2bv (build 8d354c4, D-366; seeds 65-128 paired with B0; C0 identical piece for piece on both rows)
+Ash Plains Directorate v Left Behind (base 33.6 on these seeds):
+| variant | table | A% | d |
+|---|---|---|---|
+| DR3 / DR6 | Directorate retreat_floor_pct 30 / 60 | 37.5 / 14.5 | +3.9 / -19.1 |
+| DM | Directorate mopup_hunt 1 | 37.9 | +4.3 |
+| DA / DA4 | Directorate adapt_build 1 / + adapt_max_production 4 | 35.9 / 30.5 | +2.3 / -3.1 |
+| DB | Directorate bore_max 3 | about 30 (partial) | about -9 |
+| LA | Left Behind adapt_build 1 | (partial) | about -15 |
+| LR10 / LR15 / LR20 / LR25 / LR (40) | Left Behind retreat_floor_pct | 41.0 / 47.7 / 57.5 / 65.1 / 74.2 | +7.4 / +14.1 / +29 / +31 / +40.6 |
+
+Mountains Authority v Directorate (base 35.5):
+| variant | table | A% | d |
+|---|---|---|---|
+| AR3 / AR6 | Authority retreat_floor_pct 30 / 60 | about 9 / 0 (partial) | about -29 |
+| AT | Authority army_before_tech 15 | (partial) | about -6 |
+| AA / AA4 | Authority adapt_build 1 / + adapt_max 4 | 36.2 / (partial, about -9) | 0 / - |
+| MA | Directorate adapt_build 1 | about 38 | about +2 |
+| MR20 / MR30 / MR40 / MR (60) | Directorate retreat_floor_pct | 46.5 / 41.4 / 50.8 / 59.0 | +10.9 / +5.9 / +15.2 / +23.4 |
+
+## Decide l2bw (seeds 1-64, paired with B0 chunks 0-7)
+| variant | base | A% | d | both seed sets (256) |
+|---|---|---|---|---|
+| LR15 | 39.1 | 58.2 | +19.1 | **53.0** (was 36.3) |
+| MR20 | 42.6 | 44.9 | +2.3 | 45.7 |
+| MR40 | 42.6 | 57.8 | +15.2 | **54.3** (was 39.1) |
+
+Shipped (D-367): `[matchup.layout2.ash_plains.left_behind.directorate] retreat_floor_pct = 15` and
+`[matchup.layout2.mountains.directorate.authority] retreat_floor_pct = 40`. MR40 over MR20: equal distance from 50 but a consistent effect on
+both seed sets (+15.2, +15.2) where MR20 was not (+10.9, +2.3). By construction no other cell moves. Every layout-2 cell is now inside 40-60 on
+the 256-game baseline except none: the four mild cells (Ash Auth v Exp 44.3, Ash Auth v LB 59.8, Glass Auth v LB 59.2, Glass LB v Exp 58.4)
+stay as they are.
