@@ -1,5 +1,5 @@
 # Handoff: Session 56 — owner two-PC co-op test (C-04-06), Field Manual co-op pages, land integ-s55
-Last commit: `docs: session 55 wrap-up fixes` on main (PR #139 merged at the owner's request; this wrap-up on its own small PR). Laptop folder:
+Last commit: `docs: session 55 wrap-up fixes` on main (PR #139 merged at the owner's request; this wrap-up is PR #140). Laptop folder:
 `git checkout main; git pull`.
 Where things stand: co-op campaign over LAN is built (C-04-01..05, D-365): two players share one base in any of the 56 missions, co-op progress
 files per machine, host leaving -> continue alone, Retry, the C-03 choice view with the guest's preference. Replays are format 17 (tier,
@@ -8,7 +8,7 @@ layout-2 biome cell is 40-60 (D-367). Skirmish "Map style" row. Save format 16 (
 Decisions up to D-367. OPEN_QUESTIONS: none open.
 
 ## Start here (session 56; shown to the user as the plan; nothing starts until they say go)
-1. **Land the wrap-up PR** (docs and two code comments) if it is still open.
+1. **Land PR #140** (session-55 wrap-up: docs and four code comments) if it is still open.
 2. **Owner's two-PC co-op evening (C-04-06):** USER_CHECKS session 55 co-op steps (one build mission, one commando mission, one C-03 slot,
    host leaving, Retry); fix what it finds.
 3. **Field Manual:** a co-op page in Part II (LAN) and the replay note (exact playback); rebuild the PDF.
@@ -19,7 +19,7 @@ Decisions up to D-367. OPEN_QUESTIONS: none open.
 - Nothing in code. Cluster jobs all read (l2b55 baseline, l2bs, l2bt/u/v screens, l2bw decide, sw55).
 
 ## Waiting on the user
-- Merge the wrap-up PR; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
+- Merge PR #140; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M9-15 two-PC LAN test (now together with C-04-06); M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery";
   D-321 LFS migration.
