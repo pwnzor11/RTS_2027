@@ -120,28 +120,42 @@ public static class DifficultyLoader
             foreach (var fk in byFaction)
             {
                 string fid = lid + "." + fk.Key;
-                int f = Array.IndexOf(FactionIds.ToArray(), fk.Key);
-                if (f < 0) { problems.Add(new RulesProblem(file, fid, "unknown faction id (expected authority, directorate, left_behind or expedition)")); continue; }
-                if (fk.Value is not TomlTable byEnemy) { problems.Add(new RulesProblem(file, fid, "expected a [table]")); continue; }
-                foreach (var ek in byEnemy)
+                int bi = Array.IndexOf(MapFile.BiomeKeys, fk.Key);
+                if (bi >= 0)   // S55 (M16-A-06): [matchup.layout<n>.<biome>.<faction>.<enemy>]
                 {
-                    string id = fid + "." + ek.Key;
-                    int e = Array.IndexOf(FactionIds.ToArray(), ek.Key);
-                    if (e < 0) { problems.Add(new RulesProblem(file, id, "unknown enemy faction id (expected authority, directorate, left_behind or expedition)")); continue; }
-                    if (ek.Value is not TomlTable t) { problems.Add(new RulesProblem(file, id, "expected a [table]")); continue; }
-                    foreach (var key in t)
-                        if (Array.IndexOf(MatchupKeys.ToArray(), key.Key) < 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key (a matchup table may set: " + string.Join(", ", MatchupKeys) + ")"));
-                    list.Add(new MatchupOverride(layout, FactionEnum[f], FactionEnum[e],
-                        HarassMinArmy: OptN(t, id, "harass_min_army", 1, 1000, file, problems),
-                        SiegeCommit: OptN(t, id, "siege_commit_ratio", 0, 10000, file, problems),
-                        AaNeedsAir: OptN(t, id, "aa_needs_air", 0, 1, file, problems),
-                        RetreatFloor: OptN(t, id, "retreat_floor_pct", 0, 100, file, problems),
-                        AaCapBeforeAir: OptN(t, id, "aa_cap_before_air", 0, 100, file, problems),
-                        MopupHunt: OptN(t, id, "mopup_hunt", 0, 1, file, problems)));
+                    if (fk.Value is not TomlTable byFac) { problems.Add(new RulesProblem(file, fid, "expected a [table]")); continue; }
+                    foreach (var fk2 in byFac) ParseMatchupFaction(fid, fk2, layout, (Biome)bi, file, problems, list);
+                    continue;
                 }
+                ParseMatchupFaction(lid, fk, layout, null, file, problems, list);
             }
         }
         return list;
+    }
+
+    private static void ParseMatchupFaction(string parentId, KeyValuePair<string, object> fk, int layout, Biome? biome, string file, List<RulesProblem> problems, List<MatchupOverride> list)
+    {
+        string fid = parentId + "." + fk.Key;
+        int f = Array.IndexOf(FactionIds.ToArray(), fk.Key);
+        if (f < 0) { problems.Add(new RulesProblem(file, fid, biome is null ? "unknown faction id (expected authority, directorate, left_behind or expedition, or a biome: " + string.Join(", ", MapFile.BiomeKeys) + ")" : "unknown faction id (expected authority, directorate, left_behind or expedition)")); return; }
+        if (fk.Value is not TomlTable byEnemy) { problems.Add(new RulesProblem(file, fid, "expected a [table]")); return; }
+        foreach (var ek in byEnemy)
+        {
+            string id = fid + "." + ek.Key;
+            int e = Array.IndexOf(FactionIds.ToArray(), ek.Key);
+            if (e < 0) { problems.Add(new RulesProblem(file, id, "unknown enemy faction id (expected authority, directorate, left_behind or expedition)")); continue; }
+            if (ek.Value is not TomlTable t) { problems.Add(new RulesProblem(file, id, "expected a [table]")); continue; }
+            foreach (var key in t)
+                if (Array.IndexOf(MatchupKeys.ToArray(), key.Key) < 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key (a matchup table may set: " + string.Join(", ", MatchupKeys) + ")"));
+            list.Add(new MatchupOverride(layout, FactionEnum[f], FactionEnum[e],
+                HarassMinArmy: OptN(t, id, "harass_min_army", 1, 1000, file, problems),
+                SiegeCommit: OptN(t, id, "siege_commit_ratio", 0, 10000, file, problems),
+                AaNeedsAir: OptN(t, id, "aa_needs_air", 0, 1, file, problems),
+                RetreatFloor: OptN(t, id, "retreat_floor_pct", 0, 100, file, problems),
+                AaCapBeforeAir: OptN(t, id, "aa_cap_before_air", 0, 100, file, problems),
+                MopupHunt: OptN(t, id, "mopup_hunt", 0, 1, file, problems),
+                Biome: biome));
+        }
     }
 
     /// <summary>Faction ids allowed under <c>[faction.*]</c>.</summary>
