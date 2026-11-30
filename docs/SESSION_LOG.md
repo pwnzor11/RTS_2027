@@ -936,7 +936,7 @@ auth_08b, owner approved, then seven more (D-358); cluster sweep sw53 (12 seeds,
 dir_08b. Part V lists all 12 missions per campaign (32 new teasers; owner approved the voice; dir_12 title "Order Seven" allowed) and the full
 PDF is rebuilt. Found and fixed: starts_with lists left behind by the s49 reorder (D-356); 18 duplicate comment lines in the campaign files.
 **Decisions:** D-355..D-358. **Questions:** Q-103 (C-03 consequences), Q-104 (wording left unsaid), Q-105 (four build choices).
-**Helpers:** 13 Sonnet (C-03 mechanism, pilot, seven alternatives, Field Manual; four retunes by the same helpers). Lead: PR landing, cluster
+**Helpers:** 10 Sonnet (C-03 mechanism, pilot, seven alternatives, Field Manual; four of them resumed for the tier-5 retunes) + 1 Sonnet fact-check. Lead: PR landing, cluster
 l2ae/l2aed/bld53/sw53, data fix, CampaignWalks partial split, merges, test fixes (MissionLinks, CampaignOrder slots, matchup pin), docs.
 **Problems / notes:** a Windows-only failure (ActorPlacementAudit, a dir_08b conscript on rock) is not in the Linux scoped filters: run the S18
 audits after mission merges. The server restarted once mid-session; helpers resumed from transcripts.

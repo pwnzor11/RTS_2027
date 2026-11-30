@@ -15,12 +15,11 @@ stamp). Save format 16, replay format 16. Decisions up to D-358. OPEN_QUESTIONS:
    data per faction.
 4. **Pars for the eight alternatives** after the owner's play-checks (D-289; timer missions get none), and a full 12-seed sweep of all
    campaign missions on the integration build (the s53 starts_with change touched 18 missions' kits; bot walks should not move).
-5. Smaller: per-biome layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6), MissionBot.Train aircraft queue, C-04 co-op design.
+5. Smaller: per-biome layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6 per the s52 handoff), MissionBot.Train aircraft queue, C-04 co-op design.
 
 ## Half-finished work
-- Cluster job sw53b (tier-5 confirm of dir_08b, dir_11b, lb_11b, exp_08b on a69369c, 12 seeds) may still be running: read
-  `/work/out/sw53b/lines.*` (summary script pattern in docs/balance/s53_layout2.md is the sw53 table below it).
-- Nothing in code.
+- Nothing. The tier-5 confirm sweep sw53b (code state 6f8e19c, built as a69369c) is read: dir_08b 5/12, dir_11b 7/12, exp_08b 11/12,
+  lb_11b 12/12 (docs/balance/s53_layout2.md, campaign table).
 
 ## Waiting on the user
 - PR #137 (merge after CI), Q-103..Q-105, play-checks (USER_CHECKS sessions 44-53).

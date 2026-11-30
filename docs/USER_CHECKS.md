@@ -876,8 +876,8 @@ No save or replay format change. Layout-2 maps changed (F1), so old layout-2 rep
 ## Session 53 (2026-11-29)
 No save or replay format change. Campaign progress files gain a `[choice]` table once you win a choice mission (old files load unchanged).
 - C-03 choices: Campaign → Authority → mission 6 "Shaft Four" opens a choice ("Dray's bearings are good. Storm Shaft Four now, or seal it and
-  let the shift starve?") with two buttons. Win one; the other then shows "[not taken]" and cannot be started, and the won one replays. The same
-  at mission 10 of every faction and mission 6 of every faction (eight choices). Try at least auth_08b "Seal Shaft Four" (seal the three heads
+  let the shift starve?") with two buttons. Win one; the other then shows "[not taken]" and cannot be started, and the won one replays. Missions 6
+  and 10 of every faction are choices (eight in all). Try at least auth_08b "Seal Shaft Four" (seal the three heads
   with engineers, 15 seconds each, then hold for three minutes) and one other faction's alternative at your usual tier.
 - Layout 2, Authority v Expedition (D-357): `dotnet run --project src/Tools -c Release -- ai match --a tiered:3 --b tiered:3 --faction-a
   authority --faction-b expedition --seeds 1 --first 65 --size 96 --layout 2 --biome rust_belt --ledger 1`: the Expedition builds at most 7

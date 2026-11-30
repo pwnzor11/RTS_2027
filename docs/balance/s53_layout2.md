@@ -41,7 +41,19 @@ change; the control reproduced the s50 table on every piece.
 | Auth v LB | 51.1 | 57.0 |
 | Dir v LB | 46.5 | 51.0 |
 | LB v Exp | 50.6 | 52.4 |
-| Dir v Exp | 56.8 | 52.5 |
+| Dir v Exp | 56.8 | 52.5 (l2md complete, 512 games; 52.4 at 432) |
 
 Every layout-2 pairing is in 46-57 on both seed sets. The widest per-biome cells now: Ash Auth v Exp 42.6 (seeds 1-64) and Ash Dir v LB
-(33.6 in l2f1, s51), candidates for a per-biome pass if wanted.
+(33.6 in l2f1 per the s52 handoff; not in s51_layout2.md), candidates for a per-biome pass if wanted.
+
+## Campaign: C-03 alternatives sweep (sw53 on b6c9dac, sw53b on a69369c; 12 seeds, bot wins)
+| mission | t1 | t3 | t5 (sw53) | t5 after retune (sw53b) |
+|---|---|---|---|---|
+| auth_08b | 12 | 12 | 6 | |
+| auth_11b | 12 | 12 | 12 (squads at the 32 cap) | |
+| dir_08b | 12 | 11 | 12 | 5 |
+| dir_11b | 12 | 8 | 1 | 7 |
+| lb_08b | 12 | 12 | 11 | |
+| lb_11b | 12 | 12 | 12 | 12 (seed-independent; D-349 cliff, one step below) |
+| exp_08b | 12 | 9 | 12 | 11 (D-349 cliff, one step below) |
+| exp_11b | 12 | 12 | 12 (seed-independent; cliff at 10 v 11 airships) | |
