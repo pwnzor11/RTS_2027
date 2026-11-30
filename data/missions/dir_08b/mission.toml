@@ -1,0 +1,251 @@
+# Directorate 08b: The Order Carried Out (S53, C-03 alternative B of the dir_08 slot, design 22 section 3.2, D-341 Q7). Same map, act, faction, next, starts_with and
+# unlocks_on_win as dir_08 (the tech chain does not depend on the choice); rejoins at dir_09. Build and destroy: "follow the order".
+# Design. The Voice reads the order and then the weather; this commander follows the order. The shift at the shaft head builds a force and takes it down the long road to the
+# south-east yard, where the battalion that would not advance has dug in (ten conscripts and two ashthrowers, a muster hatch, two reactor vents, pillboxes by tier). The battalion
+# is script-driven only (role "neutral" keeps the AI off it; team 1 makes it hostile). It is not passive:
+#   - SORTIE: on a tier-scaled delay a squad leaves the yard for the shaft (the battalion "advances" at last).
+#   - RUNNERS: when the shift first sets foot in the yard a section breaks and runs for the far hatch; whoever reaches it is still counted, so the runners must be run down.
+#   - Killing the reactor vents blacks out the pillboxes (they need power).
+# Win: nothing of the battalion is left standing. Lose: the shaft falls, the shift is wiped out, or the order clock runs out first.
+# Tiers 1-5 scale garrison, pillboxes, sortie and runners by unit count only (Pick tables, D-061); no squad is larger than 32 units at any tier.
+# No par_seconds (the lead sets pars after the sweep). Zones are inclusive cell rectangles [x0, y0, x1, y1]: dir_plateau, battalion_start and far_hatch are copied from the
+# annex_foothills header, "gate" is this mission's own. Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+choice_label = "Carry out the order."
+title = "The Order Carried Out"
+map = "annex_foothills.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2031
+schema = 2
+act = 2
+faction = "directorate"
+next = "dir_09"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one.
+[starts_with]
+# Same as dir_08: dir_02's starts_with plus its unlocks plus dir_07's table unlocks.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_bore_head", "dir_bunk_gallery", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_volunteer", "dir_up_fervour", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing"]
+
+[unlocks_on_win]
+# D-337 Q4: the Commissariat's informant is the reward of the redistribution, whichever way it is carried out.
+tech = ["dir_informant"]
+
+[[players]]
+slot = 0
+name = "Directorate"
+role = "human"
+team = 0
+cash = 9000
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_bore_head", "dir_bunk_gallery", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_volunteer", "dir_up_fervour", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing"]
+
+# The battalion: script-driven only (role "neutral" keeps the AI off it), hostile to the shift (team 1).
+[[players]]
+slot = 1
+name = "Battalion"
+role = "neutral"
+team = 1
+cash = 0
+faction = "directorate"
+
+[zones.dir_plateau]
+rect = [36, 10, 58, 28]
+
+[zones.battalion_start]
+rect = [78, 84, 88, 92]
+
+[zones.far_hatch]
+rect = [34, 86, 39, 91]
+
+# The road in: the south-west approach to the yard, where the pillboxes face.
+[zones.gate]
+rect = [72, 84, 77, 92]
+
+# The shift at the shaft head: the dir_07 kit.
+[[actors]]
+type = "dir_shaft"
+player = 0
+cell = [40, 24]
+tag = "shaft"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 0
+cell = [37, 24]
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 0
+cell = [40, 27]
+
+[[actors]]
+type = "dir_smelter_vent"
+player = 0
+cell = [43, 27]
+
+[[actors]]
+type = "dir_assembly_bore"
+player = 0
+cell = [37, 27]
+
+[[actors]]
+type = "dir_bunk_gallery"
+player = 0
+cell = [44, 23]
+
+[[actors]]
+type = "dir_bunk_gallery"
+player = 0
+cell = [47, 23]
+
+[[actors]]
+type = "dir_pillbox"
+player = 0
+cell = [43, 21]
+
+[[actors]]
+type = "dir_pillbox"
+player = 0
+cell = [47, 21]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [44, 20]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [46, 20]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [48, 20]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [44, 19]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [46, 19]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [48, 19]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [45, 25]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [47, 25]
+
+[[actors]]
+type = "dir_sapper"
+player = 0
+cell = [50, 22]
+
+[[actors]]
+type = "dir_sapper"
+player = 0
+cell = [51, 22]
+
+# The battalion's yard (south-east): two reactor vents, a muster hatch and two pillboxes; the twelve stand in the middle. The script adds the rest by tier.
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [79, 84]
+tag = "vent_a"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [82, 84]
+tag = "vent_b"
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 1
+cell = [85, 84]
+tag = "hatch"
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [78, 86]
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [86, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [80, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [81, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [82, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [83, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [84, 87]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [80, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [81, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [82, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [83, 88]
+
+[[actors]]
+type = "dir_conscript"
+player = 1
+cell = [84, 88]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 1
+cell = [81, 89]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 1
+cell = [83, 89]

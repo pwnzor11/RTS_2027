@@ -1,0 +1,27 @@
+# Directorate 08b "The Order Carried Out" locale. Speakers: the Voice (leader_dir_larkin) and Thrall (leader_dir_thrall, on the net).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+# Said straight, in the Directorate's official voice. Nothing here comments on the order.
+"d8b.start" = "The order is read. The battalion in the south-east yard is to be redistributed by the shift."
+"d8b.radio.order" = "This is the Voice. Order of the day: the battalion in the south-east yard, having declined to advance, is redistributed. The redistribution takes effect when the order clock runs out. The shaft-head shift will carry it out. That is all. It is read once."
+"d8b.radio.weather" = "And now the weather. Ash on the short road and the ridge, clear skies in the far south-west basin. Anyone listening should bring the family home the long way. Good night."
+"d8b.radio.thrall" = "Thrall, on the net. The weather is not an order. The order is the order. Raise what you need, Commander, and take the road south."
+"d8b.sighted" = "The yard is sighted on the long road. The battalion has dug in."
+"d8b.radio.sighted" = "The yard is dug in. Ten conscripts, two ashthrowers, whatever the muster hatch has made since. They have not advanced. They have not retreated either."
+"d8b.sortie" = "The battalion is advancing on the shaft head."
+"d8b.radio.sortie" = "The Voice. The battalion has found its advance, and it is toward the shaft. Meet it at the head, Commander."
+"d8b.ran" = "A section has broken from the yard and is running for the far hatch."
+"d8b.radio.ran" = "A section is running for the far hatch in the south-west basin. It is not in the order that they reach it. Close the road."
+"d8b.escaped" = "Part of the battalion has reached the far hatch."
+"d8b.radio.escaped" = "Thrall. A section is at the far hatch. It is counted. It is not redistributed. See that it is."
+"d8b.vent" = "A reactor vent of the yard is down. The pillboxes on its power are dark."
+"d8b.win" = "Nothing of the battalion is left standing. The order is carried out."
+"d8b.radio.win" = "The order is carried out. The yard is quiet and the battalion is redistributed."
+"d8b.radio.done" = "Thrall. Count the shift, Commander, and count it once. The order is read, and it has found everyone. Sleep now."
+"d8b.late" = "The order clock has run out. The shift has not carried out the order."
+"d8b.lost.shaft" = "The shaft head is lost. The shift cannot carry out the order."
+"d8b.lost.shift" = "The shift is broken. Nobody is left to carry out the order."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"d8b.obj.order" = "Destroy the battalion in the south-east yard and leave nothing standing"
+"d8b.obj.shaft" = "Keep the shaft head"
+"d8b.timer.order" = "Redistribution"
