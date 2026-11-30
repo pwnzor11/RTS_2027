@@ -4,21 +4,21 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- 🟡 Q-103 · C-03 consequences. The eight alternatives play and rejoin, but nothing later reacts to the choice yet. Design 22 names these
+
+## Answered
+- ✅ Q-103 · C-03 consequences. The eight alternatives play and rejoin, but nothing later reacts to the choice yet. Design 22 names these
   consequences: dir_08 (Larkin's ending line), lb_08 (Tindall's ending line), exp_11 (exp_12 and exp_04 with fewer ships; the ending's fleet
   slide), exp_08 (the Archive gets the Voice's real broadcasts); and from s53: auth_11b hits auth_12's nest line first. The progress file
   already records each choice (`[choice]`). Options: (a) **one package next session: ending slides read `[choice]` (condition key in
   <faction>_ending.toml), exp_12/exp_04 read it for the fleet size, an Archive entry for exp_08b; auth_12 stays as is**; (b) endings only;
-  (c) leave choices without consequences. Recommendation: (a).
-- ⚪ Q-104 · C-03 story wording left unsaid on purpose (s53 helpers): exp_11b never says what the telex says or what Strand does; lb_11b never
+  (c) leave choices without consequences. Recommendation: (a). **Answered (D-359):** (a), as recommended.
+- ✅ Q-104 · C-03 story wording left unsaid on purpose (s53 helpers): exp_11b never says what the telex says or what Strand does; lb_11b never
   says what became of the people who flew; exp_08b never says what the mast carries. Options: (a) **keep unsaid until the Q-103 endings say it**;
-  (b) state it in the briefings now. Recommendation: (a).
-- ⚪ Q-105 · C-03 build choices to confirm: dir_11b sinks the tankers (no Directorate unit can board a ship, so no capture); lb_08b gives the
+  (b) state it in the briefings now. Recommendation: (a). **Answered (D-359):** (a), as recommended.
+- ✅ Q-105 · C-03 build choices to confirm: dir_11b sinks the tankers (no Directorate unit can board a ship, so no capture); lb_08b gives the
   player a scripted rear guard (12 units five times; no income in that mission); exp_08b's mast belongs to neutral "mast operators" until a
   Pioneer captures it (a Directorate mast was shot down by the party's own auto-fire) and adds the Pioneer to that mission's kit; exp_11b's
-  briefing comes from Aldersey (exp_11's is Strand's). Options: (a) **accept all four**; (b) name the ones to change. Recommendation: (a).
-
-## Answered
+  briefing comes from Aldersey (exp_11's is Strand's). Options: (a) **accept all four**; (b) name the ones to change. Recommendation: (a). **Answered (D-359):** (a), as recommended.
 - ✅ Q-102 · Layout-2 Directorate v Expedition stays at 77 % after F1. Cause (s51, docs/balance/s51_layout2.md): the Expedition AI spends about a
   third of its unit money on Sparkers (anti-air only) and Glide Tanks, which the Directorate's mass Conscripts beat 8-0 in `ai duels`; economy is
   level. Expedition AI keys fix the pairing but are global: `aa_needs_air = 1` gives Dir v Exp 56.8 but Auth v Exp 20.7 and LB v Exp 20.1;
