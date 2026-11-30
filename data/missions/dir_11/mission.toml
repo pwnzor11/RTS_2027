@@ -3,6 +3,7 @@
 # Zones are inclusive cell rectangles [x0, y0, x1, y1]. The map has no header comment; the terrain was read from its land layer (open ash, sea from y 90, shallows y 88-89). Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
+choice_label = "Strike the fleet's dredge works."
 title = "Fuel for the Fleet"
 map = "ash_reckoning.map.toml"
 script = "mission.lua"
