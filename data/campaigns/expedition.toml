@@ -30,6 +30,8 @@ requires = ["exp_02"]
 
 [[missions]]
 id = "exp_08"
+alternative = "exp_08b"   # C-03 (D-355): option B of this slot
+choice_prompt = "The mast is on the air and the Office can hear it: break it, or take it and listen?"
 requires = ["exp_07"]
 
 [[missions]]
