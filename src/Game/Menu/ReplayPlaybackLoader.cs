@@ -68,6 +68,7 @@ public static class ReplayPlaybackLoader
         if (recorded.Id != Path.GetFileName(recorded.Id) || !Directory.Exists(folder))
             throw new SaveLoadException($"This replay was recorded on the mission '{recorded.Id}', which is not in this game's data.");
         MissionDef def = MissionLoader.Load(folder);
+        def = MissionReplay.ApplyRecordedTech(def, recorded);   // T-14: the campaign allow-list the mission started with
         string script = File.ReadAllText(Path.Combine(folder, def.ScriptFile));
         var host = new MissionHost(def, script);
         if (host.SourceHash != recorded.ScriptHash)

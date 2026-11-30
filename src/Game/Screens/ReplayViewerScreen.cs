@@ -153,7 +153,6 @@ public sealed class ReplayViewerScreen : IScreen
         if (_play.ShowDesyncWarning) lines.Add($"WARNING: the replay no longer matches the game data (differs from {Clock(_play.DesyncTick)})");
         List<string> chat = ChatLinesAt(_play.Data.Chat, clock.Tick);   // N-01
         if (chat.Count > 0) Hud.Panel(sb, _s.Pixel, new Point(8, _s.Viewport.Height - Hud.HeightOf(chat.Count, scale) - 16), chat, scale);
-        if (_play.IsMissionReplay) lines.Add(Rts.Scripting.MissionReplay.WatchableOnlyNote);   // S18 GS-03 (owner): watchable only
         Hud.Panel(sb, _s.Pixel, new Point(8, 8), lines, scale);
         DrawProgressBar(sb, scale);
         if (clock.Ended) DrawEndBanner(sb, scale);

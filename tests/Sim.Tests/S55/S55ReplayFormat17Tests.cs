@@ -20,6 +20,21 @@ public sealed class S55ReplayFormat17Tests
         Assert.Equal(new ReplayMission("a", 1, 5, ["x"]), new ReplayMission("a", 1, 5, ["x"]));
         Assert.NotEqual(new ReplayMission("a", 1, 5, ["x"]), new ReplayMission("a", 1, 4, ["x"]));
         Assert.NotEqual(new ReplayMission("a", 1, 5, ["x"]), new ReplayMission("a", 1, 5));
+        Assert.NotEqual(new ReplayMission("a", 1, 5, null, ["t"]), new ReplayMission("a", 1, 5));
+        Assert.Equal(new ReplayMission("a", 1, 5, null, ["t"]), new ReplayMission("a", 1, 5, null, ["t"]));
+    }
+
+    [Fact]
+    public void Start_tech_round_trips_in_order_and_null_stays_null()
+    {
+        foreach (string[]? tech in new string[]?[] { null, [], ["b", "a"] })
+        {
+            var ms = new MemoryStream();
+            using (var w = new BinaryWriter(ms, System.Text.Encoding.UTF8, leaveOpen: true)) ReplayMission.Write(w, new ReplayMission("m", 9, 4, ["c"], tech));
+            ms.Position = 0;
+            ReplayMission got = ReplayMission.Read(new BinaryReader(ms))!;
+            Assert.Equal(tech, got.StartTech);
+        }
     }
 
     [Fact]

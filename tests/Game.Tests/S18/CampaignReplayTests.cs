@@ -16,46 +16,35 @@ public sealed class CampaignReplayTests
 {
     private const int Ticks = 400;
 
-    // T-14: recorded without the campaign tech allow-list (CampaignService.Start applies one; the replay does not carry it, PENDING Q-S55-1).
-    private static (string Path, ulong FinalHash) RecordTier5NoAllowList(SaveTestSupport t)
-    {
-        MissionGame game = MissionGame.Create(t.RulesDir, "auth_01", 5);
-        game.Host.SetDifficulty(5);
-        game.Host.SetCampaignChoices(["auth_02"]);
-        string path = Path.Combine(t.Folder, "tier5b.rpl");
-        var rec = new ReplayRecording(game.Sim, RulesBundle.ReadDirectory(t.RulesDir), path, Path.Combine(t.Folder, "prev.rpl"), game.ReplayRef);
-        new SimHost(game.Sim, rec).StepTicks(Ticks);
-        Assert.True(rec.Finish());
-        return (path, game.Sim.ComputeStateHash());
-    }
-
-    private static (string Path, ulong FinalHash) RecordTier5(SaveTestSupport t)
-    {
-        var svc = new CampaignService(Path.GetFullPath(Path.Combine(t.RulesDir, "..")), Path.Combine(t.Folder, "profile"), new ArchiveProgress(),
-            Path.Combine(t.Folder, "archive.toml"));
-        MissionGame game = svc.Start(t.RulesDir, "authority", "auth_01", 5).Game;
-        string path = Path.Combine(t.Folder, "tier5.rpl");
-        var rec = new ReplayRecording(game.Sim, RulesBundle.ReadDirectory(t.RulesDir), path, Path.Combine(t.Folder, "prev.rpl"), game.ReplayRef);
-        new SimHost(game.Sim, rec).StepTicks(Ticks);
-        Assert.True(rec.Finish());
-        return (path, game.Sim.ComputeStateHash());
-    }
-
-    // T-14 (D-360, supersedes S18 GS-03 "watchable only"): format 17 carries the tier, so a tier 5 mission replay plays back exactly.
+    // T-14 (D-360, supersedes S18 GS-03 "watchable only"): format 17 carries tier, choices and the start allow-list, so a campaign
+    // mission replay (tier 4, extra campaign tech, a decided choice) plays back exactly.
     [Fact]
-    public void A_tier_5_campaign_replay_plays_back_at_tier_5_without_drift()
+    public void A_campaign_replay_with_tier_extra_tech_and_a_choice_plays_back_without_drift()
     {
         using var t = new SaveTestSupport();
-        (string path, ulong final) = RecordTier5NoAllowList(t);
+        var svc = new CampaignService(Path.GetFullPath(Path.Combine(t.RulesDir, "..")), Path.Combine(t.Folder, "profile"), new ArchiveProgress(),
+            Path.Combine(t.Folder, "archive.toml"));
+        CampaignProgress progress = CampaignProgress.New("authority") with
+        {
+            TechSet = ["auth_artillery", "auth_tank"],
+            Choices = new SortedDictionary<string, string>(StringComparer.Ordinal) { ["auth_06"] = "auth_06b" },
+        };
+        Assert.True(progress.Save(svc.ProgressPath("authority")));
+        MissionGame game = svc.Start(t.RulesDir, "authority", "auth_01", 4).Game;
+        Assert.Equal(["auth_06b"], game.Host.CampaignChoices);
+        string path = Path.Combine(t.Folder, "campaign.rpl");
+        var rec = new ReplayRecording(game.Sim, RulesBundle.ReadDirectory(t.RulesDir), path, Path.Combine(t.Folder, "prev.rpl"), game.ReplayRef);
+        new SimHost(game.Sim, rec).StepTicks(Ticks);
+        Assert.True(rec.Finish());
+        ulong final = game.Sim.ComputeStateHash();
+
         ReplayPlayback play = ReplayPlaybackLoader.Open(path, t.RulesDir);
-        Assert.Equal(5, play.Host!.DifficultyTier);
-        Assert.Equal(["auth_02"], play.Host.CampaignChoices);
+        Assert.Equal(4, play.Host!.DifficultyTier);
+        Assert.Equal(["auth_06b"], play.Host.CampaignChoices);
         while (play.Sim.Tick < Ticks) play.StepOne();
         Assert.Equal(-1, play.DesyncTick);
         Assert.Equal(final, play.Sim.ComputeStateHash());
-        Assert.Equal(-1, play.DesyncTick);
         Assert.True(play.IsMissionReplay);
-        Assert.False(play.ShowDesyncWarning);
     }
 
     [Fact]
