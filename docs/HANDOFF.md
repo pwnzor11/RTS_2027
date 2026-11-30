@@ -1,5 +1,5 @@
 # Handoff: Session 55 — owner approval of the ending drafts, play-checks, land integ-s54
-Last commit: `docs: Session 54 handoff` on `integ-s54` (PR to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
+Last commit: `docs: Session 54 handoff` on `integ-s54` (PR #138 to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
 after the merge.
 Where things stand: every C-03 choice now has consequences: three ending slides vary (drafts), an Archive entry unlocks after exp_08b (draft),
 exp_12 and exp_04 field fewer ships after exp_11b, and mission scripts can read any choice (`Mission.Chose`). Four alternatives have pars.
@@ -7,7 +7,7 @@ Full campaign sweep sw54 is the baseline (docs/balance/s54_campaign_sweep.md). S
 Decisions up to D-360. OPEN_QUESTIONS: Q-106 (⚪).
 
 ## Start here (session 55; shown to the user as the plan; nothing starts until they say go)
-1. **Land the integ-s54 PR** if it is still open (Windows CI green).
+1. **Land PR #138** if it is still open (Windows CI green).
 2. **Owner approves or edits** the three ending drafts and the Archive entry (texts in the s54 chat summary and in the toml files under
    `# DRAFT s54`); remove the DRAFT comments once approved. Q-106 (fleet loss size).
 3. **Play-checks:** USER_CHECKS sessions 44-54 (one alternative per faction; exp_12/exp_04 after exp_11b).
@@ -19,7 +19,7 @@ Decisions up to D-360. OPEN_QUESTIONS: Q-106 (⚪).
 - Nothing.
 
 ## Waiting on the user
-- Merge the integ-s54 PR; approve the ending/Archive drafts; Q-106; play-checks (USER_CHECKS 44-54).
+- Merge PR #138; approve the ending/Archive drafts; Q-106; play-checks (USER_CHECKS 44-54).
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
 - **Delete branches**: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, integ-s51, integ-s52,
