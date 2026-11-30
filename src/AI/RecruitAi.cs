@@ -244,6 +244,9 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     /// <summary>M8-06 (diagnostics and tests): the tier of the profile in force (follows AI.SetTier).</summary>
     public int ActiveTier => _profile.Tier;
 
+    /// <summary>S55 (tests): the profile in force, including the layout + biome scoped faction keys taken at <see cref="Start"/>.</summary>
+    internal DifficultyProfile ActiveProfile => _profile;
+
     /// <summary>M8-06: last AI.Wave sequence number served.</summary>
     public int ServedWaveSeq => _servedWaveSeq;
 

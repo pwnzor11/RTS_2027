@@ -71,6 +71,10 @@ public sealed class AiDriver
     /// the driver starts. Set before the first Collect; hosts that generate the map set it from the map choice.</summary>
     public int MapLayout { get; set; }
 
+    /// <summary>S55 (M16-A-06): biome of the generated map being played (null = unknown: a hand-made map or a campaign mission). A
+    /// <c>[matchup.layout&lt;n&gt;.&lt;biome&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c> table applies only when this equals its biome and <see cref="MapLayout"/> its layout.</summary>
+    public Biome? MapBiome { get; set; }
+
     /// <summary>When set, replaces every profile's command delay (ticks, at least 1).</summary>
     public int? CommandDelayOverride { get; set; }
 
@@ -151,7 +155,7 @@ public sealed class AiDriver
             else s.Saved = null;
             s.SavedStart = start;   // M3-21: a later save writes it back
             if (MapLayout > 0 && s.Profile.FactionKeys.Matchups.Count > 0)   // S51 D-353: layout + matchup scoped AI keys
-                s.Profile = s.Profile with { FactionKeys = s.Profile.FactionKeys.ForMatch(MapLayout, (int)sim.Setup.FactionOf(s.Player), EnemyFactions(sim.Setup, s.Player)) };
+                s.Profile = s.Profile with { FactionKeys = s.Profile.FactionKeys.ForMatch(MapLayout, (int)sim.Setup.FactionOf(s.Player), EnemyFactions(sim.Setup, s.Player), MapBiome) };
             s.Ai.Start(new AiContext
             {
                 Player = s.Player, PlayerCount = view.PlayerCount, GameSeed = _seed, Profile = s.Profile,

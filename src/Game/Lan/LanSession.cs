@@ -461,7 +461,7 @@ public sealed class LanSession : IDisposable
             DifficultyProfile profile = LoadProfile(SkirmishSettings.DefaultAiTier);
             if (AiRegistry.TryCreate(_game.AiId, profile, out IAiPlayer? ai))
             {
-                var driver = new AiDriver(Settings.SimSeed) { MapLayout = Settings.Map.Generated?.Layout ?? 0 };   // S51 D-353
+                var driver = new AiDriver(Settings.SimSeed) { MapLayout = Settings.Map.Generated?.Layout ?? 0, MapBiome = Settings.Map.Generated?.Biome };   // S51 D-353
                 driver.Add((byte)drop.Player, ai, profile);
                 _takeovers.Add(driver);
             }
