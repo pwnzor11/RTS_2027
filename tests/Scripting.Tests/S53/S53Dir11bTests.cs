@@ -44,7 +44,7 @@ public sealed class S53Dir11bTests
         Assert.Equal(a.StartsWith, b.StartsWith);
         Assert.Equal(a.UnlocksOnWin, b.UnlocksOnWin);
         Assert.Equal(a.Players.Single(p => p.Role == "human").Tech, b.Players.Single(p => p.Role == "human").Tech);
-        Assert.Equal(0, b.ParSeconds);   // the lead sets pars after the sweep
+        Assert.Equal(0, b.ParSeconds);   // S54: ends on the convoy schedule, no par (D-289)
     }
 
     [Fact]

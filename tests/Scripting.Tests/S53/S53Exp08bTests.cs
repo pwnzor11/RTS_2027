@@ -45,7 +45,7 @@ public sealed class S53Exp08bTests
         Assert.Equal(a.UnlocksOnWin, b.UnlocksOnWin);
         // the human kit is exp_08's plus the mission-only Pioneer
         Assert.Equal(a.Players.Single(p => p.Role == "human").Tech!.Append("exp_pioneer"), b.Players.Single(p => p.Role == "human").Tech);
-        Assert.Equal(0, b.ParSeconds);   // it ends on the listening count (D-289)
+        Assert.Equal(660, b.ParSeconds);   // S54: par from sweep sw54 (D-289)
         Assert.False(string.IsNullOrWhiteSpace(b.ChoiceLabel));
         Assert.False(string.IsNullOrWhiteSpace(a.ChoiceLabel));
     }
