@@ -170,7 +170,7 @@ public sealed class DecalTests
         }
 
         Assert.True(r.Count > 0);
-        Assert.True(ms < 1500, $"decal bake of a 128x128 map took {ms:0} ms at best of five (budget 1500 ms on a loaded 2-core box; usually well under 200)");
+        Assert.True(ms < 5000, $"decal bake of a 128x128 map took {ms:0} ms at best of five (budget 5000 ms: CI runners stall for seconds; usually well under 200, so a 25x regression still fails)");
     }
 
     private static int CountAlpha(DecorBake.Result r, int s, int cx0, int cy0, int cx1, int cy1)
