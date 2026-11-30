@@ -30,6 +30,8 @@ requires = ["lb_02"]
 
 [[missions]]
 id = "lb_08"
+alternative = "lb_08b"   # C-03 (D-355): option B of this slot
+choice_prompt = "The Authority's columns are coming across Kettle Flat for the Gathering itself: pack the rigs and run, or dig in and break them here?"
 requires = ["lb_07"]
 
 [[missions]]
