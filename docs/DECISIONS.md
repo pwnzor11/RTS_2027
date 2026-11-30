@@ -2691,3 +2691,12 @@ layout table over faction keys; hand-made maps and campaign missions have no bio
 Classic / Zoned" row for generated maps (layout 1 / 2); the Field Manual's skirmish options table lists it. (4) MissionBot.Train queues
 aircraft in the Aircraft lane (it queued nothing for Air types); the exp_11 / exp_11b walks now get their jets.
 **Why:** owner chose T-14, per-biome balance and the smaller items (D-362). **Status:** lead's calls.
+
+### D-364 · 2026-11-30 · Session 55: owner answers the C-04 co-op design round (Q-107..Q-115, all as recommended)
+**Decision:** co-op campaign over LAN (design 24): two humans (cap one constant) share the one human slot of every mission (one base, one money
+pool; separate bases only for co-op missions written later); all 56 campaign missions; a separate `campaign_coop_<faction>.toml` per faction on
+every machine, the host's file decides what is open and every peer records the win, solo campaigns untouched; C-03: the host decides and sees
+the guest's preferred option; difficulty: the solo tier picker plus a lobby hint to try one tier up; D-213 stands (no co-op saves, no
+reconnect; a dropped guest leaves, the guest may continue alone if the host leaves); medals and Archive per machine; co-op is a mode switch in
+the LAN lobby. Build the smallest version first: C-04-01 shared slot in the lobby, C-04-02 networked mission game, C-04-03 co-op progress and
+flow; then C-04-04..06. **Why:** owner, "Take all". **Status:** decided by the owner.
