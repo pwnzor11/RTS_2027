@@ -166,9 +166,9 @@ function Seized()
   Dialogue.Say(SPEAKER, SPEAKER, "e8b.radio.seized")
   Objective.SetTarget("listen", "mast_pad")
   Trigger.AfterDelay(Pick({ 400, 400, 300, 300, 300 }), Counter)
-  Trigger.AfterDelay(Pick({ 1100, 1000, 900, 900, 1000 }), Counter)
-  Trigger.AfterDelay(Pick({ 1800, 1700, 1500, 1500, 1700 }), Counter)
-  Trigger.AfterDelay(Pick({ 2400, 2300, 2100, 2100, 2300 }), Counter)
+  Trigger.AfterDelay(Pick({ 1100, 1000, 900, 900, 800 }), Counter)
+  Trigger.AfterDelay(Pick({ 1800, 1700, 1500, 1500, 1300 }), Counter)
+  Trigger.AfterDelay(Pick({ 2400, 2300, 2100, 2100, 1800 }), Counter)
 end
 
 function Heard()
