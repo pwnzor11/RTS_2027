@@ -9,7 +9,9 @@ namespace Rts.Game.Campaign;
 /// <param name="Id">Mission id (folder under data/missions).</param>
 /// <param name="Requires">Mission ids that must be completed first (empty = open from the start of the campaign).</param>
 /// <param name="Still">Act-break still id (<c>data/images/stills/&lt;id&gt;.png</c>) shown on the briefing, or null when the mission has none.</param>
-public sealed record CampaignMission(string Id, IReadOnlyList<string> Requires, string? Still = null);
+/// <param name="Alternative">C-03: option B of a choice slot (a mission folder that is NOT listed as its own entry), or null for an ordinary mission.</param>
+/// <param name="ChoicePrompt">C-03: the plain-text line shown on the choice view; only with <paramref name="Alternative"/>.</param>
+public sealed record CampaignMission(string Id, IReadOnlyList<string> Requires, string? Still = null, string? Alternative = null, string? ChoicePrompt = null);
 
 /// <summary>
 /// <c>data/campaigns/&lt;faction&gt;.toml</c> (plan 3.5): the faction's missions in play order with unlock rules, and when the faction itself opens.
@@ -23,6 +25,8 @@ public sealed record CampaignMission(string Id, IReadOnlyList<string> Requires, 
 /// id = "auth_01"
 /// requires = []                        # optional
 /// still = "still_authority_act2"       # optional: act-break still on the briefing
+/// alternative = "auth_08b"             # optional (C-03): option B of a choice slot; the entry's own id is option A
+/// choice_prompt = "..."                # optional, only with alternative: the line shown on the choice view
 /// </code>
 /// </summary>
 /// <param name="Faction">Faction id.</param>
@@ -38,8 +42,19 @@ public sealed record CampaignDef(string Faction, string TitleKey, string Ending,
     /// <summary>True when the mission is listed and all its requirements are completed in <paramref name="progress"/>.</summary>
     public bool IsMissionAvailable(string missionId, CampaignProgress progress)
     {
-        CampaignMission? m = Missions.FirstOrDefault(x => x.Id == missionId);
-        return m != null && m.Requires.All(progress.IsCompleted);
+        CampaignMission? m = SlotOf(missionId);
+        return m != null && m.Requires.All(r => IsRequirementMet(r, progress));
+    }
+
+    /// <summary>C-03: the entry that holds a mission, either as its own id or as its <c>alternative</c>; null when the mission is not in the campaign.</summary>
+    public CampaignMission? SlotOf(string missionId) =>
+        Missions.FirstOrDefault(x => x.Id == missionId) ?? Missions.FirstOrDefault(x => x.Alternative == missionId);
+
+    /// <summary>C-03: true when the required mission is won; for a choice slot, when either of its two missions is won.</summary>
+    public bool IsRequirementMet(string requiredId, CampaignProgress progress)
+    {
+        CampaignMission? slot = SlotOf(requiredId);
+        return progress.IsCompleted(requiredId) || (slot != null && (progress.IsCompleted(slot.Id) || (slot.Alternative != null && progress.IsCompleted(slot.Alternative))));
     }
 
     /// <summary>An optional id: null when absent, the id when a non-empty string, an error otherwise (an empty string is not allowed).</summary>
@@ -72,12 +87,25 @@ public sealed record CampaignDef(string Faction, string TitleKey, string Ending,
         {
             string id = CampaignToml.Str(t, "id");
             if (missions.Exists(x => x.Id == id)) throw new InvalidDataException($"mission '{id}' is listed twice");
-            missions.Add(new CampaignMission(id, CampaignToml.Strings(t, "requires"), OptId(t, "still")));
+            string? alt = OptId(t, "alternative");
+            string? prompt = t.TryGetValue("choice_prompt", out object? po)
+                ? (po is string { Length: > 0 } ps ? ps : throw new InvalidDataException($"mission '{id}': 'choice_prompt' must be a non-empty string"))
+                : null;
+            if (alt == null && prompt != null) throw new InvalidDataException($"mission '{id}': 'choice_prompt' needs 'alternative'");
+            if (alt == id) throw new InvalidDataException($"mission '{id}': 'alternative' must not be the mission itself");
+            missions.Add(new CampaignMission(id, CampaignToml.Strings(t, "requires"), OptId(t, "still"), alt, prompt));
+        }
+
+        foreach (CampaignMission m in missions)
+        {
+            if (m.Alternative == null) continue;
+            if (missions.Exists(x => x.Id == m.Alternative)) throw new InvalidDataException($"mission '{m.Id}': alternative '{m.Alternative}' must not also be its own [[missions]] entry");
+            if (missions.Exists(x => x != m && x.Alternative == m.Alternative)) throw new InvalidDataException($"alternative '{m.Alternative}' is used by two missions");
         }
 
         foreach (CampaignMission m in missions)
             foreach (string r in m.Requires)
-                if (!missions.Exists(x => x.Id == r)) throw new InvalidDataException($"mission '{m.Id}' requires '{r}', which is not in this campaign");
+                if (!missions.Exists(x => x.Id == r || x.Alternative == r)) throw new InvalidDataException($"mission '{m.Id}' requires '{r}', which is not in this campaign");
         return new CampaignDef(faction, CampaignToml.OptStr(c, "title_key"), CampaignToml.OptStr(c, "ending"), CampaignToml.Strings(c, "open_after"), missions);
     }
 }

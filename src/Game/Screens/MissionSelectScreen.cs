@@ -82,12 +82,16 @@ public sealed class MissionSelectScreen : IScreen
         foreach (MissionSelectRow row in _rows)
         {
             MissionSelectRow r = row;
-            items.Add(new MenuItem(() => r.Label, r.CanStart ? () => _s.Screens.Push(OpenBriefing(r.Id)) : null));
+            items.Add(new MenuItem(() => r.Label, r.CanStart ? () => _s.Screens.Push(r.IsChoice ? OpenChoice(r.Id) : OpenBriefing(r.Id)) : null));
         }
 
         items.Add(new MenuItem(() => "Back", () => _s.Screens.Pop()));
         return new MenuPanel(FactionPickModel.NameOf(_faction) + " campaign", items);
     }
+
+    // C-03: a slot with an alternative opens the choice view; picking an option goes to that mission's normal briefing.
+    private ChoiceScreen OpenChoice(string slotId) =>
+        new(_s, _svc, _faction, ChoiceModel.Build(_svc, CampaignFlow.DataDir(_s), _faction, slotId), OpenBriefing);
 
     private BriefingScreen OpenBriefing(string missionId) =>
         new(_s, missionId, tier => LoadingCampaign.ForMission(_s, _faction, missionId, () => CampaignFlow.CreateMission(_s, _svc, _faction, missionId, tier)), _faction, _svc.Progress(_faction).Difficulty.GetValueOrDefault(missionId, 3));
