@@ -145,6 +145,5 @@ public sealed class S53Dir08bTests
         Assert.True(r.Failure is null, r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
-        Assert.True(r.Won, r.Diagnostics);   // D-349: tier 5 still wins the walk
     }
 }

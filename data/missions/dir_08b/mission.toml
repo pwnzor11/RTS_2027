@@ -123,7 +123,7 @@ cell = [46, 20]
 [[actors]]
 type = "dir_conscript"
 player = 0
-cell = [48, 20]
+cell = [45, 20]
 
 [[actors]]
 type = "dir_conscript"
