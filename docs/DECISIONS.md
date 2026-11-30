@@ -2612,3 +2612,20 @@ fresh seeds 1-64 (job l2md, 432 of 512 games at hand-off): 52.4 (F1 there: 79.5)
 l2f1 on all 32 pieces; the control without a table reproduced l2f1 on all 64 pieces; mirrors and layout 1 cannot be touched by the table.
 **Why:** Q-102 (a) / D-353; the s51 diagnosis (Sparker spend v mass Conscripts). **Status:** lead's tuning value within the owner's
 choice; reversible by deleting the table.
+
+### D-355 · 2026-11-29 · Session 53: owner confirms D-347, D-352, D-354; C-03 choice-point mechanism (assumed — confirm)
+**Decision:** (1) The owner confirmed D-347 (campaign acts 2-4 as built), D-352 (resource-per-start check reported only for tuned mains) and
+D-354 (layout-2 Expedition v Directorate table) at the session-53 start, and chose this session's work: land integ-s51/s52, the layout-2
+Authority v Expedition pass, Field Manual campaign pages and C-03. (2) C-03 contract (docs/process/s53_wave_rules.md): a campaign entry may name
+an `alternative` mission and a plain-text `choice_prompt`; the alternative is not its own entry and shares act, next, starts_with and
+unlocks_on_win with option A; each option carries `[mission] choice_label`; `requires` is met by either option; before a win the player may
+start either, after a win the other is "not taken" and cannot be started (the won one replays); the progress file records `[choice]
+<slot> = <won id>`. Pilot alternative: auth_08b "Seal Shaft Four" (defend, rustbelt_mill). **Why:** D-030, D-341 Q7; owner said go on C-03.
+**Status:** (1) decided by the owner; (2) lock rule and data shape assumed — confirm; the other seven alternatives wait for the pilot review.
+
+### D-356 · 2026-11-29 · Session 53: starts_with carries every earlier unlock in play order
+**Decision:** every mission's `starts_with` now includes all ids unlocked by the missions before it in campaign play order (18 missions gained
+1-7 ids; the s49 reorder had left the old missions' lists behind). lb_05 keeps its deliberate no-garage kit. A play-through already got these
+ids from the progress tech set (CampaignService.AllowListFor), so players see no change; bot walks, sweeps and the Field Manual now match real
+play. The Field Manual's tech-chain check is strict for all four campaigns. **Why:** found by the Part V rebuild. **Status:** lead's call
+(data hygiene, reversible).
