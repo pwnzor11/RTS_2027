@@ -235,7 +235,7 @@ public sealed class SkirmishGame : IDisposable
         if (neutral) MapFeatures.Place(sim, meta, (byte)players);
 
         string aiId = ChooseAiId();
-        var driver = new AiDriver(settings.SimSeed) { MapLayout = MapLayoutOf(settings, meta) };   // S51 D-353
+        var driver = new AiDriver(settings.SimSeed) { MapLayout = MapLayoutOf(settings, meta), MapBiome = MapBiomeOf(settings, meta) };   // S51 D-353
         var saved = new List<SavedAi>();
         foreach ((byte player, SkirmishSlot slot) in settings.AiPlayers)
         {
@@ -259,6 +259,9 @@ public sealed class SkirmishGame : IDisposable
     /// </summary>
     /// <summary>S51 (D-353): generator layout of the skirmish map (1 or 2), for the layout + matchup scoped AI keys; 0 for a map without generator data.</summary>
     internal static int MapLayoutOf(SkirmishSettings settings, MapMeta meta) => meta.Generator?.Layout ?? settings.Map.Generated?.Layout ?? 0;
+
+    /// <summary>S55 (M16-A-06): biome of the generated skirmish map, for the biome scoped matchup AI keys; null for a map without generator data.</summary>
+    internal static Biome? MapBiomeOf(SkirmishSettings settings, MapMeta meta) => meta.Generator?.Biome ?? settings.Map.Generated?.Biome;
 
     public static SimSetup MakeSetup(RuleSet rules, SkirmishSettings settings, MapData map, MapMeta meta)
     {

@@ -10,6 +10,8 @@ namespace Rts.Game.Lan;
 /// lead). Built by the lobby on the host and on every client from the host's Start message, then handed to
 /// <see cref="LanMatch.CreateScreen"/>. Player ids follow <see cref="SkirmishSettings.PlayerSlots"/>: a peer's player id is the index of
 /// its slot in that list.
+/// C-04-02: a campaign mission match carries <see cref="Mission"/> (made by <see cref="ForMission"/>); its peers map straight to mission player
+/// ids, and <see cref="Settings"/> is then only a placeholder (<see cref="SkirmishSettings.Default"/>) that nothing reads.
 /// </summary>
 /// <param name="Transport">The connected transport (host: peer 0 with its clients; client: connected to peer 0). The match owns it from here.</param>
 /// <param name="IsHost">True on the host, which runs the turn scheduler and every AI slot (Q-M9-b, Q-M9-f).</param>
@@ -27,4 +29,19 @@ public sealed record LanMatchSetup(
     IReadOnlyDictionary<int, int> PeerSlots,
     IReadOnlyList<int> Spectators,
     IReadOnlyDictionary<int, string> PeerNames,
-    int CommandDelay);
+    int CommandDelay)
+{
+    /// <summary>C-04-02: the campaign mission setup the host sent, or null for a skirmish match.</summary>
+    public Lobby.MissionSetupData? Mission { get; init; }
+
+    /// <summary>C-04-02: true for a campaign mission match.</summary>
+    public bool IsMission => Mission is not null;
+
+    /// <summary>C-04-02: a campaign mission match from the host's mission setup (peer slots, spectators, names and delay come from it).</summary>
+    public static LanMatchSetup ForMission(INetTransport transport, bool isHost, int localPeer, Lobby.MissionSetupData mission)
+    {
+        ArgumentNullException.ThrowIfNull(mission);
+        return new LanMatchSetup(transport, isHost, localPeer, SkirmishSettings.Default, mission.PeerSlots, mission.Spectators, mission.Names,
+            mission.CommandDelay) { Mission = mission };
+    }
+}

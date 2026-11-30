@@ -40,6 +40,7 @@ public sealed class SkirmishSetupScreen : IScreen
     private readonly string? _lastPath;               // QOL-01 (D-313): where the last setup is kept; null = nothing is remembered (tests)
     private int _layout = MapGenerator.CurrentLayout;   // generator layout of the generated map (a layout-2 map defaults 4 players to teams 1+2 vs 3+4)
     private int _seedRow = -1;
+    private int _styleRow = -1;   // M16-A-06: index of the "Map style" row (generated maps only), else -1
     private int _firstSlotRow;
     private string _error = "";
     private bool _hasKey;                 // GS-13: whether an LLM key is stored, read once (the key store is a file read plus a decrypt)
@@ -253,6 +254,7 @@ public sealed class SkirmishSetupScreen : IScreen
             },
         };
         _seedRow = -1;
+        _styleRow = -1;
         if (_maps[_mapIndex].IsGenerated)
         {
             rows.Add(new(() => $"Biome: {MapPicker.BiomeName(_biome)}", null, StepBiome,
@@ -260,6 +262,10 @@ public sealed class SkirmishSetupScreen : IScreen
             { WidthTexts = Enum.GetValues<Biome>().Select(b => $"Biome: {MapPicker.BiomeName(b)}").ToArray() });
             rows.Add(new(SizeText, null, StepSize, new MenuButton("<", () => StepSize(-1)), new MenuButton(">", () => StepSize(1)))
             { WidthTexts = Enum.GetValues<MapSize>().Select(z => SizeTextFor(z, 4)).ToArray() });
+            _styleRow = rows.Count;
+            rows.Add(new(() => MapStyleLabel(_layout), null, StepMapStyle,
+                new MenuButton("<", () => StepMapStyle(-1)), new MenuButton(">", () => StepMapStyle(1)))
+            { WidthTexts = new[] { MapStyleLabel(MapGenerator.CurrentLayout), MapStyleLabel(MapGenerator.ZonedLayout) } });
             rows.Add(new(() => OceanChoices.Label(_ocean), null, d => _ocean = OceanChoices.Step(_ocean, d),
                 new MenuButton("<", () => _ocean = OceanChoices.Step(_ocean, -1)), new MenuButton(">", () => _ocean = OceanChoices.Step(_ocean, 1)))
             { WidthTexts = OceanChoices.All.Select(OceanChoices.Label).ToArray() });
@@ -384,7 +390,9 @@ public sealed class SkirmishSetupScreen : IScreen
 
     // The highlighted slot says when its LLM commander has no key (it used to be appended to the row, which made the row grow).
     private string HintText() =>
-        _panel is not null && _panel.Selected >= _firstSlotRow + _slots.Count && _panel.Selected < _firstSlotRow + 2 * _slots.Count
+        _panel is not null && _styleRow >= 0 && _panel.Selected == _styleRow
+            ? MapStyleHint(_layout)
+            : _panel is not null && _panel.Selected >= _firstSlotRow + _slots.Count && _panel.Selected < _firstSlotRow + 2 * _slots.Count
             ? (IsSuperHard(_slots[_panel.Selected - _firstSlotRow - _slots.Count]) ? SetupText.SuperHardHint : SetupText.SuperHardOptionsHint)
             : _panel is not null && _panel.Selected >= _firstSlotRow && _panel.Selected < _firstSlotRow + _slots.Count && NoKeyFor(_slots[_panel.Selected - _firstSlotRow])
             ? SetupText.NoKeyHint
@@ -504,9 +512,35 @@ public sealed class SkirmishSetupScreen : IScreen
 
     private void StepBiome(int delta) => _biome = (Biome)(((int)_biome + delta + 4) % 4);
 
+    /// <summary>M16-A-06: the "Map style" row text: Classic (generator layout 1) or Zoned (layout 2).</summary>
+    public static string MapStyleLabel(int layout) => layout == MapGenerator.ZonedLayout ? "Map style: Zoned" : "Map style: Classic";
+
+    /// <summary>The one-line hint shown while the Map style row is highlighted.</summary>
+    public static string MapStyleHint(int layout) => layout == MapGenerator.ZonedLayout
+        ? "Zoned: lanes, chokepoints and a main field per player; 4-player games default to 2 v 2."
+        : "Classic: the original generator, open ground with scattered features.";
+
+    /// <summary>The other style: the two values swap (any non-zero <paramref name="delta"/>; 0 keeps it).</summary>
+    public static int NextMapStyle(int layout, int delta) =>
+        delta == 0 ? layout : layout == MapGenerator.ZonedLayout ? MapGenerator.CurrentLayout : MapGenerator.ZonedLayout;
+
+    /// <summary>The generator layout the generated map gets (1 Classic, 2 Zoned); a saved setup's layout is kept until the row is changed.</summary>
+    public int MapStyle => _layout;
+
+    /// <summary>True when the Map style row is on the panel (generated maps only).</summary>
+    public bool HasMapStyleRow => _styleRow >= 0;
+
+    /// <summary>Switches Classic and Zoned and gives every slot the default team of the new style (Zoned 4-player games: 1+2 against 3+4).</summary>
+    public void StepMapStyle(int delta)
+    {
+        _layout = NextMapStyle(_layout, delta);
+        for (int i = 0; i < _slots.Count; i++) _slots[i] = _slots[i] with { Team = SkirmishSettings.DefaultTeam(i, _slots.Count, _layout) };
+    }
+
     private void StepSize(int delta) => _size = (MapSize)(((int)_size + delta + 3) % 3);
 
-    private void StepSlotCount(int delta)
+    /// <summary>Adds or removes slots (2 to 4); a Zoned map re-applies its default teams.</summary>
+    public void StepSlotCount(int delta)
     {
         int n = Math.Clamp(_slots.Count + delta, SkirmishSettings.MinPlayers, SkirmishSettings.MaxSlots);
         while (_slots.Count > n) _slots.RemoveAt(_slots.Count - 1);

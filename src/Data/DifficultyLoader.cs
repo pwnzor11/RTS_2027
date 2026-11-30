@@ -120,28 +120,42 @@ public static class DifficultyLoader
             foreach (var fk in byFaction)
             {
                 string fid = lid + "." + fk.Key;
-                int f = Array.IndexOf(FactionIds.ToArray(), fk.Key);
-                if (f < 0) { problems.Add(new RulesProblem(file, fid, "unknown faction id (expected authority, directorate, left_behind or expedition)")); continue; }
-                if (fk.Value is not TomlTable byEnemy) { problems.Add(new RulesProblem(file, fid, "expected a [table]")); continue; }
-                foreach (var ek in byEnemy)
+                int bi = Array.IndexOf(MapFile.BiomeKeys, fk.Key);
+                if (bi >= 0)   // S55 (M16-A-06): [matchup.layout<n>.<biome>.<faction>.<enemy>]
                 {
-                    string id = fid + "." + ek.Key;
-                    int e = Array.IndexOf(FactionIds.ToArray(), ek.Key);
-                    if (e < 0) { problems.Add(new RulesProblem(file, id, "unknown enemy faction id (expected authority, directorate, left_behind or expedition)")); continue; }
-                    if (ek.Value is not TomlTable t) { problems.Add(new RulesProblem(file, id, "expected a [table]")); continue; }
-                    foreach (var key in t)
-                        if (Array.IndexOf(MatchupKeys.ToArray(), key.Key) < 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key (a matchup table may set: " + string.Join(", ", MatchupKeys) + ")"));
-                    list.Add(new MatchupOverride(layout, FactionEnum[f], FactionEnum[e],
-                        HarassMinArmy: OptN(t, id, "harass_min_army", 1, 1000, file, problems),
-                        SiegeCommit: OptN(t, id, "siege_commit_ratio", 0, 10000, file, problems),
-                        AaNeedsAir: OptN(t, id, "aa_needs_air", 0, 1, file, problems),
-                        RetreatFloor: OptN(t, id, "retreat_floor_pct", 0, 100, file, problems),
-                        AaCapBeforeAir: OptN(t, id, "aa_cap_before_air", 0, 100, file, problems),
-                        MopupHunt: OptN(t, id, "mopup_hunt", 0, 1, file, problems)));
+                    if (fk.Value is not TomlTable byFac) { problems.Add(new RulesProblem(file, fid, "expected a [table]")); continue; }
+                    foreach (var fk2 in byFac) ParseMatchupFaction(fid, fk2, layout, (Biome)bi, file, problems, list);
+                    continue;
                 }
+                ParseMatchupFaction(lid, fk, layout, null, file, problems, list);
             }
         }
         return list;
+    }
+
+    private static void ParseMatchupFaction(string parentId, KeyValuePair<string, object> fk, int layout, Biome? biome, string file, List<RulesProblem> problems, List<MatchupOverride> list)
+    {
+        string fid = parentId + "." + fk.Key;
+        int f = Array.IndexOf(FactionIds.ToArray(), fk.Key);
+        if (f < 0) { problems.Add(new RulesProblem(file, fid, biome is null ? "unknown faction id (expected authority, directorate, left_behind or expedition, or a biome: " + string.Join(", ", MapFile.BiomeKeys) + ")" : "unknown faction id (expected authority, directorate, left_behind or expedition)")); return; }
+        if (fk.Value is not TomlTable byEnemy) { problems.Add(new RulesProblem(file, fid, "expected a [table]")); return; }
+        foreach (var ek in byEnemy)
+        {
+            string id = fid + "." + ek.Key;
+            int e = Array.IndexOf(FactionIds.ToArray(), ek.Key);
+            if (e < 0) { problems.Add(new RulesProblem(file, id, "unknown enemy faction id (expected authority, directorate, left_behind or expedition)")); continue; }
+            if (ek.Value is not TomlTable t) { problems.Add(new RulesProblem(file, id, "expected a [table]")); continue; }
+            foreach (var key in t)
+                if (Array.IndexOf(MatchupKeys.ToArray(), key.Key) < 0 && Array.IndexOf(TuningKeys, key.Key) < 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key (a matchup table may set: " + string.Join(", ", MatchupKeys) + ", " + string.Join(", ", TuningKeys) + ")"));
+            list.Add(new MatchupOverride(layout, FactionEnum[f], FactionEnum[e],
+                HarassMinArmy: OptN(t, id, "harass_min_army", 1, 1000, file, problems),
+                SiegeCommit: OptN(t, id, "siege_commit_ratio", 0, 10000, file, problems),
+                AaNeedsAir: OptN(t, id, "aa_needs_air", 0, 1, file, problems),
+                RetreatFloor: OptN(t, id, "retreat_floor_pct", 0, 100, file, problems),
+                AaCapBeforeAir: OptN(t, id, "aa_cap_before_air", 0, 100, file, problems),
+                MopupHunt: OptN(t, id, "mopup_hunt", 0, 1, file, problems),
+                Biome: biome, Tuning: ParseTuningPatch(t, id, file, problems) is { IsEmpty: false } tp ? tp : null));
+        }
     }
 
     /// <summary>Faction ids allowed under <c>[faction.*]</c>.</summary>
@@ -152,6 +166,36 @@ public static class DifficultyLoader
         "bore_max", "bore_army", "bore_gap_ticks", "bore_dig_short", "bore_sites", "bore_min_cash", "adapt_rich_cash", "adapt_rich_max",   // s39: Directorate Bore levers
         "infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3",   // s41 M13-42: unit lists
         "naval_min_tier", "naval_cruisers", "naval_carriers", "naval_minelayers", "naval_return_pct"];   // s44 M16-M-03: Expedition naval use
+
+    /// <summary>S55 (M16-A-06): the <see cref="FactionTuning"/> keys present in <paramref name="t"/> (a <c>[faction.&lt;id&gt;]</c> or a matchup table), each null when missing
+    /// or invalid (an invalid one is a problem). One parser for both table kinds, so names, ranges and errors cannot drift apart.</summary>
+    private static TuningPatch ParseTuningPatch(TomlTable t, string id, string file, List<RulesProblem> problems) => new()
+    {
+        ArmyBeforeTech = OptN(t, id, "army_before_tech", 1, 1000, file, problems),
+        ArmyBeforeAdapt = OptN(t, id, "army_before_adapt", 0, 1000, file, problems),
+        AdaptCash = OptN(t, id, "adapt_cash", 0, 100000, file, problems),
+        AdaptMaxProduction = OptN(t, id, "adapt_max_production", 2, 6, file, problems),
+        Tier2GateTick = OptN(t, id, "tier2_gate_tick", 0, 100000, file, problems),
+        AdaptBuild = OptN(t, id, "adapt_build", 0, 1, file, problems),
+        AdaptRichCash = OptN(t, id, "adapt_rich_cash", 0, 100000, file, problems),
+        AdaptRichMax = OptN(t, id, "adapt_rich_max", 2, 6, file, problems),
+        BoreMax = OptN(t, id, "bore_max", 0, 20, file, problems),
+        BoreArmy = OptN(t, id, "bore_army", 0, 1000, file, problems),
+        BoreGapTicks = OptN(t, id, "bore_gap_ticks", 0, 100000, file, problems),
+        BoreDigShort = OptN(t, id, "bore_dig_short", 0, 60, file, problems),
+        BoreSites = OptN(t, id, "bore_sites", 0, 2, file, problems),
+        BoreMinCash = OptN(t, id, "bore_min_cash", 0, 100000, file, problems),
+        InfantryBag = Ids(t, id, "infantry_bag", file, problems),
+        VehicleBag = Ids(t, id, "vehicle_bag", file, problems),
+        InfantryTier2 = Ids(t, id, "infantry_tier2", file, problems),
+        VehicleTier2 = Ids(t, id, "vehicle_tier2", file, problems),
+        VehicleTier3 = Ids(t, id, "vehicle_tier3", file, problems),
+        NavalMinTier = OptN(t, id, "naval_min_tier", 0, 5, file, problems),
+        NavalCruisers = OptN(t, id, "naval_cruisers", 0, 6, file, problems),
+        NavalCarriers = OptN(t, id, "naval_carriers", 0, 4, file, problems),
+        NavalMinelayers = OptN(t, id, "naval_minelayers", 0, 3, file, problems),
+        NavalReturnPct = OptN(t, id, "naval_return_pct", 0, 100, file, problems),
+    };
 
     private static FactionAiKeys ParseFactions(TomlTable root, string file, List<RulesProblem> problems, List<(int Faction, int Tier, TomlTable Table, string Id)> overrides)
     {
@@ -171,34 +215,7 @@ public static class DifficultyLoader
                 if (Array.IndexOf(TuningKeys, key.Key) < 0 && key.Key != "harass_min_army" && key.Key != "siege_commit_ratio" && key.Key != "aa_needs_air" && key.Key != "retreat_floor_pct" && key.Key != "aa_cap_before_air" && key.Key != "mopup_hunt" && !(key.Value is TomlTable && TierOf(key.Key) > 0)) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key"));
             int? v = Opt(t, id, "harass_min_army", 1, 1000, FactionAiKeys.DefaultHarassMinArmy, file, problems);
             if (v is int x) harass[i] = x;
-            var d = FactionTuning.Default;
-            tuning[i] = new FactionTuning(
-                Opt(t, id, "army_before_tech", 1, 1000, d.ArmyBeforeTech, file, problems) ?? d.ArmyBeforeTech,
-                Opt(t, id, "army_before_adapt", 0, 1000, d.ArmyBeforeAdapt, file, problems) ?? d.ArmyBeforeAdapt,
-                Opt(t, id, "adapt_cash", 0, 100000, d.AdaptCash, file, problems) ?? d.AdaptCash,
-                Opt(t, id, "adapt_max_production", 2, 6, d.AdaptMaxProduction, file, problems) ?? d.AdaptMaxProduction,
-                Opt(t, id, "tier2_gate_tick", 0, 100000, d.Tier2GateTick, file, problems) ?? d.Tier2GateTick,
-                Opt(t, id, "adapt_build", 0, 1, d.AdaptBuild, file, problems) ?? d.AdaptBuild)
-            {
-                AdaptRichCash = Opt(t, id, "adapt_rich_cash", 0, 100000, d.AdaptRichCash, file, problems) ?? d.AdaptRichCash,
-                AdaptRichMax = Opt(t, id, "adapt_rich_max", 2, 6, d.AdaptRichMax, file, problems) ?? d.AdaptRichMax,
-                BoreMax = Opt(t, id, "bore_max", 0, 20, d.BoreMax, file, problems) ?? d.BoreMax,
-                BoreArmy = Opt(t, id, "bore_army", 0, 1000, d.BoreArmy, file, problems) ?? d.BoreArmy,
-                BoreGapTicks = Opt(t, id, "bore_gap_ticks", 0, 100000, d.BoreGapTicks, file, problems) ?? d.BoreGapTicks,
-                BoreDigShort = Opt(t, id, "bore_dig_short", 0, 60, d.BoreDigShort, file, problems) ?? d.BoreDigShort,
-                BoreSites = Opt(t, id, "bore_sites", 0, 2, d.BoreSites, file, problems) ?? d.BoreSites,
-                BoreMinCash = Opt(t, id, "bore_min_cash", 0, 100000, d.BoreMinCash, file, problems) ?? d.BoreMinCash,
-                InfantryBag = Ids(t, id, "infantry_bag", file, problems),   // s41
-                VehicleBag = Ids(t, id, "vehicle_bag", file, problems),
-                InfantryTier2 = Ids(t, id, "infantry_tier2", file, problems),
-                VehicleTier2 = Ids(t, id, "vehicle_tier2", file, problems),
-                VehicleTier3 = Ids(t, id, "vehicle_tier3", file, problems),
-                NavalMinTier = Opt(t, id, "naval_min_tier", 0, 5, d.NavalMinTier, file, problems) ?? d.NavalMinTier,   // s44 M16-M-03
-                NavalCruisers = Opt(t, id, "naval_cruisers", 0, 6, d.NavalCruisers, file, problems) ?? d.NavalCruisers,
-                NavalCarriers = Opt(t, id, "naval_carriers", 0, 4, d.NavalCarriers, file, problems) ?? d.NavalCarriers,
-                NavalMinelayers = Opt(t, id, "naval_minelayers", 0, 3, d.NavalMinelayers, file, problems) ?? d.NavalMinelayers,
-                NavalReturnPct = Opt(t, id, "naval_return_pct", 0, 100, d.NavalReturnPct, file, problems) ?? d.NavalReturnPct,
-            };
+            tuning[i] = ParseTuningPatch(t, id, file, problems).Apply(FactionTuning.Default);   // S55: the same parser the matchup tables use
             int? cr = Opt(t, id, "siege_commit_ratio", 0, 10000, 0, file, problems);   // s29
             if (cr is int cx) commit[i] = cx;
             int? an = Opt(t, id, "aa_needs_air", 0, 1, 0, file, problems);   // s29

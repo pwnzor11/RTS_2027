@@ -77,9 +77,9 @@ public sealed class MatchRulesGameTests
     public void A_bad_limit_in_a_blob_is_refused()
     {
         byte[] blob = LobbyCodec.Encode(Lobby(new MatchRules(3, false)));
-        // find the limit byte: it follows the command delay (4) and is followed by the reveal flag (0) and the slot count (2)
+        // find the limit byte: it follows the command delay (4) and is followed by the reveal flag (0), the shared-slots flag (0, C-04-01) and the co-op flag (0, C-04-03)
         int at = -1;
-        for (int i = 0; i + 3 < blob.Length; i++) if (blob[i] == 4 && blob[i + 1] == 3 && blob[i + 2] == 0 && blob[i + 3] == 2) at = i + 1;
+        for (int i = 0; i + 4 < blob.Length; i++) if (blob[i] == 4 && blob[i + 1] == 3 && blob[i + 2] == 0 && blob[i + 3] == 0 && blob[i + 4] == 0 && at < 0) at = i + 1;
         Assert.True(at > 0);
         blob[at] = 200;   // not a limit and not 255
         Assert.Throws<InvalidDataException>(() => LobbyCodec.Decode(blob));
@@ -88,7 +88,7 @@ public sealed class MatchRulesGameTests
     [Fact]
     public void The_lobby_blob_has_a_new_version_so_an_older_build_refuses_it()
     {
-        Assert.Equal(2, LobbyCodec.Version);
+        Assert.Equal(5, LobbyCodec.Version);   // C-04-01: shared slots; C-04-03: the co-op campaign block; C-04-05: the preference
         byte[] blob = LobbyCodec.Encode(Lobby(MatchRules.Default));
         blob[0] = 1;
         Assert.Throws<InvalidDataException>(() => LobbyCodec.Decode(blob));

@@ -90,11 +90,8 @@ public sealed class ReplayPlayback
     /// <summary>True for a replay of a campaign mission or the tutorial (it re-runs a mission script).</summary>
     public bool IsMissionReplay => Host is not null;
 
-    /// <summary>
-    /// S18 GS-03 (owner decision): whether the viewer shows the desync warning. Mission replays are watchable only (they carry no tier or
-    /// campaign tech, see <see cref="MissionReplay.WatchableOnlyNote"/>), so only skirmish replays warn.
-    /// </summary>
-    public bool ShowDesyncWarning => DesyncTick >= 0 && !IsMissionReplay;
+    /// <summary>T-14 (D-360): whether the viewer shows the desync warning. Mission replays carry the tier, choices and start tech (format 17), so they play back exactly and warn like skirmish replays.</summary>
+    public bool ShowDesyncWarning => DesyncTick >= 0;
 
     /// <summary>Moves to the next view: everything, player 0, player 1, ... then everything again.</summary>
     public void CycleViewer()

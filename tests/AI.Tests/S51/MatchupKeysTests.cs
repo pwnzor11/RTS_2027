@@ -70,7 +70,7 @@ public class MatchupKeysTests
     [InlineData("[matchup.layout2.navy.directorate]\naa_needs_air = 1", "matchup.layout2.navy")]
     [InlineData("[matchup.layout2.expedition.pirates]\naa_needs_air = 1", "matchup.layout2.expedition.pirates")]
     [InlineData("[matchup.layout2.expedition.directorate]\naa_needs_air = 2", "matchup.layout2.expedition.directorate.aa_needs_air")]
-    [InlineData("[matchup.layout2.expedition.directorate]\nbore_max = 2", "matchup.layout2.expedition.directorate.bore_max")]
+    [InlineData("[matchup.layout2.expedition.directorate]\nbore_bogus = 2", "matchup.layout2.expedition.directorate.bore_bogus")]
     public void BadTablesAreListed(string extra, string key)
     {
         string path = Write(Shipped() + "\n" + extra + "\n");
@@ -121,9 +121,12 @@ public class MatchupKeysTests
     {
         // S51 (D-354) and S53 (D-357): the shipped overrides; docs/balance/s51_layout2.md and s53_layout2.md hold the screens that chose the values.
         var keys = TestWorld.LoadedTiers[2].FactionKeys;
-        Assert.Equal(2, keys.Matchups.Count);
+        // S55 (D-367): plus two biome-scoped retreat floors.
+        Assert.Equal(4, keys.Matchups.Count);
         Assert.Contains(new MatchupOverride(2, Exp, Dir, AaNeedsAir: 1), keys.Matchups);
         Assert.Contains(new MatchupOverride(2, Exp, Auth, AaCapBeforeAir: 7), keys.Matchups);
+        Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Lb && m.Enemy == Dir && m.Biome == Rts.Data.Biome.AshPlains && m.RetreatFloor == 15);
+        Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Dir && m.Enemy == Auth && m.Biome == Rts.Data.Biome.Mountains && m.RetreatFloor == 40);
         Assert.False(keys.AaNeedsAir(Exp));   // everywhere else the Expedition keeps its capped Sparkers
     }
 }

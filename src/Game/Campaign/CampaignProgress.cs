@@ -36,6 +36,13 @@ public sealed record CampaignProgress(
     public static string DefaultPath(string faction) =>
         Path.Combine(Path.GetDirectoryName(Settings.DefaultPath) ?? ".", "campaign_" + faction + ".toml");
 
+    /// <summary>
+    /// C-04-03 (D-364, design 24 §3.5): the co-op campaign file of a faction, <c>campaign_coop_&lt;faction&gt;.toml</c>, next to
+    /// <see cref="DefaultPath"/>. Same format, loaded and saved by the same methods (pass this path); solo files are never touched by co-op.
+    /// </summary>
+    public static string CoopPathFor(string faction) =>
+        Path.Combine(Path.GetDirectoryName(Settings.DefaultPath) ?? ".", "campaign_coop_" + faction + ".toml");
+
     /// <summary>True if the mission is completed.</summary>
     public bool IsCompleted(string missionId) => Completed.Contains(missionId);
 

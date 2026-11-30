@@ -57,6 +57,7 @@ public sealed class LobbyScreen : IScreen
         _host = host;
         _responder = responder;
         _gamePort = gamePort;
+        host.CoopContext ??= new CoopHostContext(CampaignFlow.DataDir(services), CoopFlow.Service(services));   // C-04-03: the host's own co-op files
         _tiers = LobbyText.TierNames(services.RulesDir);
         _maps = MapPicker.List(services.RulesDir);
         _panel = BuildPanel();
@@ -149,8 +150,27 @@ public sealed class LobbyScreen : IScreen
         return true;
     }
 
+    // C-04-03: a co-op mission shows the briefing on both machines first; its Ready (host starts when both are ready) then builds the match.
+    private void BeginMission(LanMatchSetup setup)
+    {
+        try
+        {
+            var screen = new BriefingScreen(_s, new CoopBriefing(setup), (s, m) => MatchFactory(s, m));
+            _handedOver = true;
+            _s.Screens.Replace(screen);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or InvalidOperationException or RulesException
+            or ArgumentException or UnauthorizedAccessException)
+        {
+            _startFailed = true;
+            LanMatch.Abandon(setup);
+            _s.Screens.Replace(new NoticeScreen(_s, LobbyText.StartFailedTitle, ex.Message));
+        }
+    }
+
     private void BeginMatch(LanMatchSetup setup)
     {
+        if (setup.IsMission) { BeginMission(setup); return; }
         try
         {
             IScreen game = MatchFactory(_s, setup);
@@ -254,8 +274,8 @@ public sealed class LobbyScreen : IScreen
         rows.Add(new(() => $"Chat: {_chat}_", SendChat) { WidthTexts = new[] { "Chat: " + new string('W', 40) } });
         rows.Add(new(() => _status.Length > 0 ? _status : StatusText(d)) { Info = true });
         if (_host is not null) rows.Add(new(() => "Start", StartGame));
-        else if (d.SlotOf(_client!.LocalPeer) is var me && me >= 0)
-            rows.Add(new(() => d.Slots[me].Ready ? "Ready: yes (Enter to cancel)" : "Ready: no (Enter to get ready)", () => _client.SetReady(!d.Slots[me].Ready)));
+        else if (!d.IsCoop && d.SlotOf(_client!.LocalPeer) is var me && me >= 0)   // C-04-03: co-op readies on the briefing
+            rows.Add(new(() => MyReady() ? "Ready: yes (Enter to cancel)" : "Ready: no (Enter to get ready)", () => _client.SetReady(!MyReady())));
         rows.Add(new(() => "Leave", Leave));
         return Panel(rows);
     }
@@ -269,6 +289,9 @@ public sealed class LobbyScreen : IScreen
 
     private string StatusText(LobbyData d)
     {
+        if (d.IsCoop)
+            return _host is not null ? (_host.CanStart(out string? coopWhy) ? (d.Slots[0].HasCo ? "Your partner is here. Start when you like." : "Start now, or wait for a partner to join.") : SkirmishSetupScreen.Shorten(coopWhy ?? "", 60))
+                : "Waiting for the host to start the mission. You get ready on the briefing.";
         if (_host is not null)
             return _host.CanStart(out string? why) ? "Everyone is ready. Start when you like." : SkirmishSetupScreen.Shorten(why ?? "", 60);
         if (!_client!.HasMap) return $"Downloading the map from the host: {_client.MapPercent}%";
@@ -277,6 +300,15 @@ public sealed class LobbyScreen : IScreen
 
     private void AddHostRows(List<MenuItem> rows, LobbyData d)
     {
+        // C-04-03 (D-364, design 24 §3.11): the mode switch "Skirmish / Co-op campaign"
+        rows.Add(new(() => CoopText.ModeLabel(_host!.Data.IsCoop), null, _ => ToggleCoop(), new MenuButton("Toggle", ToggleCoop))
+        { WidthTexts = new[] { CoopText.ModeLabel(false), CoopText.ModeLabel(true) } });
+        if (d.IsCoop)
+        {
+            AddCoopHostRows(rows);
+            return;
+        }
+
         if (_mapIndex == 0 && !d.Map.IsCustom && d.Map.File is null) _mapIndex = Math.Max(0, _maps.ToList().FindIndex(m => m.IsGenerated));
         rows.Add(new(() => $"Map: {LobbyText.MapLabel(_host!.Data.Map)}", null, StepMap, new MenuButton("<", () => StepMap(-1)), new MenuButton(">", () => StepMap(1)))
         { WidthTexts = _maps.Select(m => $"Map: {m.Label} xxxxxxxx").ToArray() });
@@ -302,6 +334,10 @@ public sealed class LobbyScreen : IScreen
         rows.Add(new(() => MatchRules.RevealLabel(_host!.Data.Rules.RevealMap), null, _ => _host!.SetRules(_host.Data.Rules.ToggleReveal()),
             new MenuButton("Toggle", () => _host!.SetRules(_host.Data.Rules.ToggleReveal())))
         { WidthTexts = new[] { MatchRules.RevealLabel(false), MatchRules.RevealLabel(true) } });
+        // C-04-01 (D-364): the host lets a second human share a slot (co-op); off keeps the lobby exactly as a skirmish lobby
+        rows.Add(new(() => LobbyText.SharedSlotsLabel(_host!.Data.AllowSharedSlots), null, _ => _host!.SetAllowSharedSlots(!_host.Data.AllowSharedSlots),
+            new MenuButton("Toggle", () => _host!.SetAllowSharedSlots(!_host.Data.AllowSharedSlots)))
+        { WidthTexts = new[] { LobbyText.SharedSlotsLabel(false), LobbyText.SharedSlotsLabel(true) } });
 
         for (int i = 0; i < d.Slots.Count; i++)
         {
@@ -313,9 +349,10 @@ public sealed class LobbyScreen : IScreen
             buttons.Add(new MenuButton("Team", () => _host!.UpdateSlot(slot, s => s with { Team = (s.Team + 1) % SkirmishSettings.MaxSlots })));
             buttons.Add(new MenuButton("Col", () => _host!.CycleColour(slot)));
             if (d.Slots[slot].IsTaken && d.Slots[slot].Peer != 0) buttons.Add(new MenuButton("Kick", () => _host!.Kick(d.Slots[slot].Peer)));
+            if (d.Slots[slot].HasCo) buttons.Add(new MenuButton("Kick co", () => _host!.Kick(d.Slots[slot].CoPeer)));
             rows.Add(new(() => LobbyText.SlotLine(_host!.Data.Slots[slot], slot, _tiers, isLocal: slot == 0), null, null, buttons.ToArray())
             {
-                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) Overseas Expedition T4 not ready" },
+                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) + " + new string('W', 12) + " not ready Overseas Expedition T4 not ready" },
                 Swatch = () => _host!.Data.Slots[slot].Slot.Kind == SlotKind.Closed ? null : PlayerColours.Choice(_host.Data.Slots[slot].Slot.Colour),
             });
         }
@@ -333,6 +370,12 @@ public sealed class LobbyScreen : IScreen
 
     private void AddGuestRows(List<MenuItem> rows, LobbyData d)
     {
+        if (d.Coop is { } coop)
+        {
+            AddCoopGuestRows(rows, d, coop);
+            return;
+        }
+
         rows.Add(new(() => $"Map: {LobbyText.MapLabel(d.Map)}" + (_client!.HasMap ? "" : $" (downloading {_client.MapPercent}%)")) { Info = true });
         if (!d.Rules.IsDefault)   // QOL-07 (D-313): say what the host changed
             rows.Add(new(() => $"{MatchRules.LimitLabel(d.Rules.SuperweaponLimit)}, {MatchRules.RevealLabel(d.Rules.RevealMap)}") { Info = true });
@@ -341,19 +384,29 @@ public sealed class LobbyScreen : IScreen
         {
             int slot = i;
             var buttons = new List<MenuButton>();
-            if (slot == me)
+            if (slot == me && !d.IsCoPeer(_client.LocalPeer))
             {
                 buttons.Add(new MenuButton("Fac", () => Ask(slot, s => s with { Faction = SkirmishSetupScreen.NextFaction(s.Faction, 1) })));
                 buttons.Add(new MenuButton("Team", () => Ask(slot, s => s with { Team = (s.Team + 1) % SkirmishSettings.MaxSlots })));
                 buttons.Add(new MenuButton("Col", () => Ask(slot, s => s with { Colour = (s.Colour + 1) % PlayerColours.Count })));
             }
+            else if (d.AllowSharedSlots && slot != me && me >= 0 && !d.Slots[me].HasCo && d.Slots[slot].IsTaken && !d.Slots[slot].HasCo)
+                buttons.Add(new MenuButton("Share", () => _client.RequestJoinAsCo(slot)));   // C-04-01: join as co-commander of that slot
             else if (d.Slots[slot].IsOpen && me >= 0) buttons.Add(new MenuButton("Move", () => _client.Request(new SlotChange(d.Slots[me].Slot.Faction, d.Slots[me].Slot.Colour, d.Slots[me].Slot.Team, slot))));
             rows.Add(new(() => LobbyText.SlotLine(d.Slots[slot], slot, _tiers, isLocal: slot == me), null, null, buttons.ToArray())
             {
-                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) Overseas Expedition T4 not ready" },
+                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) + " + new string('W', 12) + " not ready Overseas Expedition T4 not ready" },
                 Swatch = () => d.Slots[slot].Slot.Kind == SlotKind.Closed ? null : PlayerColours.Choice(d.Slots[slot].Slot.Colour),
             });
         }
+    }
+
+    // C-04-01: our own ready flag (the co-commander of a shared slot has a flag of its own).
+    private bool MyReady()
+    {
+        LobbyData? d = _client?.Data;
+        int me = d?.SlotOf(_client!.LocalPeer) ?? -1;
+        return d is not null && me >= 0 && (d.Slots[me].CoPeer == _client!.LocalPeer ? d.Slots[me].CoReady : d.Slots[me].Ready);
     }
 
     // A guest asks for a change of their own slot; the host decides and sends the lobby back.
@@ -361,6 +414,117 @@ public sealed class LobbyScreen : IScreen
     {
         SkirmishSlot s = change(_client!.Data!.Slots[slot].Slot);
         _client.Request(new SlotChange(s.Faction, s.Colour, s.Team));
+    }
+
+    // ---- C-04-03: co-op campaign mode ----
+
+    private string CoopMissionTitle(CoopLobby c) => CoopMissions.TitleOf(CampaignFlow.DataDir(_s), c.MissionId);
+
+    private string TierName(int tier) => _tiers[Math.Clamp(tier, 1, _tiers.Length) - 1];
+
+    private void ToggleCoop()
+    {
+        if (!_host!.SetCoopMode(!_host.Data.IsCoop) && !_host.Data.IsCoop) _status = "No co-op mission is open yet. Play one in the co-op campaign first.";
+        else _status = "";
+        Rebuild();
+    }
+
+    private void AddCoopHostRows(List<MenuItem> rows)
+    {
+        CoopHostContext ctx = _host!.CoopContext!;
+        rows.Add(new(() => CoopText.FactionRow(FactionPickModel.NameOf(_host.Data.Coop?.Faction ?? "authority")), null, StepCoopFaction,
+            new MenuButton("<", () => StepCoopFaction(-1)), new MenuButton(">", () => StepCoopFaction(1)))
+        { WidthTexts = new[] { CoopText.FactionRow("Overseas Expedition") } });
+        rows.Add(new(() => CoopText.MissionRow(CoopMissionLabel(ctx)), null, StepCoopMission,
+            new MenuButton("<", () => StepCoopMission(-1)), new MenuButton(">", () => StepCoopMission(1)))
+        { WidthTexts = new[] { CoopText.MissionRow(new string('W', 44)) } });
+        rows.Add(new(() => CoopText.TierRow(TierName(_host.Data.Coop?.Tier ?? CoopLobby.DefaultTier)), null, d2 => _host.SetCoopTier((_host.Data.Coop?.Tier ?? 3) + d2),
+            new MenuButton("<", () => _host.SetCoopTier((_host.Data.Coop?.Tier ?? 3) - 1)), new MenuButton(">", () => _host.SetCoopTier((_host.Data.Coop?.Tier ?? 3) + 1)))
+        { WidthTexts = _tiers.Select(CoopText.TierRow).ToArray() });
+        rows.Add(new(() => CoopLobby.TierHint) { Info = true });
+        // C-04-05 (Q-111 b): an inline C-03 choice view: the host picks, the guest's marked option is shown
+        if (_host.Data.Coop is { } coop && CoopChoiceView.Build(ctx.DataDir, coop) is { } view)
+        {
+            foreach (string line in view.PromptLines(56)) rows.Add(new(() => line) { Info = true });
+            foreach (ChoiceOption option in view.Options)
+            {
+                ChoiceOption o = option;
+                Func<string> text = () => o.Text + (coop.ChoiceOpen && o.Id == coop.MissionId ? CoopText.HostPickMark : "");
+                if (coop.ChoiceOpen && o.CanStart) rows.Add(new(text, () => _host.SetCoopMission(coop.Faction, o.Id), null, new MenuButton("Pick", () => _host.SetCoopMission(coop.Faction, o.Id))) { WidthTexts = new[] { new string('W', 60) } });
+                else rows.Add(new(text) { Info = true });
+            }
+
+            if (coop.ChoiceOpen)
+            {
+                string? preferred = CoopChoiceView.PreferredTitle(ctx.DataDir, coop);
+                rows.Add(new(() => !_host.Data.Slots[0].HasCo ? "" : preferred is null ? CoopText.NoPreferenceLine : CoopText.PrefersLine(preferred)) { Info = true });
+            }
+        }
+
+        LobbySlotState s0 = _host.Data.Slots[0];
+        var buttons = new List<MenuButton>();
+        if (s0.HasCo) buttons.Add(new MenuButton("Kick co", () => _host.Kick(_host.Data.Slots[0].CoPeer)));
+        rows.Add(new(() => LobbyText.CoopSlotLine(_host.Data.Slots[0], isLocal: true), null, null, buttons.ToArray())
+        {
+            WidthTexts = new[] { "Commander " + new string('W', 12) + " (host) + Lieutenant " + new string('W', 12) },
+        });
+    }
+
+    private string CoopMissionLabel(CoopHostContext ctx)
+    {
+        CoopLobby? c = _host!.Data.Coop;
+        if (c is null) return "";
+        CoopMissionOption? o = CoopMissions.Options(ctx.Service, ctx.DataDir, c.Faction).FirstOrDefault(x => x.MissionId == c.MissionId);
+        return o?.Label ?? CoopMissionTitle(c);
+    }
+
+    private void StepCoopFaction(int delta)
+    {
+        CoopHostContext ctx = _host!.CoopContext!;
+        IReadOnlyList<string> open = CoopMissions.OpenFactions(ctx.Service);
+        if (open.Count == 0 || _host.Data.Coop is not { } c) return;
+        int at = Math.Max(0, open.ToList().IndexOf(c.Faction));
+        string next = open[((at + delta) % open.Count + open.Count) % open.Count];
+        IReadOnlyList<CoopMissionOption> options = CoopMissions.Options(ctx.Service, ctx.DataDir, next);
+        CoopMissionOption? pick = options.FirstOrDefault(o => o.State == Rts.Game.Campaign.CampaignMissionState.Next) ?? options.FirstOrDefault();
+        if (pick is not null) _host.SetCoopMission(next, pick.MissionId);
+    }
+
+    private void StepCoopMission(int delta)
+    {
+        CoopHostContext ctx = _host!.CoopContext!;
+        if (_host.Data.Coop is not { } c) return;
+        IReadOnlyList<CoopMissionOption> options = CoopMissions.Options(ctx.Service, ctx.DataDir, c.Faction);
+        if (options.Count == 0) return;
+        int at = Math.Max(0, options.ToList().FindIndex(o => o.MissionId == c.MissionId));
+        _host.SetCoopMission(c.Faction, options[((at + delta) % options.Count + options.Count) % options.Count].MissionId);
+    }
+
+    private void AddCoopGuestRows(List<MenuItem> rows, LobbyData d, CoopLobby coop)
+    {
+        rows.Add(new(() => CoopText.GuestLine(FactionPickModel.NameOf(coop.Faction), CoopMissionTitle(coop), TierName(coop.Tier))) { Info = true });
+        rows.Add(new(() => CoopLobby.TierHint) { Info = true });
+        // C-04-05 (Q-111 b): the same choice view, read-only, with a "Prefer" toggle per option while the slot is open
+        if (CoopChoiceView.Build(CampaignFlow.DataDir(_s), coop) is { } view)
+        {
+            foreach (string line in view.PromptLines(56)) rows.Add(new(() => line) { Info = true });
+            if (coop.ChoiceOpen) rows.Add(new(() => CoopText.GuestChoiceLine) { Info = true });
+            foreach (ChoiceOption option in view.Options)
+            {
+                ChoiceOption o = option;
+                bool marked = coop.ChoiceOpen && coop.Prefer == o.Id;
+                string text = o.Text + (marked ? CoopText.PreferredMark : "");
+                if (coop.ChoiceOpen && o.CanStart)
+                    rows.Add(new(() => text, () => _client!.SetPreference(marked ? "" : o.Id), null, new MenuButton(CoopText.PreferButton(marked), () => _client!.SetPreference(marked ? "" : o.Id))) { WidthTexts = new[] { new string('W', 60) } });
+                else rows.Add(new(() => text) { Info = true });
+            }
+        }
+
+        int me = d.SlotOf(_client!.LocalPeer);
+        rows.Add(new(() => LobbyText.CoopSlotLine(d.Slots[0], isLocal: me == 0), null, null, Array.Empty<MenuButton>())
+        {
+            WidthTexts = new[] { "Commander " + new string('W', 12) + " (host) + Lieutenant " + new string('W', 12) },
+        });
     }
 
     // ---- host actions ----
@@ -395,6 +559,14 @@ public sealed class LobbyScreen : IScreen
     private void StartGame()
     {
         if (!_host!.CanStart(out string? why)) { _status = SkirmishSetupScreen.Shorten(why ?? "", 60); Rebuild(); return; }
+        if (_host.Data.IsCoop)
+        {
+            LanMatchSetup? mission = _host.Start(out why);
+            if (mission is null) { _status = SkirmishSetupScreen.Shorten(why ?? "", 60); Rebuild(); return; }
+            BeginMatch(mission);
+            return;
+        }
+
         MapEntry? entry = _mapIndex < _maps.Count ? _maps[_mapIndex] : null;
         int open = _host.Data.Slots.Count(s => s.Slot.Kind != SlotKind.Closed && !s.IsOpen);
         if (entry is { IsGenerated: false } && entry.File == _host.Data.Map.File && open > entry.MaxPlayers)

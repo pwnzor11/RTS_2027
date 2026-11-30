@@ -34,7 +34,7 @@ public class ReplayChatTests
     {
         var setup = ScriptedGame.Setup();
         ReplayData data = ReplayReader.Read(new MemoryStream(Record(setup, 300, withChat: true)));
-        Assert.Equal(16, data.Version);
+        Assert.Equal(17, data.Version);
         Assert.Equal(3, data.Chat.Count);
         Assert.Equal(new ReplayChatLine(30, 1, "gg wp"), data.Chat[0]);
         Assert.Equal(new ReplayChatLine(31, ReplayWriter.NoSlot, "spectator says hi"), data.Chat[1]);

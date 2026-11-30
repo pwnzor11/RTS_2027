@@ -244,6 +244,9 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     /// <summary>M8-06 (diagnostics and tests): the tier of the profile in force (follows AI.SetTier).</summary>
     public int ActiveTier => _profile.Tier;
 
+    /// <summary>S55 (tests): the profile in force, including the layout + biome scoped faction keys taken at <see cref="Start"/>.</summary>
+    internal DifficultyProfile ActiveProfile => _profile;
+
     /// <summary>M8-06: last AI.Wave sequence number served.</summary>
     public int ServedWaveSeq => _servedWaveSeq;
 
@@ -255,8 +258,11 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         // this AI was created with. Same instance (every game without a matching [matchup...] table) = nothing changes.
         if (!ReferenceEquals(ctx.Profile.FactionKeys, _baseProfile.FactionKeys) && ctx.Profile.FactionKeys.Matchups.Count > 0)
         {
-            _baseProfile = _baseProfile with { FactionKeys = ctx.Profile.FactionKeys };
-            _profile = _profile with { FactionKeys = ctx.Profile.FactionKeys };
+            // S55 (M16-A-06): WithFactionKeys also re-keys the [faction.<id>.tier<N>] versions; before, Init's ForFaction returned them on the old keys, so no
+            // matchup / biome key (and no build lever) ever reached an Authority, Directorate or Left Behind AI at tier 3.
+            bool same = ReferenceEquals(_profile, _baseProfile);
+            _baseProfile = _baseProfile.WithFactionKeys(ctx.Profile.FactionKeys);
+            _profile = same ? _baseProfile : _profile.WithFactionKeys(ctx.Profile.FactionKeys);
         }
         _military.Start(ctx);
         _scout.Start(ctx);

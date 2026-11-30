@@ -2674,3 +2674,56 @@ test asserts take the best of N with budgets about 25x the usual time. (6) Full 
 **Decision:** the three option-B ending captions (ending.directorate.02b, ending.left_behind.02b, ending.expedition.02b) and the Archive entry
 "What the Mast Carried" are approved as written (D-086); the `# DRAFT s54` markers are removed. **Why:** owner, "Text approved".
 **Status:** decided by the owner.
+
+### D-362 · 2026-11-30 · Session 55: owner answers Q-106; session-55 scope
+**Decision:** Q-106 (a): after exp_11b the smaller fleet loss stands (exp_12: one destroyer and one marine landing craft; exp_04: one shipment).
+The owner merged PR #138 (asked the lead) and chose all four next-build candidates for session 55: C-04 co-op design round, T-14 (mission
+replays carry the tier and the choices), per-biome layout-2 balance cells, and the smaller items (MissionBot.Train aircraft queue, Field
+Manual layout-2 note once the skirmish screen has a layout row). **Why:** owner, session-55 start. **Status:** decided by the owner.
+
+### D-363 · 2026-11-30 · Session 55: replay format 17 (T-14), biome-scoped matchup tables, Map style row, bot aircraft fix
+**Decision:** (1) Replay format 17 (D-220: 16 refused): the mission part of the header carries the tier, the sorted C-03 choices and the
+human's start tech list; playback applies them before tick 0, so campaign mission replays play back exactly. This supersedes S18 GS-03's
+"mission replays are watch-only"; the "watchable only" note is gone and mission replays warn on desync like skirmish ones. Saves unchanged
+(16). CampaignService.WithAllowList now copies every MissionDef field (it dropped Locale, ParSeconds, Drill, ChoiceLabel and Folder, so
+campaign starts lost their par). (2) `[matchup.layout<n>.<biome>.<faction>.<enemy>]` tables (biome = a biomes.toml key): biome table over
+layout table over faction keys; hand-made maps and campaign missions have no biome. No shipped table yet. (3) Skirmish setup "Map style:
+Classic / Zoned" row for generated maps (layout 1 / 2); the Field Manual's skirmish options table lists it. (4) MissionBot.Train queues
+aircraft in the Aircraft lane (it queued nothing for Air types); the exp_11 / exp_11b walks now get their jets.
+**Why:** owner chose T-14, per-biome balance and the smaller items (D-362). **Status:** lead's calls.
+
+### D-364 · 2026-11-30 · Session 55: owner answers the C-04 co-op design round (Q-107..Q-115, all as recommended)
+**Decision:** co-op campaign over LAN (design 24): two humans (cap one constant) share the one human slot of every mission (one base, one money
+pool; separate bases only for co-op missions written later); all 56 campaign missions; a separate `campaign_coop_<faction>.toml` per faction on
+every machine, the host's file decides what is open and every peer records the win, solo campaigns untouched; C-03: the host decides and sees
+the guest's preferred option; difficulty: the solo tier picker plus a lobby hint to try one tier up; D-213 stands (no co-op saves, no
+reconnect; a dropped guest leaves, the guest may continue alone if the host leaves); medals and Archive per machine; co-op is a mode switch in
+the LAN lobby. Build the smallest version first: C-04-01 shared slot in the lobby, C-04-02 networked mission game, C-04-03 co-op progress and
+flow; then C-04-04..06. **Why:** owner, "Take all". **Status:** decided by the owner.
+
+### D-365 · 2026-11-30 · Session 55: co-op campaign C-04-01..05 built
+**Decision:** (1) C-04-01: a LAN slot may hold a co-commander (LobbySlotState CoPeer/CoName/CoReady; host option "Shared slots"; both peers in
+SetupData.PeerSlots; NetProtocol 2). (2) C-04-02: campaign missions over LAN from a host-only MissionSetupData (setup blob kind byte 1: faction,
+mission, script hash, tier, choices, start tech, peers); the guest never reads its own progress; `Tools lan soak --mission` (all 60 mission folders
+in sync over 3000 ticks with the AI on the shared slot). (3) C-04-03: `campaign_coop_<faction>.toml` per machine; lobby "Mode: Skirmish / Co-op
+campaign" (shared slots forced on, slots 2-4 closed, "Commander X (host) + Lieutenant Y"); host picks faction, mission, tier (hint "Two
+commanders: try one tier up"); briefing with Ready on both machines; the solo mission screen on both; each machine records the win, medals and
+Archive in its co-op file; a dropped co-commander leaves the partner on the slot with no AI takeover. (4) C-04-04: host leaves -> guest "The
+commander has left." with "Continue alone" (a solo mission save flagged Coop, GameSaveHeader version 11, whose win goes to the co-op file) or
+"Leave"; host "Retry" after a co-op loss returns both to the briefing. (5) C-04-05: the C-03 choice view in the co-op lobby (host picks; guest
+"Prefer" shown as "Lieutenant prefers: ..."); a guest whose co-op file took the other option sees "Win not recorded"; co-op replays play back
+exactly (format 17). Lobby codec version 5. **Why:** D-364. **Status:** lead's build within the owner's answers; owner two-PC test pending (C-04-06).
+
+### D-366 · 2026-11-30 · Session 55: matchup tables accept the build levers; matchup keys reach faction tier tables
+**Decision:** matchup tables (layout and biome scoped) accept every FactionTuning build lever a [faction.<id>] table accepts (one parser for both).
+Fix: matchup keys now also re-key a faction's own tier profiles ([faction.<id>.tierN], DifficultyProfile.WithFactionKeys) in AiDriver and
+RecruitAi.Start; before, no matchup key ever reached the Authority, Directorate or Left Behind at tier 3 (they have tier-3 faction tables; the
+Expedition does not, which is why D-354/D-357 worked). Shipped tables are Expedition-only, so shipped play is unchanged. The s55 screen l2bs (old
+six keys) was identical to the baseline because of this bug; per-key CLI proofs (scratch on the helper branch) list which levers move Ash Dir v LB
+and Mountains Auth v Dir. **Why:** per-biome layout-2 pass (D-362). **Status:** lead's call (bug fix + data surface; no shipped value).
+
+### D-367 · 2026-11-30 · Session 55: ship two biome-scoped layout-2 tables
+**Decision:** `[matchup.layout2.ash_plains.left_behind.directorate] retreat_floor_pct = 15` (Ash Plains Directorate v Left Behind 36.3 -> 53.0)
+and `[matchup.layout2.mountains.directorate.authority] retreat_floor_pct = 40` (Mountains Authority v Directorate 39.1 -> 54.3), 256 games each on
+seeds 1-128, paired with the l2b55 baseline (controls identical piece for piece). Every layout-2 biome cell is now within 40-60.
+docs/balance/s55_layout2_biomes.md. **Why:** owner chose the per-biome pass (D-362). **Status:** lead's tuning values; reversible.

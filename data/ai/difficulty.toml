@@ -61,6 +61,11 @@
 #   harass_min_army, siege_commit_ratio, aa_needs_air, retreat_floor_pct, aa_cap_before_air, mopup_hunt only on maps of that generator layout and
 #   only when one of its enemies plays <enemy>; keys not named keep the faction's own value. Every other game (other layouts, other enemies,
 #   map files without generator data, campaign missions) is untouched.
+# S55 (D-363, D-366): [matchup.layout<1|2>.<biome>.<faction>.<enemy>] scopes a table to one biome (rust_belt, glass_coast, mountains, ash_plains);
+#   precedence: biome table over layout table over the faction's own keys. Matchup tables (both forms) also accept every build lever a
+#   [faction.<id>] table accepts (army_before_tech, army_before_adapt, adapt_cash, adapt_max_production, tier2_gate_tick, adapt_build, bore_*, ...),
+#   same names, ranges and errors. Since s55 the keys also reach a faction's own tier tables ([faction.<id>.tier3]); before that, matchup keys
+#   never reached the Authority, Directorate or Left Behind at a tier with its own faction table.
 # D-167 (per faction, optional): tables [faction.authority], [faction.directorate], [faction.left_behind], [faction.expedition]
 #   harass_min_army         1..1000: army size before the raiding party (flag harass) is formed; missing key or table = 30.
 #                           Directorate 14, the others 30 (s13 ladder: Authority raiders pulled out of a small army cost it the wave)
@@ -294,3 +299,12 @@ aa_needs_air = 1
 # Auth v Exp 56.1 -> 48.4 (seeds 65-128, l2ae) and 57.7 -> 49.8 (seeds 1-64, l2aed); docs/balance/s53_layout2.md.
 [matchup.layout2.expedition.authority]
 aa_cap_before_air = 7
+
+# S55 (D-367): per-biome cells on layout 2 (docs/balance/s55_layout2_biomes.md). Ash Plains Directorate v Left Behind 36.3 -> 53.0 (256 games,
+# seeds 1-128): the Left Behind calls its waves home below 15 % health against the Directorate there.
+[matchup.layout2.ash_plains.left_behind.directorate]
+retreat_floor_pct = 15
+
+# Mountains Authority v Directorate 39.1 -> 54.3: the Directorate calls its waves home below 40 % health against the Authority there.
+[matchup.layout2.mountains.directorate.authority]
+retreat_floor_pct = 40

@@ -158,6 +158,7 @@ def p03():
 <p>A skirmish is one game on one map. The Skirmish screen has these rows:</p>
 <table class="p2-t"><tr><th>Row</th><th>Choice</th></tr>
 <tr><td class="n">Map</td><td>Step with &lt; and &gt;. A generated map adds Biome, Size, Ocean and Stamps rows, and a Seed row with - , + and Reroll.</td></tr>
+<tr><td class="n">Map style</td><td>Generated maps only. <b>Classic</b> is open ground with features scattered across it. <b>Zoned</b> lays out lanes, chokepoints and a main field for each player, and a 4-player game starts as 2 against 2.</td></tr>
 <tr><td class="n">Slots</td><td>Two to four slots; - and + change the count. Each slot has Kind, Fac, Tier, Cmdr, Team and Col buttons that cycle the choice.</td></tr>
 <tr><td class="n">Speed</td><td>Game speed.</td></tr>
 <tr><td class="n">Start</td><td>Starts the game. With no Human slot the button reads Spectate and you watch an AI game.</td></tr></table>

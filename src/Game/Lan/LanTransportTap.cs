@@ -19,6 +19,9 @@ internal sealed class LanTransportTap : INetTransport
     /// <summary>Resync transfer messages received, in order, for the session to take.</summary>
     public Queue<NetMessage> Transfers { get; } = new();
 
+    /// <summary>C-04-04: Start messages from the host received after the match began (a co-op Retry), in order, for the session to take.</summary>
+    public Queue<NetMessage.Start> Starts { get; } = new();
+
     /// <summary>Hash messages for ticks at or before this one are dropped (received and sent); -1 = none.</summary>
     public int DropHashesThrough { get; set; } = -1;
 
@@ -47,6 +50,9 @@ internal sealed class LanTransportTap : INetTransport
             {
                 case NetMessage.ResyncBegin or NetMessage.FileChunk { Kind: LanResync.ChunkKind }:
                     if (fromPeer == 0) Transfers.Enqueue(message);
+                    continue;
+                case NetMessage.Start start:
+                    if (fromPeer == 0) Starts.Enqueue(start);
                     continue;
                 case NetMessage.Hash h when h.Tick <= DropHashesThrough:
                     continue;

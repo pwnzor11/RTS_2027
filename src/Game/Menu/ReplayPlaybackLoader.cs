@@ -68,10 +68,12 @@ public static class ReplayPlaybackLoader
         if (recorded.Id != Path.GetFileName(recorded.Id) || !Directory.Exists(folder))
             throw new SaveLoadException($"This replay was recorded on the mission '{recorded.Id}', which is not in this game's data.");
         MissionDef def = MissionLoader.Load(folder);
+        def = MissionReplay.ApplyRecordedTech(def, recorded);   // T-14: the campaign allow-list the mission started with
         string script = File.ReadAllText(Path.Combine(folder, def.ScriptFile));
         var host = new MissionHost(def, script);
         if (host.SourceHash != recorded.ScriptHash)
             throw new SaveLoadException($"The script of mission '{recorded.Id}' has changed since this replay was recorded, so it cannot be played.");
+        MissionReplay.ApplyRecordedStart(host, recorded);   // T-14: the recorded tier and C-03 choices, before tick 0
         RuleSet rules = RulesLoader.Load(rulesDir);
         if (rules.RulesHash != data.RulesHash)
             throw new SaveLoadException(GameLoader.RulesMismatchMessage(data.RulesHash, rules.RulesHash, "replay"));

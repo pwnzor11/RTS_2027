@@ -32,12 +32,25 @@ public static class LobbyText
             case SlotKind.Human:
                 string who = s.Name + (s.Peer == 0 ? " (host)" : "") + (isLocal ? " (you)" : "");
                 string state = s.Peer == 0 ? "" : s.Ready ? " ready" : " not ready";
-                return $"{head}{who} {faction} {team}{state}";
+                string co = s.HasCo ? $" + {s.CoName}{(s.CoReady ? " ready" : " not ready")}" : "";   // C-04-01: "+ co-commander name"
+                return $"{head}{who}{co} {faction} {team}{state}";
             default:
                 string tier = tierNames[Math.Clamp(s.Slot.AiTier, 1, tierNames.Count) - 1];
                 return $"{head}AI {(s.Slot.Commander ? SetupText.CommanderLabel + " " : "")}{tier} {faction} {team}";
         }
     }
+
+    /// <summary>
+    /// C-04-03: the one human slot of a co-op lobby: "Commander Hana (host) (you) + Lieutenant Ivo". The co-commander shows only once joined.
+    /// </summary>
+    public static string CoopSlotLine(LobbySlotState s, bool isLocal)
+    {
+        string head = $"Commander {s.Name} (host)" + (isLocal ? " (you)" : "");
+        return s.HasCo ? $"{head} + Lieutenant {s.CoName}" : head + " + Lieutenant: nobody yet";
+    }
+
+    /// <summary>C-04-01: "Shared slots: on" or "Shared slots: off" (the host's co-op switch).</summary>
+    public static string SharedSlotsLabel(bool allowed) => "Shared slots: " + (allowed ? "on" : "off");
 
     /// <summary>Title of the notice shown when this machine could not start the match (the lobby is left).</summary>
     public const string StartFailedTitle = "Could not start the match";

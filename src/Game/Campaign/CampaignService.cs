@@ -17,14 +17,17 @@ public sealed class CampaignService
     private readonly ArchiveProgress _archive;
     private readonly string? _archivePath;
     private readonly Dictionary<string, CampaignDef> _defs = new();
+    private readonly bool _coop;
 
     /// <summary>Creates the service.</summary>
     /// <param name="dataDir">The data folder (holds campaigns, missions, rules, maps).</param>
     /// <param name="profileDir">Folder for <c>campaign_&lt;faction&gt;.toml</c>; null = beside settings.toml.</param>
     /// <param name="archive">The Archive progress to mark on a win; null = loaded from <paramref name="archivePath"/> (or the default path).</param>
     /// <param name="archivePath">Where the Archive progress is saved; null = the default path.</param>
-    public CampaignService(string dataDir, string? profileDir = null, ArchiveProgress? archive = null, string? archivePath = null)
+    /// <param name="coop">C-04-03 (D-364): true reads and writes the co-op files (<c>campaign_coop_&lt;faction&gt;.toml</c>) instead of the solo ones; nothing else differs, and the solo files are never touched.</param>
+    public CampaignService(string dataDir, string? profileDir = null, ArchiveProgress? archive = null, string? archivePath = null, bool coop = false)
     {
+        _coop = coop;
         _dataDir = dataDir;
         _profileDir = profileDir;
         _archivePath = archivePath;
@@ -45,7 +48,11 @@ public sealed class CampaignService
 
     /// <summary>The progress file path of a faction.</summary>
     public string ProgressPath(string faction) =>
-        _profileDir == null ? CampaignProgress.DefaultPath(faction) : Path.Combine(_profileDir, "campaign_" + faction + ".toml");
+        _profileDir == null ? (_coop ? CampaignProgress.CoopPathFor(faction) : CampaignProgress.DefaultPath(faction))
+            : Path.Combine(_profileDir, (_coop ? "campaign_coop_" : "campaign_") + faction + ".toml");
+
+    /// <summary>C-04-03: true for the co-op campaign service (its files are the co-op files).</summary>
+    public bool IsCoop => _coop;
 
     /// <summary>Loads a faction's progress from disk (empty when missing or unreadable).</summary>
     public CampaignProgress Progress(string faction) => CampaignProgress.Load(faction, ProgressPath(faction));
@@ -106,13 +113,7 @@ public sealed class CampaignService
     public static MissionDef WithAllowList(MissionDef def, IReadOnlyList<string> allow)
     {
         if (allow.Count == 0) return def;
-        return new MissionDef
-        {
-            Id = def.Id, Title = def.Title, MapFile = def.MapFile, ScriptFile = def.ScriptFile, BriefingFile = def.BriefingFile,
-            Seed = def.Seed, Zones = def.Zones, Actors = def.Actors, Schema = def.Schema, Act = def.Act, Faction = def.Faction,
-            Next = def.Next, LocaleFile = def.LocaleFile, StartsWith = def.StartsWith, UnlocksOnWin = def.UnlocksOnWin,
-            Players = def.Players.Select(p => p.Role == "human" ? p with { Tech = allow } : p).ToList(),
-        };
+        return Rts.Scripting.MissionReplay.WithHumanTech(def, allow);
     }
 
     /// <summary>

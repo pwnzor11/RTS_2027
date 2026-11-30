@@ -4,12 +4,36 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- ⚪ Q-106 · After exp_11b the Expedition's later missions lose less than half the fleet: exp_12 one destroyer and one marine landing craft
-  (2 of 8 naval units), exp_04 one of its two final shipments. Halving exp_12's cruisers left one cruiser that the cliff guns sink, and the
-  mission became unwinnable without a retune. Options: (a) **keep the smaller loss (the message still says half the fleet sailed)**; (b) a
-  bigger loss plus a retune of exp_12's cliff guns (a mission package). Recommendation: (a).
 
 ## Answered
+- ✅ Q-107 · C-04 control model. Options: (a) **shared control: both humans command the one human slot of every mission (one base, one
+  money pool); no mission changes**; (b) two slots on one team with two bases, which needs every one of the 56 missions edited and
+  retuned; (c) shared control now, two slots only for new co-op-only missions later. Recommendation: (c) (it starts as (a)).
+  docs/design/24_coop_campaign.md docs/design/24_coop_campaign.md §3.2. **Answered (D-364):** as recommended.
+- ✅ Q-108 · C-04 player count. Options: (a) **two humans (cap kept as one constant)**; (b) up to four on the shared base.
+  Recommendation: (a). docs/design/24_coop_campaign.md §3.1. **Answered (D-364):** as recommended.
+- ✅ Q-109 · C-04 which missions. Options: (a) **all 56 campaign missions (tutorial and drills excluded)**; (b) a marked co-op subset;
+  (c) new co-op missions only. Recommendation: (a), and (c) later only if wanted. docs/design/24_coop_campaign.md §3.3. **Answered (D-364):** as recommended.
+- ✅ Q-110 · C-04 progress. Options: (a) host's solo campaign file; (b) each player's solo file; (c) **a separate co-op campaign file per
+  faction on every machine: the host's decides what is open, every peer records the win; solo campaigns untouched, and a co-op win does
+  not open the next faction**; (d) (c) plus the win also counts in each solo file. Recommendation: (c). docs/design/24_coop_campaign.md §3.5. **Answered (D-364):** as recommended.
+- ✅ Q-111 · C-04 C-03 choices. Options: (a) host decides; (b) **host decides, the guest's preferred option is shown to the host**;
+  (c) both must agree; (d) first pick wins. Recommendation: (b). docs/design/24_coop_campaign.md §3.6. **Answered (D-364):** as recommended.
+- ✅ Q-112 · C-04 difficulty. Options: (a) **same tier picker as solo, no automatic change, a lobby hint to try one tier up**; (b) automatic
+  +1 tier capped at 5; (c) more enemies per human in scripts (two-slot missions only). Recommendation: (a). docs/design/24_coop_campaign.md §3.7. **Answered (D-364):** as recommended.
+- ✅ Q-113 · C-04 drops, saves, replays. Options: (a) **keep D-213 (no LAN saves, no reconnect): a dropped guest just leaves; if the
+  host leaves, the guest may continue alone from a solo mission save; replays from the bundle stream, with tier and choices added to
+  the replay header**; (b) as (a) plus host-only co-op save and resume (new D entry, overrides Q-M9-i for co-op). Recommendation: (a).
+  docs/design/24_coop_campaign.md §3.8, docs/design/24_coop_campaign.md §3.9. **Answered (D-364):** as recommended.
+- ✅ Q-114 · C-04 rewards and UI. Options: (a) **each machine records medals and Archive unlocks as for a solo win; co-op is a mode switch
+  in the existing LAN lobby (Commander and Lieutenant on the one slot; briefing and debrief on both machines)**; (b) Archive only, no
+  medals; (c) a separate main-menu Co-op screen. Recommendation: (a). docs/design/24_coop_campaign.md §3.10, docs/design/24_coop_campaign.md §3.11. **Answered (D-364):** as recommended.
+- ✅ Q-115 · C-04 scope and timing. Options: (a) **build the smallest useful version (C-04-01..03) in one session, then C-04-04..06**;
+  (b) all of C-04-01..06 in one go; (c) park C-04 behind C-12 (the remaining expansion missions). Recommendation: (a). docs/design/24_coop_campaign.md §4. **Answered (D-364):** as recommended.
+- ✅ Q-106 · After exp_11b the Expedition's later missions lose less than half the fleet: exp_12 one destroyer and one marine landing craft
+  (2 of 8 naval units), exp_04 one of its two final shipments. Halving exp_12's cruisers left one cruiser that the cliff guns sink, and the
+  mission became unwinnable without a retune. Options: (a) **keep the smaller loss (the message still says half the fleet sailed)**; (b) a
+  bigger loss plus a retune of exp_12's cliff guns (a mission package). Recommendation: (a). **Answered (D-362):** (a), as recommended.
 - ✅ Q-103 · C-03 consequences. The eight alternatives play and rejoin, but nothing later reacts to the choice yet. Design 22 names these
   consequences: dir_08 (Larkin's ending line), lb_08 (Tindall's ending line), exp_11 (exp_12 and exp_04 with fewer ships; the ending's fleet
   slide), exp_08 (the Archive gets the Voice's real broadcasts); and from s53: auth_11b hits auth_12's nest line first. The progress file

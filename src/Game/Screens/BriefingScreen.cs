@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Rts.Game.Audio;
 using Rts.Game.Input;
+using Rts.Game.Lan;
 using Rts.Game.Render;
 using Rts.Game.Ui;
 using Rts.Game.Ui.Fonts;
@@ -31,6 +32,9 @@ public sealed class BriefingScreen : IScreen
     private Texture2D? _still;
     private int _shown;
     private Point _mouse;
+    private readonly CoopBriefing? _coop;                         // C-04-03: a co-op mission briefing waits for both commanders
+    private readonly Func<GameServices, LanMatchSetup, IScreen>? _matchFactory;
+    private bool _handedOver;
 
     /// <summary>Creates the classic screen (no difficulty choice) from the mission's folder under data/missions.</summary>
     /// <param name="services">Shared services.</param>
@@ -53,10 +57,32 @@ public sealed class BriefingScreen : IScreen
     {
     }
 
+    /// <summary>
+    /// C-04-03 (D-364, design 24 §3.11): the briefing of a co-op campaign mission, shown on both machines after the host's Start. The tier is the
+    /// host's (shown, not chosen); each commander presses Ready, and the host starts the match when everyone present is ready. Leaving (Esc,
+    /// Leave) tells the other side. The screen owns the match transport until the match starts.
+    /// </summary>
+    /// <param name="services">Shared services.</param>
+    /// <param name="coop">The briefing wait over the match's transport.</param>
+    /// <param name="matchFactory">Builds the match screen from the setup once everyone is ready (the game uses <see cref="LanMatch.CreateScreen"/>).</param>
+    public BriefingScreen(GameServices services, CoopBriefing coop, Func<GameServices, LanMatchSetup, IScreen>? matchFactory = null)
+        : this(services, BriefingModel.Load(CampaignFlow.DataDir(services), services.RulesDir, coop.MatchSetup.Mission!.MissionId, coop.MatchSetup.Mission.Faction,
+            coop.MatchSetup.Mission.Tier, CampaignFlow.LoadCatalog(services), Archive.ArchiveProgress.Load()), null, false, coop, matchFactory ?? LanMatch.CreateScreen)
+    {
+    }
+
     private BriefingScreen(GameServices services, BriefingModel model, Func<int, IScreen> start, bool chooseDifficulty)
+        : this(services, model, start, chooseDifficulty, null, null)
+    {
+    }
+
+    private BriefingScreen(GameServices services, BriefingModel model, Func<int, IScreen>? start, bool chooseDifficulty, CoopBriefing? coop,
+        Func<GameServices, LanMatchSetup, IScreen>? matchFactory)
     {
         _s = services;
         _model = model;
+        _coop = coop;
+        _matchFactory = matchFactory;
         foreach (string raw in model.Text.Split('\n'))
             _lines.AddRange(MarkdownLines.Wrap(MarkdownLines.Parse(raw), WrapChars));
 
@@ -69,12 +95,53 @@ public sealed class BriefingScreen : IScreen
 
         _totalChars = _lines.Sum(l => l.Length + 1);
         var items = new List<MenuItem>();
+        if (coop is not null)
+        {
+            items.Add(new MenuItem(() => CoopText.TierLine(_model.TierName)) { Info = true });
+            if (coop.IsCommander)
+                items.Add(new MenuItem(() => coop.LocalReady ? "Ready: yes (Enter to cancel)" : "Ready: no (Enter to get ready)", () => coop.SetReady(!coop.LocalReady)));
+            items.Add(new MenuItem(() => CoopText.StatusLine(coop)) { Info = true });
+            items.Add(new MenuItem(() => "Leave", () => _s.Screens.Pop()));
+            _panel = new MenuPanel(model.Title, items) { Selected = coop.IsCommander ? 1 : 0 };
+            return;
+        }
+
         if (chooseDifficulty)
             items.Add(new MenuItem(() => "Difficulty: " + _model.TierName, null, d => _model.AdjustTier(d),
                 new MenuButton("-", () => _model.AdjustTier(-1)), new MenuButton("+", () => _model.AdjustTier(1))));
-        items.Add(new MenuItem(() => "Start mission", () => _s.Screens.Push(start(_model.Tier))));
+        items.Add(new MenuItem(() => "Start mission", () => _s.Screens.Push(start!(_model.Tier))));
         items.Add(new MenuItem(() => "Back", () => _s.Screens.Pop()));
         _panel = new MenuPanel(model.Title, items) { Selected = chooseDifficulty ? 1 : 0 };
+    }
+
+    // C-04-03: pumps the briefing wait; true when this screen has left the stack (the match started, or the host left).
+    private bool PollCoop()
+    {
+        _coop!.Poll(_s.NetMicros());
+        if (_coop.Ended is { } why)
+        {
+            _s.Screens.Replace(new NoticeScreen(_s, CoopText.EndedTitle, why));   // Exit tells nobody more: the host is gone, Abandon is best effort
+            return true;
+        }
+
+        if (!_coop.Go) return false;
+        LanMatchSetup setup = _coop.MatchSetup;
+        try
+        {
+            IScreen game = _matchFactory!(_s, setup);
+            _handedOver = true;
+            _s.Screens.Replace(game);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or InvalidOperationException or Rts.Data.RulesException
+            or ArgumentException or UnauthorizedAccessException)
+        {
+            // a bad mission or rules file on this machine: the others are told, and the briefing is left with a notice
+            _handedOver = true;
+            LanMatch.Abandon(setup);
+            _s.Screens.Replace(new NoticeScreen(_s, Rts.Game.Lan.Lobby.LobbyText.StartFailedTitle, ex.Message));
+        }
+
+        return true;
     }
 
     private static BriefingModel LoadClassic(GameServices services, string missionId)
@@ -107,6 +174,12 @@ public sealed class BriefingScreen : IScreen
     /// <inheritdoc />
     public void Exit()
     {
+        if (_coop is not null && !_handedOver)
+        {
+            _handedOver = true;
+            LanMatch.Abandon(_coop.MatchSetup);   // left before the match: tell the other side and close the transport
+        }
+
         _still?.Dispose();
         _still = null;
         AudioBootstrap.Director?.ReleaseMusic();
@@ -116,6 +189,7 @@ public sealed class BriefingScreen : IScreen
     public void Update(InputFrame input, GameTime t)
     {
         _mouse = input.MousePosition;
+        if (_coop is not null && PollCoop()) return;
         if (input.ConsumePressed(Keys.Escape))
         {
             _s.Screens.Pop();

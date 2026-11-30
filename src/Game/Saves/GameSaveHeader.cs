@@ -14,8 +14,8 @@ namespace Rts.Game.Saves;
 /// </summary>
 public sealed record GameSaveHeader
 {
-    /// <summary>The header version this build writes and reads. Bump it when the layout changes. Version 1 (two-player skirmish settings) is still read; M4-11 wrote version 2 (map choice, 2 to 4 slots); M3-21 wrote version 3 (appends each AI's saved memory after its slot record; versions 1 and 2 load with the AI starting fresh); M5-09 wrote version 4 (appends one commander byte, 0 or 1, per skirmish slot at the end; versions 1 to 3 load with no commander); M7-14 wrote version 5 (appends one ocean-edge flags byte after the commander bytes when the skirmish map is generated; versions 1 to 4 load with no ocean); M12-05 wrote version 6 (appends one generator-layout byte after the ocean-edge byte when the skirmish map is generated; versions 1 to 5 load as layout 0, the pre-M12 generator, which this build cannot rebuild, so <see cref="GameLoader"/> refuses them with a friendly message); D-205 wrote version 7 (appends the nine control groups at the very end; versions 1 to 6 load with no groups); M13-15 wrote version 8 (appends three bytes per skirmish slot after the groups: handicap percent, starting-credits preset, small-army flag; versions 1 to 7 load with every slot at the defaults); M12-13b wrote version 9 (appends one stamps byte, 0 or 1, at the very end when the skirmish map is generated; versions 1 to 8 load with stamps off); QOL-07 (D-313) wrote version 10 (appends the superweapon-limit byte, 255 = unlimited, and the reveal-map flag at the very end of a skirmish save; versions 1 to 9 load with the default rules).</summary>
-    public const int CurrentVersion = 10;
+    /// <summary>The header version this build writes and reads. Bump it when the layout changes. Version 1 (two-player skirmish settings) is still read; M4-11 wrote version 2 (map choice, 2 to 4 slots); M3-21 wrote version 3 (appends each AI's saved memory after its slot record; versions 1 and 2 load with the AI starting fresh); M5-09 wrote version 4 (appends one commander byte, 0 or 1, per skirmish slot at the end; versions 1 to 3 load with no commander); M7-14 wrote version 5 (appends one ocean-edge flags byte after the commander bytes when the skirmish map is generated; versions 1 to 4 load with no ocean); M12-05 wrote version 6 (appends one generator-layout byte after the ocean-edge byte when the skirmish map is generated; versions 1 to 5 load as layout 0, the pre-M12 generator, which this build cannot rebuild, so <see cref="GameLoader"/> refuses them with a friendly message); D-205 wrote version 7 (appends the nine control groups at the very end; versions 1 to 6 load with no groups); M13-15 wrote version 8 (appends three bytes per skirmish slot after the groups: handicap percent, starting-credits preset, small-army flag; versions 1 to 7 load with every slot at the defaults); M12-13b wrote version 9 (appends one stamps byte, 0 or 1, at the very end when the skirmish map is generated; versions 1 to 8 load with stamps off); QOL-07 (D-313) wrote version 10 (appends the superweapon-limit byte, 255 = unlimited, and the reveal-map flag at the very end of a skirmish save; versions 1 to 9 load with the default rules); C-04-04 (D-364) wrote version 11 (appends the co-op flag byte at the very end of a mission save; versions 1 to 10 load with it false).</summary>
+    public const int CurrentVersion = 11;
 
     private const int MaxAiStateBytes = 1 << 22;
 
@@ -57,6 +57,13 @@ public sealed record GameSaveHeader
 
     /// <summary>Next command sequence number of each player that has issued commands (index = player).</summary>
     public IReadOnlyList<ushort> Sequences { get; init; } = Array.Empty<ushort>();
+
+    /// <summary>
+    /// C-04-04 (D-364): true for a mission save made by "Continue alone" after the co-op host left. Loading it runs the mission through the
+    /// campaign in co-op mode, so a win is recorded in this machine's co-op file (<c>campaign_coop_&lt;faction&gt;.toml</c>), not the solo one.
+    /// Only a mission save carries it; false for every other save and for versions before 11.
+    /// </summary>
+    public bool Coop { get; init; }
 
     /// <summary>The nine control groups (index 0 = group 1) as the player had set them (D-205). Empty for a save older than header version 7 and for the sandbox.</summary>
     public IReadOnlyList<IReadOnlyList<UnitKey>> ControlGroups { get; init; } = Array.Empty<IReadOnlyList<UnitKey>>();
@@ -141,6 +148,7 @@ public sealed record GameSaveHeader
             w.Write((byte)(rules.Rules.SuperweaponLimit < 0 ? 255 : rules.Rules.SuperweaponLimit));
             w.Write(rules.Rules.RevealMap);
         }
+        if (Version >= 11 && Mode == SaveMode.Mission) w.Write(Coop);   // C-04-04
     }
 
     private void WriteGroups(BinaryWriter w)
@@ -273,9 +281,11 @@ public sealed record GameSaveHeader
             if (limit != 255 && limit > SimSetup.MaxSuperweaponLimit) throw new InvalidDataException($"bad superweapon limit {limit}");
             skirmish = skirmish with { Rules = new MatchRules(limit == 255 ? SimSetup.NoSuperweaponLimit : limit, reveal) };
         }
+        bool coop = false;
+        if (version >= 11 && mode == SaveMode.Mission) coop = r.ReadBoolean();   // C-04-04
         return new GameSaveHeader
         {
-            Version = version, Mode = mode, MapId = mapId, MapName = mapName, RulesHash = rulesHash, LocalPlayer = local, Tick = tick,
+            Version = version, Coop = coop, Mode = mode, MapId = mapId, MapName = mapName, RulesHash = rulesHash, LocalPlayer = local, Tick = tick,
             MissionId = missionId, ScriptHash = scriptHash, Build = build, Skirmish = skirmish, Ai = ai, Pending = pending, Sequences = sequences,
             ControlGroups = controlGroups,
         };

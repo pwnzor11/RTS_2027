@@ -53,11 +53,15 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
     /// <summary>S51 (D-353): these keys with every matchup override applied that names <paramref name="layout"/>, <paramref name="faction"/> and
     /// one of <paramref name="enemies"/> (Faction enum values, like <see cref="HarassMinArmy"/>). Later table rows win over earlier ones;
     /// with no matching row the same instance comes back, so games outside the override play exactly as before.</summary>
-    public FactionAiKeys ForMatch(int layout, int faction, IReadOnlyCollection<int> enemies)
+    public FactionAiKeys ForMatch(int layout, int faction, IReadOnlyCollection<int> enemies, Biome? biome = null)
     {
         FactionAiKeys k = this;
+        // S55 (M16-A-06): layout-only rows first, then the rows scoped to this map's biome, so a biome table wins over the layout table; keys a table
+        // does not set fall through. Rows scoped to another biome (or any biome row when the biome is unknown) never apply.
+        for (int pass = 0; pass < 2; pass++)
         foreach (MatchupOverride m in Matchups)
         {
+            if (pass == 0 ? m.Biome is not null : m.Biome is null || m.Biome != biome) continue;
             if (m.Layout != layout || m.Faction != faction || !enemies.Contains(m.Enemy)) continue;
             if (m.HarassMinArmy is int h) k = faction switch { 0 => k with { HarassAuthority = h }, 1 => k with { HarassDirectorate = h }, 3 => k with { HarassLeftBehind = h }, 4 => k with { HarassExpedition = h }, _ => k };
             if (m.SiegeCommit is int c) k = faction switch { 0 => k with { CommitAuthority = c }, 1 => k with { CommitDirectorate = c }, 3 => k with { CommitLeftBehind = c }, 4 => k with { CommitExpedition = c }, _ => k };
@@ -65,9 +69,18 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
             if (m.RetreatFloor is int r) k = faction switch { 0 => k with { RetreatFloorAuthority = r }, 1 => k with { RetreatFloorDirectorate = r }, 3 => k with { RetreatFloorLeftBehind = r }, 4 => k with { RetreatFloorExpedition = r }, _ => k };
             if (m.AaCapBeforeAir is int ac) k = faction switch { 0 => k with { AaCapAuthority = ac }, 1 => k with { AaCapDirectorate = ac }, 3 => k with { AaCapLeftBehind = ac }, 4 => k with { AaCapExpedition = ac }, _ => k };
             if (m.MopupHunt is int mh) k = faction switch { 0 => k with { HuntAuthority = mh }, 1 => k with { HuntDirectorate = mh }, 3 => k with { HuntLeftBehind = mh }, 4 => k with { HuntExpedition = mh }, _ => k };
+            if (m.Tuning is { IsEmpty: false } tp && FactionIndex(faction) is int ti and >= 0)   // S55: the faction build levers (army_before_*, adapt_*, bore_*, ...)
+            {
+                var all = new FactionTuning[4];
+                for (int j = 0; j < 4; j++) all[j] = k.Tuning is { } cur && j < cur.Length ? cur[j] : FactionTuning.Default;
+                all[ti] = tp.Apply(all[ti]);
+                k = k with { Tuning = all };
+            }
         }
         return k;
     }
+
+    private static int FactionIndex(int faction) => faction switch { 0 => 0, 1 => 1, 3 => 2, 4 => 3, _ => -1 };
 
     /// <summary>S29: the build levers of a faction (<paramref name="faction"/> is the <c>Faction</c> enum value: 0 Authority, 1 Directorate, 3 LeftBehind, 4 Expedition).</summary>
     public FactionTuning TuningOf(int faction)
@@ -118,6 +131,8 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
 
 /// <summary>S51 (Q-102 a, D-353): one <c>[matchup.layout&lt;n&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c> table: per-faction AI keys that apply only on maps of
 /// generator layout <paramref name="Layout"/> when <paramref name="Faction"/> plays against <paramref name="Enemy"/> (Faction enum values:
-/// 0 Authority, 1 Directorate, 3 Left Behind, 4 Expedition). A null key leaves the faction's own value.</summary>
+/// 0 Authority, 1 Directorate, 3 Left Behind, 4 Expedition). A null key leaves the faction's own value. S55 (M16-A-06): a non-null
+/// <paramref name="Biome"/> (<c>[matchup.layout&lt;n&gt;.&lt;biome&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c>) limits the table to maps of that biome and beats the layout-only table.
+/// S55: <paramref name="Tuning"/> names the faction build levers (<c>army_before_tech</c> ... <c>naval_return_pct</c>) the table sets; null = none.</summary>
 public sealed record MatchupOverride(int Layout, int Faction, int Enemy, int? HarassMinArmy = null, int? SiegeCommit = null, int? AaNeedsAir = null,
-    int? RetreatFloor = null, int? AaCapBeforeAir = null, int? MopupHunt = null);
+    int? RetreatFloor = null, int? AaCapBeforeAir = null, int? MopupHunt = null, Biome? Biome = null, TuningPatch? Tuning = null);
