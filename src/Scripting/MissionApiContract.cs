@@ -44,7 +44,7 @@ public static class MissionApiContract
         Add(ApiStatus.Implemented, "M8-03",
             "Trigger.OnLeave", "Trigger.OnHold", "Trigger.OnSeen", "Trigger.OnIdle",
             "Objective.AddHidden", "Objective.Reveal", "Objective.Status",
-            "Mission.Timer", "Mission.TimerCancel", "Mission.TimerLeft", "Mission.AllPrimaryDone", "Mission.AnyPrimaryFailed", "Mission.Difficulty",
+            "Mission.Timer", "Mission.TimerCancel", "Mission.TimerLeft", "Mission.AllPrimaryDone", "Mission.AnyPrimaryFailed", "Mission.Difficulty", "Mission.Chose",
             "Tech.GrantMany", "Tech.List");
         Add(ApiStatus.Implemented, "M8-04", "Reinforce.Zone", "Reinforce.Transport", "Reinforce.Delayed", "Reinforce.Naval", "Reinforce.Rig", "Actor.CreateGroup");
         Add(ApiStatus.Implemented, "M8-05", "Dialogue.Say", "Dialogue.Clear", "Camera.Focus", "Media.MessageKey");

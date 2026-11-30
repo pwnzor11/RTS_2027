@@ -68,6 +68,7 @@ rect = [40, 60, 58, 64]
 rect = [24, 82, 32, 87]
 
 # The fleet: two cruisers in deep water (range 12 cells; they fire only at what the team sees, and their own sight is 8), two destroyers behind them, the Command Ship behind them.
+# S54 C-03 (D-359): destroyer2 is created by mission.lua OnInit unless the exp_11b choice was made (then half the fleet has sailed home).
 # The Directorate garrison: three Rad Mortars on the ridge (range 9, the "cliff guns"), their vents (power), four pillboxes and a platoon on the beach.
 [[actors]]
 type = "exp_cruiser"
@@ -86,12 +87,6 @@ type = "exp_destroyer"
 player = 0
 cell = [45, 93]
 tag = "destroyer1"
-
-[[actors]]
-type = "exp_destroyer"
-player = 0
-cell = [52, 93]
-tag = "destroyer2"
 
 [[actors]]
 type = "exp_command_ship"

@@ -43,6 +43,7 @@ public sealed class S49Exp12Tests
         Assert.Equal("ash_reckoning.map.toml", m.Def.MapFile);
         Assert.Equal(new[] { "exp_up_guided_shells" }, m.Def.UnlocksOnWin);
         var bot = new MissionBot(m);
+        bot.Idle(2);   // S54 C-03: the second destroyer is created by OnInit (tick 1)
         Assert.Equal(2, bot.Count("exp_cruiser"));
         Assert.Equal(2, bot.Count("exp_destroyer"));
         Assert.Equal(1, bot.Count("exp_command_ship"));

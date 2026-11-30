@@ -17,7 +17,7 @@ public sealed class MissionStateContractTests
     private static readonly string[] Hashed =
     {
         "_initDone", "_halted", "_outcome", "_rng", "_counter", "_messageSeq", "_tags", "_triggers", "_objectives", "_messages",
-        "_restricted", "_granted", "_timers", "_aiHooks", "_difficulty", "_arrivals",
+        "_restricted", "_granted", "_timers", "_aiHooks", "_difficulty", "_arrivals", "_choices",
     };
 
     /// <summary>Instance fields that are deliberately not state, each with the reason.</summary>

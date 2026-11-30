@@ -25,6 +25,22 @@ public sealed partial class MissionHost
         _difficulty = tier;
     }
 
+    /// <summary>
+    /// S54 C-03 (D-359): sets the campaign's decided choices, the WON mission id of every decided slot (option A or B), which
+    /// <c>Mission.Chose(id)</c> reports. The campaign start calls this once, before the first Step. Stored sorted (ordinal) and distinct, so
+    /// the state bytes do not depend on the order given; an empty set writes nothing new into the mission state.
+    /// </summary>
+    public void SetCampaignChoices(IEnumerable<string> wonIds)
+    {
+        ArgumentNullException.ThrowIfNull(wonIds);
+        var set = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (string id in wonIds) if (!string.IsNullOrEmpty(id)) set.Add(id);
+        _choices = set.ToArray();
+    }
+
+    /// <summary>S54 C-03: the campaign choices the host knows (sorted won mission ids; empty outside a campaign).</summary>
+    public IReadOnlyList<string> CampaignChoices => _choices;
+
     /// <summary>The tier <c>Mission.Difficulty()</c> returns (1..5, default <see cref="DefaultDifficulty"/>).</summary>
     public int DifficultyTier => _difficulty;
 
@@ -101,7 +117,8 @@ public sealed partial class MissionHost
                 return DynValue.NewBoolean(any);
             }),
             ("AnyPrimaryFailed", _ => DynValue.NewBoolean(_objectives.Exists(static o => o.Primary && o.Status == ObjectiveStatus.Failed))),
-            ("Difficulty", _ => Num(_difficulty)));
+            ("Difficulty", _ => Num(_difficulty)),
+            ("Chose", a => DynValue.NewBoolean(Array.BinarySearch(_choices, Str(a, 0), StringComparer.Ordinal) >= 0)));   // S54 C-03 (D-359)
 
         NewApiTable(s, "Tech",
             ("GrantMany", a =>
