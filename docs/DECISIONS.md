@@ -2674,3 +2674,9 @@ test asserts take the best of N with budgets about 25x the usual time. (6) Full 
 **Decision:** the three option-B ending captions (ending.directorate.02b, ending.left_behind.02b, ending.expedition.02b) and the Archive entry
 "What the Mast Carried" are approved as written (D-086); the `# DRAFT s54` markers are removed. **Why:** owner, "Text approved".
 **Status:** decided by the owner.
+
+### D-362 · 2026-11-30 · Session 55: owner answers Q-106; session-55 scope
+**Decision:** Q-106 (a): after exp_11b the smaller fleet loss stands (exp_12: one destroyer and one marine landing craft; exp_04: one shipment).
+The owner merged PR #138 (asked the lead) and chose all four next-build candidates for session 55: C-04 co-op design round, T-14 (mission
+replays carry the tier and the choices), per-biome layout-2 balance cells, and the smaller items (MissionBot.Train aircraft queue, Field
+Manual layout-2 note once the skirmish screen has a layout row). **Why:** owner, session-55 start. **Status:** decided by the owner.

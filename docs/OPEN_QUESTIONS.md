@@ -4,12 +4,12 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- ⚪ Q-106 · After exp_11b the Expedition's later missions lose less than half the fleet: exp_12 one destroyer and one marine landing craft
-  (2 of 8 naval units), exp_04 one of its two final shipments. Halving exp_12's cruisers left one cruiser that the cliff guns sink, and the
-  mission became unwinnable without a retune. Options: (a) **keep the smaller loss (the message still says half the fleet sailed)**; (b) a
-  bigger loss plus a retune of exp_12's cliff guns (a mission package). Recommendation: (a).
 
 ## Answered
+- ✅ Q-106 · After exp_11b the Expedition's later missions lose less than half the fleet: exp_12 one destroyer and one marine landing craft
+  (2 of 8 naval units), exp_04 one of its two final shipments. Halving exp_12's cruisers left one cruiser that the cliff guns sink, and the
+  mission became unwinnable without a retune. Options: (a) **keep the smaller loss (the message still says half the fleet sailed)**; (b) a
+  bigger loss plus a retune of exp_12's cliff guns (a mission package). Recommendation: (a). **Answered (D-362):** (a), as recommended.
 - ✅ Q-103 · C-03 consequences. The eight alternatives play and rejoin, but nothing later reacts to the choice yet. Design 22 names these
   consequences: dir_08 (Larkin's ending line), lb_08 (Tindall's ending line), exp_11 (exp_12 and exp_04 with fewer ships; the ending's fleet
   slide), exp_08 (the Archive gets the Voice's real broadcasts); and from s53: auth_11b hits auth_12's nest line first. The progress file
