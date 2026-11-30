@@ -27,6 +27,15 @@ function OnInit()
   Objective.SetTarget("beachhead", "beachhead")
   Objective.SetTarget("hold", "beachhead")
   Objective.SetTarget("quarter", "old_quarter")
+  -- S54 C-03 (D-359): the second destroyer and the second marine shipment sail with the fleet unless "The Homeward Half" (exp_11b) was the choice.
+  -- Both cruisers stay: one alone cannot silence the three cliff guns (the guns sink it first), and the guns objective is the mission's gate.
+  if Mission.Chose("exp_11b") then
+    state.half = true
+    Media.MessageKey("e12.half")
+  else
+    state.half = false
+    Actor.Create("exp_destroyer", 0, { x = 52, y = 93 }, "destroyer2")
+  end
   Media.MessageKey("e12.start")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.start")
   Camera.Focus("ridge", 120)
@@ -123,7 +132,9 @@ function Landed()
   Media.MessageKey("e12.landed")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.landed")
   Camera.Focus("beachhead", 120)
-  Mission.Timer("ship2", 1200, ShipTwo, "e12.timer.ship2")
+  if not state.half then   -- S54 C-03 (D-359): the second marine shipment is one of the ships that sailed home
+    Mission.Timer("ship2", 1200, ShipTwo, "e12.timer.ship2")
+  end
   Trigger.AfterDelay(Pick({ 7000, 6800, 6400, 5600, 4200 }), WaveTwo)
 end
 

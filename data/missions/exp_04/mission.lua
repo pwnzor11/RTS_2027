@@ -25,6 +25,9 @@ function OnInit()
   Objective.SetTarget("hold", "beachhead")
   Objective.SetTarget("base", "shaft")
   Objective.SetTarget("ash", "ash_field")
+  -- S54 C-03 (D-359): "The Homeward Half" (exp_11b) sent half the fleet home, so the second of the two final shipments does not come.
+  state.half = Mission.Chose("exp_11b")
+  if state.half then Media.MessageKey("e4.half") end
   Media.MessageKey("e4.start")
   Dialogue.Say(SPEAKER, SPEAKER, "e4.radio.start")
   Camera.Focus("ash_field", 120)
@@ -86,6 +89,7 @@ end
 
 function ShipTwo()
   if state.phase == "done" then return end
+  if state.half then return end   -- S54 C-03 (D-359)
   Media.MessageKey("e4.ship")
   Dialogue.Say("leader_exp_aldersey", "leader_exp_aldersey", "e4.radio.aldersey")
   Shipment(8)
