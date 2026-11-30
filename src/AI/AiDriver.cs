@@ -66,6 +66,11 @@ public sealed class AiDriver
     /// point mirror until the simulation or the AI breaks the symmetry. Never set in play.</summary>
     public bool SharedRandomForMirrorProbe { get; set; }
 
+    /// <summary>S51 (D-353): generator layout of the map being played (1 or 2; 0 = unknown, e.g. a map file). When a slot's faction has a
+    /// <c>[matchup.layout&lt;n&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c> table for this layout and one of its enemies, the slot's profile gets those keys when
+    /// the driver starts. Set before the first Collect; hosts that generate the map set it from the map choice.</summary>
+    public int MapLayout { get; set; }
+
     /// <summary>When set, replaces every profile's command delay (ticks, at least 1).</summary>
     public int? CommandDelayOverride { get; set; }
 
@@ -145,6 +150,8 @@ public sealed class AiDriver
             }
             else s.Saved = null;
             s.SavedStart = start;   // M3-21: a later save writes it back
+            if (MapLayout > 0 && s.Profile.FactionKeys.Matchups.Count > 0)   // S51 D-353: layout + matchup scoped AI keys
+                s.Profile = s.Profile with { FactionKeys = s.Profile.FactionKeys.ForMatch(MapLayout, (int)sim.Setup.FactionOf(s.Player), EnemyFactions(sim.Setup, s.Player)) };
             s.Ai.Start(new AiContext
             {
                 Player = s.Player, PlayerCount = view.PlayerCount, GameSeed = _seed, Profile = s.Profile,
@@ -161,6 +168,22 @@ public sealed class AiDriver
             }
             s.Saved = null;
         }
+    }
+
+    /// <summary>S51: the factions (enum values) of every other slot not on <paramref name="player"/>'s team and not neutral.</summary>
+    private static int[] EnemyFactions(SimSetup setup, byte player)
+    {
+        var list = new List<int>();
+        byte? Team(int p) => setup.Teams is { } t && p < t.Count ? t[p] : null;
+        for (int p = 0; p < setup.PlayerCount; p++)
+        {
+            if (p == player) continue;
+            byte? tp = Team(p), mine = Team(player);
+            if (tp == Teams.Neutral) continue;
+            if (tp is not null && mine is not null && tp == mine) continue;
+            list.Add((int)setup.FactionOf((byte)p));
+        }
+        return list.ToArray();
     }
 
     // ---- M3-21: AI save / restore --------------------------------------------------------------------------------------

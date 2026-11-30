@@ -1030,7 +1030,7 @@ public static class AiCommands
                 // rather than one mirrored game counted twice (docs/balance/m4_16_start_bias.md).
                 using (replay) r = AiMatchRunner.Play(map, w.Rules, w.RulesHash, (ulong)(s * 16 + g), a, b, aInSlot0, ticks, replay,
                     BuildInfo.Version, replay is null ? null : RulesBundle.ReadDirectory(w.RulesDir), swapSlots, start,
-                    obs, landing);
+                    obs, landing, mapLayout: mapChoice?.Layout ?? 0);   // S51 D-353
                 tally.Games++;
                 tally.Ticks += r.EndTick;
                 tally.EndTickSum += r.EndTick;

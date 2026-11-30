@@ -47,3 +47,17 @@ Results: below.
 Layout-1 guard (job l1ai, seeds 1-64, control C v AN, still running at hand-off): control Dir v Exp 46.9 (208 games), Auth v Exp 60.9 (64),
 LB v Exp 45.1 (112). Reading: Sparkers are an Expedition-wide drag that its other strengths offset against the Authority and Left Behind; only
 the layout-2 Directorate pairing exposes it. No global AI key fits; Q-102 asks for the scope of an override.
+
+## Q-102 (a): the matchup table (D-353, D-354)
+`[matchup.layout2.expedition.directorate]` in data/ai/difficulty.toml; the driver applies it only on layout-2 maps to an Expedition slot with a
+Directorate enemy. Build 6802a8ec forgot to hand the keys to the Recruit AI (screen M4 = control); fixed in 64206eac.
+
+| job l2m2 (64206eac, seeds 65-128, paired with l2f1) | Dir v Exp |
+|---|---|
+| C0 control (no table; 64/64 pieces identical to l2f1) | 77.1 |
+| M4 `aa_cap_before_air = 4` | 64.1 |
+| M2 `aa_cap_before_air = 2` | 62.5 |
+| **MN `aa_needs_air = 1` (shipped)** | **56.8** |
+
+Untouched-row proof: Auth v Exp under MN data = l2f1 on all 32 pieces. Decide on seeds 1-64 (job l2md): MN Dir v Exp 52.4 (432 games; Ash 51.6,
+Glass 53.9, Mountains 54.5, Rust 49.6), against F1/I1 79.5 there. Layout 2 now: all six pairings in 46-57 on seeds 65-128.

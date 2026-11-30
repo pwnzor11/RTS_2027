@@ -31,7 +31,7 @@ public static class AiMatchRunner
     public static AiGameResult Play(MapData map, SimRules rules, ulong rulesHash, ulong seed, AiSide sideA, AiSide sideB,
         bool aInSlot0, int maxTicks, Stream? replay = null, string build = "",
         IReadOnlyList<(string Name, string Text)>? rulesFiles = null, bool swapStarts = false, AiStartMode start = AiStartMode.Economy,
-        Action<Simulation, IAiPlayer, IAiPlayer, byte, byte>? observe = null, IReadOnlyList<CellCoord>? landing = null)
+        Action<Simulation, IAiPlayer, IAiPlayer, byte, byte>? observe = null, IReadOnlyList<CellCoord>? landing = null, int mapLayout = 0)
     {
         if (map.StartPositions.Count < 2) throw new ArgumentException("Map needs two start positions.", nameof(map));
         // Economy start places player p at map start p; swapped starts reverse the list so slots trade corners.
@@ -52,7 +52,7 @@ public static class AiMatchRunner
         if (start == AiStartMode.Army) for (byte p = 0; p < 2; p++) SpawnArmy(sim, rules, map, p, swapStarts ? 1 - p : p);
         else SkirmishStart.Apply(sim);
 
-        var driver = new AiDriver(seed);
+        var driver = new AiDriver(seed) { MapLayout = mapLayout };   // S51 D-353: layout + matchup scoped AI keys
         IAiPlayer aiA = Create(sideA), aiB = Create(sideB);
         driver.Add(slotA, aiA, sideA.Profile);
         driver.Add(slotB, aiB, sideB.Profile);
@@ -97,7 +97,7 @@ public static class AiMatchRunner
     /// (a draw). Deterministic for equal inputs.
     /// </summary>
     public static AiMultiResult PlayN(MapData map, SimRules rules, ulong rulesHash, ulong seed, IReadOnlyList<AiSide> sides, int rotate,
-        int maxTicks, Stream? replay = null, string build = "", IReadOnlyList<(string Name, string Text)>? rulesFiles = null)
+        int maxTicks, Stream? replay = null, string build = "", IReadOnlyList<(string Name, string Text)>? rulesFiles = null, int mapLayout = 0)
     {
         int n = sides.Count;
         if (n < 2 || n > 4) throw new ArgumentException("2-4 sides.", nameof(sides));
@@ -114,7 +114,7 @@ public static class AiMatchRunner
         var sim = new Simulation(new SimSetup(seed, map, n, rules, rulesHash) { Factions = allAuthority ? null : factions, NoRebuildDefeat = true });   // M4-17 (D-173)
         ReplayWriter? recorder = replay is null ? null : new ReplayWriter(replay, sim, build, rulesFiles ?? Array.Empty<(string, string)>());
         SkirmishStart.Apply(sim);
-        var driver = new AiDriver(seed);
+        var driver = new AiDriver(seed) { MapLayout = mapLayout };   // S51 D-353: layout + matchup scoped AI keys
         for (int i = 0; i < n; i++) driver.Add((byte)slotOf[i], Create(sides[i]), sides[i].Profile);
 
         var pending = new List<Command>();
