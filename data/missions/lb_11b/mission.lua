@@ -42,10 +42,10 @@ function OnInit()
   Player.KeepAlive(1, true)
   AI.SetTier(1, Mission.Difficulty())
   AI.Defend(1, "base")
-  Actor.CreateGroup(Marines(Pick({ 2, 3, 4, 6, 7 })), 1, { x = 62, y = 10 }, { formation = "box" })
-  Actor.CreateGroup(Marines(Pick({ 2, 3, 4, 6, 8 })), 1, { x = 72, y = 12 }, { formation = "box" })
-  Actor.CreateGroup(Marines(Pick({ 1, 2, 3, 5, 7 })), 1, { x = 64, y = 14 }, { formation = "box" })
-  if Pick({ 0, 0, 1, 1, 2 }) > 0 then Actor.CreateGroup(Gunships(Pick({ 0, 0, 1, 1, 2 })), 1, { x = 62, y = 21 }, { formation = "line" }) end
+  Actor.CreateGroup(Marines(Pick({ 2, 3, 4, 6, 25 })), 1, { x = 62, y = 10 }, { formation = "box" })
+  Actor.CreateGroup(Marines(Pick({ 2, 3, 4, 6, 25 })), 1, { x = 72, y = 12 }, { formation = "box" })
+  Actor.CreateGroup(Marines(Pick({ 1, 2, 3, 5, 25 })), 1, { x = 64, y = 14 }, { formation = "box" })
+  if Pick({ 0, 0, 1, 1, 7 }) > 0 then Actor.CreateGroup(Gunships(Pick({ 0, 0, 1, 1, 7 })), 1, { x = 62, y = 21 }, { formation = "line" }) end
 
   Mission.Timer("tender", TENDER, TenderArrives, "l11b.timer.tender")
   Trigger.AfterDelay(GRANT_AT, GrantAirKit)
@@ -87,7 +87,7 @@ function SortieGap()
 end
 
 function SortieSize()
-  local sizes = { 1, 1, 2, 2, 3 }
+  local sizes = { 1, 1, 2, 2, 7 }
   return sizes[Mission.Difficulty()]
 end
 
