@@ -88,7 +88,7 @@ public sealed class MatchRulesGameTests
     [Fact]
     public void The_lobby_blob_has_a_new_version_so_an_older_build_refuses_it()
     {
-        Assert.Equal(4, LobbyCodec.Version);   // C-04-01: shared slots; C-04-03: the co-op campaign block
+        Assert.Equal(5, LobbyCodec.Version);   // C-04-01: shared slots; C-04-03: the co-op campaign block; C-04-05: the preference
         byte[] blob = LobbyCodec.Encode(Lobby(MatchRules.Default));
         blob[0] = 1;
         Assert.Throws<InvalidDataException>(() => LobbyCodec.Decode(blob));

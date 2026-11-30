@@ -34,7 +34,7 @@ public sealed class Coop03LobbyTests
         LobbyData back = LobbyCodec.Decode(LobbyCodec.Encode(d));
         Assert.Equal(new CoopLobby("authority", "auth_01", 4), back.Coop);
         Assert.Equal(d, back);
-        Assert.Equal(4, LobbyCodec.Version);
+        Assert.Equal(5, LobbyCodec.Version);
         Assert.Null(LobbyCodec.Decode(LobbyCodec.Encode(LobbyHost.Initial("Hosty", LobbyMap.Curated))).Coop);
         Assert.Throws<InvalidDataException>(() => LobbyCodec.Decode(LobbyCodec.Encode(d with { Coop = new CoopLobby("authority", "../x", 4) })));
         Assert.Throws<InvalidDataException>(() => LobbyCodec.Decode(LobbyCodec.Encode(d with { Coop = new CoopLobby("authority", "auth_01", 9) })));

@@ -15,7 +15,7 @@ namespace Rts.Game.Lan.Lobby;
 public static class LobbyCodec
 {
     /// <summary>Blob format version.</summary>
-    public const byte Version = 4;   // C-04-03 (D-364): 4 adds the co-op campaign block (flag, faction, mission, tier) after AllowSharedSlots; QOL-07 (D-313): 2 added the match rules after the command delay; C-04-01 (D-364): 3 adds AllowSharedSlots after the rules and a co-commander (peer, name, ready) after each slot
+    public const byte Version = 5;   // C-04-05 (D-364): 5 adds the guest's preferred C-03 option and the choice-open flag to the co-op block, and a preference field to the slot request; C-04-03 (D-364): 4 adds the co-op campaign block (flag, faction, mission, tier) after AllowSharedSlots; QOL-07 (D-313): 2 added the match rules after the command delay; C-04-01 (D-364): 3 adds AllowSharedSlots after the rules and a co-commander (peer, name, ready) after each slot
 
     /// <summary>Longest map file name, in UTF-8 bytes.</summary>
     public const int MaxFileBytes = 120;
@@ -108,7 +108,7 @@ public static class LobbyCodec
         w.Bool(data.Coop is not null);
         if (data.Coop is { } coop)
         {
-            w.Str(coop.Faction, MissionSetupData.MaxIdBytes); w.Str(coop.MissionId, MissionSetupData.MaxIdBytes); w.U8(coop.Tier);
+            w.Str(coop.Faction, MissionSetupData.MaxIdBytes); w.Str(coop.MissionId, MissionSetupData.MaxIdBytes); w.U8(coop.Tier); w.Str(coop.Prefer, MissionSetupData.MaxIdBytes); w.Bool(coop.ChoiceOpen);
         }
 
         w.U8(data.Slots.Count);
@@ -138,7 +138,10 @@ public static class LobbyCodec
         CoopLobby? coop = null;
         if (r.Bool())
         {
-            coop = new CoopLobby(r.Str(MissionSetupData.MaxIdBytes), r.Str(MissionSetupData.MaxIdBytes), r.U8());
+            string cf = r.Str(MissionSetupData.MaxIdBytes), cm = r.Str(MissionSetupData.MaxIdBytes);
+            int ct = r.U8();
+            string cp = r.Str(MissionSetupData.MaxIdBytes);
+            coop = new CoopLobby(cf, cm, ct, cp, r.Bool());
             if (!coop.IsValid) throw new InvalidDataException("Bad co-op campaign choice.");
             if (!shared) throw new InvalidDataException("A co-op campaign lobby shares its slot.");
         }

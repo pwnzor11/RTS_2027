@@ -442,7 +442,25 @@ public sealed class LobbyScreen : IScreen
             new MenuButton("<", () => _host.SetCoopTier((_host.Data.Coop?.Tier ?? 3) - 1)), new MenuButton(">", () => _host.SetCoopTier((_host.Data.Coop?.Tier ?? 3) + 1)))
         { WidthTexts = _tiers.Select(CoopText.TierRow).ToArray() });
         rows.Add(new(() => CoopLobby.TierHint) { Info = true });
-        // PENDING C-04-05: the C-03 choice view and the guest's preferred option shown here (a choice slot lists both options for now)
+        // C-04-05 (Q-111 b): an inline C-03 choice view: the host picks, the guest's marked option is shown
+        if (_host.Data.Coop is { } coop && CoopChoiceView.Build(ctx.DataDir, coop) is { } view)
+        {
+            foreach (string line in view.PromptLines(56)) rows.Add(new(() => line) { Info = true });
+            foreach (ChoiceOption option in view.Options)
+            {
+                ChoiceOption o = option;
+                Func<string> text = () => o.Text + (coop.ChoiceOpen && o.Id == coop.MissionId ? CoopText.HostPickMark : "");
+                if (coop.ChoiceOpen && o.CanStart) rows.Add(new(text, () => _host.SetCoopMission(coop.Faction, o.Id), null, new MenuButton("Pick", () => _host.SetCoopMission(coop.Faction, o.Id))) { WidthTexts = new[] { new string('W', 60) } });
+                else rows.Add(new(text) { Info = true });
+            }
+
+            if (coop.ChoiceOpen)
+            {
+                string? preferred = CoopChoiceView.PreferredTitle(ctx.DataDir, coop);
+                rows.Add(new(() => !_host.Data.Slots[0].HasCo ? "" : preferred is null ? CoopText.NoPreferenceLine : CoopText.PrefersLine(preferred)) { Info = true });
+            }
+        }
+
         LobbySlotState s0 = _host.Data.Slots[0];
         var buttons = new List<MenuButton>();
         if (s0.HasCo) buttons.Add(new MenuButton("Kick co", () => _host.Kick(_host.Data.Slots[0].CoPeer)));
@@ -486,6 +504,22 @@ public sealed class LobbyScreen : IScreen
     {
         rows.Add(new(() => CoopText.GuestLine(FactionPickModel.NameOf(coop.Faction), CoopMissionTitle(coop), TierName(coop.Tier))) { Info = true });
         rows.Add(new(() => CoopLobby.TierHint) { Info = true });
+        // C-04-05 (Q-111 b): the same choice view, read-only, with a "Prefer" toggle per option while the slot is open
+        if (CoopChoiceView.Build(CampaignFlow.DataDir(_s), coop) is { } view)
+        {
+            foreach (string line in view.PromptLines(56)) rows.Add(new(() => line) { Info = true });
+            if (coop.ChoiceOpen) rows.Add(new(() => CoopText.GuestChoiceLine) { Info = true });
+            foreach (ChoiceOption option in view.Options)
+            {
+                ChoiceOption o = option;
+                bool marked = coop.ChoiceOpen && coop.Prefer == o.Id;
+                string text = o.Text + (marked ? CoopText.PreferredMark : "");
+                if (coop.ChoiceOpen && o.CanStart)
+                    rows.Add(new(() => text, () => _client!.SetPreference(marked ? "" : o.Id), null, new MenuButton(CoopText.PreferButton(marked), () => _client!.SetPreference(marked ? "" : o.Id))) { WidthTexts = new[] { new string('W', 60) } });
+                else rows.Add(new(() => text) { Info = true });
+            }
+        }
+
         int me = d.SlotOf(_client!.LocalPeer);
         rows.Add(new(() => LobbyText.CoopSlotLine(d.Slots[0], isLocal: me == 0), null, null, Array.Empty<MenuButton>())
         {

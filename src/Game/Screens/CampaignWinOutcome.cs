@@ -12,4 +12,5 @@ namespace Rts.Game.Screens;
 /// <param name="Final">True when this was the last mission of the faction's campaign (the ending follows).</param>
 /// <param name="Saved">False when the progress file could not be written, or the win could not be recorded in this file at all.</param>
 /// <param name="After">The progress after the win (unchanged when it could not be recorded).</param>
-public sealed record CampaignWinOutcome(DebriefModel Model, bool Final, bool Saved, CampaignProgress After);
+/// <param name="OtherOption">C-04-05 (Q-C04-b): true when <paramref name="Saved"/> is false because this co-op file took the other option of the mission's C-03 slot.</param>
+public sealed record CampaignWinOutcome(DebriefModel Model, bool Final, bool Saved, CampaignProgress After, bool OtherOption = false);
