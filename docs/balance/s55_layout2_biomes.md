@@ -78,5 +78,5 @@ Mountains Authority v Directorate (base 35.5):
 Shipped (D-367): `[matchup.layout2.ash_plains.left_behind.directorate] retreat_floor_pct = 15` and
 `[matchup.layout2.mountains.directorate.authority] retreat_floor_pct = 40`. MR40 over MR20: equal distance from 50 but a consistent effect on
 both seed sets (+15.2, +15.2) where MR20 was not (+10.9, +2.3). By construction no other cell moves. Every layout-2 cell is now inside 40-60 on
-the 256-game baseline except none: the four mild cells (Ash Auth v Exp 44.3, Ash Auth v LB 59.8, Glass Auth v LB 59.2, Glass LB v Exp 58.4)
+the 256-game baseline; the four cells near the edge (Ash Auth v Exp 44.3, Ash Auth v LB 59.8, Glass Auth v LB 59.2, Glass LB v Exp 58.4)
 stay as they are.

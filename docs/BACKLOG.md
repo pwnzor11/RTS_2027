@@ -56,7 +56,8 @@ auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the origin
 ## Status after session 55 (2026-11-30)
 Done on integ-s55: PR #138 landed; T-14 (replay format 17: tier, choices, start tech; exact campaign replays; par fix in campaign starts);
 biome-scoped matchup tables; skirmish Map style row + Field Manual note; MissionBot aircraft queue; C-04 design round (design 24, Q-107..Q-115
-waiting); layout-2 per-biome baseline l2b55 on the cluster. Open: Q-107..Q-115; per-biome screens and decide.
+waiting); layout-2 per-biome baseline l2b55 on the cluster. C-04-01..05 built (D-365); matchup tables reach faction tier tables and accept build levers (D-366); two biome tables shipped (D-367, every
+layout-2 cell 40-60). Open: C-04-06 owner two-PC test; Field Manual pages for co-op; exp_11b tier-5 cliff re-probe now that the walk gets jets.
 
 ## Status after session 54 (2026-11-30)
 Done on integ-s54: C-03 consequences (Mission.Chose, exp_12/exp_04 fleet, ending variants and an Archive entry as drafts), pars for four

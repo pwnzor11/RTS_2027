@@ -902,6 +902,8 @@ PCs need this build).
 - Replays: finish a campaign mission at tier 4 or 5 (ideally one after a C-03 choice, e.g. exp_12 after exp_11b), save the replay and watch it:
   it plays the same battle without a desync warning; the old "watchable only" note is gone.
 - Par medals in the campaign: a fast win of a mission with a par (e.g. auth_01 under 8:00) now awards "Par time" (campaign starts lost the par).
+- Layout-2 balance by biome (D-367): no visible change except results; on a Zoned Ash Plains map the Left Behind AI pulls damaged waves back
+  against the Directorate, and on Zoned Mountains the Directorate AI does so against the Authority.
 - Skirmish setup: a generated map shows "Map style: Classic" / "Map style: Zoned" after Size; Zoned 4-player games default to 2 v 2.
 - Co-op (two game windows on one PC, the second joins 127.0.0.1, or two PCs): LAN Game > Host > "Mode: Co-op campaign"; pick Authority,
   auth_01, a tier; the guest sees "Co-op campaign: ..." and "+ Lieutenant"; Start -> both see the briefing, both press Ready -> the mission runs
