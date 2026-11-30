@@ -13,7 +13,6 @@ local HEAD_TAGS = { "head_a", "head_b", "head_c" }
 local SEAL_HOLD = 300          -- ticks an engineer must stand in a head's zone to seal it
 local BREAKOUT_AT = 13000      -- the shift breaks out if a head is still open at this tick
 local STARVE_TICKS = 3600      -- how long the sealed shift takes to starve
-local WAVE_AT = { 3000, 5500, 8000, 10500 }
 
 function OnInit()
   state.over = false
@@ -47,10 +46,10 @@ function OnInit()
   Guards()
 
   Mission.Timer("breakout", BREAKOUT_AT, Breakout, "a8b.timer.breakout")
-  Trigger.AfterDelay(WAVE_AT[1], Wave1)
-  Trigger.AfterDelay(WAVE_AT[2], Wave2)
-  Trigger.AfterDelay(WAVE_AT[3], Wave3)
-  Trigger.AfterDelay(WAVE_AT[4], Wave4)
+  Trigger.AfterDelay(3000, Wave1)
+  Trigger.AfterDelay(5500, Wave2)
+  Trigger.AfterDelay(8000, Wave3)
+  Trigger.AfterDelay(10500, Wave4)
   Trigger.AfterDelay(Pick({ 6000, 5200, 4000, 2400, 1200 }), MolesFirst)
   Trigger.AfterDelay(Pick({ 10000, 9000, 7000, 4200, 2400 }), MolesSecond)
   Trigger.Every(10, CheckSeal)
@@ -90,9 +89,9 @@ end
 -- the shift's guards: a squad on each head and a small one on the hoist
 function Guards()
   for i, tag in ipairs(HEAD_TAGS) do
-    Actor.CreateGroup(Squad(Pick({ 2, 2, 4, 7, 12 }), Pick({ 0, 0, 1, 2, 4 }), Pick({ 0, 0, 0, 1, 3 })), 1, Actor.Cell(tag))
+    Actor.CreateGroup(Squad(Pick({ 2, 2, 4, 7, 20 }), Pick({ 0, 0, 1, 2, 7 }), Pick({ 0, 0, 0, 1, 5 })), 1, Actor.Cell(tag))
   end
-  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 5, 10 }), Pick({ 0, 0, 1, 2, 4 }), Pick({ 0, 0, 0, 1, 2 })), 1, Actor.Cell("hoist"))
+  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 5, 20 }), Pick({ 0, 0, 1, 2, 7 }), Pick({ 0, 0, 0, 1, 5 })), 1, Actor.Cell("hoist"))
 end
 
 function OpenHeads()
@@ -125,19 +124,19 @@ end
 function Wave1()
   WaveCall(1)
   if state.over or state.starving then return end
-  SendBreakout(Pick({ 3, 4, 6, 10, 16 }), Pick({ 0, 0, 1, 3, 5 }), Pick({ 0, 0, 0, 1, 3 }))
+  SendBreakout(Pick({ 3, 4, 6, 10, 22 }), Pick({ 0, 0, 1, 3, 6 }), Pick({ 0, 0, 0, 1, 4 }))
 end
 
 function Wave2()
   WaveCall(2)
   if state.over or state.starving then return end
-  SendBreakout(Pick({ 4, 5, 7, 12, 18 }), Pick({ 0, 1, 1, 3, 6 }), Pick({ 0, 0, 1, 2, 4 }))
+  SendBreakout(Pick({ 4, 5, 7, 12, 21 }), Pick({ 0, 1, 1, 3, 7 }), Pick({ 0, 0, 1, 2, 4 }))
 end
 
 function Wave3()
   WaveCall(3)
   if state.over or state.starving then return end
-  SendBreakout(Pick({ 4, 6, 8, 14, 20 }), Pick({ 0, 1, 2, 4, 7 }), Pick({ 0, 0, 1, 2, 4 }))
+  SendBreakout(Pick({ 4, 6, 8, 14, 21 }), Pick({ 0, 1, 2, 4, 7 }), Pick({ 0, 0, 1, 2, 4 }))
 end
 
 function Wave4()
