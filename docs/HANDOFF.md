@@ -1,30 +1,43 @@
-# Handoff: Session 55 — owner approval of the ending drafts, play-checks, land integ-s54
-Last commit: `docs: Session 54 handoff` on `integ-s54` (PR #138 to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
+# Handoff: Session 56 — owner two-PC co-op test (C-04-06), Field Manual co-op pages, land integ-s55
+Last commit: `docs: Session 55 handoff` on `integ-s55` (PR to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
 after the merge.
-Where things stand: every C-03 choice now has consequences: three ending slides vary, an Archive entry unlocks after exp_08b (owner-approved, D-361),
-exp_12 and exp_04 field fewer ships after exp_11b, and mission scripts can read any choice (`Mission.Chose`). Four alternatives have pars.
-Full campaign sweep sw54 is the baseline (docs/balance/s54_campaign_sweep.md). Save format 16, replay format 16, mission-state tail 6.
-Decisions up to D-361. OPEN_QUESTIONS: Q-106 (⚪).
+Where things stand: co-op campaign over LAN is built (C-04-01..05, D-365): two players share one base in any of the 56 missions, co-op progress
+files per machine, host leaving -> continue alone, Retry, the C-03 choice view with the guest's preference. Replays are format 17 (tier,
+choices, start tech: exact campaign replays). Layout 2: matchup tables can be biome scoped and carry build levers; two biome tables ship; every
+layout-2 biome cell is 40-60 (D-367). Skirmish "Map style" row. Save format 16 (GameSaveHeader 11), replay 17, LAN protocol 2, lobby blob 5.
+Decisions up to D-367. OPEN_QUESTIONS: none open.
 
-## Start here (session 55; shown to the user as the plan; nothing starts until they say go)
-1. **Land PR #138** if it is still open (Windows CI green).
-2. Q-106 (fleet loss size after exp_11b). The ending captions and Archive entry are approved (D-361).
-3. **Play-checks:** USER_CHECKS sessions 44-54 (one alternative per faction; exp_12/exp_04 after exp_11b).
-4. Next build candidates (owner to pick): C-04 co-op design; T-14 (mission replays carry the tier and choices: replay format 17); per-biome
-   layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6 per the s52 handoff); MissionBot.Train aircraft queue; Field Manual note for layout 2
-   once the skirmish screen gets a layout row (design 16).
+## Start here (session 56; shown to the user as the plan; nothing starts until they say go)
+1. **Land the integ-s55 PR** if it is still open (Windows CI green; the owner asks the lead to merge).
+2. **Owner's two-PC co-op evening (C-04-06):** USER_CHECKS session 55 co-op steps (one build mission, one commando mission, one C-03 slot,
+   host leaving, Retry); fix what it finds.
+3. **Field Manual:** a co-op page in Part II (LAN) and the replay note (exact playback); rebuild the PDF.
+4. Smaller: exp_11b tier-5 cliff re-probe (the walk now gets jets: 11+ airships may now be winnable, D-349); C-04-06 CI soak (one mission per
+   faction in CI); the four near-edge layout-2 cells if wanted.
 
 ## Half-finished work
-- Nothing.
+- Nothing in code. Cluster jobs all read (l2b55 baseline, l2bs, l2bt/u/v screens, l2bw decide, sw55).
 
 ## Waiting on the user
-- Merge PR #138; Q-106; play-checks (USER_CHECKS 44-54).
+- Merge the integ-s55 PR; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
+- Earlier: M9-15 two-PC LAN test (now together with C-04-06); M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery";
+  D-321 LFS migration.
 - **Delete branches**: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, integ-s51, integ-s52,
-  integ-s51-t12, integ-s53, and integ-s54 after its merge.
+  integ-s51-t12, integ-s53, integ-s54, and integ-s55 after its merge.
 
 ## How to run this session
+- Session 55 lessons:
+  - **Prove every balance key per faction with one CLI game before a screen.** The first biome screen (13 variants, 104 pieces) was identical to
+    the baseline because matchup keys never reached factions with their own tier tables (fixed, D-366). Pattern: copy data/, append one table,
+    `dotnet Tools.dll ai match ... --seeds 1 --first 65 --ticks 20000 --ledger 1`, compare with the plain copy.
+  - Retreat floors are the strongest per-cell lever for tier-3 Directorate / Authority / Left Behind (they never retreat by default): 15-40 %
+    moved a cell 14-40 points. Build levers (adapt_*, army_before_tech) moved less and often the wrong way.
+  - pair55.py (k3s-cluster claude/rts/s55/, and pair55b.py with OFF=0 for chunks 0-7) pairs a variant directory with the l2b55 baseline piece
+    for piece; a C0 on a new build proves the pairing in one round.
+  - Co-op packages split cleanly by file ownership: lobby (C-04-01) / session + setup codec (C-04-02) in parallel, then flow (C-04-03), then
+    drops (C-04-04) / lobby choice view (C-04-05) in parallel. Byte-probe tests on lobby blobs break whenever a block is inserted: grep them.
+  - The two-window test on one PC shares one settings folder: both windows write the same co-op file.
 - Session 54 lessons:
   - **Merging PRs:** the session's safety check refused the lead's merge call until the owner asked for the merge in chat; ask in the briefing.
   - **Grep tests before changing a data field:** adding par_seconds broke four S53 tests that pinned 0 (`grep -rn ParSeconds tests`).

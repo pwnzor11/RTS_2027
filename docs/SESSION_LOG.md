@@ -966,3 +966,5 @@ l2b55 (384 pieces), screen l2bs (inert: the D-366 bug), exp_11/exp_11b re-sweep 
 **Problems / notes:** the first biome screen was wasted on keys that never reached the target factions: prove each key per faction with a CLI
 game first (now done per key in s55 biome2's table).
 **Next session should:** HANDOFF "Start here".
+**Session 55 addendum:** after the D-366 fix, screens l2bt/l2bu/l2bv and decide l2bw found retreat floors that fix both low cells; shipped
+as D-367 (Ash Dir v LB 53.0, Mountains Auth v Dir 54.3); every layout-2 biome cell is 40-60.
