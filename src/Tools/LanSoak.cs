@@ -7,6 +7,7 @@ using Rts.Net;
 using Rts.Net.Lockstep;
 using Rts.Net.Loopback;
 using Rts.Net.Udp;
+using Rts.Scripting;
 using Rts.Sim;
 using Rts.Sim.Core;
 using Rts.Sim.Map;
@@ -21,6 +22,13 @@ internal sealed record LanSoakOptions(int Players, int Ticks, int LatencyMs, int
 /// <summary>What a `lan soak` run found.</summary>
 internal sealed record LanSoakResult(int HashesCompared, int Desyncs, int Unchecked, bool AllAgree, bool ReplayMatches, bool Finished,
     ulong FinalHash, int Bundles, int Commands, int Rejected);
+
+/// <summary>C-04-02: settings of one `lan soak --mission` run (the shared LAN options plus the mission, its tier and C-03 choices).</summary>
+internal sealed record LanMissionSoakOptions(LanSoakOptions Lan, string MissionId, int MissionTier, IReadOnlyList<string> Choices);
+
+/// <summary>C-04-02: what a `lan soak --mission` run found. <see cref="Skipped"/> names why the AI cannot play the mission (then nothing else counts).</summary>
+internal sealed record LanMissionSoakResult(LanSoakResult? Lan, string? Skipped, string Outcome, int OutcomeTick, int GuestOrders,
+    int StartTechCount, int OutsideAllowList, int Player0Commands);
 
 /// <summary>
 /// M9-03: a whole LAN match in one process. The host and players-1 clients each build the same Simulation (the `ai match` map for two
@@ -103,6 +111,181 @@ internal static class LanSoak
         foreach (INetTransport t in clientTransports) t.Dispose();
         return new LanSoakResult(host.HashesCompared, host.HashMismatches, host.HashesUnchecked, agree, replay, finished, final,
             bundles.Count, bundles.Sum(b => b.Commands.Length), host.RejectedCommands);
+    }
+
+    /// <summary>
+    /// C-04-02 (design 24 §4 C-04-02): a campaign mission over LAN under shared control. The host and peers-1 guests each build the mission
+    /// from the same start values (mission id, tier, choices, start tech: what the host's mission setup carries; nothing is read from a
+    /// progress file), every peer is mapped to the mission's human player, the host runs the mission's AI slots and one AI on the human
+    /// player (design 24 §2.2 item 9), and each guest also sends a no-op order for the human player now and then, so commands from two
+    /// peers for one player go through the scheduler. The start tech is the mission's own restriction plus its <c>starts_with</c> (an
+    /// empty campaign: <c>CampaignService.AllowListFor</c> with no progress). Every tick the host checks that the human player's queues hold
+    /// nothing outside the allow-list. Mission AI hooks (<c>AI.*</c>, Game-side MissionAiHooks) are not attached: they steer the host's AIs
+    /// only and never touch lockstep. Skips (no exception) when the mission has no human player or the AI on it stops on an error.
+    /// </summary>
+    public static LanMissionSoakResult RunMission(LanMissionSoakOptions mo, string dataDir, IReadOnlyList<DifficultyProfile> tiers)
+    {
+        LanSoakOptions o = mo.Lan;
+        MissionDef def = MissionLoader.Load(MissionLoader.FolderOf(dataDir, mo.MissionId));
+        MissionPlayer? human = def.Players.FirstOrDefault(p => p.Role == "human");
+        if (human is null) return Skip($"mission '{mo.MissionId}' has no human player");
+        IReadOnlyList<string>? startTech = EmptyCampaignAllowList(def, human);
+        byte humanPlayer = (byte)human.Slot;
+
+        int clients = o.Players - 1;
+        (INetTransport hostTransport, INetTransport[] clientTransports) = CreateLoopback(o, clients);
+        MissionSession hostSession = BuildMission(dataDir, mo, startTech);
+        var clientSessions = new MissionSession[clients];
+        for (int i = 0; i < clients; i++) clientSessions[i] = BuildMission(dataDir, mo, startTech);
+        Simulation hostSim = hostSession.Sim;
+
+        DifficultyProfile enemyTier = tiers[Math.Clamp(mo.MissionTier, 1, tiers.Count) - 1];
+        DifficultyProfile humanTier = tiers[o.Tier - 1];
+        string aiId = AiRegistry.Contains(AiRegistry.RecruitId) ? AiRegistry.RecruitId : AiRegistry.SkirmisherId;   // as the game's mission AI
+        var driver = new AiDriver(o.Seed);
+        foreach (byte slot in hostSession.AiSlots)
+        {
+            if (!AiRegistry.TryCreate(aiId, enemyTier, out IAiPlayer? ai)) throw new InvalidOperationException($"AI '{aiId}' missing");
+            driver.Add(slot, ai, enemyTier);
+        }
+        if (!AiRegistry.TryCreate(aiId, humanTier, out IAiPlayer? commander)) throw new InvalidOperationException($"AI '{aiId}' missing");
+        driver.Add(humanPlayer, commander, humanTier);
+
+        var bundles = new List<NetMessage.TurnBundle>();
+        int outside = 0;
+        string outcome = "None";
+        int outcomeTick = -1;
+        var host = new LockstepHost(hostTransport, o.Delay, (_, b) =>
+        {
+            hostSim.Step(b);
+            outside += CountOutsideAllowList(hostSim, humanPlayer);
+            if (outcomeTick < 0 && hostSession.Host.Outcome != MissionOutcome.None)
+            {
+                outcome = hostSession.Host.Outcome.ToString();
+                outcomeTick = hostSim.Tick;
+            }
+        })
+        {
+            EndTick = o.Ticks,
+            CollectAi = (_, list) => driver.Collect(hostSim, list),
+            HashAt = t =>
+            {
+                foreach ((int Tick, ulong Hash) h in hostSim.RecentHashes) if (h.Tick == t) return h.Hash;
+                return null;
+            },
+        };
+        host.SetSlot(LockstepHost.HostPeer, humanPlayer);
+        for (int i = 0; i < clients; i++) { host.SetSlot(i + 1, humanPlayer); host.AddPeer(i + 1); }
+        host.BundleSealed += bundles.Add;
+        var lockstepClients = new LockstepClient[clients];
+        for (int i = 0; i < clients; i++)
+        {
+            Simulation sim = clientSessions[i].Sim;
+            lockstepClients[i] = new LockstepClient(clientTransports[i], o.Delay, (_, b) => sim.Step(b), _ =>
+            {
+                IReadOnlyList<(string Part, ulong Hash)> subs = sim.ComputeHashes(out ulong full);
+                var arr = new ulong[subs.Count];
+                for (int k = 0; k < arr.Length; k++) arr[k] = subs[k].Hash;
+                return (full, arr);
+            });
+        }
+
+        int expected = clients * (o.Ticks / SimConstants.HashIntervalTicks);
+        long maxSteps = (long)o.Ticks * 50 + 100_000;   // iteration cap on the virtual clock (T-12: never a wall-clock deadline)
+        long now = 0;
+        bool finished = false;
+        int guestOrders = 0;
+        int[] lastOrderTick = new int[clients];
+        string? skipped = null;
+        for (long step = 0; step < maxSteps; step++)
+        {
+            if (host.Tick == o.Ticks && lockstepClients.All(c => c.Tick == o.Ticks) && host.HashesCompared + host.HashesUnchecked >= expected)
+            {
+                finished = true;
+                break;
+            }
+            if (host.Desync is not null) break;
+            if (driver.IsFaulted(humanPlayer))
+            {
+                skipped = $"the AI on the human player of '{mo.MissionId}' stopped on an error at tick {hostSim.Tick} (see the line above)";
+                break;
+            }
+            now += StepMicroseconds;
+            host.Update(now);
+            for (int i = 0; i < clients; i++)
+            {
+                LockstepClient c = lockstepClients[i];
+                c.Update(now);
+                // the guest commander: a no-op order (rally of no factory, ignored by the sim) for the shared player every 100 ticks
+                if (c.Tick > 0 && c.Tick % 100 == 0 && lastOrderTick[i] != c.Tick && c.Tick < o.Ticks - 2 * o.Delay)
+                {
+                    lastOrderTick[i] = c.Tick;
+                    c.Submit(new Command(0, humanPlayer, 0, CommandKind.Rally, EntityId.None, EntityId.None, default, (int)ActorKind.Building));
+                    guestOrders++;
+                }
+            }
+        }
+
+        if (skipped is not null)
+        {
+            hostTransport.Dispose();
+            foreach (INetTransport t in clientTransports) t.Dispose();
+            return Skip(skipped);
+        }
+        ulong final = hostSim.ComputeStateHash();
+        bool agree = finished && clientSessions.All(s => s.Sim.ComputeStateHash() == final);
+        bool replay = finished && ReplayMission(dataDir, mo, startTech, o.Ticks, bundles) == final;
+        int player0 = bundles.Sum(b => b.Commands.Count(c => c.Player == humanPlayer));
+        hostTransport.Dispose();
+        foreach (INetTransport t in clientTransports) t.Dispose();
+        var lan = new LanSoakResult(host.HashesCompared, host.HashMismatches, host.HashesUnchecked, agree, replay, finished, final,
+            bundles.Count, bundles.Sum(b => b.Commands.Length), host.RejectedCommands);
+        return new LanMissionSoakResult(lan, null, outcome, outcomeTick, guestOrders, startTech?.Count ?? -1, outside, player0);
+    }
+
+    private static LanMissionSoakResult Skip(string why) => new(null, why, "None", -1, 0, -1, 0, 0);
+
+    /// <summary>The human start tech of a campaign start with an empty progress (as CampaignService.AllowListFor); null = no restriction.</summary>
+    private static IReadOnlyList<string>? EmptyCampaignAllowList(MissionDef def, MissionPlayer human)
+    {
+        if (human.Tech == null && def.StartsWith.Count == 0) return null;
+        var set = new SortedSet<string>(StringComparer.Ordinal);
+        if (human.Tech != null) foreach (string id in human.Tech) set.Add(id);
+        foreach (string id in def.StartsWith) set.Add(id);
+        return set.ToList();
+    }
+
+    // Every peer builds the mission from the same start values, as a LAN mission does from the host's setup (C-04-02).
+    private static MissionSession BuildMission(string dataDir, LanMissionSoakOptions mo, IReadOnlyList<string>? startTech)
+    {
+        MissionSession session = MissionSession.Create(dataDir, mo.MissionId, startTech is null ? null : d => MissionReplay.WithHumanTech(d, startTech));
+        session.Host.SetDifficulty(mo.MissionTier);
+        if (mo.Choices.Count > 0) session.Host.SetCampaignChoices(mo.Choices);
+        return session;
+    }
+
+    // Queued or finished-and-waiting items of the human player that its mission allow-list does not grant (0 expected: the sim refuses them).
+    private static int CountOutsideAllowList(Simulation sim, byte player)
+    {
+        if (sim.UnlockFilter is not { } allowed) return 0;
+        int n = 0;
+        for (var c = ProductionCategory.Infantry; c <= ProductionCategory.Defence; c++)
+        {
+            for (int k = 0; k < sim.Production.QueueLength(player, c); k++)
+                if (!allowed(player, c, sim.Production.QueuedType(player, c, k))) n++;
+            int ready = sim.Production.ReadyType(player, c);
+            if (ready >= 0 && !allowed(player, c, ready)) n++;
+        }
+        return n;
+    }
+
+    private static ulong ReplayMission(string dataDir, LanMissionSoakOptions mo, IReadOnlyList<string>? startTech, int ticks, List<NetMessage.TurnBundle> bundles)
+    {
+        Simulation sim = BuildMission(dataDir, mo, startTech).Sim;
+        var byTick = new Dictionary<int, Command[]>();
+        foreach (NetMessage.TurnBundle b in bundles) byTick[b.Tick] = b.Commands;
+        for (int t = 0; t < ticks; t++) sim.Step(byTick.TryGetValue(t, out Command[]? c) ? c : Array.Empty<Command>());
+        return sim.ComputeStateHash();
     }
 
     private static (INetTransport, INetTransport[]) CreateLoopback(LanSoakOptions o, int clients)

@@ -262,6 +262,13 @@ public sealed class AiDriver
         return null;
     }
 
+    /// <summary>C-04-02 (diagnostics, `lan soak --mission`): true when the AI of slot <paramref name="player"/> stopped on an exception (A43 AI-07).</summary>
+    public bool IsFaulted(byte player)
+    {
+        foreach (Slot s in _slots) if (s.Player == player) return s.Faulted;
+        return false;
+    }
+
     private static bool TryReadSaved(byte[] payload, out ushort sequence, out CellCoord start, out byte[] aiBytes)
     {
         sequence = 0; start = default; aiBytes = Array.Empty<byte>();
