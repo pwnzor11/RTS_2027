@@ -1,0 +1,28 @@
+# Authority 11b "Strike the Device" locale. Speakers: Brigadier Wrenfield (leader_auth_wrenfield), Lieutenant Dray (leader_auth_dray),
+# Thrall on the enemy net (leader_dir_thrall).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"a11b.start" = "Break the three Directorate batteries on the approach to the device before the clock runs out."
+"a11b.radio.start" = "Wrenfield. We leave the holes in the ground and go for the guns. Three batteries, one clock. Keep moving."
+"a11b.radio.dray" = "Dray. The vaults will keep. I would rather they did not have to. Please be quick."
+"a11b.relay.w" = "A Directorate relief squad is coming in from the west."
+"a11b.relay.e" = "A Directorate relief squad is coming in from the east."
+"a11b.relay.third" = "More Directorate relief is on the road."
+"a11b.radio.thrall" = "Thrall. The Authority has turned its back on the holes. Good. Make the road expensive."
+"a11b.battery" = "A battery is broken."
+"a11b.radio.first" = "One battery down. Do not stop to admire it. Two to go."
+"a11b.radio.second" = "Two down. The approach is almost open."
+"a11b.cache" = "A crate of launch-site drawings is recovered."
+"a11b.radio.cache" = "Dray. Those are the site drawings. Perhaps they will be of use later."
+"a11b.win" = "All three batteries are broken. The approach is open."
+"a11b.radio.win" = "That is the last of them. Good work, all of you. Now the river."
+"a11b.lost.clock" = "The clock has run out. The approach is closed."
+"a11b.radio.closed" = "Thrall. The road is shut. Let them go home."
+"a11b.lost.dray" = "Lieutenant Dray is dead. The column cannot go on."
+"a11b.lost.column" = "The column is lost. Nobody is left to strike."
+
+# Objective and timer labels
+"a11b.obj.w" = "Break the west battery"
+"a11b.obj.c" = "Break the centre battery"
+"a11b.obj.e" = "Break the east battery"
+"a11b.obj.cache" = "Recover the launch-site drawings by the tenement"
+"a11b.timer.closing" = "Approach closes"
