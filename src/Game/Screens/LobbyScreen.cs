@@ -255,7 +255,7 @@ public sealed class LobbyScreen : IScreen
         rows.Add(new(() => _status.Length > 0 ? _status : StatusText(d)) { Info = true });
         if (_host is not null) rows.Add(new(() => "Start", StartGame));
         else if (d.SlotOf(_client!.LocalPeer) is var me && me >= 0)
-            rows.Add(new(() => d.Slots[me].Ready ? "Ready: yes (Enter to cancel)" : "Ready: no (Enter to get ready)", () => _client.SetReady(!d.Slots[me].Ready)));
+            rows.Add(new(() => MyReady() ? "Ready: yes (Enter to cancel)" : "Ready: no (Enter to get ready)", () => _client.SetReady(!MyReady())));
         rows.Add(new(() => "Leave", Leave));
         return Panel(rows);
     }
@@ -302,6 +302,10 @@ public sealed class LobbyScreen : IScreen
         rows.Add(new(() => MatchRules.RevealLabel(_host!.Data.Rules.RevealMap), null, _ => _host!.SetRules(_host.Data.Rules.ToggleReveal()),
             new MenuButton("Toggle", () => _host!.SetRules(_host.Data.Rules.ToggleReveal())))
         { WidthTexts = new[] { MatchRules.RevealLabel(false), MatchRules.RevealLabel(true) } });
+        // C-04-01 (D-364): the host lets a second human share a slot (co-op); off keeps the lobby exactly as a skirmish lobby
+        rows.Add(new(() => LobbyText.SharedSlotsLabel(_host!.Data.AllowSharedSlots), null, _ => _host!.SetAllowSharedSlots(!_host.Data.AllowSharedSlots),
+            new MenuButton("Toggle", () => _host!.SetAllowSharedSlots(!_host.Data.AllowSharedSlots)))
+        { WidthTexts = new[] { LobbyText.SharedSlotsLabel(false), LobbyText.SharedSlotsLabel(true) } });
 
         for (int i = 0; i < d.Slots.Count; i++)
         {
@@ -313,9 +317,10 @@ public sealed class LobbyScreen : IScreen
             buttons.Add(new MenuButton("Team", () => _host!.UpdateSlot(slot, s => s with { Team = (s.Team + 1) % SkirmishSettings.MaxSlots })));
             buttons.Add(new MenuButton("Col", () => _host!.CycleColour(slot)));
             if (d.Slots[slot].IsTaken && d.Slots[slot].Peer != 0) buttons.Add(new MenuButton("Kick", () => _host!.Kick(d.Slots[slot].Peer)));
+            if (d.Slots[slot].HasCo) buttons.Add(new MenuButton("Kick co", () => _host!.Kick(d.Slots[slot].CoPeer)));
             rows.Add(new(() => LobbyText.SlotLine(_host!.Data.Slots[slot], slot, _tiers, isLocal: slot == 0), null, null, buttons.ToArray())
             {
-                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) Overseas Expedition T4 not ready" },
+                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) + " + new string('W', 12) + " not ready Overseas Expedition T4 not ready" },
                 Swatch = () => _host!.Data.Slots[slot].Slot.Kind == SlotKind.Closed ? null : PlayerColours.Choice(_host.Data.Slots[slot].Slot.Colour),
             });
         }
@@ -341,19 +346,29 @@ public sealed class LobbyScreen : IScreen
         {
             int slot = i;
             var buttons = new List<MenuButton>();
-            if (slot == me)
+            if (slot == me && !d.IsCoPeer(_client.LocalPeer))
             {
                 buttons.Add(new MenuButton("Fac", () => Ask(slot, s => s with { Faction = SkirmishSetupScreen.NextFaction(s.Faction, 1) })));
                 buttons.Add(new MenuButton("Team", () => Ask(slot, s => s with { Team = (s.Team + 1) % SkirmishSettings.MaxSlots })));
                 buttons.Add(new MenuButton("Col", () => Ask(slot, s => s with { Colour = (s.Colour + 1) % PlayerColours.Count })));
             }
+            else if (d.AllowSharedSlots && slot != me && me >= 0 && !d.Slots[me].HasCo && d.Slots[slot].IsTaken && !d.Slots[slot].HasCo)
+                buttons.Add(new MenuButton("Share", () => _client.RequestJoinAsCo(slot)));   // C-04-01: join as co-commander of that slot
             else if (d.Slots[slot].IsOpen && me >= 0) buttons.Add(new MenuButton("Move", () => _client.Request(new SlotChange(d.Slots[me].Slot.Faction, d.Slots[me].Slot.Colour, d.Slots[me].Slot.Team, slot))));
             rows.Add(new(() => LobbyText.SlotLine(d.Slots[slot], slot, _tiers, isLocal: slot == me), null, null, buttons.ToArray())
             {
-                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) Overseas Expedition T4 not ready" },
+                WidthTexts = new[] { "4 " + new string('W', 12) + " (host) + " + new string('W', 12) + " not ready Overseas Expedition T4 not ready" },
                 Swatch = () => d.Slots[slot].Slot.Kind == SlotKind.Closed ? null : PlayerColours.Choice(d.Slots[slot].Slot.Colour),
             });
         }
+    }
+
+    // C-04-01: our own ready flag (the co-commander of a shared slot has a flag of its own).
+    private bool MyReady()
+    {
+        LobbyData? d = _client?.Data;
+        int me = d?.SlotOf(_client!.LocalPeer) ?? -1;
+        return d is not null && me >= 0 && (d.Slots[me].CoPeer == _client!.LocalPeer ? d.Slots[me].CoReady : d.Slots[me].Ready);
     }
 
     // A guest asks for a change of their own slot; the host decides and sends the lobby back.

@@ -79,8 +79,10 @@ public sealed class LobbyHost
 
     /// <summary>What a LAN probe is told about this lobby.</summary>
     public DiscoveryInfo Announcement(int gamePort) => new(DiscoveryInfo.GameName, NetProtocol.Version, _data.HostName,
-        _data.People, _data.Slots.Count(s => s.Slot.Kind == SlotKind.Human) + NetProtocol.MaxSpectators, gamePort,
-        !_started && (_data.OpenSlots > 0 || _data.Spectators.Count < NetProtocol.MaxSpectators), _started);
+        _data.People, _data.Slots.Count(s => s.Slot.Kind == SlotKind.Human) * (_data.AllowSharedSlots ? 2 : 1) + NetProtocol.MaxSpectators, gamePort,
+        !_started && (_data.OpenSlots > 0 || CoPlaceFree || _data.Spectators.Count < NetProtocol.MaxSpectators), _started);
+
+    private bool CoPlaceFree => _data.AllowSharedSlots && _data.FirstSharableSlot() >= 0;
 
     // ---- the network side ----
 
@@ -132,13 +134,13 @@ public sealed class LobbyHost
         if (_started) return "The game has already started.";
         if (hello.Spectator)
             return _data.Spectators.Count >= NetProtocol.MaxSpectators ? "The lobby has no spectator places left." : null;
-        return _data.OpenSlots == 0 ? "The lobby is full." : null;
+        return _data.OpenSlots == 0 && !CoPlaceFree ? "The lobby is full." : null;
     }
 
     private int LowestFreePeerId()
     {
         int id = 1;
-        while (_data.Slots.Any(s => s.IsTaken && s.Peer == id) || _data.Spectators.Any(s => s.Peer == id)) id++;
+        while (_data.Slots.Any(s => s.IsTaken && (s.Peer == id || s.CoPeer == id)) || _data.Spectators.Any(s => s.Peer == id)) id++;
         return id;
     }
 
@@ -160,7 +162,7 @@ public sealed class LobbyHost
             if (_udp is null || !_udp.Accept(from, id)) return;
         }
 
-        var taken = _data.Slots.Where(s => s.IsTaken).Select(s => s.Name).Concat(_data.Spectators.Select(s => s.Name)).ToList();
+        var taken = _data.Slots.Where(s => s.IsTaken).SelectMany(s => s.HasCo ? new[] { s.Name, s.CoName } : new[] { s.Name }).Concat(_data.Spectators.Select(s => s.Name)).ToList();
         string name = LobbyNames.Unique(LobbyNames.Resolve(hello.PlayerName, LobbyNames.Fallback), taken);
         if (hello.Spectator)
             _data = _data with { Spectators = _data.Spectators.Append(new LobbySpectator(id, name)).ToList() };
@@ -168,12 +170,18 @@ public sealed class LobbyHost
         {
             int slot = _data.Slots.ToList().FindIndex(s => s.IsOpen);
             var slots = _data.Slots.ToList();
-            slots[slot] = slots[slot] with { Peer = id, Name = name, Ready = false };
+            if (slot >= 0) slots[slot] = slots[slot] with { Peer = id, Name = name, Ready = false };
+            else
+            {
+                // no open slot, but the host allows shared slots (the Handshake checked): the joiner becomes the co-commander of the first slot with room
+                slot = _data.FirstSharableSlot();
+                slots[slot] = slots[slot] with { CoPeer = id, CoName = name, CoReady = false };
+            }
             _data = _data with { Slots = slots };
         }
 
         _transport.Send(id, new NetMessage.Welcome(id));
-        AddLine(name + (hello.Spectator ? " joined as a spectator." : " joined."));
+        AddLine(name + (hello.Spectator ? " joined as a spectator." : _data.IsCoPeer(id) ? " joined as co-commander." : " joined."));
         Changed();
         SendMap(id);
     }
@@ -198,8 +206,18 @@ public sealed class LobbyHost
         if (slot >= 0)
         {
             var slots = _data.Slots.ToList();
-            name = slots[slot].Name;
-            slots[slot] = slots[slot] with { Peer = LobbySlotState.NoPeer, Name = "", Ready = false };
+            LobbySlotState cur = slots[slot];
+            if (cur.CoPeer == peer)
+            {
+                name = cur.CoName;
+                slots[slot] = cur with { CoPeer = LobbySlotState.NoPeer, CoName = "", CoReady = false };
+            }
+            else
+            {
+                name = cur.Name;
+                // the co-commander stays and takes the place of the player who left
+                slots[slot] = cur.HasCo ? cur with { Peer = cur.CoPeer, Name = cur.CoName, Ready = cur.CoReady, CoPeer = LobbySlotState.NoPeer, CoName = "", CoReady = false } : cur.Emptied();
+            }
             _data = _data with { Slots = slots };
         }
         else if (_data.Spectators.FirstOrDefault(s => s.Peer == peer) is { } spec)
@@ -222,17 +240,25 @@ public sealed class LobbyHost
         if (text.Length == 0) return;
         if (text.Length > NetCodec.MaxChatChars) text = text[..NetCodec.MaxChatChars];
         string name = fromPeer == 0 ? _data.HostName
-            : _data.Slots.FirstOrDefault(s => s.IsTaken && s.Peer == fromPeer)?.Name ?? _data.Spectators.FirstOrDefault(s => s.Peer == fromPeer)?.Name ?? "?";
+            : NameOfPeer(fromPeer) ?? _data.Spectators.FirstOrDefault(s => s.Peer == fromPeer)?.Name ?? "?";
         AddLine($"{name}: {text}");
         _transport.Broadcast(new NetMessage.Chat(fromPeer, 0, text));
+    }
+
+    private string? NameOfPeer(int peer)
+    {
+        int slot = _data.SlotOf(peer);
+        return slot < 0 ? null : _data.Slots[slot].CoPeer == peer ? _data.Slots[slot].CoName : _data.Slots[slot].Name;
     }
 
     private void SetReady(int peer, bool ready)
     {
         int slot = _data.SlotOf(peer);
-        if (slot < 0 || _data.Slots[slot].Ready == ready) return;
+        if (slot < 0) return;
+        bool co = _data.Slots[slot].CoPeer == peer;
+        if ((co ? _data.Slots[slot].CoReady : _data.Slots[slot].Ready) == ready) return;
         var slots = _data.Slots.ToList();
-        slots[slot] = slots[slot] with { Ready = ready };
+        slots[slot] = co ? slots[slot] with { CoReady = ready } : slots[slot] with { Ready = ready };
         _data = _data with { Slots = slots };
         Changed();
     }
@@ -242,12 +268,39 @@ public sealed class LobbyHost
         int slot = _data.SlotOf(peer);
         if (slot < 0) return;
         var slots = _data.Slots.ToList();
+        bool isCo = slots[slot].CoPeer == peer;
+        if (change.JoinAsCo)
+        {
+            // "Join as co-commander": only when the host allows shared slots, into another taken slot that has no second human yet; a player who
+            // already shares a slot, or who has a co-commander of their own, cannot (leave first)
+            int to = change.MoveTo;
+            if (!_data.AllowSharedSlots || isCo || slots[slot].HasCo || to == slot || to >= slots.Count || !slots[to].IsTaken || slots[to].HasCo) return;
+            LobbySlotState me = slots[slot];
+            slots[to] = slots[to] with { CoPeer = me.Peer, CoName = me.Name, CoReady = false };
+            slots[slot] = slots[slot].Emptied();
+            _data = _data with { Slots = slots };
+            Changed();
+            return;
+        }
+
+        if (isCo)
+        {
+            // a co-commander does not own the slot's faction, colour or team; it may only leave for an open slot of its own
+            if (change.MoveTo < 0 || change.MoveTo >= slots.Count || !slots[change.MoveTo].IsOpen) return;
+            slots[change.MoveTo] = slots[change.MoveTo] with { Peer = peer, Name = slots[slot].CoName, Ready = false };
+            slots[slot] = slots[slot] with { CoPeer = LobbySlotState.NoPeer, CoName = "", CoReady = false };
+            _data = _data with { Slots = slots };
+            Changed();
+            return;
+        }
+
         if (change.MoveTo >= 0)
         {
             if (change.MoveTo >= slots.Count || !slots[change.MoveTo].IsOpen) return;
             LobbySlotState me = slots[slot];
-            slots[change.MoveTo] = slots[change.MoveTo] with { Peer = me.Peer, Name = me.Name, Ready = false };
-            slots[slot] = slots[slot] with { Peer = LobbySlotState.NoPeer, Name = "", Ready = false };
+            // the co-commander (if any) goes along with the player to the new slot
+            slots[change.MoveTo] = slots[change.MoveTo] with { Peer = me.Peer, Name = me.Name, Ready = false, CoPeer = me.CoPeer, CoName = me.CoName, CoReady = false };
+            slots[slot] = slots[slot].Emptied();
             slot = change.MoveTo;
         }
 
@@ -256,7 +309,7 @@ public sealed class LobbyHost
         bool colourTaken = slots.Where((x, i) => i != slot && x.Slot.Kind != SlotKind.Closed).Any(x => x.Slot.Colour == colour);
         if (colourTaken) colour = s.Colour;
         if (!RuleCounts.IsPlayable(change.Faction)) return;
-        slots[slot] = slots[slot] with { Slot = s with { Faction = change.Faction, Colour = colour, Team = change.Team }, Ready = false };
+        slots[slot] = slots[slot].Unready() with { Slot = s with { Faction = change.Faction, Colour = colour, Team = change.Team } };
         _data = _data with { Slots = slots };
         Changed();
     }
@@ -270,6 +323,7 @@ public sealed class LobbyHost
         var slots = _data.Slots.ToList();
         LobbySlotState cur = slots[index];
         if (cur.Slot.Kind == kind) return;
+        if (cur.HasCo) Kick(cur.CoPeer, "The host closed your slot.");
         if (cur.IsTaken) Kick(cur.Peer, "The host closed your slot.");
         slots = _data.Slots.ToList();
         SkirmishSlot s = slots[index].Slot with { Kind = kind };
@@ -289,7 +343,7 @@ public sealed class LobbyHost
         SkirmishSlot before = slots[index].Slot;
         SkirmishSlot after = change(before) with { Kind = before.Kind };
         if (after == before) return;
-        slots[index] = slots[index] with { Slot = after, Ready = index == 0 && slots[index].Ready };
+        slots[index] = slots[index] with { Slot = after, Ready = index == 0 && slots[index].Ready, CoReady = false };
         _data = _data with { Slots = slots };
         Changed();
     }
@@ -337,17 +391,21 @@ public sealed class LobbyHost
 
         if (map == _data.Map) return true;
         _data = _data with { Map = map };
-        foreach (int i in Enumerable.Range(0, _data.Slots.Count)) if (_data.Slots[i].IsTaken && _data.Slots[i].Peer != 0) UnreadyForMap(i);
+        UnreadyGuests();
         Changed();
-        foreach (LobbySlotState s in _data.Slots) if (s.IsTaken && s.Peer != 0) SendMap(s.Peer);
+        foreach (LobbySlotState s in _data.Slots)
+        {
+            if (s.IsTaken && s.Peer != 0) SendMap(s.Peer);
+            if (s.HasCo) SendMap(s.CoPeer);
+        }
         foreach (LobbySpectator sp in _data.Spectators) SendMap(sp.Peer);
         return true;
     }
 
-    private void UnreadyForMap(int slot)
+    private void UnreadyForMap(int slot, bool keepHost = false)
     {
         var slots = _data.Slots.ToList();
-        slots[slot] = slots[slot] with { Ready = false };
+        slots[slot] = keepHost ? slots[slot] with { CoReady = false } : slots[slot].Unready();
         _data = _data with { Slots = slots };
     }
 
@@ -356,8 +414,29 @@ public sealed class LobbyHost
     {
         if (_started || !rules.IsValid || rules == _data.Rules) return;
         _data = _data with { Rules = rules };
-        foreach (int i in Enumerable.Range(0, _data.Slots.Count)) if (_data.Slots[i].IsTaken && _data.Slots[i].Peer != 0) UnreadyForMap(i);
+        UnreadyGuests();
         Changed();
+    }
+
+    /// <summary>C-04-01 (D-364): lets a second human share a slot (co-op). Turning it off sends every co-commander away. Un-readies the guests.</summary>
+    public void SetAllowSharedSlots(bool allow)
+    {
+        if (_started || allow == _data.AllowSharedSlots) return;
+        if (!allow)
+            foreach (LobbySlotState s in _data.Slots.ToList())
+                if (s.HasCo) Kick(s.CoPeer, "The host turned shared slots off.");
+        _data = _data with { AllowSharedSlots = allow };
+        UnreadyGuests();
+        Changed();
+    }
+
+    private void UnreadyGuests()
+    {
+        for (int i = 0; i < _data.Slots.Count; i++)
+        {
+            LobbySlotState s = _data.Slots[i];
+            if (s.IsTaken && (s.Peer != 0 || s.HasCo)) UnreadyForMap(i, keepHost: s.Peer == 0);
+        }
     }
 
     /// <summary>Sets the command delay (2, 3 or 4 ticks).</summary>
@@ -388,7 +467,10 @@ public sealed class LobbyHost
         why = null;
         if (_started) { why = "The game has started."; return null; }
         foreach (LobbySlotState s in _data.Slots)
+        {
             if (s.IsTaken && s.Peer != 0 && !s.Ready) { why = $"Waiting for {s.Name} to be ready."; return null; }
+            if (s.HasCo && !s.CoReady) { why = $"Waiting for {s.CoName} to be ready."; return null; }
+        }
         var slots = _data.Slots.Select(s => s.IsOpen ? s.Slot with { Kind = SlotKind.Closed } : s.Slot).ToList();
         int open = slots.Count(s => s.Kind != SlotKind.Closed);
         LobbyMap map = _data.Map;
@@ -403,7 +485,12 @@ public sealed class LobbyHost
         var peerSlots = new Dictionary<int, int>();
         var names = new Dictionary<int, string>();
         for (int i = 0; i < _data.Slots.Count; i++)
-            if (_data.Slots[i].IsTaken) { peerSlots[_data.Slots[i].Peer] = i; names[_data.Slots[i].Peer] = _data.Slots[i].Name; }
+        {
+            LobbySlotState s = _data.Slots[i];
+            if (!s.IsTaken) continue;
+            peerSlots[s.Peer] = i; names[s.Peer] = s.Name;
+            if (s.HasCo) { peerSlots[s.CoPeer] = i; names[s.CoPeer] = s.CoName; }   // C-04-01: both peers command the same player
+        }
         foreach (LobbySpectator sp in _data.Spectators) names[sp.Peer] = sp.Name;
         return new SetupData(map, slots, seed, peerSlots, _data.Spectators.Select(s => s.Peer).ToList(), names, _data.CommandDelay) { Rules = _data.Rules };
     }

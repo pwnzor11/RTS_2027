@@ -114,7 +114,7 @@ public sealed class LobbyClient
     }
 
     private string NameOf(int peer) => peer == 0 ? Data?.HostName ?? "Host"
-        : Data?.Slots.FirstOrDefault(s => s.IsTaken && s.Peer == peer)?.Name ?? Data?.Spectators.FirstOrDefault(s => s.Peer == peer)?.Name ?? "?";
+        : Data?.Slots.FirstOrDefault(s => s.IsTaken && s.Peer == peer)?.Name ?? Data?.Slots.FirstOrDefault(s => s.HasCo && s.CoPeer == peer)?.CoName ?? Data?.Spectators.FirstOrDefault(s => s.Peer == peer)?.Name ?? "?";
 
     private void AddLine(string line)
     {
@@ -160,6 +160,19 @@ public sealed class LobbyClient
     {
         if (State == LobbyClientState.InLobby) _transport.Send(0, new NetMessage.SlotRequest(change.Encode()));
     }
+
+    /// <summary>C-04-01 (D-364): asks to share taken slot <paramref name="slot"/> as its co-commander (the host must allow shared slots). Our own slot is given up.</summary>
+    public void RequestJoinAsCo(int slot)
+    {
+        if (State != LobbyClientState.InLobby || Data is null) return;
+        int me = Data.SlotOf(LocalPeer);
+        if (me < 0) return;
+        SkirmishSlot s = Data.Slots[me].Slot;
+        Request(new SlotChange(s.Faction, s.Colour, s.Team, slot, JoinAsCo: true));
+    }
+
+    /// <summary>True when we share our slot with a second human (as its player or its co-commander).</summary>
+    public bool IsShared => Data is { } d && LocalSlot is var i && i >= 0 && d.Slots[i].HasCo;
 
     /// <summary>Sets our ready flag. Ignored while we do not have the map.</summary>
     public void SetReady(bool ready)

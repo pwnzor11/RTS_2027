@@ -15,7 +15,7 @@ namespace Rts.Game.Lan.Lobby;
 public static class LobbyCodec
 {
     /// <summary>Blob format version.</summary>
-    public const byte Version = 2;   // QOL-07 (D-313): 2 adds the match rules (superweapon limit, reveal map) after the command delay
+    public const byte Version = 3;   // QOL-07 (D-313): 2 added the match rules after the command delay; C-04-01 (D-364): 3 adds AllowSharedSlots after the rules and a co-commander (peer, name, ready) after each slot
 
     /// <summary>Longest map file name, in UTF-8 bytes.</summary>
     public const int MaxFileBytes = 120;
@@ -104,11 +104,13 @@ public static class LobbyCodec
         WriteMap(w, data.Map);
         w.U8(data.CommandDelay);
         WriteRules(w, data.Rules);
+        w.Bool(data.AllowSharedSlots);
         w.U8(data.Slots.Count);
         foreach (LobbySlotState s in data.Slots)
         {
             WriteSlot(w, s.Slot);
             w.I32(s.Peer); w.Str(s.Name, LobbyData.MaxNameBytes); w.Bool(s.Ready);
+            w.I32(s.CoPeer); w.Str(s.CoName, LobbyData.MaxNameBytes); w.Bool(s.CoReady);
         }
 
         w.U8(data.Spectators.Count);
@@ -126,6 +128,7 @@ public static class LobbyCodec
         int delay = r.U8();
         if (!NetProtocol.DelayChoices.Contains(delay)) throw new InvalidDataException("Bad command delay.");
         MatchRules rules = ReadRules(r);
+        bool shared = r.Bool();
         int n = r.U8();
         if (n < SkirmishSettings.MinPlayers || n > SkirmishSettings.MaxSlots) throw new InvalidDataException("Bad slot count.");
         var slots = new List<LobbySlotState>(n);
@@ -135,9 +138,15 @@ public static class LobbyCodec
             int peer = r.I32();
             string name = r.Str(LobbyData.MaxNameBytes);
             bool ready = r.Bool();
+            int coPeer = r.I32();
+            string coName = r.Str(LobbyData.MaxNameBytes);
+            bool coReady = r.Bool();
+            if (coPeer < LobbySlotState.NoPeer || coPeer > 1000) throw new InvalidDataException("Bad co-commander peer id.");
+            if (coPeer != LobbySlotState.NoPeer && (peer == LobbySlotState.NoPeer || coPeer == peer)) throw new InvalidDataException("A co-commander needs a player to share with.");
+            if (coPeer == LobbySlotState.NoPeer && (coName.Length > 0 || coReady)) throw new InvalidDataException("Only a shared slot has a co-commander.");
             if (peer < LobbySlotState.NoPeer || peer > 1000) throw new InvalidDataException("Bad peer id.");
             if (slot.Kind != SlotKind.Human && (peer != LobbySlotState.NoPeer || name.Length > 0 || ready)) throw new InvalidDataException("Only a Human slot has a player.");
-            slots.Add(new LobbySlotState(slot, peer, name, ready));
+            slots.Add(new LobbySlotState(slot, peer, name, ready, coPeer, coName, coReady));
         }
 
         int specs = r.U8();
@@ -151,6 +160,6 @@ public static class LobbyCodec
         }
 
         r.End();
-        return new LobbyData(host, map, slots, spectators, delay) { Rules = rules };
+        return new LobbyData(host, map, slots, spectators, delay) { Rules = rules, AllowSharedSlots = shared };
     }
 }
