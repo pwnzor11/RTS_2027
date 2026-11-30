@@ -4,6 +4,14 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
+- 🟡 Q-102 · Layout-2 Directorate v Expedition stays at 77 % after F1. Cause (s51, docs/balance/s51_layout2.md): the Expedition AI spends about a
+  third of its unit money on Sparkers (anti-air only) and Glide Tanks, which the Directorate's mass Conscripts beat 8-0 in `ai duels`; economy is
+  level. Expedition AI keys fix the pairing but are global: `aa_needs_air = 1` gives Dir v Exp 56.8 but Auth v Exp 20.7 and LB v Exp 20.1;
+  `aa_cap_before_air = 4` gives 64.1 but Auth v Exp ~40 and LB v Exp ~38 (partial). Layout 1 Dir v Exp is already ~47 (control, partial), so
+  the problem is layout-2 only. Options: (a) **a layout-2 AND matchup-scoped AI override (new data table, e.g. `[layout2.faction.expedition.vs.directorate]`,
+  small loader + AI change), tuned with `aa_cap_before_air` / `aa_needs_air`: touches only that one cell of the table**; (b) a layout-2-only
+  AI table (moves the Expedition's other layout-2 pairings too: needs a compensating lever); (c) a layout-2 map lever for the Directorate's
+  side only (none found in s50; would need new map code); (d) accept ~77 on layout 2 for now. Recommendation: (a).
 
 ## Answered
 - ✅ Q-100 · lb_06 "Salvage Rights": haulers are ordinary harvesters, so they fill the Yard from the ash fields beside the camp and the

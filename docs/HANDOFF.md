@@ -1,34 +1,49 @@
-# Handoff: Session 51 — read the layout-2 decide (F1), Directorate v Expedition on layout 2, owner play-checks, land integ-s50
-Last commit: `docs: Session 50 handoff` on `integ-s50` (PR to main; Windows CI green except the known Net.Tests UDP failures, T-12, which main
-also has: merging needs the owner's OK). Laptop folder: `git checkout main; git pull` (after the merge).
-Where things stand: session 50 swept and tuned all 24 new missions (sw49, sw50; pars set, D-349) and found the layout-2 levers: `main_dist = 10`
-balances the Directorate's land pairings, the new `main_dist_sea = 7` keeps the Expedition rows at I1 (candidate F1, D-350). Directorate v
-Expedition on layout 2 stays ~80 (no map lever moves it). Save format 16, replay format 16. Decisions up to D-350. OPEN_QUESTIONS: none open
-(D-349, D-350 assumed — confirm).
+# Handoff: Session 52 — Q-102 (Dir v Exp override scope), read l1ai/l2g, owner play-checks
+Last commit: `docs: Session 51 handoff` on `integ-s51` (PR to main; Windows CI green on 304b146c, the run before the docs commit). Laptop folder:
+`git checkout main; git pull` after the merge.
+Where things stand: F1 ships in data/mapgen/biomes.toml (D-351); the resource-per-start lower bound is reported for tuned mains (D-352). Layout 2
+pooled (seeds 65-128): Auth v Dir 48.1, Auth v Exp 56.1, Auth v LB 51.1, Dir v LB 46.5, LB v Exp 50.6, Dir v Exp 77.1. Dir v Exp cause: the
+Expedition's Sparker spend (docs/balance/s51_layout2.md); global AI keys overshoot its other pairings, so Q-102 asks for an override scope.
+T-12 done. Save format 16, replay format 16. Decisions up to D-352. OPEN_QUESTIONS: Q-102 (🟡).
 
-## Start here (session 51; shown to the user as the plan; nothing starts until they say go)
-1. **Land integ-s50** (PR) once the owner OKs the Net.Tests T-12 failure (or T-12 is fixed first).
-2. **Read the F1 decide** (job l2f1, out `/work/out/l2f1`, tag F1: 24 rows + 16 mirrors x 128 games on seeds 65-128). If five pairings stay near
-   40-60 and the mirrors fair (max ~57 %), write the F1 keys into data/mapgen/biomes.toml `[biome.<key>.layout2]`, re-pin map hashes
-   (MapGenLayout2KeysTests, Layout2Tests, Ocean/biome pins), USER_CHECKS.
-3. **Directorate v Expedition on layout 2 (~80 %)**: find out why first (traces of a few games: what kills the Expedition, income per
-   faction with `--income 1`, the sea-skin beach behind the mains), then a lever that only touches Expedition games (sea keys) or the pairing.
-4. **Owner play-checks** (USER_CHECKS sessions 44-50, especially exp_07/09/12 tier 5 and the cliff missions); confirm D-349, D-350.
-5. Smaller: T-12 (Windows UDP tests), C-03 choice-point alternatives, Field Manual campaign pages for the new missions, MissionBot.Train
-   aircraft queue, auth_10 RaidEast/RaidLast Lua error when a squad exceeds ~30 units (helper note, s50).
+## Start here (session 52; shown to the user as the plan; nothing starts until they say go)
+1. **Land integ-s51** if the owner has not merged it yet (CI green).
+2. **Read l1ai and l2g** (cluster, `/work/out/l1ai`, `/work/out/l2g`, `tally51.py <dir>`): l1ai = layout 1, control C v AN on the 12 Expedition rows
+   (seeds 1-64) — tells whether a matchup-only override (no layout scope) would disturb layout 1; l2g = A4 on Auth/LB v Exp, layout 2.
+3. **Q-102 answer → build it.** For (a): a data table scoped to layout 2 and the Expedition-v-Directorate matchup (DifficultyLoader + the AI's
+   faction tuning lookup; defaults byte-identical: prove with two untouched rows game for game), then screen `aa_cap_before_air` 2/4/6 and
+   `aa_needs_air` on Dir v Exp layout-2 rows (chunks 8-15 pair with l2f1), decide on 512 games, check mirrors.
+4. **Owner play-checks** (USER_CHECKS sessions 44-51, esp. exp_07/09/12 tier 5 and the cliff missions).
+5. Smaller: C-03 choice-point alternatives, Field Manual campaign pages for the new missions, MissionBot.Train aircraft queue; maybe a data test
+   that no mission squad exceeds the 32-id Reinforce cap at any tier (auth_10 sits at exactly 32).
 
 ## Half-finished work
-- Cluster job l2f1 (F1 decide) running at hand-off; l2z (S5/S7/S8/X2) finishing (read; S8 and X2 partial at hand-off).
-- F1 keys are not in the shipped biomes.toml yet (data patches in k3s-cluster `claude/rts/s50/in5/patch/F1.py`).
+- Cluster job l1ai (layout-1 guard, 192 pieces) and l2g (A4 guard, 64 pieces) running at hand-off.
+- Branch `integ-s51-t12` (the T-12 helper's CI branch) is on origin: delete after the merge.
 
 ## Waiting on the user
-- OK to merge integ-s50 despite the Net.Tests UDP failures (main has them too).
+- Q-102 (scope of the Dir v Exp override). OK to merge integ-s51.
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Play-checks: USER_CHECKS sessions 44-50; confirm D-349, D-350.
+- Play-checks: USER_CHECKS sessions 44-51.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- **Delete branches**: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, and the s50 wp/* branches if pushed.
+- **Delete branches**: integ-s51-t12, wp/s51-t12, wp/s51-auth10 (if pushed; the last two are local only).
 
 ## How to run this session
+- Session 51 lessons:
+  - **Push access:** add_repo with push is refused unless the owner asks for it in chat; ask at the start of a session that will push.
+  - **Windows runner stalls:** test processes on windows-latest stall for 5-10 s while the Sim/AI suites run beside them. Any test with a wall-clock
+    deadline or a short real timeout (UDP pumps, discovery windows, a 5 s LLM stub timeout) fails there. Use virtual clocks and iteration caps;
+    prove on Windows CI (CI runs on `integ-*` pushes).
+  - **Shipping a layout-2 table re-pins tests:** MapGenLayout2KeysTests now builds the v6 defaults from the shipped file minus its layout2 tables
+    (BaseText); harvest-distance band and the Glass money pin follow F1. A layout check that every attempt fails makes generation run all 40
+    attempts: check `map report` timing after a mapgen data change.
+  - **Diagnosis tools that answered the Dir v Exp question fast:** `ai match --ledger 1 --income 1` (units made/lost, income at 3/5/10 min),
+    `--trace 1500 --game G --econ 1` (per-side economy lines; `--game` 0/1 gave the same game here), `ai duels --units "a;b;c" --budget 4000` on the
+    cloud box (seconds). The ledger prices the free Supply Tenders at 1500: subtract them before comparing spend.
+  - F1 Expedition rows equal I1's, so l2v (I1, seeds 1-64) and l2f1 (F1, seeds 65-128) are paired controls for any Expedition variant on build 3b50e60e.
+  - Runner/scripts: k3s-cluster `claude/rts/s51/` (v51.sh layout 2 chunks 8-15, v51L.sh layout 1 chunks 0-7, v51G.sh, diag51.sh, tally51.py; inputs
+    in/, inL/, inG/ uploaded to /work/in/s51d, s51L, s51G).
+  - Do not run long local test filters (the sweep tests take ~12 min per biome set) while helpers wait on the dotnet lock.
 - Session 50 lessons:
   - **Read HANDOFF from origin/main**, not the laptop folder: it was 48 commits behind (sessions 48-49). `git fetch` in the laptop folder leaves
     tmp_pack/tmp_idx files under .git/objects/pack (no delete permission in the bridge): harmless, but ask for delete permission if git complains.

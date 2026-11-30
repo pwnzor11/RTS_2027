@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
-using System.Diagnostics;
 using System.Net;
 using Rts.Net;
 using Rts.Net.Discovery;
@@ -9,19 +8,21 @@ namespace Rts.Net.Tests.Discovery;
 
 public class DiscoveryTests
 {
-    private static readonly Stopwatch Clock = Stopwatch.StartNew();
-    private static long Now => Clock.ElapsedTicks * 1_000_000 / Stopwatch.Frequency;
+    // T-12: virtual clock and an iteration cap instead of wall time (a stalled CI process must only delay these tests, not break them).
+    private const long StepMicros = 100;
+    private long _now = 1_000_000;
+    private long Now => _now;
 
     private static DiscoveryInfo Info(string name = "Cellar game", int players = 2, bool open = true) =>
         new(DiscoveryInfo.GameName, NetProtocol.Version, name, players, 4, NetProtocol.DefaultGamePort, open, false);
 
-    private static bool Pump(DiscoveryResponder r, DiscoveryProbe p, Func<bool> done)
+    private bool Pump(DiscoveryResponder r, DiscoveryProbe p, Func<bool> done)
     {
-        long deadline = Now + 10_000_000;
-        while (Now < deadline)
+        for (int i = 0; i < 100_000; i++)
         {
+            _now += StepMicros;
             r.Poll();
-            p.Poll(Now);
+            p.Poll(_now);
             if (done()) return true;
             Thread.Yield();
         }

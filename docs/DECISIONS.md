@@ -2578,3 +2578,20 @@ data/mapgen/biomes.toml `[biome.<key>.layout2]`, not yet written to the shipped 
 much as the Expedition, farther ones hurt the Expedition against the others; no map lever tried moves it below 69). It ships only if the decide
 on fresh seeds (job l2f1: chunks 8-15, 24 rows + 16 mirrors) keeps five pairings near 40-60 and the mirrors fair; Directorate v Expedition on
 layout 2 stays an open item. **Why:** s50 screens (docs/balance/s50_layout2.md). **Status:** assumed — confirm.
+
+### D-351 · 2026-11-29 · Session 51: owner answers at the session-51 start (D-349 confirmed; F1 ships)
+**Decision:** (1) D-349 (tier 5 of bot-deterministic missions at the hardest setting the bot still wins) is confirmed. (2) D-350 F1 ships now
+and Directorate v Expedition on layout 2 is fixed separately. The decide (job l2f1, seeds 65-128, 512 games per pairing) held: Auth v Dir 48.1,
+Auth v Exp 56.1, Auth v LB 51.1, Dir v LB 46.5, LB v Exp 50.6, Dir v Exp 77.1; mirrors by start corner 41.0-56.2 % (worst Ash Plains Directorate
+mirror 50/72, about 2 standard errors on 122 decided games). F1 is written into data/mapgen/biomes.toml `[biome.<key>.layout2]` for all four
+biomes (docs/balance/s51_layout2.md). **Why:** owner's answers in chat ("confirm", "ship F1 now and fix that matchup separately").
+**Status:** decided by the owner.
+
+### D-352 · 2026-11-29 · Session 51: the "resource per start" layout check is reported only for tuned mains
+**Decision:** when a biome's `[biome.<key>.layout2]` table makes the mains poorer than the v6 defaults (lower `main_cells_pct`, or a larger
+`main_dist` / `main_dist_sea` for the map being built), the lower bound of the design-16 "resource per start" check (100 cells within 30 path
+cells at Medium) is reported, not enforced; the 220 upper bound and resource parity still apply. **Why:** F1 puts 48-59 cells there by design
+(farther, smaller mains; balanced by measured play, D-350/D-351), so every one of the 40 attempts failed the check: map generation took 2-4 s
+instead of ~0.4 s and the sweep test fell to 0/50 clean seeds. Map choice at Medium 2 players (the balance-measured maps) is unchanged:
+64 maps (4 biomes x 8 seeds, with and without the Expedition sea) hash the same before and after; Large and 4-player maps may now take an
+earlier attempt (not balance-measured). **Status:** lead's call (a check threshold, not a design value) — owner may overrule.

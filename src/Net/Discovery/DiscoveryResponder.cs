@@ -49,6 +49,7 @@ public sealed class DiscoveryResponder : IDisposable
     public int Poll()
     {
         int answered = 0;
+        long now = Stopwatch.GetTimestamp();   // one reading per Poll: the probes found in one batch are one moment for the rate limit, however long the process stalls between reads
         for (int i = 0; i < 256; i++)
         {
             EndPoint from = new IPEndPoint(IPAddress.Any, 0);
@@ -62,7 +63,7 @@ public sealed class DiscoveryResponder : IDisposable
             catch (ObjectDisposedException) { break; }
             if (!DiscoveryPacket.IsProbe(_buf.AsSpan(0, n))) continue;
             if (from is not IPEndPoint source || !IsAllowedSource(source.Address)) continue;
-            if (!RateAllows(source.Address)) continue;
+            if (!RateAllows(source.Address, now)) continue;
             byte[] reply = DiscoveryPacket.EncodeReply(Info);
             try { _socket.SendTo(reply, from); answered++; }
             catch (SocketException) { }
@@ -114,9 +115,8 @@ public sealed class DiscoveryResponder : IDisposable
         return list;
     }
 
-    private bool RateAllows(IPAddress source)
+    private bool RateAllows(IPAddress source, long now)
     {
-        long now = Stopwatch.GetTimestamp();
         long gap = Stopwatch.Frequency * MinReplyIntervalMs / 1000;
         if (_lastReply.TryGetValue(source, out long last) && now - last < gap) return false;
         if (_lastReply.Count >= MaxTrackedSources)
