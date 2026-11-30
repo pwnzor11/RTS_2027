@@ -925,3 +925,19 @@ untouched rows identical to l2f1. Shipped (D-354). l1ai showed the same key with
 **Decisions:** D-353, D-354. **Questions:** Q-102 answered.
 **Helpers:** none (lead only: loader, driver, tests, cluster jobs bld52/bld52b, l2m2, l2md).
 **Next session should:** HANDOFF "Start here".
+
+## Session 53 · 2026-11-29/30 (s51/s52 landed; layout-2 Auth v Exp; C-03 choice points, all eight; Field Manual Part V)
+**Outcome:** owner confirmed D-347, D-352, D-354 and asked for push access, the layout-2 Auth v Exp pass, Field Manual campaign pages and C-03.
+PR #135 (integ-s51) and #136 (integ-s52) merged (#136 after a rerun of the Windows decal timing flake, now best-of-five). Auth v Exp: screen
+l2ae (Expedition `aa_cap_before_air` 8/7/6/5, retreat floor 20/30) and decide l2aed (control C0 = l2v game for game): cap 7 ships in a
+`[matchup.layout2.expedition.authority]` table (D-357): 56.1 -> 48.4 and 57.7 -> 49.8; all six layout-2 pairings 46-57. C-03: contract
+(D-355), mechanism (campaign `alternative` / `choice_prompt`, mission `choice_label`, choice screen, lock on win, progress `[choice]`), pilot
+auth_08b, owner approved, then seven more (D-358); cluster sweep sw53 (12 seeds, tiers 1/3/5) and a tier-5 retune of dir_11b, lb_11b, exp_08b,
+dir_08b. Part V lists all 12 missions per campaign (32 new teasers; owner approved the voice; dir_12 title "Order Seven" allowed) and the full
+PDF is rebuilt. Found and fixed: starts_with lists left behind by the s49 reorder (D-356); 18 duplicate comment lines in the campaign files.
+**Decisions:** D-355..D-358. **Questions:** Q-103 (C-03 consequences), Q-104 (wording left unsaid), Q-105 (four build choices).
+**Helpers:** 13 Sonnet (C-03 mechanism, pilot, seven alternatives, Field Manual; four retunes by the same helpers). Lead: PR landing, cluster
+l2ae/l2aed/bld53/sw53, data fix, CampaignWalks partial split, merges, test fixes (MissionLinks, CampaignOrder slots, matchup pin), docs.
+**Problems / notes:** a Windows-only failure (ActorPlacementAudit, a dir_08b conscript on rock) is not in the Linux scoped filters: run the S18
+audits after mission merges. The server restarted once mid-session; helpers resumed from transcripts.
+**Next session should:** HANDOFF "Start here".
