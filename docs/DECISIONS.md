@@ -2713,3 +2713,11 @@ commander has left." with "Continue alone" (a solo mission save flagged Coop, Ga
 "Leave"; host "Retry" after a co-op loss returns both to the briefing. (5) C-04-05: the C-03 choice view in the co-op lobby (host picks; guest
 "Prefer" shown as "Lieutenant prefers: ..."); a guest whose co-op file took the other option sees "Win not recorded"; co-op replays play back
 exactly (format 17). Lobby codec version 5. **Why:** D-364. **Status:** lead's build within the owner's answers; owner two-PC test pending (C-04-06).
+
+### D-366 · 2026-11-30 · Session 55: matchup tables accept the build levers; matchup keys reach faction tier tables
+**Decision:** matchup tables (layout and biome scoped) accept every FactionTuning build lever a [faction.<id>] table accepts (one parser for both).
+Fix: matchup keys now also re-key a faction's own tier profiles ([faction.<id>.tierN], DifficultyProfile.WithFactionKeys) in AiDriver and
+RecruitAi.Start; before, no matchup key ever reached the Authority, Directorate or Left Behind at tier 3 (they have tier-3 faction tables; the
+Expedition does not, which is why D-354/D-357 worked). Shipped tables are Expedition-only, so shipped play is unchanged. The s55 screen l2bs (old
+six keys) was identical to the baseline because of this bug; per-key CLI proofs (scratch on the helper branch) list which levers move Ash Dir v LB
+and Mountains Auth v Dir. **Why:** per-biome layout-2 pass (D-362). **Status:** lead's call (bug fix + data surface; no shipped value).
