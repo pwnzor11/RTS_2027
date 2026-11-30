@@ -4,6 +4,7 @@
 # Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`), checked against the rustbelt_m2 terrain. Pre-placed actors are placed before tick 0.
 
 [mission]
+choice_label = "Run: pack every rig and get it off the Flat."
 title = "Kettle Flat"
 map = "rustbelt_m2.map.toml"
 script = "mission.lua"
