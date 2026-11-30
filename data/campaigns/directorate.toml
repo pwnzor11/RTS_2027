@@ -28,6 +28,8 @@ requires = ["dir_02"]
 
 [[missions]]
 id = "dir_08"
+alternative = "dir_08b"   # C-03 (D-355): option B of this slot
+choice_prompt = "The Voice reads the order, then the weather: carry out the redistribution, or take the battalion home the long way?"
 requires = ["dir_07"]
 
 [[missions]]
