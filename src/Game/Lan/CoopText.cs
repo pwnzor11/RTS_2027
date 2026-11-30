@@ -26,6 +26,30 @@ public static class CoopText
     /// <summary>The guest's one line about the host's choice.</summary>
     public static string GuestLine(string factionName, string title, string tierName) => $"Co-op campaign: {factionName}, {title}, {tierName}";
 
+    /// <summary>C-04-05: the host's line about the guest's marked option of an open C-03 slot.</summary>
+    public static string PrefersLine(string title) => $"Lieutenant prefers: {title}";
+
+    /// <summary>C-04-05: the host's line when the guest has marked nothing yet.</summary>
+    public const string NoPreferenceLine = "Lieutenant has not marked a preference.";
+
+    /// <summary>C-04-05: the host's marker after the option it has picked on an open slot.</summary>
+    public const string HostPickMark = "  [your pick]";
+
+    /// <summary>C-04-05: the guest's line above the read-only choice view.</summary>
+    public const string GuestChoiceLine = "The host decides. Mark the option you would rather play.";
+
+    /// <summary>C-04-05: the guest's toggle button text for an option (marked or not).</summary>
+    public static string PreferButton(bool marked) => marked ? "Preferred" : "Prefer";
+
+    /// <summary>C-04-05: the guest's marker after an option's text when it is the one they prefer.</summary>
+    public const string PreferredMark = "  [you prefer this]";
+
+    /// <summary>C-04-05 (Q-C04-b): title of the debrief notice when a win cannot go in this machine's co-op file because it took the other option.</summary>
+    public const string OtherOptionTitle = "Win not recorded";
+
+    /// <summary>C-04-05 (Q-C04-b): the debrief notice when this machine's own co-op campaign took the other option of the slot.</summary>
+    public const string OtherOptionNotice = "This win is not recorded here: your co-op campaign took the other option at this slot.";
+
     /// <summary>"Waiting for Ivo to be ready." and the like, from the briefing wait.</summary>
     public static string StatusLine(CoopBriefing b)
     {

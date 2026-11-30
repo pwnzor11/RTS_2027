@@ -196,6 +196,8 @@ public sealed class LobbyHost
 
     private void Changed()
     {
+        // C-04-05: a preference belongs to the guest that marked it; with no guest in the host's slot it is cleared
+        if (_data.Coop is { Prefer.Length: > 0 } c && !(_data.Slots.Count > 0 && _data.Slots[0].HasCo)) _data = _data with { Coop = c with { Prefer = "" } };
         Revision++;
         _transport.Broadcast(new NetMessage.LobbyState(LobbyCodec.Encode(_data)));
     }
@@ -277,6 +279,12 @@ public sealed class LobbyHost
         if (slot < 0) return;
         var slots = _data.Slots.ToList();
         bool isCo = slots[slot].CoPeer == peer;
+        if (change.Prefer is not null)
+        {
+            if (isCo) ApplyPreference(change.Prefer);   // C-04-05: only the guest (the co-commander) may mark a preference
+            return;
+        }
+
         if (change.JoinAsCo)
         {
             // "Join as co-commander": only when the host allows shared slots, into another taken slot that has no second human yet; a player who
@@ -319,6 +327,15 @@ public sealed class LobbyHost
         if (!RuleCounts.IsPlayable(change.Faction)) return;
         slots[slot] = slots[slot].Unready() with { Slot = s with { Faction = change.Faction, Colour = colour, Team = change.Team } };
         _data = _data with { Slots = slots };
+        Changed();
+    }
+
+    /// <summary>C-04-05 (Q-111 b): records the guest's preferred option of the open C-03 slot ("" clears it); anything else is ignored. The host's pick is not affected.</summary>
+    private void ApplyPreference(string id)
+    {
+        if (_started || _data.Coop is not { ChoiceOpen: true } coop || CoopContext is not { } ctx || id == coop.Prefer) return;
+        if (id.Length > 0 && CoopChoiceView.OptionsOf(ctx.DataDir, coop.Faction, coop.MissionId)?.Contains(id) != true) return;
+        _data = _data with { Coop = coop with { Prefer = id } };
         Changed();
     }
 
@@ -588,7 +605,7 @@ public sealed class LobbyHost
     {
         if (_started || _data.Coop is null || CoopContext is not { } ctx) return false;
         if (!CoopMissions.IsStartable(ctx.Service, ctx.DataDir, faction, missionId)) return false;
-        var coop = new CoopLobby(faction, missionId, CoopMissions.TierFor(ctx.Service, faction, missionId));
+        CoopLobby coop = CoopMissions.Make(ctx.Service, ctx.DataDir, faction, missionId, prefer: _data.Coop.Prefer);
         if (coop == _data.Coop) return true;
         ApplyCoop(coop);
         return true;

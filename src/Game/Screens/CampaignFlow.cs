@@ -44,6 +44,7 @@ internal static class CampaignFlow
         CampaignProgress before = svc.Progress(faction);
         CampaignProgress after;
         bool saved;
+        bool otherOption = false;
         try
         {
             after = svc.RecordWin(faction, missionId, tier);
@@ -53,16 +54,17 @@ internal static class CampaignFlow
         {
             after = before;
             saved = false;
+            otherOption = svc.Campaign(faction).SlotOf(missionId) is { Alternative: not null } slot && before.ChoiceOf(slot.Id) is { } won && won != missionId;   // C-04-05
         }
 
         bool final = MissionSelectModel.IsFinal(svc, faction, missionId);
         IReadOnlyList<string> medals = Profile.ProfileRecorder.RecordMissionWin(profilePath, missionId, sim.Tick, sim.StatsOf(human).UnitsLost, def.ParSeconds);
         var model = DebriefModel.Build(def.Title, missionId, sim.Tick, host.Objectives, before, after, tier, final, catalog, medals);
-        return new CampaignWinOutcome(model, final, saved, after);
+        return new CampaignWinOutcome(model, final, saved, after, otherOption);
     }
 
     internal static DebriefScreen DebriefFor(GameServices s, CampaignService svc, string faction, CampaignWinOutcome o) =>
-        new(s, o.Model, () => AfterWin(s, svc, faction, o.Final, o.Saved));
+        new(s, o.Model, () => AfterWin(s, svc, faction, o.Final, o.Saved, o.OtherOption));
 
     /// <summary>
     /// S18 MIS-02 / GS-02: the campaign wiring of a mission restored from a save: Restart through the campaign (same tier, the campaign tech) and the
@@ -104,10 +106,11 @@ internal static class CampaignFlow
     }
 
     /// <summary>Leaves the debrief: back to the mission select (refreshed), then the ending when the faction's last mission was won.</summary>
-    public static void AfterWin(GameServices s, CampaignService svc, string faction, bool final, bool saved = true) => s.Screens.Post(() =>
+    public static void AfterWin(GameServices s, CampaignService svc, string faction, bool final, bool saved = true, bool otherOption = false) => s.Screens.Post(() =>
     {
         AfterWinScreens(s, svc, faction, final);
-        if (!saved) s.Screens.Push(new NoticeScreen(s, ProgressNotSavedTitle, ProgressNotSavedText));
+        if (otherOption) s.Screens.Push(new NoticeScreen(s, Rts.Game.Lan.CoopText.OtherOptionTitle, Rts.Game.Lan.CoopText.OtherOptionNotice));   // C-04-05 (Q-C04-b)
+        else if (!saved) s.Screens.Push(new NoticeScreen(s, ProgressNotSavedTitle, ProgressNotSavedText));
     });
 
     // S18 GS-05: shown when RecordWin could not write the campaign progress file.

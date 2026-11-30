@@ -186,6 +186,16 @@ public sealed class LobbyClient
         Request(new SlotChange(s.Faction, s.Colour, s.Team, slot, JoinAsCo: true));
     }
 
+    /// <summary>C-04-05 (Q-111 b): marks <paramref name="missionId"/> (one option of the open C-03 slot) as our preferred one; "" clears it. The host decides.</summary>
+    public void SetPreference(string missionId)
+    {
+        if (State != LobbyClientState.InLobby || Data is null) return;
+        int me = Data.SlotOf(LocalPeer);
+        if (me < 0) return;
+        SkirmishSlot s = Data.Slots[me].Slot;
+        Request(new SlotChange(s.Faction, s.Colour, s.Team, Prefer: missionId));
+    }
+
     /// <summary>True when we share our slot with a second human (as its player or its co-commander).</summary>
     public bool IsShared => Data is { } d && LocalSlot is var i && i >= 0 && d.Slots[i].HasCo;
 

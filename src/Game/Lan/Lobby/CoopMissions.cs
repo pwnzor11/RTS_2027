@@ -11,7 +11,7 @@ namespace Rts.Game.Lan.Lobby;
 /// <param name="MissionId">Mission folder name.</param>
 /// <param name="Title">Mission title.</param>
 /// <param name="State">Completed or next (a locked or not-taken mission is never listed).</param>
-/// <param name="IsChoice">True for one of the two options of a C-03 choice slot (the choice view is PENDING C-04-05).</param>
+/// <param name="IsChoice">True for one of the two options of a C-03 choice slot (the lobby shows the choice view, C-04-05).</param>
 public sealed record CoopMissionOption(string Faction, string MissionId, string Title, CampaignMissionState State, bool IsChoice)
 {
     /// <summary>"Title [completed]".</summary>
@@ -60,10 +60,21 @@ public static class CoopMissions
         {
             IReadOnlyList<CoopMissionOption> options = Options(service, dataDir, faction);
             CoopMissionOption? pick = options.FirstOrDefault(o => o.State == CampaignMissionState.Next) ?? options.FirstOrDefault();
-            if (pick is not null) return new CoopLobby(faction, pick.MissionId, TierFor(service, faction, pick.MissionId));
+            if (pick is not null) return Make(service, dataDir, faction, pick.MissionId);
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// The lobby value for a mission picked by the host: the tier it was last won on, <see cref="CoopLobby.ChoiceOpen"/> from the host's co-op file,
+    /// and the guest's <paramref name="prefer"/> kept only while it is still an option of the same open slot.
+    /// </summary>
+    public static CoopLobby Make(CampaignService service, string dataDir, string faction, string missionId, int? tier = null, string prefer = "")
+    {
+        bool open = service.Campaign(faction).SlotOf(missionId) is { Alternative: not null } slot && service.Progress(faction).ChoiceOf(slot.Id) is null;
+        if (!open || CoopChoiceView.OptionsOf(dataDir, faction, missionId)?.Contains(prefer) != true) prefer = "";
+        return new CoopLobby(faction, missionId, tier ?? TierFor(service, faction, missionId), prefer, open);
     }
 
     /// <summary>The tier a mission starts on in the picker: the one it was last won on in this co-op file, else <see cref="CoopLobby.DefaultTier"/>.</summary>
