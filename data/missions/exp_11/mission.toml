@@ -4,6 +4,7 @@
 # Zones are inclusive cell rectangles [x0, y0, x1, y1] (`(tune)`). Map: glass_coast_e1 (sea east of x 87, shallows x 86-87, clear beach x 76-85 y 79-85). Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
+choice_label = "Hold the anchorage until the tankers sail."
 title = "The Recall"
 map = "glass_coast_e1.map.toml"
 script = "mission.lua"
