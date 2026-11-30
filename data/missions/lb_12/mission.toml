@@ -24,7 +24,8 @@ locale = "locale.toml"
 # Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
 # the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later (this mission's reward: lb_up_grapple).
 [starts_with]
-tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post", "lb_rotor", "lb_kite", "lb_flak_net"]
+# S53: + lb_tow, lb_scrap_wall, lb_dust_sail: unlocked earlier in play order (the progress tech set already gives them in a play-through)
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post", "lb_rotor", "lb_kite", "lb_flak_net", "lb_tow", "lb_scrap_wall", "lb_dust_sail"]
 
 # The Second Drift and the grapple upgrade (Q5 b).
 [unlocks_on_win]
