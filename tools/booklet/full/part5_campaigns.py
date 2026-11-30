@@ -82,6 +82,10 @@ def campaign_pages(fac):
     return out
 
 
+# Deliberate kit gaps (the progress tech set still carries the id): lb_05 has nothing for a garage to build (S48Lb05Tests).
+KIT_EXCEPTIONS = {'lb_05': {'lb_garage_rig'}}
+
+
 def tech_page():
     t = T['tech']
     how = ''.join(f'<li>{E(x)}</li>' for x in t['how'])
@@ -89,11 +93,8 @@ def tech_page():
     for fac in FACTION_ORDER:
         ms = [mission(mid) for mid in ids(fac)]
         for a, b, ia, ib in zip(ms, ms[1:], ids(fac), ids(fac)[1:]):   # verify the claim "winning adds to the next mission's list"
-            gap = set(a.get('unlocks_on_win', {}).get('tech', [])) - set(b['starts_with']['tech'])
-            if gap:
-                msg = f'tech chain broken in play order: {ia} unlocks {sorted(gap)} but {ib} does not start with them'
-                if fac == 'authority': raise AssertionError(msg)   # the pilot faction must be clean
-                print('WARNING (data, not fixed here):', msg)       # TODO: make this an assert for all factions once integ-s53 carries the starts_with fix
+            gap = set(a.get('unlocks_on_win', {}).get('tech', [])) - set(b['starts_with']['tech']) - KIT_EXCEPTIONS.get(ib, set())
+            assert not gap, f'tech chain broken in play order: {ia} unlocks {sorted(gap)} but {ib} does not start with them'
         for i, m in enumerate(ms[:3], 1):   # table kept short: the first three missions per faction (play order)
             rows += (f'<tr><td>{E(FACTIONS[fac]["short"])} {i}<br><span style="font-weight:400">{E(m["mission"]["title"])}</span></td>'
                      f'<td>Starts with {len(m["starts_with"]["tech"])} items. Win to unlock: {E(names(m["unlocks_on_win"]["tech"]))}.</td></tr>')
