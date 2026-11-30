@@ -40,6 +40,15 @@ public static class LobbyText
         }
     }
 
+    /// <summary>
+    /// C-04-03: the one human slot of a co-op lobby: "Commander Hana (host) (you) + Lieutenant Ivo". The co-commander shows only once joined.
+    /// </summary>
+    public static string CoopSlotLine(LobbySlotState s, bool isLocal)
+    {
+        string head = $"Commander {s.Name} (host)" + (isLocal ? " (you)" : "");
+        return s.HasCo ? $"{head} + Lieutenant {s.CoName}" : head + " + Lieutenant: nobody yet";
+    }
+
     /// <summary>C-04-01: "Shared slots: on" or "Shared slots: off" (the host's co-op switch).</summary>
     public static string SharedSlotsLabel(bool allowed) => "Shared slots: " + (allowed ? "on" : "off");
 

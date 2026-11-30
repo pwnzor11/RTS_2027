@@ -15,7 +15,7 @@ namespace Rts.Game.Lan.Lobby;
 public static class LobbyCodec
 {
     /// <summary>Blob format version.</summary>
-    public const byte Version = 3;   // QOL-07 (D-313): 2 added the match rules after the command delay; C-04-01 (D-364): 3 adds AllowSharedSlots after the rules and a co-commander (peer, name, ready) after each slot
+    public const byte Version = 4;   // C-04-03 (D-364): 4 adds the co-op campaign block (flag, faction, mission, tier) after AllowSharedSlots; QOL-07 (D-313): 2 added the match rules after the command delay; C-04-01 (D-364): 3 adds AllowSharedSlots after the rules and a co-commander (peer, name, ready) after each slot
 
     /// <summary>Longest map file name, in UTF-8 bytes.</summary>
     public const int MaxFileBytes = 120;
@@ -105,6 +105,12 @@ public static class LobbyCodec
         w.U8(data.CommandDelay);
         WriteRules(w, data.Rules);
         w.Bool(data.AllowSharedSlots);
+        w.Bool(data.Coop is not null);
+        if (data.Coop is { } coop)
+        {
+            w.Str(coop.Faction, MissionSetupData.MaxIdBytes); w.Str(coop.MissionId, MissionSetupData.MaxIdBytes); w.U8(coop.Tier);
+        }
+
         w.U8(data.Slots.Count);
         foreach (LobbySlotState s in data.Slots)
         {
@@ -129,6 +135,14 @@ public static class LobbyCodec
         if (!NetProtocol.DelayChoices.Contains(delay)) throw new InvalidDataException("Bad command delay.");
         MatchRules rules = ReadRules(r);
         bool shared = r.Bool();
+        CoopLobby? coop = null;
+        if (r.Bool())
+        {
+            coop = new CoopLobby(r.Str(MissionSetupData.MaxIdBytes), r.Str(MissionSetupData.MaxIdBytes), r.U8());
+            if (!coop.IsValid) throw new InvalidDataException("Bad co-op campaign choice.");
+            if (!shared) throw new InvalidDataException("A co-op campaign lobby shares its slot.");
+        }
+
         int n = r.U8();
         if (n < SkirmishSettings.MinPlayers || n > SkirmishSettings.MaxSlots) throw new InvalidDataException("Bad slot count.");
         var slots = new List<LobbySlotState>(n);
@@ -160,6 +174,6 @@ public static class LobbyCodec
         }
 
         r.End();
-        return new LobbyData(host, map, slots, spectators, delay) { Rules = rules, AllowSharedSlots = shared };
+        return new LobbyData(host, map, slots, spectators, delay) { Rules = rules, AllowSharedSlots = shared, Coop = coop };
     }
 }

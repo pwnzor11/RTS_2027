@@ -26,6 +26,12 @@ public static class LanText
     /// <summary>Shown to everyone when a peer leaves or is dropped. {name} = the peer.</summary>
     public const string PeerLeft = "{name} left; an AI takes over";
 
+    /// <summary>C-04-03: shown when the other commander of a shared slot left; you keep the slot and no AI takes it.</summary>
+    public const string PartnerLeft = "Your partner has left.";
+
+    /// <summary>C-04-03: a commander of a campaign mission left and nobody else commands the slot ("{name} left").</summary>
+    public const string PeerLeftNoTakeover = "{name} left.";
+
     /// <summary>Shown when a spectator leaves. {name} = the spectator.</summary>
     public const string SpectatorLeft = "{name} stopped watching";
 

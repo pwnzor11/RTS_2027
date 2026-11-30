@@ -53,6 +53,7 @@ public sealed class LanSession : IDisposable
     private readonly IReadOnlyList<(string Name, string Text)> _rulesFiles;
     private readonly IReadOnlyList<int> _playerSlots;
     private readonly List<AiDriver> _takeovers = new();
+    private readonly HashSet<int> _droppedPeers = new();
     private readonly ushort[] _nextSequence = new ushort[256];
     private readonly SortedDictionary<int, (string Part, ulong Hash)[]> _subHashes = new();
     private readonly List<LanChatLine> _chat = new();
@@ -521,9 +522,13 @@ public sealed class LanSession : IDisposable
 
     private void OnHostDrop(LockstepDrop drop)
     {
-        // C-04-02 (design 24 §3.8): in a mission every commander shares the one human slot, so a dropped commander leaves it in the
-        // others' hands and no AI takes it. PENDING C-04-04: host leaving -> the guest's "Continue alone".
-        if (drop.Player >= 0 && _game is not null)
+        // C-04-03 (design 24 §3.8, C-04-02 review): a dropped commander whose slot has another peer still connected leaves the slot in that
+        // partner's hands: no AI takes it, in a skirmish and in a mission alike. (In a mission every commander shares the one human slot,
+        // so the guest dropping means the host plays on, with the notice "Your partner has left.") PENDING C-04-04: host leaving -> the
+        // guest's "Continue alone".
+        _droppedPeers.Add(drop.Peer);
+        bool kept = PartnerKeeps(drop.Peer);
+        if (drop.Player >= 0 && _game is not null && !kept)
         {
             // Q-M9-d: a fresh driver (AiDriver.Add must precede its first Collect) takes the slot from the drop tick, at the skirmish default tier
             DifficultyProfile profile = LoadProfile(SkirmishSettings.DefaultAiTier);
@@ -535,13 +540,32 @@ public sealed class LanSession : IDisposable
                 _takeovers.Add(driver);
             }
         }
-        AddNotice((drop.Player >= 0 ? LanText.PeerLeft : LanText.SpectatorLeft).Replace("{name}", PeerName(drop.Peer)));
+        AddNotice(DropNotice(drop.Peer, drop.Player >= 0, kept));
     }
 
     private void OnClientDrop(NetMessage.PeerDropped drop)
     {
-        if (drop.Peer == LocalPeer) AddNotice(LanText.YouWereDropped);
-        else AddNotice((PlayerOfPeer(drop.Peer) >= 0 ? LanText.PeerLeft : LanText.SpectatorLeft).Replace("{name}", PeerName(drop.Peer)));
+        if (drop.Peer == LocalPeer) { AddNotice(LanText.YouWereDropped); return; }
+        _droppedPeers.Add(drop.Peer);
+        AddNotice(DropNotice(drop.Peer, PlayerOfPeer(drop.Peer) >= 0, PartnerKeeps(drop.Peer)));
+    }
+
+    private string DropNotice(int peer, bool wasPlayer, bool partnerKeeps)
+    {
+        if (partnerKeeps) return LanText.PartnerLeft;
+        // a mission has no AI takeover (its one human slot has no replacement): the commanders that remain play on
+        string template = !wasPlayer ? LanText.SpectatorLeft : IsMission ? LanText.PeerLeftNoTakeover : LanText.PeerLeft;
+        return template.Replace("{name}", PeerName(peer));
+    }
+
+    // True when another peer of the dropped peer's player has not been dropped (it still commands the slot).
+    private bool PartnerKeeps(int droppedPeer)
+    {
+        int player = PlayerOfPeer(droppedPeer);
+        if (player < 0) return false;
+        foreach (int other in _setup.PeerSlots.Keys)
+            if (other != droppedPeer && !_droppedPeers.Contains(other) && PlayerOfPeer(other) == player) return true;
+        return false;
     }
 
     /// <exception cref="RulesException">data/ai/difficulty.toml is missing or invalid (the message names the file and key).</exception>

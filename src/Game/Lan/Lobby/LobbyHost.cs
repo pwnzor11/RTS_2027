@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.Game.Campaign;
 using Rts.Game.Screens;
 using Rts.Game.Sprites;
+using Rts.Scripting;
 using Rts.Net;
 using Rts.Net.Discovery;
 using Rts.Net.Udp;
@@ -55,6 +57,12 @@ public sealed class LobbyHost
 
     /// <summary>The transport (the screen disposes it when the host leaves before the match).</summary>
     public INetTransport Transport => _transport;
+
+    /// <summary>
+    /// C-04-03: what co-op mode needs from the host's machine: the data folder and a <see cref="CampaignService"/> on the HOST's co-op files
+    /// (<c>coop: true</c>). Null = no co-op mode (<see cref="SetCoopMode"/> refuses).
+    /// </summary>
+    public CoopHostContext? CoopContext { get; set; }
 
     /// <summary>The lobby as it stands.</summary>
     public LobbyData Data => _data;
@@ -319,7 +327,7 @@ public sealed class LobbyHost
     /// <summary>Sets what slot <paramref name="index"/> (not the host's own, slot 0) is: Human (open), Ai or Closed. A player in it is sent away.</summary>
     public void SetSlotKind(int index, SlotKind kind)
     {
-        if (index < 1 || index >= _data.Slots.Count || _started) return;
+        if (index < 1 || index >= _data.Slots.Count || _started || _data.IsCoop) return;   // C-04-03: co-op keeps slot 1..3 closed
         var slots = _data.Slots.ToList();
         LobbySlotState cur = slots[index];
         if (cur.Slot.Kind == kind) return;
@@ -381,7 +389,7 @@ public sealed class LobbyHost
     /// <summary>Changes the map. A player's own map must be on this machine; returns false (and changes nothing) when it is not or is too large to send.</summary>
     public bool SetMap(LobbyMap map)
     {
-        if (_started) return false;
+        if (_started || _data.IsCoop) return false;   // C-04-03: in co-op the map is the mission's
         if (map.IsCustom)
         {
             string? path = map.FindCustom(_userMapsDir, _downloadedDir);
@@ -412,7 +420,7 @@ public sealed class LobbyHost
     /// <summary>QOL-07 (D-313): sets the match rules (superweapon limit, reveal map). Un-readies every guest, as a map change does, so nobody starts on rules they did not see.</summary>
     public void SetRules(MatchRules rules)
     {
-        if (_started || !rules.IsValid || rules == _data.Rules) return;
+        if (_started || _data.IsCoop || !rules.IsValid || rules == _data.Rules) return;
         _data = _data with { Rules = rules };
         UnreadyGuests();
         Changed();
@@ -421,7 +429,7 @@ public sealed class LobbyHost
     /// <summary>C-04-01 (D-364): lets a second human share a slot (co-op). Turning it off sends every co-commander away. Un-readies the guests.</summary>
     public void SetAllowSharedSlots(bool allow)
     {
-        if (_started || allow == _data.AllowSharedSlots) return;
+        if (_started || allow == _data.AllowSharedSlots || (!allow && _data.IsCoop)) return;   // C-04-03: co-op always shares its slot
         if (!allow)
             foreach (LobbySlotState s in _data.Slots.ToList())
                 if (s.HasCo) Kick(s.CoPeer, "The host turned shared slots off.");
@@ -498,6 +506,12 @@ public sealed class LobbyHost
     /// <summary>True when <see cref="Start"/> would work; <paramref name="why"/> says what is missing otherwise.</summary>
     public bool CanStart(out string? why)
     {
+        if (_data.IsCoop)
+        {
+            PreviewCoop(out why);
+            return why is null;
+        }
+
         Preview(out why);
         return why is null;
     }
@@ -508,6 +522,7 @@ public sealed class LobbyHost
     /// </summary>
     public LanMatchSetup? Start(out string? why)
     {
+        if (_data.IsCoop) return StartCoop(out why);
         SetupData? setup = Preview(out why);
         if (setup is null) return null;
         MapChoice choice = setup.Map.Resolve(_userMapsDir, _downloadedDir)!;
@@ -515,5 +530,123 @@ public sealed class LobbyHost
         _transport.Broadcast(new NetMessage.Start(setup.CommandDelay, SetupCodec.Encode(setup)));
         Revision++;
         return setup.ToMatch(_transport, isHost: true, localPeer: 0, choice);
+    }
+
+    // ---- C-04-03 (D-364): co-op campaign mode ----
+
+    /// <summary>
+    /// Switches the lobby between "Skirmish" and "Co-op campaign" (design 24 §3.11). Co-op: shared slots forced on, only slot 0 is Human, a
+    /// joiner becomes the co-commander of the host's slot (two humans at most; a guest in another slot moves in, any further one is sent
+    /// away), the map is the mission's, and the host's co-op file decides faction, mission and tier. Needs <see cref="CoopContext"/> and an
+    /// open mission; returns false (and changes nothing) otherwise. Back to skirmish: shared slots off, slot 1 opens again.
+    /// </summary>
+    public bool SetCoopMode(bool on)
+    {
+        if (_started) return false;
+        if (!on)
+        {
+            if (_data.Coop is null) return true;
+            // the co-commander gets a slot of its own (slot 1, open again) instead of being sent away
+            var back = _data.Slots.ToList();
+            LobbySlotState head = back[0];
+            back[0] = head with { CoPeer = LobbySlotState.NoPeer, CoName = "", CoReady = false };
+            var reopened = new LobbySlotState(back[1].Slot with { Kind = SlotKind.Human });
+            back[1] = head.HasCo ? reopened with { Peer = head.CoPeer, Name = head.CoName, Ready = false } : reopened;
+            _data = _data with { Slots = back, Coop = null, AllowSharedSlots = false, Map = LobbyMap.Curated };
+            UnreadyGuests();
+            Changed();
+            return true;
+        }
+
+        if (_data.Coop is not null) return true;
+        if (CoopContext is not { } ctx) return false;
+        CoopLobby? first = CoopMissions.FirstChoice(ctx.Service, ctx.DataDir);
+        if (first is null) { AddLine("No co-op mission is open yet."); return false; }
+
+        // the first guest of slots 1..3 moves in as co-commander of slot 0; every other one is sent away
+        (int Peer, string Name)? mover = null;
+        foreach (LobbySlotState s in _data.Slots.Skip(1).ToList())
+        {
+            if (s.IsTaken && mover is null && !_data.Slots[0].HasCo) mover = (s.Peer, s.Name);
+            else if (s.IsTaken) Kick(s.Peer, CoopSwitchReason);
+            if (s.HasCo) Kick(s.CoPeer, CoopSwitchReason);
+        }
+
+        var slots = _data.Slots.ToList();
+        for (int i = 1; i < slots.Count; i++) slots[i] = new LobbySlotState(slots[i].Slot with { Kind = SlotKind.Closed });
+        slots[0] = slots[0].Unready() with { Ready = true, Slot = slots[0].Slot with { Faction = CoopMissions.SlotFaction(first.Faction) } };
+        if (mover is { } m) slots[0] = slots[0] with { CoPeer = m.Peer, CoName = m.Name, CoReady = false };
+        _data = _data with { Slots = slots, AllowSharedSlots = true, Coop = first, Map = LobbyMap.Curated, Rules = MatchRules.Default };
+        Changed();
+        return true;
+    }
+
+    private const string CoopSwitchReason = "The host switched to a co-op campaign for two commanders.";
+
+    /// <summary>Picks the mission of the co-op lobby (it must be open in the host's co-op file); the tier moves to the one it was last won on.</summary>
+    public bool SetCoopMission(string faction, string missionId)
+    {
+        if (_started || _data.Coop is null || CoopContext is not { } ctx) return false;
+        if (!CoopMissions.IsStartable(ctx.Service, ctx.DataDir, faction, missionId)) return false;
+        var coop = new CoopLobby(faction, missionId, CoopMissions.TierFor(ctx.Service, faction, missionId));
+        if (coop == _data.Coop) return true;
+        ApplyCoop(coop);
+        return true;
+    }
+
+    /// <summary>Sets the difficulty tier (1..5) of the co-op mission.</summary>
+    public void SetCoopTier(int tier)
+    {
+        if (_started || _data.Coop is null || tier is < 1 or > 5 || tier == _data.Coop.Tier) return;
+        ApplyCoop(_data.Coop with { Tier = tier });
+    }
+
+    private void ApplyCoop(CoopLobby coop)
+    {
+        var slots = _data.Slots.ToList();
+        slots[0] = slots[0] with { Slot = slots[0].Slot with { Faction = CoopMissions.SlotFaction(coop.Faction) } };
+        _data = _data with { Slots = slots, Coop = coop };
+        UnreadyGuests();
+        Changed();
+    }
+
+    /// <summary>
+    /// The mission setup if the co-op lobby can start, else the first reason it cannot (null reason when it can). Built from the HOST's co-op
+    /// progress file only: the guest's file is never read (design 24 §6). Both commanders are on the mission's one human player.
+    /// </summary>
+    public MissionSetupData? PreviewCoop(out string? why)
+    {
+        why = null;
+        if (_started) { why = "The game has started."; return null; }
+        if (_data.Coop is not { } coop || CoopContext is not { } ctx) { why = "This is not a co-op lobby."; return null; }
+        if (!CoopMissions.IsStartable(ctx.Service, ctx.DataDir, coop.Faction, coop.MissionId)) { why = "That mission is not open in your co-op campaign."; return null; }
+        try
+        {
+            MissionDef def = MissionLoader.Load(MissionLoader.FolderOf(ctx.DataDir, coop.MissionId));
+            int human = def.Players.FirstOrDefault(p => p.Role == "human")?.Slot ?? 0;
+            var peerSlots = new Dictionary<int, int>();
+            var names = new Dictionary<int, string>();
+            LobbySlotState s = _data.Slots[0];
+            peerSlots[s.Peer] = human; names[s.Peer] = s.Name;
+            if (s.HasCo) { peerSlots[s.CoPeer] = human; names[s.CoPeer] = s.CoName; }
+            foreach (LobbySpectator sp in _data.Spectators) names[sp.Peer] = sp.Name;
+            return MissionSetupData.ForHost(ctx.DataDir, coop.MissionId, coop.Tier, ctx.Service.Progress(coop.Faction), _seedSource(), peerSlots,
+                _data.Spectators.Select(x => x.Peer).ToList(), names, _data.CommandDelay);
+        }
+        catch (Exception e) when (e is InvalidDataException or IOException or Rts.Data.RulesException)
+        {
+            why = "The mission cannot start: " + e.Message;
+            return null;
+        }
+    }
+
+    private LanMatchSetup? StartCoop(out string? why)
+    {
+        MissionSetupData? setup = PreviewCoop(out why);
+        if (setup is null) return null;
+        _started = true;
+        _transport.Broadcast(new NetMessage.Start(setup.CommandDelay, SetupCodec.Encode(setup)));
+        Revision++;
+        return setup.ToMatch(_transport, isHost: true, localPeer: 0);
     }
 }
