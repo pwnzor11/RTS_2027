@@ -27,17 +27,42 @@ internal static class CampaignFlow
     private static Func<IScreen?> WinScreen(GameServices s, CampaignService svc, string faction, string missionId, int tier, MissionGame game) => () =>
     {
         if (game.Host.Outcome != MissionOutcome.Won) return null;   // a loss uses the normal Retry / Quit menu
-        CampaignProgress before = svc.Progress(faction);
-        CampaignProgress after = svc.RecordWin(faction, missionId, tier);
-        bool final = MissionSelectModel.IsFinal(svc, faction, missionId);
-        ArchiveCatalog catalog = LoadCatalog(s);
-        // M10-19: medals. Completed always; No losses when no own unit died; Par time when won within the mission's par (D-289).
-        IReadOnlyList<string> medals = Profile.ProfileRecorder.RecordMissionWin(Profile.ProfileRecorder.PathFor(s), missionId, game.Sim.Tick,
-            game.Sim.StatsOf(MissionGame.LocalPlayer).UnitsLost, game.Def.ParSeconds);
-        var model = DebriefModel.Build(game.Def.Title, missionId, game.Sim.Tick, game.Host.Objectives, before, after, tier, final, catalog, medals);
-        bool saved = svc.LastWinSaved;   // S18 GS-05: a failed progress write is told after the debrief
-        return new DebriefScreen(s, model, () => AfterWin(s, svc, faction, final, saved));
+        CampaignWinOutcome outcome = RecordWinAndBuildDebrief(svc, faction, missionId, tier, game.Def, game.Host, game.Sim, MissionGame.LocalPlayer,
+            Profile.ProfileRecorder.PathFor(s), LoadCatalog(s));
+        return DebriefFor(s, svc, faction, outcome);
     };
+
+    /// <summary>
+    /// Records a won mission through <paramref name="svc"/> (its progress file, the Archive), records the medals in <paramref name="profilePath"/>
+    /// (M10-19: Completed always; No losses when no own unit died; Par time when won within the mission's par, D-289) and builds the debrief model.
+    /// With <paramref name="tolerateUnrecordable"/> (co-op only), a mission that <paramref name="svc"/> cannot record (not in the campaign, or the other option of a choice was taken in this file) is not
+    /// written: the model then shows the run against the unchanged progress and <see cref="WinOutcome.Saved"/> is false.
+    /// </summary>
+    internal static CampaignWinOutcome RecordWinAndBuildDebrief(CampaignService svc, string faction, string missionId, int tier, MissionDef def, MissionHost host,
+        Rts.Sim.Simulation sim, byte human, string profilePath, ArchiveCatalog catalog, bool tolerateUnrecordable = false)
+    {
+        CampaignProgress before = svc.Progress(faction);
+        CampaignProgress after;
+        bool saved;
+        try
+        {
+            after = svc.RecordWin(faction, missionId, tier);
+            saved = svc.LastWinSaved;   // S18 GS-05: a failed progress write is told after the debrief
+        }
+        catch (InvalidOperationException) when (tolerateUnrecordable)   // C-04-03: a guest's own co-op file may not list the host's mission or may have taken the other option
+        {
+            after = before;
+            saved = false;
+        }
+
+        bool final = MissionSelectModel.IsFinal(svc, faction, missionId);
+        IReadOnlyList<string> medals = Profile.ProfileRecorder.RecordMissionWin(profilePath, missionId, sim.Tick, sim.StatsOf(human).UnitsLost, def.ParSeconds);
+        var model = DebriefModel.Build(def.Title, missionId, sim.Tick, host.Objectives, before, after, tier, final, catalog, medals);
+        return new CampaignWinOutcome(model, final, saved, after);
+    }
+
+    internal static DebriefScreen DebriefFor(GameServices s, CampaignService svc, string faction, CampaignWinOutcome o) =>
+        new(s, o.Model, () => AfterWin(s, svc, faction, o.Final, o.Saved));
 
     /// <summary>
     /// S18 MIS-02 / GS-02: the campaign wiring of a mission restored from a save: Restart through the campaign (same tier, the campaign tech) and the

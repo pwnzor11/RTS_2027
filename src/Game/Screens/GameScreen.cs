@@ -263,6 +263,15 @@ public sealed class GameScreen : IScreen, IFocusPausable
             skirmishMode: !session.IsSpectator, spectator: session.IsSpectator, lan: session);
         if (session.IsSpectator) sim.Host.SetViewer(-1);
         screen.IsGameOver = () => sim.Sim.GameOver;
+        if (session.IsMission)
+        {
+            // C-04-03: a co-op campaign mission is the solo mission screen over the session's script host: objectives panel, radio and
+            // messages, camera hints (every peer's script runs inside its own Step). It ends on the script outcome, and a win is recorded
+            // in this machine's co-op file. A resync replaced the script host: the screen is rebuilt around the session's current one.
+            screen._mission = new MissionOverlay(session.MissionScript!, Rts.Game.Ui.Objectives.ObjectiveGuidance.BriefingOf(session.Mission!));
+            screen.IsGameOver = () => session.IsOver;
+            screen._gameOverOverride = Rts.Game.Lan.CoopFlow.WinHook(services, session);
+        }
         screen._startCueDone = session.Tick > 0;   // a rebuilt screen (resync) has had its start
         return screen;
     }
@@ -660,7 +669,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             if (_gameOverOverride?.Invoke() is { } replacement)
             {
                 if (replacement is DebriefScreen debrief) debrief.Timeline = _sampler.Timeline;
-                _s.Screens.Push(replacement);
+                _s.Screens.Push(_lan is not null ? new LanCover(replacement) : replacement);   // C-04-03: the match keeps running under a co-op debrief
                 return;
             }
             // S18 UXG-10: income from the tracker, columns placed by measured pixels.
@@ -2302,6 +2311,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_sim is null) return GameOverScreen.Headline(false, -1, 0);
         if (_spectatorMode) return GameOverScreen.SpectatorHeadline(_sim.Sim.WinningTeam);
         if (_missionGame is { } mg) return GameOverScreen.Headline(!mg.LocalWon, mg.LocalWon ? 0 : -1, 0);   // S18 MIS-01
+        if (_lan is { IsMission: true } lanMission) return GameOverScreen.Headline(!lanMission.LocalWon, lanMission.LocalWon ? 0 : -1, 0);   // C-04-03
         byte local = Me;
         return GameOverScreen.Headline(_sim.Sim.HudFor(local).Defeated, _sim.Sim.WinningTeam, _sim.Sim.Setup.TeamOf(local));
     }

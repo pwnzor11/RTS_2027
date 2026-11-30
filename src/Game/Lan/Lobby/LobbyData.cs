@@ -22,6 +22,15 @@ public sealed record LobbyData(string HostName, LobbyMap Map, IReadOnlyList<Lobb
     /// <summary>C-04-01 (D-364): true when the host lets a second human share a slot (co-op); off by default, so skirmish lobbies behave as before.</summary>
     public bool AllowSharedSlots { get; init; }
 
+    /// <summary>
+    /// C-04-03 (D-364): the lobby is in "Co-op campaign" mode: the host's faction, mission and tier. Null = a skirmish lobby. In co-op mode
+    /// <see cref="AllowSharedSlots"/> is on, only slot 0 is Human and the map is the mission's.
+    /// </summary>
+    public CoopLobby? Coop { get; init; }
+
+    /// <summary>True in "Co-op campaign" mode.</summary>
+    public bool IsCoop => Coop is not null;
+
     /// <summary>Longest display name, in UTF-8 bytes.</summary>
     public const int MaxNameBytes = 24;
 
@@ -46,7 +55,7 @@ public sealed record LobbyData(string HostName, LobbyMap Map, IReadOnlyList<Lobb
 
     /// <summary>Value equality that compares the lists element by element.</summary>
     public bool Equals(LobbyData? other) =>
-        other is not null && HostName == other.HostName && Map == other.Map && CommandDelay == other.CommandDelay && Rules == other.Rules && AllowSharedSlots == other.AllowSharedSlots
+        other is not null && HostName == other.HostName && Map == other.Map && CommandDelay == other.CommandDelay && Rules == other.Rules && AllowSharedSlots == other.AllowSharedSlots && Coop == other.Coop
         && Slots.SequenceEqual(other.Slots) && Spectators.SequenceEqual(other.Spectators);
 
     /// <inheritdoc />

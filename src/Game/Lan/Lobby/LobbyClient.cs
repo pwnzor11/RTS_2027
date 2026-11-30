@@ -143,6 +143,21 @@ public sealed class LobbyClient
 
     private void TakeStart(NetMessage.Start start)
     {
+        // C-04-03: a campaign mission start (kind byte 1) builds the mission match from the host's setup only
+        bool mission;
+        try { mission = SetupCodec.KindOf(start.SetupBlob) == SetupCodec.KindMission; }
+        catch (InvalidDataException) { Leave("The host started a game this version does not understand."); return; }
+        if (mission)
+        {
+            MissionSetupData m;
+            try { m = SetupCodec.DecodeMission(start.SetupBlob); }
+            catch (InvalidDataException) { Leave("The host started a game this version does not understand."); return; }
+            if (!m.PeerSlots.ContainsKey(LocalPeer) && !m.Spectators.Contains(LocalPeer)) { Leave("The match started without you."); return; }
+            Setup = m.ToMatch(_transport, isHost: false, LocalPeer);
+            End(LobbyClientState.Started, "");
+            return;
+        }
+
         SetupData setup;
         try { setup = SetupCodec.Decode(start.SetupBlob); }
         catch (InvalidDataException) { Leave("The host started a game this version does not understand."); return; }
