@@ -2657,3 +2657,15 @@ or option B), the Expedition's exp_12 and exp_04 field fewer ships after exp_11b
 Q-105 (a): the four s53 build choices stand (dir_11b sinks tankers; lb_08b rear guard; exp_08b neutral mast and Pioneer; exp_11b briefing by
 Aldersey). New ending captions and the Archive text are drafts for owner approval (D-086). The owner also merged PR #137 (session 53).
 **Why:** owner, session-54 start. **Status:** decided by the owner.
+
+### D-360 · 2026-11-30 · Session 54: C-03 consequences built; pars for the alternatives; T-13
+**Decision:** (1) `Mission.Chose(id)` (MissionHost): the won mission id of every decided C-03 slot is handed to a campaign mission at start
+(CampaignService.Start, from progress `[choice]`), sorted, and kept in the mission state (tail version 6, written only when choices exist, so
+missions without choices keep their old bytes); save and replay formats unchanged (mission replays are watch-only, S18 GS-03). (2) After
+exp_11b: exp_12 loses its second destroyer and its second marine landing craft (6 marines), exp_04 loses its 9000-tick landing-craft
+shipment (8 marines); both show "HALF THE FLEET HAS SAILED FOR HOME."; both cruisers stay (one cruiser alone could not silence the cliff guns).
+(3) Ending variants (D-086 drafts, owner to approve): directorate slide 02 (dir_08 / dir_08b), left_behind 02 (lb_08 / lb_08b), expedition
+02 (exp_11 / exp_11b); Archive entry "What the Mast Carried" (`campaign:exp_08b`). (4) Pars from sweep sw54 (D-289): auth_11b 240, dir_08b
+1320, lb_11b 240, exp_08b 660; auth_08b, lb_08b, exp_11b and dir_11b end on a clock or the convoy schedule and get none. (5) T-13: wall-clock
+test asserts take the best of N with budgets about 25x the usual time. (6) Full campaign sweep sw54 (56 missions): no row moved by 2 or more.
+**Why:** D-359. **Status:** (1), (4), (5) lead's calls; (2) assumed — confirm (Q-106: smaller than "half"); (3) waits for owner approval.
