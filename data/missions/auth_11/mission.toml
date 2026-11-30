@@ -5,6 +5,7 @@
 # The map is ringed by sea in the south; every reinforcement uses a land zone (Reinforce.Zone), never an edge cell.
 
 [mission]
+choice_label = "Disarm the three vaults."
 title = "The Buried Warheads"
 map = "ash_reckoning.map.toml"
 script = "mission.lua"

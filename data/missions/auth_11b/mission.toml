@@ -1,0 +1,285 @@
+# Authority 11b: Strike the Device (S53, C-03; alternative B of the auth_11 slot, design 22 section 3.1, D-341 Q7). Same map, act, faction, next, starts_with
+# and unlocks_on_win as auth_11 (the tech chain does not depend on the choice); rejoins at auth_12. Strike: "let the vaults be and hit the approach to the device".
+# Design. Dray knows where the warheads lie; the column leaves the vaults alone and goes straight for the Directorate batteries that guard the approach to the device on the
+# north bank of the Reckoning river (the ground the ford of auth_12 is fought over). No base, no yard: what the column loses stays lost.
+#   - THREE BATTERIES (west zone batt_w, centre batt_c, east batt_e): each is two rocket nests and a pillbox, guarded by infantry. A battery is taken when all three of its
+#     structures are down. Two reactor vents stand behind the centre and east batteries (the nests run on power): the weak point, as in auth_12.
+#   - CLOSING CLOCK: 4800 ticks (4 min). When it runs out the approach is closed and the strike has failed. Relief squads come from the west (2400 ticks) and the east (4200 ticks),
+#     and a third from the west once the first battery falls, all sent at the approach.
+#   - WIN: all three batteries are down. Lose: the clock, Lieutenant Dray, or the whole column.
+#   - Hidden bonus: the crate of launch-site drawings by the old tenement (zone cache), as in auth_11.
+# Tiers 1-5 scale guards, relief squads and the AI tier by unit count only (Pick tables, D-061); no squad is larger than 32 units at any tier.
+# No par_seconds: the lead sets pars after the sweep. Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
+# The map is ringed by sea in the south; every reinforcement uses a land zone (Reinforce.Zone), never an edge cell.
+
+[mission]
+choice_label = "Leave the vaults and strike the device."
+title = "Strike the Device"
+map = "ash_reckoning.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 4
+faction = "authority"
+next = "auth_12"
+locale = "locale.toml"
+
+[starts_with]
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps"]
+
+[unlocks_on_win]
+# Design 22 section 3.1: the same Q5 (b) upgrade as auth_11.
+tech = ["auth_up_tungsten_shot"]
+
+[[players]]
+slot = 0
+name = "Authority"
+role = "human"
+team = 0
+cash = 0
+# Only these may be built (production chain prerequisites still apply). Nothing can be built here: no yard.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps"]
+
+[[players]]
+slot = 1
+name = "Directorate"
+role = "ai"
+team = 1
+cash = 1500
+faction = "directorate"
+
+[zones.home]
+rect = [44, 9, 54, 16]
+
+[zones.batt_w]
+rect = [38, 33, 46, 38]
+
+[zones.batt_c]
+rect = [46, 29, 56, 38]
+
+[zones.batt_e]
+rect = [56, 32, 65, 38]
+
+[zones.approach]
+rect = [38, 28, 66, 40]
+
+[zones.cache]
+rect = [26, 13, 32, 17]
+
+[zones.spawn_w]
+rect = [2, 14, 8, 20]
+
+[zones.spawn_e]
+rect = [88, 22, 93, 28]
+
+[zones.enemy_base]
+rect = [38, 76, 58, 90]
+
+# The column: no yard, no factory.
+
+[[actors]]
+type = "auth_carrier"
+player = 0
+cell = [48, 12]
+tag = "carrier"
+
+[[actors]]
+type = "auth_decon_truck"
+player = 0
+cell = [50, 12]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [46, 11]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [47, 11]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [44, 19]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [46, 19]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [48, 19]
+
+[[actors]]
+type = "auth_tank"
+player = 0
+cell = [50, 19]
+
+[[actors]]
+type = "auth_howitzer"
+player = 0
+cell = [47, 22]
+
+[[actors]]
+type = "auth_howitzer"
+player = 0
+cell = [48, 22]
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [49, 10]
+tag = "dray"
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [50, 10]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [43, 24]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [44, 24]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [45, 24]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [46, 24]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [47, 24]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [48, 24]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [49, 24]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [50, 24]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [43, 13]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [43, 14]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [43, 15]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [43, 16]
+
+# The Directorate: three batteries on the approach (two nests and a pillbox each), two reactor vents behind them, and a small base far south.
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [40, 36]
+tag = "w1"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [45, 37]
+tag = "w2"
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [43, 35]
+tag = "w3"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [48, 33]
+tag = "c1"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [53, 37]
+tag = "c2"
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [55, 35]
+tag = "c3"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [58, 36]
+tag = "e1"
+
+[[actors]]
+type = "dir_rocket_nest"
+player = 1
+cell = [63, 37]
+tag = "e2"
+
+[[actors]]
+type = "dir_pillbox"
+player = 1
+cell = [61, 34]
+tag = "e3"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [51, 31]
+tag = "v1"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [57, 31]
+tag = "v2"
+
+[[actors]]
+type = "dir_shaft"
+player = 1
+cell = [46, 84]
+tag = "enemy_shaft"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 1
+cell = [42, 84]
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 1
+cell = [50, 80]
