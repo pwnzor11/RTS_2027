@@ -316,7 +316,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         {
             MissionGame game = MissionGame.FromSave(loaded);
             string id = loaded.Header.MissionId;
-            var campaign = CampaignFlow.Resume(services, game);   // S18 MIS-02: a campaign mission keeps its campaign wiring
+            var campaign = loaded.Header.Coop ? Rts.Game.Lan.CoopFlow.Resume(services, game) : CampaignFlow.Resume(services, game);   // S18 MIS-02: a campaign mission keeps its campaign wiring; C-04-04: a co-op linked save records in the co-op file
             var mission = new GameScreen(services, sim, null, campaign?.Restart ?? (() => CreateMission(services, id)), skirmishMode: true);
             mission._mission = new MissionOverlay(game.Host, Rts.Game.Ui.Objectives.ObjectiveGuidance.BriefingOf(game));
             mission.EndOnMission(game);
@@ -433,6 +433,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         {
             // M9: a menu is open over the match (LanCover); the match keeps running for everyone, but this screen takes no input
             PumpLan();
+            if (TakeCoopRetry()) return;   // C-04-04
             UnitInterpolator.Build(_source.Current, _source.Previous, _source.Alpha, _renderUnits);
             return;
         }
@@ -615,7 +616,11 @@ public sealed class GameScreen : IScreen, IFocusPausable
         int wheelDelta = input.WheelDelta;
         if (wheelDelta != 0) _camera.ZoomBy(wheelDelta > 0 ? 1 : -1, input.MousePosition);   // S18 GAMEUI-02: zoom about the cursor
 
-        if (_lan is not null) PumpLan();   // M9: the lockstep steps the sim when it holds the bundles
+        if (_lan is not null)
+        {
+            PumpLan();   // M9: the lockstep steps the sim when it holds the bundles
+            if (TakeCoopRetry()) return;   // C-04-04
+        }
         else if (_sim is not null) _sim.Advance(t.ElapsedGameTime.Ticks / 10); // ticks are 100 ns; microseconds = ticks / 10
         else _source.Update();
         if (_sim is not null) _sampler.Observe(_sim.Sim, _income);   // M10-17: a sample every 10 s of game time
@@ -680,7 +685,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             {
                 // M9: as in skirmish, but no Restart; the match below keeps running (LanCover) so the other peers are not held up
                 _s.Screens.Push(new LanCover(new GameOverScreen(_s, _restart, GameOverHeadline(), table, _spectatorMode, () => _lan.SaveReplay(),
-                    _sampler.Timeline, restartable: false)));
+                    _sampler.Timeline, restartable: false, retry: _lan.CanRetry ? RetryCoop : null)));   // C-04-04: the co-op host may retry after a loss
                 return;
             }
             _s.Screens.Push(new GameOverScreen(_s, _restart, GameOverHeadline(), table, _spectatorMode, () => _sim?.SaveReplay(), _sampler.Timeline));
@@ -2226,6 +2231,24 @@ public sealed class GameScreen : IScreen, IFocusPausable
                 return true;
         }
         return false;
+    }
+
+    // C-04-04 (design 24 §3.9): the co-op host's Retry after a loss: the same mission with the same setup for both peers; both go to the briefing.
+    private void RetryCoop()
+    {
+        LanMatchSetup setup;
+        try { setup = _lan!.Retry(); }
+        catch (InvalidOperationException) { return; }
+        GameFlow.Restart(_s, () => Rts.Game.Lan.CoopFlow.BriefingFor(_s, setup));
+    }
+
+    // C-04-04: a guest whose co-op mission was lost and whose host chose Retry goes back to the briefing. True when this screen is being replaced.
+    private bool TakeCoopRetry()
+    {
+        if (_lan is not { RetryOffer: not null } lan) return false;
+        if (lan.AcceptRetry() is not { } setup) return false;
+        _s.Screens.Post(() => ReplaceSelf(Rts.Game.Lan.CoopFlow.BriefingFor(_s, setup)));
+        return true;
     }
 
     // Q-M9-j: an ordinary skirmish save of the last stepped tick, the other sides played by AIs, loaded as a normal skirmish.

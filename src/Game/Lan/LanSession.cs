@@ -342,6 +342,7 @@ public sealed class LanSession : IDisposable
         if (_host is not null) _host.Update(nowMicroseconds);
         else _client!.Update(nowMicroseconds);
         DrainTransfers();
+        DrainStarts();
         if (_client is not null && _pendingResync is { Complete: true } r && _client.Tick == r.Tick) ApplyResync();
         if (_reportDue)
         {
@@ -524,8 +525,8 @@ public sealed class LanSession : IDisposable
     {
         // C-04-03 (design 24 §3.8, C-04-02 review): a dropped commander whose slot has another peer still connected leaves the slot in that
         // partner's hands: no AI takes it, in a skirmish and in a mission alike. (In a mission every commander shares the one human slot,
-        // so the guest dropping means the host plays on, with the notice "Your partner has left.") PENDING C-04-04: host leaving -> the
-        // guest's "Continue alone".
+        // so the guest dropping means the host plays on, with the notice "Your partner has left.") The host leaving is the guest's "Continue alone"
+        // (C-04-04: HostGone, LanOverlay, WriteContinueSave).
         _droppedPeers.Add(drop.Peer);
         bool kept = PartnerKeeps(drop.Peer);
         if (drop.Player >= 0 && _game is not null && !kept)
@@ -789,6 +790,66 @@ public sealed class LanSession : IDisposable
         _takeovers.Add(driver);
     }
 
+    // ---- co-op Retry (C-04-04, D-364, design 24 §3.9) ----
+
+    /// <summary>
+    /// Guest: the host's setup for a restart of the same mission after a loss (its Start message, which the lobby also uses; the wire is
+    /// unchanged), or null. Take it with <see cref="AcceptRetry"/>.
+    /// </summary>
+    public Lobby.MissionSetupData? RetryOffer { get; private set; }
+
+    /// <summary>True on the host of a mission match that was lost (not for a spectator): the game-over menu offers Retry.</summary>
+    public bool CanRetry => _host is not null && IsMission && !IsSpectator && IsOver && !LocalWon && !_disposed;
+
+    /// <summary>
+    /// Host, after a co-op loss: tells every commander and spectator still connected to restart the same mission with the same setup (the guest
+    /// goes back to the briefing), releases this match's transport to the next one WITHOUT a Bye, and returns the setup of the new match
+    /// for <see cref="CoopBriefing"/>. This session is finished afterwards (Dispose does nothing more).
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Not a lost mission match on the host.</exception>
+    public LanMatchSetup Retry()
+    {
+        if (!CanRetry) throw new InvalidOperationException("Retry is for the host after a lost co-op mission.");
+        Lobby.MissionSetupData mission = _setup.Mission!;
+        mission = mission with
+        {
+            PeerSlots = mission.PeerSlots.Where(kv => !_droppedPeers.Contains(kv.Key)).ToDictionary(kv => kv.Key, kv => kv.Value),
+            Spectators = mission.Spectators.Where(p => !_droppedPeers.Contains(p)).ToList(),
+        };
+        _tap.Broadcast(new NetMessage.Start(mission.CommandDelay, Lobby.SetupCodec.Encode(mission)));
+        return mission.ToMatch(ReleaseTransport(), true, LocalPeer);
+    }
+
+    /// <summary>Guest: takes the host's <see cref="RetryOffer"/> (null when there is none), releases the transport and returns the new match's setup.</summary>
+    public LanMatchSetup? AcceptRetry()
+    {
+        if (RetryOffer is not { } offer) return null;
+        RetryOffer = null;
+        return offer.ToMatch(ReleaseTransport(), false, LocalPeer);
+    }
+
+    // The transport leaves with the next match; nothing is said to the others and nothing is closed.
+    private INetTransport ReleaseTransport()
+    {
+        _disposed = true;
+        SaveReplay();
+        _game?.Dispose();
+        return _setup.Transport;
+    }
+
+    private void DrainStarts()
+    {
+        while (_tap.Starts.TryDequeue(out NetMessage.Start? start))
+        {
+            if (_host is not null || !IsMission || !IsOver) continue;   // only a guest whose mission ended takes a restart
+            try { RetryOffer = Lobby.SetupCodec.DecodeMission(start!.SetupBlob); }
+            catch (Exception e) when (e is InvalidDataException or EndOfStreamException or ArgumentException or InvalidOperationException)
+            {
+                Console.Error.WriteLine($"error: restart offer refused: {e.Message}");
+            }
+        }
+    }
+
     // Builds the mission from the host's setup ALONE (design 24 §6): no progress file, no settings, nothing local but the shared data files
     // (the lobby's content hash already matched them). A peer whose script or faction differs refuses the start.
     private static MissionGame BuildMission(string rulesDir, MissionSetupData m)
@@ -818,10 +879,10 @@ public sealed class LanSession : IDisposable
     }
 
     // C-04-02: "Continue alone" for a mission (design 24 §3.8) is an ordinary single-player mission save of the last stepped tick.
-    // PENDING C-04-04: co-op linkage, so a win after continuing alone is recorded in the co-op file.
+    // C-04-04: with the co-op flag, so loading it runs the mission through the co-op campaign and a win is recorded in the co-op file.
     private string WriteMissionContinueSave(SaveCatalog catalog)
     {
-        GameSaveHeader template = _mission!.SaveTemplate() with { LocalPlayer = (byte)LocalPlayer };
+        GameSaveHeader template = _mission!.SaveTemplate() with { LocalPlayer = (byte)LocalPlayer, Coop = true };
         _source.Host.RestoreQueue(_source.Host.Pending.ToArray(), Sequences());
         return GameSaver.Save(catalog, template, _source.Host, _rulesDir, LanText.ContinueSlot);
     }

@@ -8,6 +8,18 @@ public static class CoopText
     /// <summary>Title of the notice shown when the host left during the briefing.</summary>
     public const string EndedTitle = "The host left";
 
+    /// <summary>C-04-04: the guest's dialog when the co-op host left mid-mission.</summary>
+    public const string CommanderLeft = "The commander has left.";
+
+    /// <summary>C-04-04: the guest's choice that writes the co-op linked solo save and loads it.</summary>
+    public const string ContinueAlone = "Continue alone";
+
+    /// <summary>C-04-04: the guest's other choice.</summary>
+    public const string Leave = "Leave";
+
+    /// <summary>C-04-04: the host's game-over item after a co-op loss.</summary>
+    public const string Retry = "Retry";
+
     /// <summary>The lobby's mode row: "Mode: Skirmish" or "Mode: Co-op campaign".</summary>
     public static string ModeLabel(bool coop) => "Mode: " + (coop ? "Co-op campaign" : "Skirmish");
 
