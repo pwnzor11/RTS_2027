@@ -53,6 +53,12 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after session 53 (2026-11-29)
+Done on integ-s53: integ-s51/s52 landed (PRs #135, #136); layout-2 Authority v Expedition table (D-357: 56 -> 48-50; all six layout-2 pairings
+46-57); C-03 choice points: mechanism, eight alternatives, sweep sw53 (D-355, D-358); starts_with carryover (D-356); Field Manual Part V for
+12-mission campaigns; decal timing test made stall-proof. Open: C-03 consequences (Q-103), C-04 co-op, per-biome layout-2 cells (Ash Auth v Exp
+42.6, Ash Dir v LB 33.6), pars for the eight alternatives after play-checks.
+
 ## Status after session 51 (2026-11-29)
 Done on integ-s51 (D-351, D-352): A-06 layout 2 F1 shipped (decide l2f1: five pairings 46-57); the resource-per-start check is reported for tuned
 mains (D-352, map generation back to ~0.4 s); T-12 fixed (Net UDP/discovery/clock-jump tests on a virtual clock with iteration caps, discovery rate
