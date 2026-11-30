@@ -42,3 +42,8 @@ The two below 40 get a biome-scoped screen (D-363 tables).
 
 ## Screen l2bs (build e7c2ae5 with biome tables; seeds 65-128, paired with B0 chunk for chunk; C0 = no table on the new build)
 Results: below.
+Screen l2bs (13 variants x 8 pieces): every variant identical to the baseline piece for piece (C0 too), on both rows. A local CLI check showed the
+biome path works (an Expedition table with aa_needs_air / aa_cap / retreat / harass moved a game); the screened keys are inert for these factions
+at tier 3: Directorate and Authority waves never retreat at tier 3 (retreat_health_pct 0 and no built-in floor), so retreat_floor_pct and
+siege_commit_ratio do nothing, and harass_min_army and mopup_hunt did not move a single game in 128. Lesson: prove each key moves the target
+pairing with one CLI game before a screen (S51 lesson, now per key and per faction). Next: matchup tables accept the faction build levers.
