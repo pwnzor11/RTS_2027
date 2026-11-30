@@ -28,10 +28,11 @@ public sealed class GameOverScreen : IScreen
     /// <param name="spectator">True after an AI-vs-AI game: the menu offers Save replay, Watch again (same seed) and Menu.</param>
     /// <param name="saveReplay">Called by "Save replay" (spectator menu); null hides nothing, the item then does nothing.</param>
     /// <param name="timeline">M10-17: the match samples; when given the menu gets a Graphs item.</param>
+    /// <param name="retry">C-04-04: the co-op host's "Retry" after a lost mission (restarts the same mission for both peers); null = no such item.</param>
     /// <param name="restartable">M9: false after a LAN match, which cannot be restarted or watched again: the menu has no Restart item.</param>
     public GameOverScreen(GameServices services, Func<IScreen> restart, string? headline = null,
         IReadOnlyList<string>? statsLines = null, bool spectator = false, Action? saveReplay = null, MatchTimeline? timeline = null,
-        bool restartable = true)
+        bool restartable = true, Action? retry = null)
     {
         _s = services;
         Title = headline ?? "Game over";
@@ -47,6 +48,7 @@ public sealed class GameOverScreen : IScreen
         else
         {
             if (restartable) items.Add(new MenuItem(() => "Restart", () => GameFlow.Restart(_s, restart)));
+            if (retry is not null) items.Add(new MenuItem(() => Rts.Game.Lan.CoopText.Retry, retry));
             items.Add(new MenuItem(() => "Quit to menu", () => GameFlow.QuitToMenu(_s)));
         }
 

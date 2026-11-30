@@ -133,6 +133,14 @@ public sealed class LanOverlay
         buttons.Clear();
         if (session.HostGone)
         {
+            if (session.IsMission)
+            {
+                // C-04-04 (D-364, design 24 §3.8): the guest of a co-op mission may carry on alone from a solo save with co-op linkage
+                lines.Add(CoopText.CommanderLeft);
+                if (!session.IsSpectator) buttons.Add((CoopText.ContinueAlone, new LanOverlayAction(LanOverlayActionKind.ContinueAgainstAi)));
+                buttons.Add((CoopText.Leave, new LanOverlayAction(LanOverlayActionKind.BackToMenu)));
+                return;
+            }
             lines.Add(LanText.HostLeft);
             if (!session.IsSpectator) buttons.Add((LanText.ContinueAgainstAi, new LanOverlayAction(LanOverlayActionKind.ContinueAgainstAi)));
             buttons.Add((LanText.BackToMenu, new LanOverlayAction(LanOverlayActionKind.BackToMenu)));
