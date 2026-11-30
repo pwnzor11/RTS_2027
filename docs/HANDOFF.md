@@ -1,5 +1,5 @@
 # Handoff: Session 56 — owner two-PC co-op test (C-04-06), Field Manual co-op pages, land integ-s55
-Last commit: `docs: Session 55 handoff` on `integ-s55` (PR to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
+Last commit: `docs: Session 55 handoff` on `integ-s55` (PR #139 to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
 after the merge.
 Where things stand: co-op campaign over LAN is built (C-04-01..05, D-365): two players share one base in any of the 56 missions, co-op progress
 files per machine, host leaving -> continue alone, Retry, the C-03 choice view with the guest's preference. Replays are format 17 (tier,
@@ -8,7 +8,7 @@ layout-2 biome cell is 40-60 (D-367). Skirmish "Map style" row. Save format 16 (
 Decisions up to D-367. OPEN_QUESTIONS: none open.
 
 ## Start here (session 56; shown to the user as the plan; nothing starts until they say go)
-1. **Land the integ-s55 PR** if it is still open (Windows CI green; the owner asks the lead to merge).
+1. **Land PR #139** if it is still open (Windows CI green; the owner asks the lead to merge).
 2. **Owner's two-PC co-op evening (C-04-06):** USER_CHECKS session 55 co-op steps (one build mission, one commando mission, one C-03 slot,
    host leaving, Retry); fix what it finds.
 3. **Field Manual:** a co-op page in Part II (LAN) and the replay note (exact playback); rebuild the PDF.
@@ -19,7 +19,7 @@ Decisions up to D-367. OPEN_QUESTIONS: none open.
 - Nothing in code. Cluster jobs all read (l2b55 baseline, l2bs, l2bt/u/v screens, l2bw decide, sw55).
 
 ## Waiting on the user
-- Merge the integ-s55 PR; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
+- Merge PR #139; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M9-15 two-PC LAN test (now together with C-04-06); M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery";
   D-321 LFS migration.
