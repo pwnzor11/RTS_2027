@@ -106,13 +106,7 @@ public sealed class CampaignService
     public static MissionDef WithAllowList(MissionDef def, IReadOnlyList<string> allow)
     {
         if (allow.Count == 0) return def;
-        return new MissionDef
-        {
-            Id = def.Id, Title = def.Title, MapFile = def.MapFile, ScriptFile = def.ScriptFile, BriefingFile = def.BriefingFile,
-            Seed = def.Seed, Zones = def.Zones, Actors = def.Actors, Schema = def.Schema, Act = def.Act, Faction = def.Faction,
-            Next = def.Next, LocaleFile = def.LocaleFile, StartsWith = def.StartsWith, UnlocksOnWin = def.UnlocksOnWin,
-            Players = def.Players.Select(p => p.Role == "human" ? p with { Tech = allow } : p).ToList(),
-        };
+        return Rts.Scripting.MissionReplay.WithHumanTech(def, allow);
     }
 
     /// <summary>

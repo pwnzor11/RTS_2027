@@ -130,8 +130,7 @@ public static class ReplayCommands
             Console.Error.WriteLine($"error: mission replay {file} cannot be played back: {e.Message}");
             return 1;
         }
-        // S18 GS-03 (owner decision): mission replays are watchable only (no tier or campaign tech in the file), so drift is a note, not a failure.
-        Console.WriteLine(MissionReplay.WatchableOnlyNote);
+        // T-14 (D-360): format 17 carries tier, choices and start tech, so a mission replay is exact; drift is reported as a note, as before.
         if (result.FirstMismatchTick >= 0) Console.WriteLine($"note: it drifts from the recording from tick {result.FirstMismatchTick}");
         Console.WriteLine($"OK mission '{data.Mission!.Id}' {result.TicksRun} ticks, outcome {host.Outcome}, final hash 0x{result.FinalHash:x16}{(result.Truncated ? " (truncated replay)" : "")}");
         return 0;

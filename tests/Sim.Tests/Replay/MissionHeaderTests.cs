@@ -71,9 +71,9 @@ public class MissionHeaderTests
     public void FutureVersion_IsRejected()
     {
         byte[] bytes = Record(ScriptedGame.Setup(), 32, null);
-        bytes[4] = 17;   // S45 took 16 (chat records)
+        bytes[4] = 18;   // T-14 took 17 (mission tier + choices)
         var ex = Assert.Throws<InvalidDataException>(() => ReplayReader.Read(new MemoryStream(bytes)));
-        Assert.Contains("version 17", ex.Message);
+        Assert.Contains("version 18", ex.Message);
     }
 
     [Fact]

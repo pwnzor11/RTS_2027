@@ -49,7 +49,8 @@ public sealed class MissionReplayTests
         Assert.Empty(m.Host.Errors);
 
         ReplayData data = ReplayReader.Read(new MemoryStream(bytes));
-        Assert.Equal(new ReplayMission("auth_01", m.Host.SourceHash), data.Mission);
+        Assert.Equal(MissionReplay.RefFor(m), data.Mission);
+        Assert.Equal("auth_01", data.Mission!.Id);
         Assert.True(data.Records.Any(r => r.Type == ReplayWriter.TypeCommand), "the run should contain commands");
         Assert.True(data.Spawns.Count > 0, "pre-placed actors are in the setup log");
 
