@@ -4,11 +4,13 @@ using Rts.AI;
 using Rts.Data;
 using Rts.Game.Menu;
 using Rts.Game.Sandbox;
+using Rts.Game.Lan.Lobby;
 using Rts.Game.Saves;
 using Rts.Game.Screens;
 using Rts.Llm;
 using Rts.Net;
 using Rts.Net.Lockstep;
+using Rts.Scripting;
 using Rts.Sim;
 using Rts.Sim.Core;
 
@@ -23,6 +25,10 @@ namespace Rts.Game.Lan;
 /// runs an AI itself. The session also keeps the chat list, the waiting, pause and drop state, writes desync reports, runs the host's
 /// "Resync from host" (the client replaces its simulation with the host's save right before it steps the paused tick) and, when the host
 /// is gone, writes the "Continue against AI" skirmish save (Q-M9-j). Single-threaded: call <see cref="Update"/> from the game loop.
+/// C-04-02 (D-364): a campaign mission match (<see cref="LanMatchSetup.Mission"/>) builds a <see cref="MissionGame"/> instead, ONLY from the
+/// host's mission setup (never from this machine's progress files), and steps it through the same seam: the script runs inside every
+/// peer's Step, so objectives, radio, messages and camera hints exist on every peer; <see cref="IsOver"/> and <see cref="LocalWon"/> follow
+/// the mission outcome of the one human slot all commanders share.
 /// </summary>
 public sealed class LanSession : IDisposable
 {
@@ -38,7 +44,11 @@ public sealed class LanSession : IDisposable
     private readonly LanTransportTap _tap;
     private readonly LockstepHost? _host;
     private readonly LockstepClient? _client;
-    private readonly SkirmishGame _game;
+    private readonly SkirmishGame? _game;
+    private readonly MissionGame? _mission;
+    private readonly Simulation _initialSim;
+    private readonly Rts.Sim.Map.MapData _map;
+    private MissionHost? _missionHost;
     private readonly ReplayRecording? _recording;
     private readonly IReadOnlyList<(string Name, string Text)> _rulesFiles;
     private readonly IReadOnlyList<int> _playerSlots;
@@ -69,13 +79,27 @@ public sealed class LanSession : IDisposable
         _setup = setup ?? throw new ArgumentNullException(nameof(setup));
         _rulesDir = rulesDir;
         _options = options ?? throw new ArgumentNullException(nameof(options));
-        _playerSlots = setup.Settings.PlayerSlots;
+        if (setup.Mission is { } mission)
+        {
+            _mission = BuildMission(rulesDir, mission);
+            _missionHost = _mission.Host;
+            _initialSim = _mission.Sim;
+            _map = _mission.Map;
+            _playerSlots = Enumerable.Range(0, _mission.Def.Players.Count).ToArray();   // a mission's peers map straight to player ids
+        }
+        else
+        {
+            _playerSlots = setup.Settings.PlayerSlots;
+            _game = SkirmishGame.CreateNetworked(rulesDir, setup.Settings, setup.IsHost ? options.AppSettings : null);
+            _initialSim = _game.Sim;
+            _map = _game.Map;
+        }
         LocalPlayer = PlayerOfPeer(setup.LocalPeer);
-        _game = SkirmishGame.CreateNetworked(rulesDir, setup.Settings, setup.IsHost ? options.AppSettings : null);
         _rulesFiles = RulesBundle.ReadDirectory(rulesDir);
-        if (options.ReplayPath is { } replay) _recording = new ReplayRecording(_game.Sim, _rulesFiles, replay, PreviousReplayPath(replay));
+        if (options.ReplayPath is { } replay)
+            _recording = new ReplayRecording(_initialSim, _rulesFiles, replay, PreviousReplayPath(replay), _mission?.ReplayRef);
         _tap = new LanTransportTap(setup.Transport);
-        _source = MakeSource(_game.Sim);
+        _source = MakeSource(_initialSim);
 
         if (setup.IsHost)
         {
@@ -113,8 +137,46 @@ public sealed class LanSession : IDisposable
     /// <summary>The match setup.</summary>
     public LanMatchSetup Setup => _setup;
 
-    /// <summary>The match settings.</summary>
-    public SkirmishSettings Settings => _setup.Settings;
+    /// <summary>The match settings; null for a campaign mission match (C-04-02: see <see cref="MissionSetup"/>).</summary>
+    public SkirmishSettings? Settings => IsMission ? null : _setup.Settings;
+
+    /// <summary>C-04-02: true for a campaign mission match.</summary>
+    public bool IsMission => _mission is not null;
+
+    /// <summary>C-04-02: the host's mission setup, or null for a skirmish.</summary>
+    public MissionSetupData? MissionSetup => _setup.Mission;
+
+    /// <summary>C-04-02: the mission id, or null for a skirmish (C-04-03: briefing, debrief and co-op progress read it).</summary>
+    public string? MissionId => _mission?.Def.Id;
+
+    /// <summary>C-04-02: the mission as it was built (definition, AI driver, the first script host), or null for a skirmish.</summary>
+    public MissionGame? Mission => _mission;
+
+    /// <summary>
+    /// C-04-02: the script host running now (objectives, messages, radio, camera hints, outcome), or null for a skirmish. A resync replaces
+    /// it together with <see cref="Source"/> (<see cref="SourceReplaced"/>).
+    /// </summary>
+    public MissionHost? MissionScript => _missionHost;
+
+    /// <summary>C-04-02: the script's outcome (None while running, and for a skirmish).</summary>
+    public MissionOutcome MissionOutcome => _missionHost?.Outcome ?? MissionOutcome.None;
+
+    /// <summary>
+    /// True once the match has ended for this peer. A mission: the script decided, the shared human slot is defeated, or (halted script)
+    /// the sim's rule (<see cref="MissionGame.IsOverFor"/>). A skirmish: the sim's game-over rule.
+    /// </summary>
+    public bool IsOver => _missionHost is { } h ? MissionGame.IsOverFor(h, _source.Sim, _mission!.HumanPlayer) : _source.Sim.GameOver;
+
+    /// <summary>True when this peer's side won (a mission: the shared human slot's outcome, also for a spectator).</summary>
+    public bool LocalWon
+    {
+        get
+        {
+            if (_missionHost is { } h) return MissionGame.LocalWonFor(h, _source.Sim, _mission!.HumanPlayer);
+            Simulation sim = _source.Sim;
+            return LocalPlayer >= 0 && sim.GameOver && sim.WinningTeam >= 0 && sim.WinningTeam == sim.Setup.TeamOf((byte)LocalPlayer);
+        }
+    }
 
     /// <summary>True on the host.</summary>
     public bool IsHost => _setup.IsHost;
@@ -128,8 +190,8 @@ public sealed class LanSession : IDisposable
     /// <summary>True for a spectator: no slot, omniscient view, no orders.</summary>
     public bool IsSpectator => LocalPlayer < 0;
 
-    /// <summary>The game as it was built (map, rules, the host's AI driver and commanders).</summary>
-    public SkirmishGame Game => _game;
+    /// <summary>The skirmish as it was built (map, rules, the host's AI driver and commanders). Throws for a mission match (see <see cref="Mission"/>).</summary>
+    public SkirmishGame Game => _game ?? throw new InvalidOperationException("A campaign mission match has no skirmish game; read Mission.");
 
     /// <summary>The source the screen draws; replaced by a resync (<see cref="SourceReplaced"/>).</summary>
     public SimSnapshotSource Source => _source;
@@ -315,15 +377,18 @@ public sealed class LanSession : IDisposable
     {
         ArgumentNullException.ThrowIfNull(catalog);
         if (IsSpectator) throw new InvalidOperationException("A spectator has no side to continue with.");
+        if (_mission is not null) return WriteMissionContinueSave(catalog);
+        SkirmishGame game = _game!;
+        SkirmishSettings settings = _setup.Settings;
         var ai = new List<SavedAi>();
         for (int p = 0; p < _playerSlots.Count; p++)
         {
             if (p == LocalPlayer) continue;
-            SkirmishSlot slot = Settings.Slots[_playerSlots[p]];
+            SkirmishSlot slot = settings.Slots[_playerSlots[p]];
             int tier = slot.Kind == SlotKind.Ai ? slot.AiTier : SkirmishSettings.DefaultAiTier;
-            ai.Add(new SavedAi((byte)p, _game.AiId, tier, slot.Faction, Settings.SimSeed));
+            ai.Add(new SavedAi((byte)p, game.AiId, tier, slot.Faction, settings.SimSeed));
         }
-        GameSaveHeader template = _game.SaveTemplate(Settings) with { LocalPlayer = (byte)LocalPlayer, Ai = ai };
+        GameSaveHeader template = game.SaveTemplate(settings) with { LocalPlayer = (byte)LocalPlayer, Ai = ai };
         _source.Host.RestoreQueue(_source.Host.Pending.ToArray(), Sequences());
         return GameSaver.Save(catalog, template, _source.Host, _rulesDir, LanText.ContinueSlot);
     }
@@ -335,7 +400,7 @@ public sealed class LanSession : IDisposable
         bool ok = _recording.Finish();
         if (ok)
         {
-            try { _game.SaveMapBeside(_recording.FilePath); }
+            try { _game?.SaveMapBeside(_recording.FilePath); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 Console.Error.WriteLine($"error: map not saved beside the replay: {e.Message}");
@@ -362,7 +427,7 @@ public sealed class LanSession : IDisposable
         }
         SaveReplay();
         _tap.Dispose();
-        _game.Dispose();
+        _game?.Dispose();
     }
 
     private static string PreviousReplayPath(string replay)
@@ -381,14 +446,14 @@ public sealed class LanSession : IDisposable
     private int TeamOfPeer(int peer)
     {
         int player = PlayerOfPeer(peer);
-        return player < 0 ? SpectatorTeam : _game.Sim.Setup.TeamOf((byte)player);
+        return player < 0 ? SpectatorTeam : _initialSim.Setup.TeamOf((byte)player);
     }
 
     private SimSnapshotSource MakeSource(Simulation sim)
     {
         // the replay writer is bound to the simulation it started with: after a resync the session records the bundles itself (no hashes)
-        ReplayRecording? recording = ReferenceEquals(sim, _game.Sim) ? _recording : null;
-        var source = new SimSnapshotSource(sim, _game.Map, recording) { Local = (byte)Math.Max(0, LocalPlayer) };
+        ReplayRecording? recording = ReferenceEquals(sim, _initialSim) ? _recording : null;
+        var source = new SimSnapshotSource(sim, _map, recording) { Local = (byte)Math.Max(0, LocalPlayer) };
         source.SaveTemplate = null;   // a LAN game is never saved (Q-M9-i)
         source.Host.Spectator = IsSpectator;
         source.Host.SetViewer(IsSpectator ? -1 : LocalPlayer);
@@ -407,7 +472,7 @@ public sealed class LanSession : IDisposable
         if (_client is not null && _pendingResync is { Complete: true } r && r.Tick == tick) ApplyResync();
         if (_source.Tick != tick)
             throw new InvalidOperationException($"LAN lockstep out of step: the sim is at tick {_source.Tick} but bundle {tick} came to run.");
-        if (!ReferenceEquals(_source.Sim, _game.Sim))
+        if (!ReferenceEquals(_source.Sim, _initialSim))
             foreach (Command c in bundle) _recording?.RecordCommand(c);   // resynced: the source records nothing itself
         _source.Host.StepWithBundle(bundle);
         foreach (Command c in bundle)
@@ -442,7 +507,8 @@ public sealed class LanSession : IDisposable
 
     private void CollectAi(int tick, List<Command> list)
     {
-        _game.Ai.Collect(_source.Sim, list);
+        _game?.Ai.Collect(_source.Sim, list);
+        _mission?.Ai?.Collect(_source.Sim, list);
         foreach (AiDriver ai in _takeovers) ai.Collect(_source.Sim, list);
     }
 
@@ -455,13 +521,16 @@ public sealed class LanSession : IDisposable
 
     private void OnHostDrop(LockstepDrop drop)
     {
-        if (drop.Player >= 0)
+        // C-04-02 (design 24 §3.8): in a mission every commander shares the one human slot, so a dropped commander leaves it in the
+        // others' hands and no AI takes it. PENDING C-04-04: host leaving -> the guest's "Continue alone".
+        if (drop.Player >= 0 && _game is not null)
         {
             // Q-M9-d: a fresh driver (AiDriver.Add must precede its first Collect) takes the slot from the drop tick, at the skirmish default tier
             DifficultyProfile profile = LoadProfile(SkirmishSettings.DefaultAiTier);
             if (AiRegistry.TryCreate(_game.AiId, profile, out IAiPlayer? ai))
             {
-                var driver = new AiDriver(Settings.SimSeed) { MapLayout = Settings.Map.Generated?.Layout ?? 0, MapBiome = Settings.Map.Generated?.Biome };   // S51 D-353
+                SkirmishSettings settings = _setup.Settings;
+                var driver = new AiDriver(settings.SimSeed) { MapLayout = settings.Map.Generated?.Layout ?? 0, MapBiome = settings.Map.Generated?.Biome };   // S51 D-353
                 driver.Add((byte)drop.Player, ai, profile);
                 _takeovers.Add(driver);
             }
@@ -507,7 +576,7 @@ public sealed class LanSession : IDisposable
     // The host relays its LLM commanders' lines as chat (design 20 §4.6: chat messages, not sim commands); they show on every peer.
     private void RelayCommanderLines()
     {
-        if (_host is null) return;
+        if (_host is null || _game is null) return;
         CommanderChatLog log = _game.Chat;
         int version = log.Version;
         if (version == _commanderVersion) return;
@@ -585,7 +654,8 @@ public sealed class LanSession : IDisposable
     private byte[] CaptureSave()
     {
         if (ResyncSaveOverride is { } over) return over();
-        GameSaveHeader template = _game.SaveTemplate(Settings) with { LocalPlayer = (byte)Math.Max(0, LocalPlayer), Ai = Array.Empty<SavedAi>() };
+        GameSaveHeader template = (_mission is not null ? _mission.SaveTemplate() : _game!.SaveTemplate(_setup.Settings))
+            with { LocalPlayer = (byte)Math.Max(0, LocalPlayer), Ai = Array.Empty<SavedAi>() };
         _source.Host.RestoreQueue(_source.Host.Pending.ToArray(), Sequences());
         using var stream = new MemoryStream();
         GameSaveFile.Write(stream, GameSaver.Capture(template, _source.Host), _source.Sim, _rulesFiles);
@@ -645,12 +715,14 @@ public sealed class LanSession : IDisposable
         _pendingResync = null;
         Simulation sim;
         GameSaveHeader header;
+        MissionHost? resyncHost = null;
         try
         {
             using var stream = new MemoryStream(r.Assemble());
             header = GameSaveFile.ReadHeader(stream);
             if (header.Tick != r.Tick) throw new InvalidDataException($"the save is for tick {header.Tick}, not {r.Tick}");
-            sim = Simulation.Load(stream, SkirmishGame.MakeSetup(_game.Rules, Settings, _game.Map, _game.MapMeta));
+            if (_mission is not null) (sim, resyncHost) = LoadMissionSave(stream, header);
+            else sim = Simulation.Load(stream, SkirmishGame.MakeSetup(_game!.Rules, _setup.Settings, _game.Map, _game.MapMeta));
         }
         catch (Exception e) when (e is InvalidDataException or SaveLoadException or EndOfStreamException or IOException
             or InvalidOperationException or ArgumentException)
@@ -659,6 +731,7 @@ public sealed class LanSession : IDisposable
             return;
         }
         int viewer = _source.Viewer;
+        if (resyncHost is not null) _missionHost = resyncHost;
         _source = MakeSource(sim);
         _source.Host.Outbox = Submit;
         _source.Host.SetViewer(viewer);
@@ -669,5 +742,63 @@ public sealed class LanSession : IDisposable
         ResyncCount++;
         AddNotice(LanText.Resynced);
         SourceReplaced?.Invoke();
+    }
+
+    // ---- campaign missions (C-04-02) ----
+
+    /// <summary>
+    /// Host or soak/tests only, before the first <see cref="Update"/>: the host also runs an AI for a human player (the `lan soak --mission`
+    /// AI on the shared slot). The commanders' own orders still go through. The AI meets the same rules as a human: the mission's start
+    /// tech is enforced by the simulation (a Build of a type outside the allow-list is refused in <c>ApplyBuild</c>).
+    /// </summary>
+    /// <param name="player">The player to drive.</param>
+    /// <param name="tier">AI tier 1..5.</param>
+    /// <exception cref="InvalidOperationException">Not the host, or the AI is not registered.</exception>
+    public void AddHostAi(byte player, int tier)
+    {
+        if (_host is null) throw new InvalidOperationException("Only the host runs AIs.");
+        DifficultyProfile profile = LoadProfile(tier);
+        string id = _game?.AiId ?? SkirmishGame.ChooseAiId();
+        if (!AiRegistry.TryCreate(id, profile, out IAiPlayer? ai)) throw new InvalidOperationException($"AI '{id}' is not registered");
+        var driver = new AiDriver(_setup.Mission?.SimSeed ?? _setup.Settings.SimSeed);
+        driver.Add(player, ai, profile);
+        _takeovers.Add(driver);
+    }
+
+    // Builds the mission from the host's setup ALONE (design 24 §6): no progress file, no settings, nothing local but the shared data files
+    // (the lobby's content hash already matched them). A peer whose script or faction differs refuses the start.
+    private static MissionGame BuildMission(string rulesDir, MissionSetupData m)
+    {
+        MissionGame game = MissionGame.CreateStarted(rulesDir, m.MissionId, m.Tier, m.Choices, m.StartTech, m.SimSeed);
+        if (game.Host.SourceHash != m.ScriptHash)
+            throw new InvalidDataException($"The script of mission '{m.MissionId}' differs from the host's (0x{game.Host.SourceHash:x16}, host 0x{m.ScriptHash:x16}).");
+        if (game.Def.Faction != m.Faction)
+            throw new InvalidDataException($"Mission '{m.MissionId}' is a {game.Def.Faction} mission, but the host sent {m.Faction}.");
+        byte human = game.HumanPlayer;
+        foreach ((int peer, int player) in m.PeerSlots)
+            if (player != human) throw new InvalidDataException($"Peer {peer} is on player {player}, but the mission's human player is {human}.");
+        return game;
+    }
+
+    // Client resync of a mission (the existing LanResync path): a mission save holds the script state, triggers, objectives, tier, choices
+    // and the granted tech in its "mission" part, so a fresh script host of the same mission and the save rebuild the host's game exactly.
+    private (Simulation Sim, MissionHost Host) LoadMissionSave(Stream stream, GameSaveHeader header)
+    {
+        MissionGame m = _mission!;
+        MissionSession session = m.Session ?? throw new InvalidOperationException("the mission has no session");
+        if (header.Mode != SaveMode.Mission || header.MissionId != m.Def.Id || header.ScriptHash != m.Host.SourceHash)
+            throw new InvalidDataException($"the resync save is not of mission '{m.Def.Id}'");
+        var host = new MissionHost(m.Def, session.ScriptSource);
+        Simulation sim = Simulation.Load(stream, MissionSession.MakeSetup(m.Def, m.Map, session.Rules, host));
+        return (sim, host);
+    }
+
+    // C-04-02: "Continue alone" for a mission (design 24 §3.8) is an ordinary single-player mission save of the last stepped tick.
+    // PENDING C-04-04: co-op linkage, so a win after continuing alone is recorded in the co-op file.
+    private string WriteMissionContinueSave(SaveCatalog catalog)
+    {
+        GameSaveHeader template = _mission!.SaveTemplate() with { LocalPlayer = (byte)LocalPlayer };
+        _source.Host.RestoreQueue(_source.Host.Pending.ToArray(), Sequences());
+        return GameSaver.Save(catalog, template, _source.Host, _rulesDir, LanText.ContinueSlot);
     }
 }
