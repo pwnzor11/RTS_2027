@@ -23,4 +23,25 @@ The cap is a smooth lever (about 3 points per step). A lower retreat floor helps
 Directorate in s51). E7 and E8 go to the decide.
 
 ## Decide (job l2aed, seeds 1-64, paired with l2v I1: 57.7; C0 = no table on this build)
-Results: below.
+| variant (512 games) | Auth v Exp | Ash | Glass | Mountains | Rust |
+|---|---|---|---|---|---|
+| C0 control (= l2v I1 game for game) | 57.7 | 53.9 | 60.2 | 54.3 | 62.5 |
+| E8 `aa_cap_before_air = 8` | 51.5 | 41.4 | 58.2 | 47.3 | 59.0 |
+| **E7 `aa_cap_before_air = 7` (shipped)** | **49.8** | 42.6 | 53.9 | 47.3 | 55.5 |
+
+Both seed sets, 1024 games: E7 49.1, E8 51.5. E7 is nearer 50 and spreads less across biomes (42.6-55.5 v 41.4-59.0). Shipped as
+`[matchup.layout2.expedition.authority] aa_cap_before_air = 7` (D-357). By construction only layout-2 Expedition games against an Authority
+change; the control reproduced the s50 table on every piece.
+
+## Layout 2 now (tier 3 v 3, size 96)
+| pairing | seeds 65-128 | seeds 1-64 |
+|---|---|---|
+| Auth v Dir | 48.1 | 52.1 |
+| Auth v Exp | 48.4 | 49.8 |
+| Auth v LB | 51.1 | 57.0 |
+| Dir v LB | 46.5 | 51.0 |
+| LB v Exp | 50.6 | 52.4 |
+| Dir v Exp | 56.8 | 52.5 |
+
+Every layout-2 pairing is in 46-57 on both seed sets. The widest per-biome cells now: Ash Auth v Exp 42.6 (seeds 1-64) and Ash Dir v LB
+(33.6 in l2f1, s51), candidates for a per-biome pass if wanted.

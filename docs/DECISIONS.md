@@ -2629,3 +2629,11 @@ start either, after a win the other is "not taken" and cannot be started (the wo
 ids from the progress tech set (CampaignService.AllowListFor), so players see no change; bot walks, sweeps and the Field Manual now match real
 play. The Field Manual's tech-chain check is strict for all four campaigns. **Why:** found by the Part V rebuild. **Status:** lead's call
 (data hygiene, reversible).
+
+### D-357 · 2026-11-29 · Session 53: ship `[matchup.layout2.expedition.authority] aa_cap_before_air = 7`
+**Decision:** on layout 2 the Expedition keeps at most 7 anti-air-only Sparkers (its own value is 10, D-266) against an Authority until it has
+seen aircraft. Screen (job l2ae on 64206eac, seeds 65-128, paired with l2f1): Auth v Exp 56.1 -> 48.4 (cap 8: 51.4; 6: 44.5; 5: 41.6;
+`retreat_floor_pct` 20/30 helped the Authority: 63.9/59.6). Decide (job l2aed, seeds 1-64, control C0 = l2v I1 game for game, 57.7): cap 7
+49.8, cap 8 51.5; 1024 games: 49.1 v 51.5, and cap 7 spreads less across biomes. **Why:** owner chose the layout-2 Authority v Expedition
+pass this session; D-353 tables touch this one cell only. **Status:** lead's tuning value within the owner's choice; reversible by deleting
+the table. docs/balance/s53_layout2.md.
