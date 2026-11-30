@@ -53,6 +53,12 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after session 54 (2026-11-30)
+Done on integ-s54: C-03 consequences (Mission.Chose, exp_12/exp_04 fleet, ending variants and an Archive entry as drafts), pars for four
+alternatives, T-13 wall-clock asserts, full campaign sweep (no row moved). Open: owner approval of the ending drafts; Q-106; T-14 (a mission
+replay reruns at tier 3 with no choices: the replay header carries neither the tier nor the choices, a pre-existing gap); C-04 co-op;
+per-biome layout-2 cells.
+
 ## Status after session 53 (2026-11-29)
 Done on integ-s53: integ-s51/s52 landed (PRs #135, #136); layout-2 Authority v Expedition table (D-357: 56 -> 48-50; all six layout-2 pairings
 46-57); C-03 choice points: mechanism, eight alternatives, sweep sw53 (D-355, D-358); starts_with carryover (D-356); Field Manual Part V for
