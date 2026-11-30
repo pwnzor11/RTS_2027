@@ -19,25 +19,34 @@ public sealed record LobbyData(string HostName, LobbyMap Map, IReadOnlyList<Lobb
     /// <summary>QOL-07 (D-313): the match rules the host chose (superweapon limit, reveal map); the default is today's game.</summary>
     public MatchRules Rules { get; init; } = MatchRules.Default;
 
+    /// <summary>C-04-01 (D-364): true when the host lets a second human share a slot (co-op); off by default, so skirmish lobbies behave as before.</summary>
+    public bool AllowSharedSlots { get; init; }
+
     /// <summary>Longest display name, in UTF-8 bytes.</summary>
     public const int MaxNameBytes = 24;
 
-    /// <summary>Slot index of a peer, or -1 (spectators and strangers).</summary>
+    /// <summary>Slot index of a peer (as the player or as the co-commander), or -1 (spectators and strangers).</summary>
     public int SlotOf(int peer)
     {
-        for (int i = 0; i < Slots.Count; i++) if (Slots[i].IsTaken && Slots[i].Peer == peer) return i;
+        for (int i = 0; i < Slots.Count; i++) if (Slots[i].IsTaken && (Slots[i].Peer == peer || Slots[i].CoPeer == peer)) return i;
         return -1;
     }
 
-    /// <summary>Players in the lobby: taken Human slots plus spectators.</summary>
-    public int People => Slots.Count(s => s.IsTaken) + Spectators.Count;
+    /// <summary>True when <paramref name="peer"/> is the co-commander of its slot.</summary>
+    public bool IsCoPeer(int peer) => peer >= 0 && Slots.Any(s => s.HasCo && s.CoPeer == peer);
+
+    /// <summary>Index of the first taken Human slot without a co-commander (host slot first), or -1.</summary>
+    public int FirstSharableSlot() => Slots.ToList().FindIndex(s => s.IsTaken && !s.HasCo);
+
+    /// <summary>Players in the lobby: taken Human slots, their co-commanders and spectators.</summary>
+    public int People => Slots.Count(s => s.IsTaken) + Slots.Count(s => s.HasCo) + Spectators.Count;
 
     /// <summary>Open Human slots.</summary>
     public int OpenSlots => Slots.Count(s => s.IsOpen);
 
     /// <summary>Value equality that compares the lists element by element.</summary>
     public bool Equals(LobbyData? other) =>
-        other is not null && HostName == other.HostName && Map == other.Map && CommandDelay == other.CommandDelay && Rules == other.Rules
+        other is not null && HostName == other.HostName && Map == other.Map && CommandDelay == other.CommandDelay && Rules == other.Rules && AllowSharedSlots == other.AllowSharedSlots
         && Slots.SequenceEqual(other.Slots) && Spectators.SequenceEqual(other.Spectators);
 
     /// <inheritdoc />

@@ -6,7 +6,7 @@ namespace Rts.Net;
 public static class NetProtocol
 {
     /// <summary>Protocol version in Hello and in discovery replies; bump on any wire change.</summary>
-    public const int Version = 1;
+    public const int Version = 2;   // C-04-01 (D-364): 2 = lobby blob version 3 (shared slots)
 
     /// <summary>Default UDP port for lobby and match traffic.</summary>
     public const int DefaultGamePort = 47270;
