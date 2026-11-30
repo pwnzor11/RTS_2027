@@ -10,6 +10,13 @@ key = "ending.left_behind.01"
 [[slides]]
 image = "ending_left_behind_02"
 key = "ending.left_behind.02"
+condition = { kind = "completed", mission = "lb_08" }
+
+# DRAFT s54 (D-086): owner to approve (C-03: the rigs stood at Kettle Flat, option B of the lb_08 slot)
+[[slides]]
+image = "ending_left_behind_02"
+key = "ending.left_behind.02b"
+condition = { kind = "completed", mission = "lb_08b" }
 
 [[slides]]
 image = "ending_left_behind_03"
@@ -33,3 +40,5 @@ condition = { kind = "difficulty_min", mission = "lb_04", value = 4 }
 "ending.left_behind.05" = "The Second Drift buried the south beach for forty seconds, and the ships that had waited off it sailed. The rigs took the coast road they had been refused and called it theirs. Nobody was left behind that winter. Anyone who stood in the way was."
 
 # Text drafted by the mission helper (M8-12); the owner rewrites freely (D-086).
+# DRAFT s54 (D-086): owner to approve
+"ending.left_behind.02b" = "Marrow Tindall wrote the last debt into the ledger by hand: the Authority's letter of 1999, answered at Kettle Flat, on the ground where the rigs had stood. She kept the old Kettle's loudspeaker on the Mother Rig and did not say why. She tapped her thumb in code that spring, once, at the ford. She was still the Speaker, and the rigs listened to her, and she kept the books anyway."

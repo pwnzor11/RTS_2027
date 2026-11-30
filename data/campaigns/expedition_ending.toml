@@ -11,6 +11,13 @@ key = "ending.expedition.01"
 [[slides]]
 image = "ending_expedition_02"
 key = "ending.expedition.02"
+condition = { kind = "completed", mission = "exp_11" }
+
+# DRAFT s54 (D-086): owner to approve (C-03: half the fleet sailed home, option B of the exp_11 slot)
+[[slides]]
+image = "ending_expedition_02"
+key = "ending.expedition.02b"
+condition = { kind = "completed", mission = "exp_11b" }
 
 [[slides]]
 image = "ending_expedition_03"
@@ -31,3 +38,5 @@ key = "ending.expedition.05"
 "ending.expedition.03" = "Dr. Roque stayed on the coast. He talked to the valves of the Dredge Works until the day they failed, and apologised to them when they did. Air Marshal Kell flew the last of her jets off the carrier and into the dunes, where there was nothing left to rearm them."
 "ending.expedition.04" = "The Directorate redoubt was a crater by the autumn. The Voice went quiet, the Shaft never reopened, and the Authority's towns on the coast road saw the white pennant and did not close their doors. Nobody in the fleet called it a conquest."
 "ending.expedition.05" = "Across the water the council of ministries went on quarrelling, and the telex stopped answering. The fleet looks at the old continent now and sees a coast, a harbour and a field of ash. RETURN WITH THE TIDE."
+# DRAFT s54 (D-086): owner to approve
+"ending.expedition.02b" = "Fleet Admiral Aldersey sent half the fleet home in July, on the tide, and kept the other half on the coast. The tankers that sailed were counted into harbour, and the tankers that stayed were counted every evening. In his safe, beside the log of the first relief fleet, he kept a new page, and it had two columns. He did not show it to anyone."
