@@ -1,0 +1,229 @@
+# Authority 08b: Seal Shaft Four (S53, C-03 pilot; alternative B of the auth_08 slot, design 22 section 3.1, D-341 Q7). Same map, act, faction, next, starts_with
+# and unlocks_on_win as auth_08 (the tech chain does not depend on the choice); rejoins at auth_09. Defend: "seal it and starve it".
+# Design. Dray's bearings put the Directorate forward shift under the mill town with three tunnel heads (zones shaft_head_a/b/c) and a hoist. The Authority does not storm it:
+#   - SEAL: an engineer standing in a head's zone for 300 ticks seals that head (blowing the hatch shut also counts). A sealed head no longer feeds the shift.
+#   - BREAKOUT: on the 13000-tick "breakout" clock the shift surfaces four breakout squads out of the shaft ground, sent at the yard through the mill town. Each squad is scaled by
+#     the heads still open (3 of 3 = full, 2 = two thirds, 1 = one third, 0 = none). Moles also surface twice behind the lines (mole_a, mole_b), as in auth_08.
+#   - STARVE: when the third head is sealed the breakout clock stops and a 3600-tick "starve" clock starts; a last desperate surfacing comes, and if the yard still stands
+#     when it ends the shift has starved and the mission is won. Lose: the yard falls, or the breakout clock runs out with a head still open (the shift breaks out).
+#   - Hidden bonus: Dray's pump house (zone cache), as in auth_08.
+# Tiers 1-5 scale guards, squads and the AI tier by unit count only (Pick tables, D-061), exactly as auth_08 does; no squad is larger than 32 units at any tier.
+# No par_seconds: the mission ends on the clock (D-289). Zones are inclusive cell rectangles [x0, y0, x1, y1], copied from auth_08 (the map's header comment).
+# Pre-placed actors are placed before tick 0 (setup log). Two extra engineers stand in the yard for the sealing.
+
+[mission]
+# choice_label = "Seal the shaft and starve it."
+title = "Seal Shaft Four"
+map = "rustbelt_mill.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 2
+# no par_seconds: the mission ends on the starve clock, not on the player's speed (D-289, like the other timer missions)
+faction = "authority"
+next = "auth_09"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+# auth_07's starts_with plus what auth_07 unlocks (auth_seismic_mortar).
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_grouting", "auth_up_convoy_drill"]
+
+[unlocks_on_win]
+# Design 22 section 3.1 (D-337 Q4). The (Q5 b) upgrade auth_up_sodium_lamps is listed in starts_with (all upgrades are, Q-94).
+tech = ["auth_blockhouse", "auth_foam_truck", "auth_up_sodium_lamps"]
+
+[[players]]
+slot = 0
+name = "Authority"
+role = "human"
+team = 0
+cash = 7000
+# Only these may be built (production chain prerequisites still apply). The kit is usable in this mission; the win makes it permanent.
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_seismic_mortar", "auth_grouting", "auth_up_convoy_drill", "auth_blockhouse", "auth_foam_truck"]
+
+[[players]]
+slot = 1
+name = "Directorate"
+role = "ai"
+team = 1
+cash = 1500
+faction = "directorate"
+
+[[players]]
+slot = 2
+name = "Mill town"
+role = "neutral"
+team = 255
+cash = 0
+
+[zones.home_sw]
+rect = [1, 48, 15, 62]
+
+[zones.shaft_ground]
+rect = [2, 4, 18, 22]
+
+[zones.shaft_head_a]
+rect = [5, 7, 8, 10]
+
+[zones.shaft_head_b]
+rect = [13, 12, 16, 15]
+
+[zones.shaft_head_c]
+rect = [6, 17, 9, 20]
+
+[zones.mill_town]
+rect = [17, 14, 46, 30]
+
+# Where the moles surface: open ground between the yard and the shaft ground, behind a column that marches north.
+[zones.mole_a]
+rect = [19, 38, 27, 44]
+
+[zones.mole_b]
+rect = [1, 33, 7, 39]
+
+# Dray's log marks an old pump house in the spoil south of the middle head (hidden bonus).
+[zones.cache]
+rect = [10, 17, 12, 18]
+
+[zones.spawn_n]
+rect = [27, 0, 35, 2]
+
+[zones.spawn_w]
+rect = [0, 29, 2, 34]
+
+[zones.spawn_s]
+rect = [27, 61, 35, 63]
+
+[[actors]]
+type = "auth_conyard"
+player = 0
+cell = [7, 56]
+tag = "yard"
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [4, 56]
+
+[[actors]]
+type = "auth_power"
+player = 0
+cell = [4, 53]
+
+[[actors]]
+type = "auth_refinery"
+player = 0
+cell = [7, 51]
+
+[[actors]]
+type = "auth_barracks"
+player = 0
+cell = [7, 60]
+
+[[actors]]
+type = "auth_factory"
+player = 0
+cell = [3, 48]
+tag = "factory"
+
+[[actors]]
+type = "auth_scraper"
+player = 0
+cell = [11, 54]
+
+[[actors]]
+type = "auth_scraper"
+player = 0
+cell = [13, 54]
+
+[[actors]]
+type = "auth_jeep"
+player = 0
+cell = [11, 58]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [12, 60]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [13, 60]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [14, 60]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [12, 61]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [13, 61]
+
+[[actors]]
+type = "auth_rifleman"
+player = 0
+cell = [14, 61]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [11, 60]
+
+[[actors]]
+type = "auth_marksman"
+player = 0
+cell = [11, 61]
+
+[[actors]]
+type = "auth_rocketeer"
+player = 0
+cell = [10, 61]
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [10, 60]
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [15, 60]
+
+[[actors]]
+type = "auth_engineer"
+player = 0
+cell = [15, 61]
+
+[[actors]]
+type = "dir_hatch"
+player = 1
+cell = [6, 8]
+tag = "head_a"
+
+[[actors]]
+type = "dir_hatch"
+player = 1
+cell = [16, 12]
+tag = "head_b"
+
+[[actors]]
+type = "dir_hatch"
+player = 1
+cell = [7, 18]
+tag = "head_c"
+
+[[actors]]
+type = "dir_shaft"
+player = 1
+cell = [13, 13]
+tag = "hoist"
