@@ -78,7 +78,7 @@ def campaign_pages(fac):
                 f"""<div class="kicker">Campaign, continued</div><h2>{E(f['short'])}: Missions {start + 1} to {start + len(entries[start:start + PER_PAGE])}</h2>""")
         body = CSS + f"""<div class="p5">{head}
 <h3>Missions</h3><table class="ops">{rows}</table></div>"""
-        out.append(Page(body, runhead=RUN, faction=fac, draft=(fac == 'authority')))   # new teasers: owner review
+        out.append(Page(body, runhead=RUN, faction=fac, draft=True))   # new teasers: owner reviews the full PDF
     return out
 
 
@@ -93,7 +93,7 @@ def tech_page():
             if gap:
                 msg = f'tech chain broken in play order: {ia} unlocks {sorted(gap)} but {ib} does not start with them'
                 if fac == 'authority': raise AssertionError(msg)   # the pilot faction must be clean
-                print('WARNING (data, not fixed here):', msg)       # other factions: the lead fixes data/missions, then this becomes an assert
+                print('WARNING (data, not fixed here):', msg)       # TODO: make this an assert for all factions once integ-s53 carries the starts_with fix
         for i, m in enumerate(ms[:3], 1):   # table kept short: the first three missions per faction (play order)
             rows += (f'<tr><td>{E(FACTIONS[fac]["short"])} {i}<br><span style="font-weight:400">{E(m["mission"]["title"])}</span></td>'
                      f'<td>Starts with {len(m["starts_with"]["tech"])} items. Win to unlock: {E(names(m["unlocks_on_win"]["tech"]))}.</td></tr>')
