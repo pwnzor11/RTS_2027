@@ -952,3 +952,17 @@ against its last sweep (D-356 did not move the walks).
 **Helpers:** 2 Sonnet (choices + fleet, endings + Archive), 1 Haiku (T-13). Lead: merge, cluster bld54/sw54, pars, docs.
 **Problems / notes:** adding pars broke four S53 tests that pinned "no par": grep tests for a field before changing it in data.
 **Next session should:** HANDOFF "Start here".
+
+## Session 55 · 2026-11-30 (PR #138 merged; T-14; biome tables; smaller items; C-04 design round answered and C-04-01..05 built)
+**Outcome:** owner merged #138, took Q-106 (a) and all four next-build items (D-362), then "take all" on the co-op design round (D-364).
+Built: replay format 17 with tier, choices and start tech (exact campaign replays; campaign starts kept their par again) (T-14);
+biome-scoped matchup tables, then build levers in matchup tables and the fix that lets matchup keys reach faction tier tables (D-363, D-366);
+skirmish "Map style" row + Field Manual note; MissionBot aircraft queue fix; design 24 (co-op); C-04-01 co-commander slot (protocol 2),
+C-04-02 missions over LAN from a host-only setup + `lan soak --mission` (all 60 folders in sync), C-04-03 co-op progress files and flow,
+C-04-04 host leaves -> continue alone + Retry, C-04-05 choice view with guest preference (D-365). Cluster: layout-2 per-biome baseline
+l2b55 (384 pieces), screen l2bs (inert: the D-366 bug), exp_11/exp_11b re-sweep after the aircraft fix (unchanged), proven-key screen l2bt.
+**Decisions:** D-362..D-366. **Questions:** Q-107..Q-115 asked and answered.
+**Helpers:** 1 Opus design (co-op), 1 Opus (C-04-02), 8 Sonnet (T-14, biome, smalls, C-04-01/03/04/05, biome2). Lead: merges, cluster, docs.
+**Problems / notes:** the first biome screen was wasted on keys that never reached the target factions: prove each key per faction with a CLI
+game first (now done per key in s55 biome2's table).
+**Next session should:** HANDOFF "Start here".
