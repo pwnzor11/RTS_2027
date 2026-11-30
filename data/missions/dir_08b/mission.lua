@@ -54,13 +54,13 @@ end
 
 -- the yard on top of the twelve in mission.toml: more hands, more ashthrowers, more pillboxes (the vents power up to six), and the section that will run
 function Garrison()
-  local extra = Squad(Pick({ 0, 1, 2, 4, 4 }), Pick({ 0, 0, 1, 1, 1 }), Pick({ 0, 0, 0, 1, 1 }))
+  local extra = Squad(Pick({ 0, 1, 2, 4, 20 }), Pick({ 0, 0, 1, 1, 6 }), Pick({ 0, 0, 0, 1, 4 }))
   if #extra > 0 then Actor.CreateGroup(extra, 1, { x = 82, y = 91 }, { tagPrefix = "gar" }) end
   local spots = { { x = 78, y = 89 }, { x = 86, y = 90 }, { x = 80, y = 91 }, { x = 84, y = 91 } }
-  for i = 1, Pick({ 0, 1, 2, 2, 2 }) do
+  for i = 1, Pick({ 0, 1, 2, 2, 4 }) do
     Actor.Create("dir_pillbox", 1, spots[i])
   end
-  state.runners = Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 5 }), 0, 0), 1, { x = 86, y = 91 }, { tagPrefix = "run" })
+  state.runners = Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 20 }), 0, 0), 1, { x = 86, y = 91 }, { tagPrefix = "run" })
 end
 
 function Sighted()
@@ -75,7 +75,7 @@ function Sortie()
   state.sortie = true
   Media.MessageKey("d8b.sortie")
   Dialogue.Say(SPEAKER, SPEAKER, "d8b.radio.sortie")
-  Reinforce.Zone(1, Squad(Pick({ 4, 5, 6, 8, 8 }), Pick({ 0, 1, 1, 2, 2 }), 0), "battalion_start", Map.Center("dir_plateau"))
+  Reinforce.Zone(1, Squad(Pick({ 4, 5, 6, 8, 24 }), Pick({ 0, 1, 1, 2, 6 }), Pick({ 0, 0, 0, 0, 2 })), "battalion_start", Map.Center("dir_plateau"))
 end
 
 -- the first soldier of the shift in the yard: the section that was set aside breaks and runs for the far hatch
