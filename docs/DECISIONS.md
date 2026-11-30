@@ -2637,3 +2637,14 @@ seen aircraft. Screen (job l2ae on 64206eac, seeds 65-128, paired with l2f1): Au
 49.8, cap 8 51.5; 1024 games: 49.1 v 51.5, and cap 7 spreads less across biomes. **Why:** owner chose the layout-2 Authority v Expedition
 pass this session; D-353 tables touch this one cell only. **Status:** lead's tuning value within the owner's choice; reversible by deleting
 the table. docs/balance/s53_layout2.md.
+
+### D-358 · 2026-11-29 · Session 53: C-03 alternatives built; Field Manual Part V; owner answers mid-session
+**Decision:** (1) Owner approved the Part V teaser voice ("teasers ok"), the pilot auth_08b, and the fan-out of the other seven alternatives;
+dir_12 keeps its title "Order Seven" and the Field Manual may print it (design 19's "Order Seven stays out" now means the story behind it, not the
+mission title). (2) All eight C-03 slots are open (data/campaigns/*.toml `alternative` + `choice_prompt`; `choice_label` on both options):
+auth_08b Seal Shaft Four (defend), auth_11b Strike the Device (strike), dir_08b The Order Carried Out (B&D), dir_11b Tanker Run (raid),
+lb_08b Hold the Flat (defend), lb_11b Fleet Stores (raid), exp_08b Listen (capture and hold), exp_11b The Homeward Half (escort). Each copies
+option A's map, act, next, starts_with and unlocks_on_win; none has a par yet (set after play-checks). Tier 5 follows the s53 sweep (sw53) and
+D-234 / D-349. (3) Part V lists all 12 missions per campaign in play order, two pages per faction, with a "Choice:" line on the slots.
+**Why:** owner's answers in session 53; D-030, D-341 Q7, D-355. **Status:** (1) decided by the owner; (2) and (3) assumed — confirm after
+play-checks; open items Q-103..Q-105.
