@@ -1,30 +1,52 @@
-# Handoff: Session 52 — land integ-s51 + integ-s52, owner play-checks, next balance or campaign work
-Last commit: `feat(ai): ship the layout-2 Expedition v Directorate matchup table` (a7fb87b1, plus this docs fix) on `integ-s52` (branched from integ-s51; PR #135 = integ-s51, PR for integ-s52
-opened on top of it). Laptop folder: `git checkout main; git pull` after the merges.
-Where things stand: layout 2 ships F1 (D-351) and the Expedition v Directorate matchup table (D-353, D-354). Layout 2 pooled (seeds 65-128):
-Auth v Dir 48.1, Auth v Exp 56.1, Auth v LB 51.1, Dir v LB 46.5, LB v Exp 50.6, Dir v Exp 56.8 (decide on seeds 1-64: 52.4). T-12 done.
-Save format 16, replay format 16. Decisions up to D-354. OPEN_QUESTIONS: none open (D-352, D-354 are the lead's calls: owner may overrule).
+# Handoff: Session 54 — owner play-checks of the C-03 choices, C-03 consequences (Q-103), pars for the alternatives
+Last commit: `docs: Session 53 handoff` on `integ-s53` (PR #137 to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
+after the merge.
+Where things stand: layout 2 ships F1 plus two Expedition matchup tables (D-354 v Directorate, D-357 v Authority); all six layout-2 pairings
+46-57 on both seed sets. Every campaign has its two C-03 choice slots (missions 6 and 10) with an alternative mission each (D-355, D-358);
+choices are recorded but nothing reacts to them yet (Q-103). Field Manual Part V covers the 12-mission campaigns (8 pages carry the DRAFT
+stamp). Save format 16, replay format 16. Decisions up to D-358. OPEN_QUESTIONS: Q-103 (🟡), Q-104, Q-105 (⚪).
 
-## Start here (session 52; shown to the user as the plan; nothing starts until they say go)
-1. **Land PR #135 (integ-s51) then the integ-s52 PR** (merge order matters: integ-s52 contains integ-s51). Windows CI must be green on both.
-2. **Owner play-checks** (USER_CHECKS sessions 44-51, esp. exp_07/09/12 tier 5, the cliff missions, and a layout-2 Expedition v Directorate
-   skirmish via a saved setup or `ai match`); confirm or overrule D-352 / D-354.
-3. Optional balance follow-ups: Auth v Exp on layout 2 is the highest remaining row (56.1); per-biome cells (Ash Dir v LB 33.6 in l2f1)
-   for a B-0x pass if the owner wants per-map balance on layout 2.
-4. Smaller: C-03 choice-point alternatives, Field Manual campaign pages for the new missions (and a note on layout 2), MissionBot.Train
-   aircraft queue, a data test that no mission squad exceeds the 32-id Reinforce cap at any tier.
+## Start here (session 54; shown to the user as the plan; nothing starts until they say go)
+1. **Land PR #137** if it is still open (Windows CI green).
+2. **Owner answers** Q-103..Q-105 and play-checks (USER_CHECKS sessions 44-53, especially one C-03 alternative per faction); confirm D-355,
+   D-358 (and D-356, D-357 if wanted).
+3. **C-03 consequences** (Q-103 a, if chosen): ending slides read the progress `[choice]` table (a condition key in <faction>_ending.toml),
+   exp_12 / exp_04 read it for the fleet size, an Archive entry after exp_08b. One code package (ending loader + Lua read of the choice) plus
+   data per faction.
+4. **Pars for the eight alternatives** after the owner's play-checks (D-289; timer missions get none), and a full 12-seed sweep of all
+   campaign missions on the integration build (the s53 starts_with change touched 18 missions' kits; bot walks should not move).
+5. Smaller: per-biome layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6), MissionBot.Train aircraft queue, C-04 co-op design.
 
 ## Half-finished work
-- Nothing in code. Cluster job l2md (decide) had ~5 pieces left at hand-off (read with `tally51.py /work/out/l2md/r`; 432 games gave 52.4).
+- Cluster job sw53b (tier-5 confirm of dir_08b, dir_11b, lb_11b, exp_08b on a69369c, 12 seeds) may still be running: read
+  `/work/out/sw53b/lines.*` (summary script pattern in docs/balance/s53_layout2.md is the sw53 table below it).
+- Nothing in code.
 
 ## Waiting on the user
-- Merge PR #135 and the integ-s52 PR.
+- PR #137 (merge after CI), Q-103..Q-105, play-checks (USER_CHECKS sessions 44-53).
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Play-checks: USER_CHECKS sessions 44-51.
 - Earlier: M9-15 two-PC LAN test; M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- **Delete branches** after the merges: integ-s51, integ-s52, integ-s51-t12 (origin); wp/s51-t12, wp/s51-auth10 (local only).
+- **Delete branches** after the merge: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, integ-s51,
+  integ-s52, integ-s51-t12, integ-s53 (origin); wp/s53-* are local to the cloud box only.
 
 ## How to run this session
+- Session 53 lessons:
+  - **Unlanded branches:** the laptop's HANDOFF was two sessions old; `git fetch` showed integ-s51/s52 waiting as PRs. Always fetch and compare
+    `origin/integ-*` with main before briefing.
+  - **Push access** came from the owner's "give yourself push access" in chat; ask for it in the briefing when the session will land work.
+  - **Matchup tables make balance cells cheap:** a data-only patch on an existing build (64206eac) paired with an older table (l2f1, l2v) needs
+    no new control; one C0 on the decide seeds proved the pairing game for game. Screen 6 variants x 32 pieces in ~75 min, decide 3 x 32 in ~60.
+  - **Parallel mission helpers and CampaignWalks.cs:** make the class partial and pre-add each mission's switch case, TickLimit hook
+    (`<Name>Limit` const) and a stub method in its own file before the wave; seven helpers then merged without a conflict.
+  - **Run the S18 audits after merging missions:** ActorPlacementAudit failed only on Windows CI (a pre-placed unit on rock) because the
+    helpers' scoped filters skipped it. Add `S18` to the lead's post-merge filter.
+  - Alternatives must be known to tests that walk the campaign: CampaignOrder.SlotOf/RewardOf, MissionLinksTests (alternatives belong to
+    their slot), S48UpgradeGate (an alternative is gated like its slot).
+  - The Field Manual full build works in the cloud (Playwright, Graphviz, fonts present): run `tools/booklet/data/resolve_rules.py --strict`
+    and `techtree.py` first; ~6 min for 148 pages.
+  - Sweep a C-03 alternative at 12 seeds before trusting a helper's 1-2 seed probe: tier 5 came back 1/12 (dir_11b) and 12/12 with tier 5
+    easier than tier 3 (exp_08b, dir_08b). Check every tier-5 Pick value is >= tier 3.
+  - Seven Sonnet helpers on the 2-CPU box took 30-95 min each (dotnet lock); the server restarted once and helpers resumed from transcripts.
 - Session 51 lessons:
   - **Push access:** add_repo with push is refused unless the owner asks for it in chat; ask at the start of a session that will push.
   - **Windows runner stalls:** test processes on windows-latest stall for 5-10 s while the Sim/AI suites run beside them. Any test with a wall-clock
