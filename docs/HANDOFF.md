@@ -15,7 +15,10 @@ stamp). Save format 16, replay format 16. Decisions up to D-358. OPEN_QUESTIONS:
    data per faction.
 4. **Pars for the eight alternatives** after the owner's play-checks (D-289; timer missions get none), and a full 12-seed sweep of all
    campaign missions on the integration build (the s53 starts_with change touched 18 missions' kits; bot walks should not move).
-5. Smaller: per-biome layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6 per the s52 handoff), MissionBot.Train aircraft queue, C-04 co-op design.
+5. **T-13:** audit the remaining wall-clock asserts in tests (Stopwatch in PropTests, PlacementTests, PathServiceTests, S47SpatialTests,
+   MapGenDeterminismTests, WallPlacementAndSaveTests, LobbyUdp/Handover): two of them (decal bake, Llm reply parser) failed on shared Windows
+   runners in s53; use best-of-N with a generous budget, or iteration caps.
+6. Smaller: per-biome layout-2 cells (Ash Auth v Exp 42.6, Ash Dir v LB 33.6 per the s52 handoff), MissionBot.Train aircraft queue, C-04 co-op design.
 
 ## Half-finished work
 - Nothing. The tier-5 confirm sweep sw53b (code state 6f8e19c, built as a69369c) is read: dir_08b 5/12, dir_11b 7/12, exp_08b 11/12,
