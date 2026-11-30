@@ -2680,3 +2680,14 @@ test asserts take the best of N with budgets about 25x the usual time. (6) Full 
 The owner merged PR #138 (asked the lead) and chose all four next-build candidates for session 55: C-04 co-op design round, T-14 (mission
 replays carry the tier and the choices), per-biome layout-2 balance cells, and the smaller items (MissionBot.Train aircraft queue, Field
 Manual layout-2 note once the skirmish screen has a layout row). **Why:** owner, session-55 start. **Status:** decided by the owner.
+
+### D-363 · 2026-11-30 · Session 55: replay format 17 (T-14), biome-scoped matchup tables, Map style row, bot aircraft fix
+**Decision:** (1) Replay format 17 (D-220: 16 refused): the mission part of the header carries the tier, the sorted C-03 choices and the
+human's start tech list; playback applies them before tick 0, so campaign mission replays play back exactly. This supersedes S18 GS-03's
+"mission replays are watch-only"; the "watchable only" note is gone and mission replays warn on desync like skirmish ones. Saves unchanged
+(16). CampaignService.WithAllowList now copies every MissionDef field (it dropped Locale, ParSeconds, Drill, ChoiceLabel and Folder, so
+campaign starts lost their par). (2) `[matchup.layout<n>.<biome>.<faction>.<enemy>]` tables (biome = a biomes.toml key): biome table over
+layout table over faction keys; hand-made maps and campaign missions have no biome. No shipped table yet. (3) Skirmish setup "Map style:
+Classic / Zoned" row for generated maps (layout 1 / 2); the Field Manual's skirmish options table lists it. (4) MissionBot.Train queues
+aircraft in the Aircraft lane (it queued nothing for Air types); the exp_11 / exp_11b walks now get their jets.
+**Why:** owner chose T-14, per-biome balance and the smaller items (D-362). **Status:** lead's calls.
