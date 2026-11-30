@@ -62,7 +62,7 @@ end
 
 -- The garrison of the beachhead (the buildings are in mission.toml): marines and hoverlanders, a few pillboxes on the shore line.
 function PlaceGarrison()
-  local types = Marines(Pick({ 3, 5, 6, 8, 14 }))
+  local types = Marines(Pick({ 3, 5, 6, 8, 11 }))
   if Mission.Difficulty() >= 3 then types[#types + 1] = "exp_hoverlander" end
   if Mission.Difficulty() >= 5 then types[#types + 1] = "exp_hoverlander" end
   Actor.CreateGroup(types, 1, { x = 47, y = 83 })
@@ -101,7 +101,7 @@ function Convoy(n)
   local escorts = {}
   local extra = 0
   if n == 3 then extra = Pick({ 0, 0, 0, 1, 2 }) end
-  for i = 1, Pick({ 0, 0, 1, 1, 4 }) + extra do escorts[#escorts + 1] = "exp_destroyer" end
+  for i = 1, Pick({ 0, 0, 1, 1, 3 }) + extra do escorts[#escorts + 1] = "exp_destroyer" end
   if #escorts > 0 then
     for i, tag in pairs(Reinforce.Naval(1, escorts, LANE_WEST, WAYPOINTS[1])) do
       state.ships[tag] = 1
