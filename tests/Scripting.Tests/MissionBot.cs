@@ -13,7 +13,7 @@ namespace Rts.Scripting.Tests;
 /// </summary>
 internal sealed class MissionBot
 {
-    private readonly MissionSession _m;
+    private readonly MissionSession? _m;
     private readonly byte _player;
     private ushort _seq;
     private Simulation? _sim;
@@ -26,11 +26,19 @@ internal sealed class MissionBot
         _player = player;
     }
 
+    /// <summary>A bot that plays <paramref name="player"/> in a hand-built simulation (no mission session), e.g. a scripted setup.</summary>
+    public MissionBot(Simulation sim, MissionHost host, byte player = 0)
+    {
+        _sim = sim;
+        _host = host;
+        _player = player;
+    }
+
     /// <summary>The simulation the bot plays.</summary>
-    public Simulation Sim => _sim ?? _m.Sim;
+    public Simulation Sim => _sim ?? _m!.Sim;
 
     /// <summary>The mission script host (objectives, messages, errors, outcome).</summary>
-    public MissionHost Host => _host ?? _m.Host;
+    public MissionHost Host => _host ?? _m!.Host;
 
     /// <summary>
     /// Called at the start of every tick the bot runs (before the tick's commands are built), so a test can swap the game
@@ -191,7 +199,8 @@ internal sealed class MissionBot
         int i = SimRules.IndexOf(r.Infantry, typeId, x => x.Id);
         if (i >= 0) return (ProductionCategory.Infantry, i);
         i = SimRules.IndexOf(r.Vehicles, typeId, x => x.Id);
-        if (i >= 0) return (ProductionCategory.Vehicle, i);
+        // aircraft are vehicle entries with locomotion air, but they have their own queue: the Vehicle category refuses them
+        if (i >= 0) return (r.Vehicles[i].Locomotion == Locomotion.Air ? ProductionCategory.Aircraft : ProductionCategory.Vehicle, i);
         i = SimRules.IndexOf(r.Buildings, typeId, x => x.Id);
         if (i >= 0) return (r.Buildings[i].Category, i);
         throw new ArgumentException($"unknown rules id '{typeId}'", nameof(typeId));
