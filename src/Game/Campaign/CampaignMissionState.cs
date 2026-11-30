@@ -13,4 +13,7 @@ public enum CampaignMissionState
 
     /// <summary>A required mission is not completed yet.</summary>
     Locked,
+
+    /// <summary>C-03: the other option of a choice slot that was decided the other way; it cannot be started.</summary>
+    NotTaken,
 }

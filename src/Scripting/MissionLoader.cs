@@ -82,6 +82,7 @@ public static class MissionLoader
             Seed = (ulong)Int(m, "seed"), Players = players, Zones = zones, Actors = actors,
             Schema = schema,
             ParSeconds = m.ContainsKey("par_seconds") ? IntIn(m, "par_seconds", 60, 36000) : 0,
+            ChoiceLabel = schema >= 2 && m.ContainsKey("choice_label") ? NonEmptyStr(m, "choice_label") : null,
             Act = schema >= 2 && m.ContainsKey("act") ? IntIn(m, "act", 1, 4) : 0,
             Faction = schema >= 2 && m.ContainsKey("faction") ? Faction(m) : "",
             Next = schema >= 2 && m.ContainsKey("next") ? NextIds(m) : System.Array.Empty<string>(),
@@ -115,7 +116,7 @@ public static class MissionLoader
     /// <summary>The faction ids a schema-2 mission may name.</summary>
     public static readonly IReadOnlyList<string> Factions = new[] { "authority", "directorate", "left_behind", "expedition" };
 
-    private static readonly string[] SchemaTwoKeys = { "act", "faction", "next", "locale" };
+    private static readonly string[] SchemaTwoKeys = { "act", "faction", "next", "locale", "choice_label" };
 
     /// <summary>The <c>locale</c> key: a plain file name beside mission.toml. Missing or bad lines are warnings (plan 3.2).</summary>
     private static MissionLocale LoadLocale(string folder, string name)
@@ -123,6 +124,12 @@ public static class MissionLoader
         if (name.Length == 0 || name != Path.GetFileName(name) || name.Contains("..", StringComparison.Ordinal))
             throw new InvalidDataException($"'locale' must be a file name beside mission.toml, got '{name}'");
         return MissionLocale.Load(Path.Combine(folder, name));
+    }
+
+    private static string NonEmptyStr(TomlTable m, string key)
+    {
+        string v = Str(m, key);
+        return v.Trim().Length > 0 ? v : throw new InvalidDataException($"'{key}' must not be empty");
     }
 
     private static string Faction(TomlTable m)

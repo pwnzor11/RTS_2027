@@ -71,6 +71,9 @@ public sealed class MissionDef
     /// <summary>Schema 2: successor mission ids (empty = last mission; two entries = a choice point, plan 3.6).</summary>
     public IReadOnlyList<string> Next { get; init; } = Array.Empty<string>();
 
+    /// <summary>C-03, schema 2: <c>[mission] choice_label</c>, the one short imperative line shown on the choice view when the mission is one option of a choice slot; null when absent.</summary>
+    public string? ChoiceLabel { get; init; }
+
     /// <summary>Schema 2: locale file beside mission.toml (text by key, plan 3.2), or empty.</summary>
     public string LocaleFile { get; init; } = "";
 
