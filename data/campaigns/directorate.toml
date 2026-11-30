@@ -46,6 +46,8 @@ requires = ["dir_03"]
 [[missions]]
 id = "dir_11"
 still = "still_directorate_act4"
+alternative = "dir_11b"   # C-03 (D-355): option B of this slot
+choice_prompt = "The fleet's dredge is already lifting our ash: strike it before the carriers come, or let it fill the tankers and sink them off the shore?"
 requires = ["dir_10"]
 
 [[missions]]

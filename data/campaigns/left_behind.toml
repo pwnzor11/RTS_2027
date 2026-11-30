@@ -48,6 +48,8 @@ requires = ["lb_03"]
 [[missions]]
 id = "lb_11"
 still = "still_left_behind_act4"
+alternative = "lb_11b"   # C-03 (D-355): option B of this slot
+choice_prompt = "The Expedition's flight has gone: take the people back from the north-shore beacon, or let them go and burn the fleet's stores?"
 requires = ["lb_10"]
 
 [[missions]]

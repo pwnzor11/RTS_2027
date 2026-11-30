@@ -48,6 +48,8 @@ requires = ["auth_03"]
 [[missions]]
 id = "auth_11"
 still = "still_authority_act4"
+alternative = "auth_11b"   # C-03 (D-355): option B of this slot
+choice_prompt = "Dray knows where the warheads lie: disarm the three vaults before the bore crews arm them, or leave them and strike the device's approach?"
 requires = ["auth_10"]
 
 [[missions]]
