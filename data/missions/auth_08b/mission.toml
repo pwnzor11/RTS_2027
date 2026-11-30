@@ -12,7 +12,7 @@
 # Pre-placed actors are placed before tick 0 (setup log). Two extra engineers stand in the yard for the sealing.
 
 [mission]
-# choice_label = "Seal the shaft and starve it."
+choice_label = "Seal the shaft and starve it."
 title = "Seal Shaft Four"
 map = "rustbelt_mill.map.toml"
 script = "mission.lua"

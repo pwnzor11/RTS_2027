@@ -29,6 +29,8 @@ requires = ["auth_02"]
 [[missions]]
 id = "auth_08"
 requires = ["auth_07"]
+alternative = "auth_08b"   # C-03 (D-355): option B of this slot
+choice_prompt = "Dray's bearings are good. Storm Shaft Four now, or seal it and let the shift starve?"
 
 [[missions]]
 id = "auth_09"
