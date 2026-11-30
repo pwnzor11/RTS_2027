@@ -27,7 +27,16 @@ public static class MissionReplay
     public static ReplayMission RefFor(MissionSession session)
     {
         ArgumentNullException.ThrowIfNull(session);
-        return new ReplayMission(session.Def.Id, session.Host.SourceHash);
+        return new ReplayMission(session.Def.Id, session.Host.SourceHash, session.Host.DifficultyTier, session.Host.CampaignChoices);
+    }
+
+    /// <summary>T-14 (D-360): hands the recorded tier and campaign choices to a fresh host, exactly as a campaign start does, before the first Step.</summary>
+    public static void ApplyRecordedStart(MissionHost host, ReplayMission recorded)
+    {
+        ArgumentNullException.ThrowIfNull(host);
+        ArgumentNullException.ThrowIfNull(recorded);
+        host.SetDifficulty(recorded.Tier);
+        if (recorded.Choices.Count > 0) host.SetCampaignChoices(recorded.Choices);
     }
 
     /// <summary>Plays a mission replay from the mission data under <paramref name="dataDir"/> (the folder holding rules, maps, missions).</summary>
@@ -52,6 +61,7 @@ public static class MissionReplay
                 $"Script mismatch: mission '{recorded.Id}' was recorded with script hash 0x{recorded.ScriptHash:x16}, but {def.ScriptFile} now hashes to 0x{h.SourceHash:x16}. " +
                 "The replay cannot be played with a changed script; use the build that recorded it.");
 
+        ApplyRecordedStart(h, recorded);   // T-14: tier and choices, before tick 0, as a campaign start does
         RuleSet rules = RulesLoader.Load(Path.Combine(dataDir, "rules"));
         MapData map = MapFile.Load(Path.Combine(dataDir, "maps", def.MapFile));
         SimSetup setup = MissionSession.MakeSetup(def, map, rules, h);

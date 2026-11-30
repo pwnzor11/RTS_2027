@@ -16,6 +16,19 @@ public sealed class CampaignReplayTests
 {
     private const int Ticks = 400;
 
+    // T-14: recorded without the campaign tech allow-list (CampaignService.Start applies one; the replay does not carry it, PENDING Q-S55-1).
+    private static (string Path, ulong FinalHash) RecordTier5NoAllowList(SaveTestSupport t)
+    {
+        MissionGame game = MissionGame.Create(t.RulesDir, "auth_01", 5);
+        game.Host.SetDifficulty(5);
+        game.Host.SetCampaignChoices(["auth_02"]);
+        string path = Path.Combine(t.Folder, "tier5b.rpl");
+        var rec = new ReplayRecording(game.Sim, RulesBundle.ReadDirectory(t.RulesDir), path, Path.Combine(t.Folder, "prev.rpl"), game.ReplayRef);
+        new SimHost(game.Sim, rec).StepTicks(Ticks);
+        Assert.True(rec.Finish());
+        return (path, game.Sim.ComputeStateHash());
+    }
+
     private static (string Path, ulong FinalHash) RecordTier5(SaveTestSupport t)
     {
         var svc = new CampaignService(Path.GetFullPath(Path.Combine(t.RulesDir, "..")), Path.Combine(t.Folder, "profile"), new ArchiveProgress(),
@@ -28,21 +41,21 @@ public sealed class CampaignReplayTests
         return (path, game.Sim.ComputeStateHash());
     }
 
-    // S18 GS-03 (owner decision, "watchable only"): the replay still drifts (it carries no tier or campaign tech), but the viewer shows the
-    // watchable-only note instead of the desync warning.
+    // T-14 (D-360, supersedes S18 GS-03 "watchable only"): format 17 carries the tier, so a tier 5 mission replay plays back exactly.
     [Fact]
-    public void A_tier_5_campaign_replay_drifts_but_is_watchable_only()
+    public void A_tier_5_campaign_replay_plays_back_at_tier_5_without_drift()
     {
         using var t = new SaveTestSupport();
-        (string path, ulong final) = RecordTier5(t);
+        (string path, ulong final) = RecordTier5NoAllowList(t);
         ReplayPlayback play = ReplayPlaybackLoader.Open(path, t.RulesDir);
-        Assert.Equal(3, play.Host!.DifficultyTier);   // the replay carries no tier: playback runs at the default
-        play.ScrubForward();
-        Assert.NotEqual(final, play.Sim.ComputeStateHash());
-        Assert.NotEqual(-1, play.DesyncTick);
+        Assert.Equal(5, play.Host!.DifficultyTier);
+        Assert.Equal(["auth_02"], play.Host.CampaignChoices);
+        while (play.Sim.Tick < Ticks) play.StepOne();
+        Assert.Equal(-1, play.DesyncTick);
+        Assert.Equal(final, play.Sim.ComputeStateHash());
+        Assert.Equal(-1, play.DesyncTick);
         Assert.True(play.IsMissionReplay);
         Assert.False(play.ShowDesyncWarning);
-        Assert.Equal("Mission replay: watchable only, it may drift from the original game", Rts.Scripting.MissionReplay.WatchableOnlyNote);
     }
 
     [Fact]

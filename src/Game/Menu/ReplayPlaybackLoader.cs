@@ -72,6 +72,7 @@ public static class ReplayPlaybackLoader
         var host = new MissionHost(def, script);
         if (host.SourceHash != recorded.ScriptHash)
             throw new SaveLoadException($"The script of mission '{recorded.Id}' has changed since this replay was recorded, so it cannot be played.");
+        MissionReplay.ApplyRecordedStart(host, recorded);   // T-14: the recorded tier and C-03 choices, before tick 0
         RuleSet rules = RulesLoader.Load(rulesDir);
         if (rules.RulesHash != data.RulesHash)
             throw new SaveLoadException(GameLoader.RulesMismatchMessage(data.RulesHash, rules.RulesHash, "replay"));

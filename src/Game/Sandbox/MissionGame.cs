@@ -75,7 +75,7 @@ public sealed class MissionGame
         || (Host.Outcome == MissionOutcome.None && !Sim.Players.Defeated[LocalPlayer] && Sim.WinningTeam >= 0 && Sim.WinningTeam == Sim.Setup.TeamOf(LocalPlayer));
 
     /// <summary>What a replay of this mission stores in its header: the mission id and script hash (M3-19).</summary>
-    public ReplayMission ReplayRef => new(Def.Id, Host.SourceHash);
+    public ReplayMission ReplayRef => new(Def.Id, Host.SourceHash, Host.DifficultyTier, Host.CampaignChoices);
 
     /// <summary>The fixed part of a save header for this game (see <see cref="GameSaver.Capture"/>).</summary>
     public GameSaveHeader SaveTemplate()
