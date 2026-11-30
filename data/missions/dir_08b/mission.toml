@@ -8,11 +8,12 @@
 #   - Killing the reactor vents blacks out the pillboxes (they need power).
 # Win: nothing of the battalion is left standing. Lose: the shaft falls, the shift is wiped out, or the order clock runs out first.
 # Tiers 1-5 scale garrison, pillboxes, sortie and runners by unit count only (Pick tables, D-061); no squad is larger than 32 units at any tier.
-# No par_seconds (the lead sets pars after the sweep). Zones are inclusive cell rectangles [x0, y0, x1, y1]: dir_plateau, battalion_start and far_hatch are copied from the
+# Par from sweep sw54 (D-289). Zones are inclusive cell rectangles [x0, y0, x1, y1]: dir_plateau, battalion_start and far_hatch are copied from the
 # annex_foothills header, "gate" is this mission's own. Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
 choice_label = "Carry out the order."
+par_seconds = 1320   # D-289: sw54 tier-3 median 10553 ticks x 2.5 (s54)
 title = "The Order Carried Out"
 map = "annex_foothills.map.toml"
 script = "mission.lua"

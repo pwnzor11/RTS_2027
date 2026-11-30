@@ -68,13 +68,14 @@ public sealed class MissionParTests : IDisposable
         int s49 = new[] { "lb_06", "auth_08", "auth_09", "auth_10", "auth_11", "auth_12", "dir_07", "dir_08", "dir_09", "dir_10", "dir_11", "dir_12", "lb_07", "lb_08", "lb_09", "lb_10", "lb_11", "lb_12", "exp_07", "exp_08", "exp_09", "exp_10", "exp_11", "exp_12" }.Count(id => id != "lb_06" && Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, id)));   // S49 (C-12 acts 2-4): every new mission ships a par (placeholder until its sweep)
         int timers = new[] { "lb_10", "exp_11" }.Count(id => Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, id)));   // s50: lb_10 and exp_11 end on a timer, so they have no par (D-289)
         int overlap = new[] { "dir_08" }.Count(id => Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, id)));   // dir_08 is in both lists above (S48 wave 1 and S49)
-        Assert.Equal(13 + s48 + s49 - overlap - timers, withPar);   // S47: 12 measured pars plus auth_07 (sw47a); S48: plus the eight wave-1 pars (sw48b)
+        int s54 = new[] { "auth_11b", "dir_08b", "lb_11b", "exp_08b" }.Count(id => Directory.Exists(MissionLoader.FolderOf(TestData.DataDir, id)));   // S54: C-03 alternatives with a par (sw54, D-289); auth_08b, lb_08b, exp_11b and dir_11b end on their clocks or convoy schedule
+        Assert.Equal(13 + s48 + s49 - overlap - timers + s54, withPar);   // S47: 12 measured pars plus auth_07 (sw47a); S48: plus the eight wave-1 pars (sw48b)
     }
 
     [Fact]
     public void The_timer_missions_have_no_par()
     {
-        foreach (string id in new[] { "auth_02", "dir_03", "dir_04", "lb_03", "lb_10", "exp_11" })
+        foreach (string id in new[] { "auth_02", "dir_03", "dir_04", "lb_03", "lb_10", "exp_11", "auth_08b", "lb_08b", "exp_11b", "dir_11b" })
             Assert.Equal(0, MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, id)).ParSeconds);
     }
 
@@ -87,6 +88,8 @@ public sealed class MissionParTests : IDisposable
             ["exp_02"] = 1020, ["exp_03"] = 900, ["exp_04"] = 1680, ["lb_01"] = 420, ["lb_02"] = 900, ["lb_04"] = 1260,
             // S48 wave 1 (sweep sw48b, D-289)
             ["auth_05"] = 240, ["auth_06"] = 720, ["dir_05"] = 300, ["dir_06"] = 1680, ["lb_05"] = 360, ["lb_06"] = 300, ["exp_05"] = 120, ["exp_06"] = 720,
+            // S54 C-03 alternatives (sweep sw54, D-289)
+            ["auth_11b"] = 240, ["dir_08b"] = 1320, ["lb_11b"] = 240, ["exp_08b"] = 660,
         };
         foreach ((string id, int par) in expected)
             Assert.Equal(par, MissionLoader.Load(MissionLoader.FolderOf(TestData.DataDir, id)).ParSeconds);
