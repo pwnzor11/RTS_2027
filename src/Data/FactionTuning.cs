@@ -61,3 +61,52 @@ public sealed record FactionTuning(int ArmyBeforeTech, int ArmyBeforeAdapt, int 
     /// <summary>An idle ship below this health percent sails to an own Drydock and returns repaired (<c>naval_return_pct</c>; 0 = off).</summary>
     public int NavalReturnPct { get; init; } = 0;
 }
+
+/// <summary>
+/// S55 (M16-A-06): the <see cref="FactionTuning"/> keys one <c>[matchup...]</c> table names; a null field leaves the faction's own value.
+/// <see cref="DifficultyLoader"/> fills it with the same key names, ranges and errors as a <c>[faction.&lt;id&gt;]</c> table.
+/// </summary>
+public sealed record TuningPatch
+{
+    public int? ArmyBeforeTech { get; init; }
+    public int? ArmyBeforeAdapt { get; init; }
+    public int? AdaptCash { get; init; }
+    public int? AdaptMaxProduction { get; init; }
+    public int? Tier2GateTick { get; init; }
+    public int? AdaptBuild { get; init; }
+    public int? AdaptRichCash { get; init; }
+    public int? AdaptRichMax { get; init; }
+    public int? BoreMax { get; init; }
+    public int? BoreArmy { get; init; }
+    public int? BoreGapTicks { get; init; }
+    public int? BoreDigShort { get; init; }
+    public int? BoreSites { get; init; }
+    public int? BoreMinCash { get; init; }
+    public IReadOnlyList<string>? InfantryBag { get; init; }
+    public IReadOnlyList<string>? VehicleBag { get; init; }
+    public IReadOnlyList<string>? InfantryTier2 { get; init; }
+    public IReadOnlyList<string>? VehicleTier2 { get; init; }
+    public IReadOnlyList<string>? VehicleTier3 { get; init; }
+    public int? NavalMinTier { get; init; }
+    public int? NavalCruisers { get; init; }
+    public int? NavalCarriers { get; init; }
+    public int? NavalMinelayers { get; init; }
+    public int? NavalReturnPct { get; init; }
+
+    /// <summary>True when no key is named.</summary>
+    public bool IsEmpty => this == new TuningPatch();
+
+    /// <summary><paramref name="t"/> with every named key replaced.</summary>
+    public FactionTuning Apply(FactionTuning t) => t with
+    {
+        ArmyBeforeTech = ArmyBeforeTech ?? t.ArmyBeforeTech, ArmyBeforeAdapt = ArmyBeforeAdapt ?? t.ArmyBeforeAdapt, AdaptCash = AdaptCash ?? t.AdaptCash,
+        AdaptMaxProduction = AdaptMaxProduction ?? t.AdaptMaxProduction, Tier2GateTick = Tier2GateTick ?? t.Tier2GateTick, AdaptBuild = AdaptBuild ?? t.AdaptBuild,
+        AdaptRichCash = AdaptRichCash ?? t.AdaptRichCash, AdaptRichMax = AdaptRichMax ?? t.AdaptRichMax,
+        BoreMax = BoreMax ?? t.BoreMax, BoreArmy = BoreArmy ?? t.BoreArmy, BoreGapTicks = BoreGapTicks ?? t.BoreGapTicks, BoreDigShort = BoreDigShort ?? t.BoreDigShort,
+        BoreSites = BoreSites ?? t.BoreSites, BoreMinCash = BoreMinCash ?? t.BoreMinCash,
+        InfantryBag = InfantryBag ?? t.InfantryBag, VehicleBag = VehicleBag ?? t.VehicleBag, InfantryTier2 = InfantryTier2 ?? t.InfantryTier2,
+        VehicleTier2 = VehicleTier2 ?? t.VehicleTier2, VehicleTier3 = VehicleTier3 ?? t.VehicleTier3,
+        NavalMinTier = NavalMinTier ?? t.NavalMinTier, NavalCruisers = NavalCruisers ?? t.NavalCruisers, NavalCarriers = NavalCarriers ?? t.NavalCarriers,
+        NavalMinelayers = NavalMinelayers ?? t.NavalMinelayers, NavalReturnPct = NavalReturnPct ?? t.NavalReturnPct,
+    };
+}

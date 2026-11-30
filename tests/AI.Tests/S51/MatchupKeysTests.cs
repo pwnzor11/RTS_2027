@@ -70,7 +70,7 @@ public class MatchupKeysTests
     [InlineData("[matchup.layout2.navy.directorate]\naa_needs_air = 1", "matchup.layout2.navy")]
     [InlineData("[matchup.layout2.expedition.pirates]\naa_needs_air = 1", "matchup.layout2.expedition.pirates")]
     [InlineData("[matchup.layout2.expedition.directorate]\naa_needs_air = 2", "matchup.layout2.expedition.directorate.aa_needs_air")]
-    [InlineData("[matchup.layout2.expedition.directorate]\nbore_max = 2", "matchup.layout2.expedition.directorate.bore_max")]
+    [InlineData("[matchup.layout2.expedition.directorate]\nbore_bogus = 2", "matchup.layout2.expedition.directorate.bore_bogus")]
     public void BadTablesAreListed(string extra, string key)
     {
         string path = Write(Shipped() + "\n" + extra + "\n");

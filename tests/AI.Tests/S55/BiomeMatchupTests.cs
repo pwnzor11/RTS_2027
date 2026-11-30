@@ -58,7 +58,7 @@ public class BiomeMatchupTests
     [InlineData("[matchup.layout2.tundra.expedition.directorate]\naa_needs_air = 1", "matchup.layout2.tundra")]
     [InlineData("[matchup.layout2.ash_plains.navy.directorate]\naa_needs_air = 1", "matchup.layout2.ash_plains.navy")]
     [InlineData("[matchup.layout2.ash_plains.expedition.pirates]\naa_needs_air = 1", "matchup.layout2.ash_plains.expedition.pirates")]
-    [InlineData("[matchup.layout2.ash_plains.expedition.directorate]\nbore_max = 2", "matchup.layout2.ash_plains.expedition.directorate.bore_max")]
+    [InlineData("[matchup.layout2.ash_plains.expedition.directorate]\nbore_bogus = 2", "matchup.layout2.ash_plains.expedition.directorate.bore_bogus")]
     [InlineData("[matchup.layout2.ash_plains.expedition.directorate]\naa_needs_air = 2", "matchup.layout2.ash_plains.expedition.directorate.aa_needs_air")]
     public void BadBiomeTablesAreListedWithTheirKey(string extra, string key)
     {

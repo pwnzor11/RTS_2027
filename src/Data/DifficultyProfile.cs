@@ -81,6 +81,18 @@ public sealed record DifficultyProfile(
         return copy;
     }
 
+    /// <summary>S55 (M16-A-06): a copy with <see cref="FactionKeys"/> replaced, in the faction versions too. A plain <c>with { FactionKeys = ... }</c> leaves the
+    /// <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> versions (shared by the copy) on the old keys, so <see cref="ForFaction"/> would hand an AI of such a faction
+    /// (Authority, Directorate and Left Behind at tier 3) the keys without the matchup / biome tables.</summary>
+    public DifficultyProfile WithFactionKeys(FactionAiKeys keys)
+    {
+        DifficultyProfile copy = this with { FactionKeys = keys };
+        copy._byFaction = (DifficultyProfile?[])_byFaction.Clone();
+        for (int i = 0; i < copy._byFaction.Length; i++)
+            if (copy._byFaction[i] is { } f) copy._byFaction[i] = f with { FactionKeys = keys };
+        return copy;
+    }
+
     /// <summary>S15 lbknob: credits an AI keeps in hand before it buys a unit (added to the build-order reserve; 0 = none). Slows the army build-up only.</summary>
     public int UnitReserve { get; init; }
 
