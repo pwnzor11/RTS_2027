@@ -4,6 +4,7 @@
 # Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
+choice_label = "Break the mast."
 title = "The Hum"
 map = "annex_foothills.map.toml"
 script = "mission.lua"

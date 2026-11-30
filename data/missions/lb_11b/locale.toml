@@ -1,0 +1,31 @@
+# Left Behind 11b "Fleet Stores" locale. Speakers: Jessup Calloway-Ross (leader_lb_calloway_ross), war-captain of the caravans;
+# Air Marshal Perpetua Kell (leader_exp_kell), on the Expedition net.
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"l11b.start" = "Burn the fleet's four Provision Stores and two Tank Farms before the tender restocks them."
+"l11b.radio.start" = "Commander, Calloway-Ross. The flight is gone and I will not chase it. The fleet's stores are on the north shore. Burn them."
+"l11b.radio.hint" = "Two dumps: one on the beach by the beacon, one east of the Landing Depot. Brutes and forts take emplacements. Slingers take marines."
+"l11b.kit" = "The Tinkers' plans for the air kit have reached the camp: the Rotor, the Kite and the Flak Net can be built."
+"l11b.radio.kit" = "Plans from the Tinkers. Rotors, kites, flak nets. The Rotor Pad is down. Build what you need, Commander, and do not wait for a quiet hour."
+"l11b.radio.kell" = "North Shore, Marshal Kell. Whoever is on this net and is not the Expedition: those stores are counted and signed for. I will count them again."
+"l11b.sortie" = "Gunships are coming off the Flight Deck."
+"l11b.radio.sortie" = "Gunships on the camp. Nets and rotors, Commander. They have not met either before."
+"l11b.first" = "The first of the fleet's stores is burning."
+"l11b.radio.first" = "One burning. Good. Keep going while the marines are looking the other way."
+"l11b.more" = "Another of the fleet's stores is burning."
+"l11b.stores.down" = "All four Provision Stores are burned."
+"l11b.radio.stores" = "The stores are ash. The fleet will eat what it carried in, and not much more."
+"l11b.tanks.down" = "Both Tank Farms are burned."
+"l11b.radio.tanks" = "The tanks are gone. Nothing on that shore runs far on what is left."
+"l11b.deck" = "The Flight Deck is broken."
+"l11b.radio.deck" = "And the deck as well. Nothing flies from there for a while. Take the cash from the wreck."
+"l11b.win" = "The fleet's stores are burned."
+"l11b.radio.win" = "That is the shore emptied. The fleet will want to answer that. Let it come."
+"l11b.radio.kellwin" = "Calloway-Ross. You have burned what was signed for. The fleet will sign for it again, and it will remember who counted."
+"l11b.lost.rig" = "The Mother Rig is lost. The caravan scatters."
+"l11b.lost.time" = "The tender has reached the shore and restocked what stood. The raid is spent."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"l11b.obj.stores" = "Burn the four Provision Stores"
+"l11b.obj.tanks" = "Burn the two Tank Farms"
+"l11b.obj.deck" = "Break the Flight Deck as well"
+"l11b.timer.tender" = "The fleet's tender restocks the stores"

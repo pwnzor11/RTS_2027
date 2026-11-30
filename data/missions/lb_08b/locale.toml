@@ -1,0 +1,31 @@
+# Left Behind 08b "Hold the Flat" locale. Speakers: Jessup Calloway-Ross (leader_lb_calloway_ross), war-captain of the caravans;
+# Speaker Marrow Tindall (leader_lb_tindall), who asks that the old Kettle's loudspeaker is not lost.
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"l8b.start" = "Hold the Flat. Every rig stays. The Mother Rig must not fall."
+"l8b.radio.start" = "Commander, Calloway-Ross. The Authority is coming across the ford at Kettle Flat, and we are not running. The rigs stay where they stand. The war band holds the ford. Dig in around the camp and do not let the Mother Rig fall."
+"l8b.radio.tindall" = "Speaker Tindall. The Gathering stands on this ground today, Commander. Make it cost them."
+"l8b.radio.hint" = "Build while you can. A Spike Nest on the road in costs less than a rig, and the columns will not wait for you to be ready."
+"l8b.wave1" = "The first Authority column is across the west edge, heading for the camp."
+"l8b.radio.wave1" = "First column. They will cross the ford and come straight for the camp. Hold them at the ford, Commander."
+"l8b.wave2" = "A second Authority column is on the west road."
+"l8b.radio.wave2" = "Second column, and heavier. Rocketeers with it. Keep the band together and let them come to the nests."
+"l8b.wave3" = "The third Authority column is on the west road."
+"l8b.radio.wave3" = "Third column. Armour in it this time. Hold the ford, or fall back on the camp and fight there."
+"l8b.wave4" = "The last Authority column is across the west edge."
+"l8b.radio.wave4" = "That is the main column, Commander. Everything they have left. Break it and they break with it."
+"l8b.relief" = "A rear guard has come in from the east road and is joining the camp."
+"l8b.radio.relief" = "Riders from the bands that came in late. They are yours, Commander, and more will follow between the columns."
+"l8b.kettle" = "The old Kettle's yard. Her loudspeaker truck is still here, and a crew sat on it."
+"l8b.radio.kettle" = "That is the old Kettle's yard. Her loudspeaker truck sat here all winter. Bring it home to the camp and it will talk again."
+"l8b.speaker" = "The old Kettle's loudspeaker is home at the camp."
+"l8b.radio.speaker" = "The loudspeaker is in the camp. She will talk again. Not to the Authority."
+"l8b.win" = "The reprisal has broken. The Gathering held the Flat."
+"l8b.radio.win" = "They are running, Commander. The columns have broken on the Flat. The camp is still standing."
+"l8b.radio.winnames" = "I counted them, Commander. The Mother Rig is still ours. Thank you."
+"l8b.lost.rig" = "The Mother Rig has fallen. The Gathering was lost at the Flat."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"l8b.obj.hold" = "Hold the Flat until the reprisal columns break"
+"l8b.obj.speaker" = "Bring the old Kettle's loudspeaker truck home to the camp"
+"l8b.timer.column" = "The next column crosses the ford"
+"l8b.timer.rout" = "The last column holds the Flat or routs"

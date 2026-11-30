@@ -5,6 +5,7 @@
 # Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
+choice_label = "Storm the shaft head now."
 title = "Shaft Four"
 map = "rustbelt_mill.map.toml"
 script = "mission.lua"

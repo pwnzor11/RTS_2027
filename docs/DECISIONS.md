@@ -2612,3 +2612,39 @@ fresh seeds 1-64 (job l2md, 432 of 512 games at hand-off): 52.4 (F1 there: 79.5)
 l2f1 on all 32 pieces; the control without a table reproduced l2f1 on all 64 pieces; mirrors and layout 1 cannot be touched by the table.
 **Why:** Q-102 (a) / D-353; the s51 diagnosis (Sparker spend v mass Conscripts). **Status:** lead's tuning value within the owner's
 choice; reversible by deleting the table.
+
+### D-355 · 2026-11-29 · Session 53: owner confirms D-347, D-352, D-354; C-03 choice-point mechanism (assumed — confirm)
+**Decision:** (1) The owner confirmed D-347 (campaign acts 2-4 as built), D-352 (resource-per-start check reported only for tuned mains) and
+D-354 (layout-2 Expedition v Directorate table) at the session-53 start, and chose this session's work: land integ-s51/s52, the layout-2
+Authority v Expedition pass, Field Manual campaign pages and C-03. (2) C-03 contract (docs/process/s53_wave_rules.md): a campaign entry may name
+an `alternative` mission and a plain-text `choice_prompt`; the alternative is not its own entry and shares act, next, starts_with and
+unlocks_on_win with option A; each option carries `[mission] choice_label`; `requires` is met by either option; before a win the player may
+start either, after a win the other is "not taken" and cannot be started (the won one replays); the progress file records `[choice]
+<slot> = <won id>`. Pilot alternative: auth_08b "Seal Shaft Four" (defend, rustbelt_mill). **Why:** D-030, D-341 Q7; owner said go on C-03.
+**Status:** (1) decided by the owner; (2) lock rule and data shape assumed — confirm; the other seven alternatives wait for the pilot review.
+
+### D-356 · 2026-11-29 · Session 53: starts_with carries every earlier unlock in play order
+**Decision:** every mission's `starts_with` now includes all ids unlocked by the missions before it in campaign play order (18 missions gained
+1-7 ids; the s49 reorder had left the old missions' lists behind). lb_05 keeps its deliberate no-garage kit. A play-through already got these
+ids from the progress tech set (CampaignService.AllowListFor), so players see no change; bot walks, sweeps and the Field Manual now match real
+play. The Field Manual's tech-chain check is strict for all four campaigns. **Why:** found by the Part V rebuild. **Status:** lead's call
+(data hygiene, reversible).
+
+### D-357 · 2026-11-29 · Session 53: ship `[matchup.layout2.expedition.authority] aa_cap_before_air = 7`
+**Decision:** on layout 2 the Expedition keeps at most 7 anti-air-only Sparkers (its own value is 10, D-266) against an Authority until it has
+seen aircraft. Screen (job l2ae on 64206eac, seeds 65-128, paired with l2f1): Auth v Exp 56.1 -> 48.4 (cap 8: 51.4; 6: 44.5; 5: 41.6;
+`retreat_floor_pct` 20/30 helped the Authority: 63.9/59.6). Decide (job l2aed, seeds 1-64, control C0 = l2v I1 game for game, 57.7): cap 7
+49.8, cap 8 51.5; 1024 games: 49.1 v 51.5, and cap 7 spreads less across biomes. **Why:** owner chose the layout-2 Authority v Expedition
+pass this session; D-353 tables touch this one cell only. **Status:** lead's tuning value within the owner's choice; reversible by deleting
+the table. docs/balance/s53_layout2.md.
+
+### D-358 · 2026-11-29 · Session 53: C-03 alternatives built; Field Manual Part V; owner answers mid-session
+**Decision:** (1) Owner approved the Part V teaser voice ("teasers ok"), the pilot auth_08b, and the fan-out of the other seven alternatives;
+dir_12 keeps its title "Order Seven" and the Field Manual may print it (design 19's "Order Seven stays out" now means the story behind it, not the
+mission title). (2) All eight C-03 slots are open (data/campaigns/*.toml `alternative` + `choice_prompt`; `choice_label` on both options):
+auth_08b Seal Shaft Four (defend), auth_11b Strike the Device (strike), dir_08b The Order Carried Out (B&D), dir_11b Tanker Run (raid),
+lb_08b Hold the Flat (defend), lb_11b Fleet Stores (raid), exp_08b Listen (capture and hold), exp_11b The Homeward Half (escort). Each copies
+option A's map, act, next, starts_with and unlocks_on_win; none has a par yet (set after play-checks). Tier 5 follows the s53 sweep (sw53) and
+D-234 / D-349. (3) Part V lists all 12 missions per campaign in play order, two pages per faction, with a "Choice:" line on the slots.
+**Why:** owner's answers in session 53; D-030, D-341 Q7, D-355. **Status:** (1) decided by the owner; (2) and (3) assumed — confirm after
+play-checks; open items Q-103..Q-105.

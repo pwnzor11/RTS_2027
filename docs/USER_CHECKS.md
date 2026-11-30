@@ -872,3 +872,17 @@ No save or replay format change. Layout-2 maps changed (F1), so old layout-2 rep
 - Layout 2, Expedition v Directorate (D-354): `dotnet run --project src/Tools -c Release -- ai match --a tiered:3 --b tiered:3 --faction-a
   directorate --faction-b expedition --seeds 1 --first 65 --size 96 --layout 2 --biome rust_belt --ledger 1`: the Expedition ledger has no
   `exp_sparker` line until the Directorate flies aircraft (without the table, seed 65 built 16).
+
+## Session 53 (2026-11-29)
+No save or replay format change. Campaign progress files gain a `[choice]` table once you win a choice mission (old files load unchanged).
+- C-03 choices: Campaign → Authority → mission 6 "Shaft Four" opens a choice ("Dray's bearings are good. Storm Shaft Four now, or seal it and
+  let the shift starve?") with two buttons. Win one; the other then shows "[not taken]" and cannot be started, and the won one replays. Missions 6
+  and 10 of every faction are choices (eight in all). Try at least auth_08b "Seal Shaft Four" (seal the three heads
+  with engineers, 15 seconds each, then hold for three minutes) and one other faction's alternative at your usual tier.
+- Layout 2, Authority v Expedition (D-357): `dotnet run --project src/Tools -c Release -- ai match --a tiered:3 --b tiered:3 --faction-a
+  authority --faction-b expedition --seeds 1 --first 65 --size 96 --layout 2 --biome rust_belt --ledger 1`: the Expedition builds at most 7
+  `exp_sparker` before it sees Authority aircraft (10 on layout 1).
+- Field Manual: docs/field_manual/RTS_2027_Field_Manual.pdf Part V now has two pages per campaign (12 missions, play order, "Choice:" lines).
+  The new teasers carry the DRAFT stamp until you approve the whole book.
+- Campaign tech: missions late in play order (e.g. auth_03 "The Coast Road", dir_04, lb_04, exp_04) now list the units unlocked earlier in
+  their own start kit (D-356); a normal play-through already had them.

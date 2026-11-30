@@ -28,7 +28,7 @@ public static class FactionPickModel
         {
             CampaignDef def = service.Campaign(f);
             bool open = service.IsFactionOpen(f);
-            rows.Add(new FactionPickRow(f, NameOf(f), open, open ? "" : LockReason(def), service.Progress(f).Completed.Count(id => def.Missions.Any(m => m.Id == id)), def.Missions.Count));
+            rows.Add(new FactionPickRow(f, NameOf(f), open, open ? "" : LockReason(def), service.Progress(f).Completed.Count(id => def.SlotOf(id) != null), def.Missions.Count));
         }
 
         return rows;

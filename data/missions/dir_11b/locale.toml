@@ -1,0 +1,23 @@
+# Directorate 11b "Tanker Run" locale. Speakers: Commissar Thrall (leader_dir_thrall), Dr. Perpetua Lund (leader_dir_lund).
+# Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
+"d11b.start" = "Let the dredge work. Sink the loaded tankers as they sail east along the south shore."
+"d11b.radio.start" = "Commander, this is Commissar Thrall. The fleet's dredge is on our ash and we will let it lift. The tankers come after. Raise a force on the west shore, out of reach of the beachhead, and sink them as they pass."
+"d11b.radio.lund" = "Lund, Isotope Works. A question for the Commissar, Commander, and you may listen. The tankers will carry the fuel away. Where does the fuel go?"
+"d11b.radio.thrall2" = "Doctor. That is not a question for the shift. Commander, the first convoy is on the clock in front of you."
+"d11b.convoy" = "A convoy of loaded tankers is sailing in from the west."
+"d11b.radio.convoy1" = "The first convoy is on the water, Commander, heavy and slow. Let it come to you."
+"d11b.radio.convoy2" = "The second convoy is in the lane. The first has taught them nothing."
+"d11b.radio.convoy3" = "The last convoy, Commander. After this the dredge will have nowhere to send what it lifts."
+"d11b.sunk" = "A tanker is sunk."
+"d11b.away" = "A tanker has reached the east exit."
+"d11b.farms" = "Both tank farms are burning."
+"d11b.win" = "Enough tankers are on the bottom. The fuel stays where it was lifted."
+"d11b.radio.win" = "Well done, Commander. The Director is pleased. The Commissar is pleased, which he will not say twice. The ash sits a little lighter on the shore tonight."
+"d11b.lost.away" = "Too many tankers have got away. The fuel is on its way to the fleet."
+"d11b.radio.lost" = "The tankers are out, Commander. I have written that down."
+"d11b.lost" = "The shaft is lost. The shift is cut off."
+
+# Objective and timer labels (the HUD shows the locale text when a label is a key)
+"d11b.obj.sink" = "Sink two thirds of the loaded tankers before they reach the east exit"
+"d11b.obj.farms" = "Destroy both tank farms at the beachhead"
+"d11b.timer.convoy" = "First convoy"

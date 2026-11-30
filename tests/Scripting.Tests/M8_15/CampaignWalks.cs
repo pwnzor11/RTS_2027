@@ -33,7 +33,7 @@ internal sealed class WalkFailure : Exception
 /// <see cref="MissionBot"/> (never a cached simulation), so a test can save and load the game under it
 /// (<see cref="MissionBot.BeforeTick"/> + <see cref="MissionBot.Rebind"/>). The steps are the ones of the per-mission test files.
 /// </summary>
-internal static class CampaignWalks
+internal static partial class CampaignWalks
 {
     /// <summary>The four campaigns in campaign order (data/campaigns/*.toml).</summary>
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
@@ -76,6 +76,7 @@ internal static class CampaignWalks
         "exp_08" => 9600,    // S49: the hover cells run dry at tick 9600 (tier 1) down to 7200 (tier 5), so a winning walk is done earlier
         "dir_07" => 20000,   // S49: the winch stops at tick 3000, then the core goes down the road past the cut-off column
         "lb_07" => 3600,   // S49 C-12: the trucks reach the west line about tick 2300; a winning walk burns them all before that and lets the carrier go
+        "auth_08b" => 17000,   // S53 C-03: the breakout clock is 13000 and the starve clock 3600 once the last head is sealed, so a win is before 16600
         "auth_08" => 15000,   // S49: the 16000-tick shift-change timer ends the mission, so a winning walk must be done before it
         "auth_10" => 16000,   // S49: the salvage-barge timer ends the mission at tick 16000, so a winning walk must be done before it
         "auth_11" => 11000,   // S49: the western vault is armed at tick 10200 (the last timer), so a win is earlier than this
@@ -87,6 +88,13 @@ internal static class CampaignWalks
         "dir_11" => 13000,   // S49 wave B: the carrier group arrives at tick 13000 (the "fleet" timer), so a win is earlier than this
         "exp_11" => 8400,   // S49: the tankers sail at tick 7200 and reach the open sea well within 600 ticks; the mission ends at the win
         "dir_10" => 20000,   // S49: the caravan strike leaves at tick 5400; the band is broken and the speakers recovered after it
+        "auth_11b" => Auth11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Auth11b.cs
+        "dir_08b" => Dir08bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Dir08b.cs
+        "dir_11b" => Dir11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Dir11b.cs
+        "lb_08b" => Lb08bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Lb08b.cs
+        "lb_11b" => Lb11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Lb11b.cs
+        "exp_08b" => Exp08bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Exp08b.cs
+        "exp_11b" => Exp11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Exp11b.cs
         _ => 30000,
     };
 
@@ -149,6 +157,14 @@ internal static class CampaignWalks
                 case "dir_07": Dir07(bot); break;
                 case "lb_07": Lb07(bot); break;
                 case "auth_08": Auth08(bot); break;
+                case "auth_08b": Auth08b(bot); break;
+                case "auth_11b": Auth11b(bot); break;
+                case "dir_08b": Dir08b(bot); break;
+                case "dir_11b": Dir11b(bot); break;
+                case "lb_08b": Lb08b(bot); break;
+                case "lb_11b": Lb11b(bot); break;
+                case "exp_08b": Exp08b(bot); break;
+                case "exp_11b": Exp11b(bot); break;
                 case "auth_10": Auth10(bot); break;
                 case "auth_11": Auth11(bot); break;
                 case "dir_09": Dir09(bot); break;
@@ -1657,6 +1673,58 @@ internal static class CampaignWalks
         for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
         {
             CellCoord goal = targets[^1];
+            foreach (CellCoord c in targets)
+                if (Standing(c)) { goal = c; break; }
+            foreach ((EntityId id, ActorKind kind) in strike)
+            {
+                bool alive = kind == ActorKind.Vehicle ? bot.Sim.Units.Slots.IsAlive(id) : bot.Sim.Infantry.Slots.IsAlive(id);
+                if (alive) bot.Send(CommandKind.AttackMove, id, goal, (int)kind);
+            }
+            if (t % 600 == 0) { bot.Train("auth_tank"); bot.Train("auth_rifleman"); }
+            bot.Idle(99);
+        }
+    }
+
+    /// <summary>
+    /// S53 (auth_08b "Seal Shaft Four", the C-03 alternative): the same build as auth_08 (ration hall, two Turrets, tanks and riflemen), then the strike force blows the three
+    /// heads shut one after the other (south head first) and comes home; later production stays home, and the walk waits out the starve clock for the win.
+    /// </summary>
+    private static void Auth08b(MissionBot bot)
+    {
+        const int limit = 17000;
+        var spots = new List<CellCoord>();
+        for (int y = 48; y <= 61; y += 1)
+            for (int x = 2; x <= 14; x += 1) spots.Add(new CellCoord(x, y));
+        var turretSpots = new CellCoord[] { new(14, 55), new(14, 58), new(10, 49), new(16, 56), new(12, 47), new(5, 47) };
+        Need(bot.BuildAndPlace("auth_ration_hall", spots, 1500), bot, "ration hall");
+        Need(bot.BuildAndPlace("auth_turret", turretSpots, 1500), bot, "first turret");
+        Need(bot.BuildAndPlace("auth_turret", turretSpots, 1500), bot, "second turret");
+        for (int i = 0; i < 4; i++) bot.Train("auth_tank");
+        for (int i = 0; i < 8; i++) bot.Train("auth_rifleman");
+        Need(bot.RunUntil(() => bot.Count("auth_tank") >= 4 && bot.Count("auth_rifleman") >= 9, bot.Sim.Tick + 8000, 10), bot, "strike force");
+
+        Simulation s = bot.Sim;
+        var strike = new List<(EntityId Id, ActorKind Kind)>();
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].HarvestCapacity == 0)
+                strike.Add((s.Units.Slots.IdOf(i), ActorKind.Vehicle));
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+            if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) strike.Add((s.Infantry.Slots.IdOf(i), ActorKind.Infantry));
+
+        // head c (7,18), head a (6,8), head b (16,12); when all are shut the force goes home to the yard
+        var targets = new CellCoord[] { new(7, 18), new(6, 8), new(16, 12) };
+        var home = new CellCoord(11, 56);
+        bool Standing(CellCoord c)
+        {
+            Simulation s = bot.Sim;   // not a cached reference: the save/load test rebinds the bot to a loaded simulation
+            for (int i = 1; i < s.Buildings.Capacity; i++)
+                if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 1 && s.Buildings.Health[i] > 0
+                    && Math.Abs(s.Buildings.Cell[i].X - c.X) <= 1 && Math.Abs(s.Buildings.Cell[i].Y - c.Y) <= 1) return true;
+            return false;
+        }
+        for (int t = 0; t < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        {
+            CellCoord goal = home;
             foreach (CellCoord c in targets)
                 if (Standing(c)) { goal = c; break; }
             foreach ((EntityId id, ActorKind kind) in strike)

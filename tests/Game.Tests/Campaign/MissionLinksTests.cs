@@ -25,7 +25,7 @@ public sealed class MissionLinksTests
             {
                 MissionDef def = MissionLoader.Load(folder);
                 if (def.Faction.Length == 0 || def.Id == "tut_01" || def.Drill is not null) continue;   // S47 U-12: drills are not in a campaign
-                var ids = svc.Campaign(def.Faction).Missions.Select(m => m.Id).ToList();
+                var ids = svc.Campaign(def.Faction).Missions.SelectMany(m => m.Alternative is null ? new[] { m.Id } : new[] { m.Id, m.Alternative }).ToList();   // S53 C-03: an alternative belongs to its slot
                 Assert.Contains(def.Id, ids);
                 // S47 pilot: auth_07 names auth_08 (design 22), a mission that is planned but not written yet; once it exists it must be in the list.
                 foreach (string next in def.Next)

@@ -66,7 +66,7 @@ public sealed class S49Exp12Tests
         HashSet<string> allow = m.Def.StartsWith.ToHashSet();
         foreach (string id in new[] { "exp_pile_house", "exp_billet", "exp_cruiser", "exp_destroyer", "exp_landing_craft", "exp_ironbound", "exp_core_hall", "exp_canister_skiff", "exp_gyro", "exp_up_hardened_hulls", "exp_up_veteran_drill" })
             Assert.Contains(id, allow);
-        foreach (string id in new[] { "exp_barrage_lander", "exp_repair_hover" }) Assert.DoesNotContain(id, allow);   // exp_10's own reward is not a rule of this mission's kit list
+        foreach (string id in new[] { "exp_barrage_lander", "exp_repair_hover" }) Assert.Contains(id, allow);   // S53 (D-356): earlier unlocks in play order are in starts_with (a play-through's progress tech set gives them anyway)
     }
 
     [Fact]

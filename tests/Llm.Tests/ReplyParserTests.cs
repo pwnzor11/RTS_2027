@@ -14,9 +14,15 @@ public class ReplyParserTests
     public void A_runaway_reply_of_open_braces_is_cheap_and_empty()
     {
         string text = new string('{', 100_000);
-        var sw = System.Diagnostics.Stopwatch.StartNew();
-        var r = ReplyParser.Parse(text);
-        Assert.True(sw.ElapsedMilliseconds < 1000, "took " + sw.ElapsedMilliseconds + " ms");
+        // S53 (T-12 lesson): Windows runners stall for seconds; the best of three with a 5 s budget still catches quadratic parsing (minutes here).
+        long best = long.MaxValue; CommanderReply r = default!;
+        for (int i = 0; i < 3; i++)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            r = ReplyParser.Parse(text);
+            best = Math.Min(best, sw.ElapsedMilliseconds);
+        }
+        Assert.True(best < 5000, "took " + best + " ms at best of three");
         Assert.Null(r.Directive);
         Assert.Null(r.Say);
     }

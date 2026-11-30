@@ -17,9 +17,14 @@ namespace Rts.Game.Campaign;
 /// <param name="Completed">Completed mission ids in the order they were first completed.</param>
 /// <param name="Difficulty">Skirmish tier (1..5) each completed mission was last won on, by mission id.</param>
 /// <param name="TechSet">The campaign tech set: type ids granted by finished missions (ordinal order).</param>
+/// <param name="Choices">C-03: the won mission id of each decided choice slot, by slot mission id (<c>[choice]</c> table); null or empty = none decided.</param>
 public sealed record CampaignProgress(
-    int Version, string Faction, IReadOnlyList<string> Completed, IReadOnlyDictionary<string, int> Difficulty, IReadOnlyList<string> TechSet)
+    int Version, string Faction, IReadOnlyList<string> Completed, IReadOnlyDictionary<string, int> Difficulty, IReadOnlyList<string> TechSet,
+    IReadOnlyDictionary<string, string>? Choices = null)
 {
+    /// <summary>C-03: the won mission id of a slot, or null while the slot is undecided.</summary>
+    public string? ChoiceOf(string slotId) => Choices != null && Choices.TryGetValue(slotId, out string? won) ? won : null;
+
     /// <summary>The file format version this build reads and writes.</summary>
     public const int CurrentVersion = 1;
 
@@ -35,7 +40,11 @@ public sealed record CampaignProgress(
     public bool IsCompleted(string missionId) => Completed.Contains(missionId);
 
     /// <summary>The record with a mission won on a tier (1..5): adds it to <see cref="Completed"/> once, keeps the highest tier, and merges the tech it unlocks.</summary>
-    public CampaignProgress WithWin(string missionId, int tier, IEnumerable<string> unlocks)
+    /// <param name="missionId">The won mission.</param>
+    /// <param name="tier">Tier 1..5.</param>
+    /// <param name="unlocks">Tech ids the mission unlocks.</param>
+    /// <param name="choiceSlot">C-03: the slot mission id when the mission is one option of a choice slot; the first win decides the slot and later wins keep it.</param>
+    public CampaignProgress WithWin(string missionId, int tier, IEnumerable<string> unlocks, string? choiceSlot = null)
     {
         if (string.IsNullOrWhiteSpace(missionId)) throw new ArgumentException("mission id is empty", nameof(missionId));
         if (tier is < 1 or > 5) throw new ArgumentOutOfRangeException(nameof(tier), "tier must be 1..5");
@@ -45,7 +54,9 @@ public sealed record CampaignProgress(
         diff[missionId] = diff.TryGetValue(missionId, out int old) ? Math.Max(old, tier) : tier;
         var tech = new SortedSet<string>(TechSet, StringComparer.Ordinal);
         foreach (string id in unlocks) if (!string.IsNullOrWhiteSpace(id)) tech.Add(id);
-        return this with { Completed = done, Difficulty = diff, TechSet = tech.ToList() };
+        var choices = new SortedDictionary<string, string>(Choices?.ToDictionary(k => k.Key, k => k.Value) ?? new Dictionary<string, string>(), StringComparer.Ordinal);
+        if (choiceSlot != null && !choices.ContainsKey(choiceSlot)) choices[choiceSlot] = missionId;
+        return this with { Completed = done, Difficulty = diff, TechSet = tech.ToList(), Choices = choices };
     }
 
     /// <summary>The record as TOML text (stable: completed in order, difficulty and techSet sorted).</summary>
@@ -61,6 +72,14 @@ public sealed record CampaignProgress(
         sb.AppendLine("[difficulty]");
         foreach (var kv in Difficulty.OrderBy(k => k.Key, StringComparer.Ordinal))
             sb.AppendLine(Quote(kv.Key) + " = " + kv.Value.ToString(CultureInfo.InvariantCulture));
+        if (Choices is { Count: > 0 })
+        {
+            sb.AppendLine();
+            sb.AppendLine("[choice]   # C-03: slot mission id = the mission won there");
+            foreach (var kv in Choices.OrderBy(k => k.Key, StringComparer.Ordinal))
+                sb.AppendLine(Quote(kv.Key) + " = " + Quote(kv.Value));
+        }
+
         return sb.ToString();
     }
 
@@ -107,7 +126,24 @@ public sealed record CampaignProgress(
             }
         }
 
-        return new CampaignProgress((int)version, faction, completed, diff, tech.ToList());
+        var choices = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        if (root.TryGetValue("choice", out object? c))
+        {
+            if (c is not TomlTable ct)
+            {
+                warnings.Add($"{faction}: choice is not a table, so it was skipped");
+            }
+            else
+            {
+                foreach (var kv in ct)
+                {
+                    if (kv.Key.Length > 0 && kv.Value is string { Length: > 0 } won) choices[kv.Key] = won;
+                    else warnings.Add($"{faction}: choice '{kv.Key}' must be a mission id, so that entry was skipped");
+                }
+            }
+        }
+
+        return new CampaignProgress((int)version, faction, completed, diff, tech.ToList(), choices);
     }
 
     /// <summary>

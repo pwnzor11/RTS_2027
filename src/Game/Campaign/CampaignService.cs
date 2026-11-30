@@ -60,8 +60,20 @@ public sealed class CampaignService
     /// <summary>The state of one mission under a progress record. A mission not in the campaign is Locked.</summary>
     public CampaignMissionState StateOf(string faction, string missionId, CampaignProgress progress)
     {
+        CampaignDef def = Campaign(faction);
+        CampaignMission? slot = def.SlotOf(missionId);
+        // C-03: once a slot is decided, the other option is "not taken" and cannot be started; the won one stays replayable.
+        if (slot?.Alternative != null && progress.ChoiceOf(slot.Id) is { } won && won != missionId) return CampaignMissionState.NotTaken;
         if (progress.IsCompleted(missionId)) return CampaignMissionState.Completed;
-        return Campaign(faction).IsMissionAvailable(missionId, progress) ? CampaignMissionState.Next : CampaignMissionState.Locked;
+        return def.IsMissionAvailable(missionId, progress) ? CampaignMissionState.Next : CampaignMissionState.Locked;
+    }
+
+    /// <summary>C-03: the state of a whole row. For a choice slot: Completed once either option is won, else Next or Locked by the slot's requirements.</summary>
+    public CampaignMissionState SlotStateOf(string faction, CampaignMission slot, CampaignProgress progress)
+    {
+        if (slot.Alternative == null) return StateOf(faction, slot.Id, progress);
+        if (progress.IsCompleted(slot.Id) || progress.IsCompleted(slot.Alternative)) return CampaignMissionState.Completed;
+        return Campaign(faction).IsMissionAvailable(slot.Id, progress) ? CampaignMissionState.Next : CampaignMissionState.Locked;
     }
 
     /// <summary>The mission-select rows of a faction in play order.</summary>
@@ -69,7 +81,8 @@ public sealed class CampaignService
     {
         CampaignProgress p = Progress(faction);
         return Campaign(faction).Missions
-            .Select(m => new CampaignMissionEntry(m.Id, StateOf(faction, m.Id, p), MissionExists(m.Id)))
+            .Select(m => new CampaignMissionEntry(m.Id, SlotStateOf(faction, m, p), MissionExists(m.Id) || (m.Alternative != null && MissionExists(m.Alternative)),
+                m.Alternative, m.Alternative == null ? null : p.ChoiceOf(m.Id)))
             .ToList();
     }
 
@@ -116,8 +129,11 @@ public sealed class CampaignService
         if (difficulty is < 1 or > 5) throw new ArgumentOutOfRangeException(nameof(difficulty), "difficulty must be 1..5");
         if (!IsFactionOpen(faction)) throw new InvalidOperationException($"the {faction} campaign is not open yet");
         CampaignProgress progress = Progress(faction);
-        if (StateOf(faction, missionId, progress) == CampaignMissionState.Locked)
+        CampaignMissionState state = StateOf(faction, missionId, progress);
+        if (state == CampaignMissionState.Locked)
             throw new InvalidOperationException($"mission '{missionId}' is locked in the {faction} campaign");
+        if (state == CampaignMissionState.NotTaken)
+            throw new InvalidOperationException($"mission '{missionId}' was not taken in the {faction} campaign (the other option of its choice was won)");
 
         MissionDef def = MissionLoader.Load(MissionLoader.FolderOf(_dataDir, missionId));
         IReadOnlyList<string> allow = AllowListFor(def, progress);
@@ -133,10 +149,13 @@ public sealed class CampaignService
     /// <exception cref="InvalidOperationException">The mission is not in the faction's campaign.</exception>
     public CampaignProgress RecordWin(string faction, string missionId, int difficulty)
     {
-        if (!Campaign(faction).Missions.Any(m => m.Id == missionId))
-            throw new InvalidOperationException($"mission '{missionId}' is not in the {faction} campaign");
+        CampaignMission slot = Campaign(faction).SlotOf(missionId)
+            ?? throw new InvalidOperationException($"mission '{missionId}' is not in the {faction} campaign");
+        CampaignProgress current = Progress(faction);
+        if (StateOf(faction, missionId, current) == CampaignMissionState.NotTaken)
+            throw new InvalidOperationException($"mission '{missionId}' was not taken in the {faction} campaign (the other option of its choice was won)");
         MissionDef def = MissionLoader.Load(MissionLoader.FolderOf(_dataDir, missionId));
-        CampaignProgress next = Progress(faction).WithWin(missionId, difficulty, def.UnlocksOnWin);
+        CampaignProgress next = current.WithWin(missionId, difficulty, def.UnlocksOnWin, slot.Alternative != null ? slot.Id : null);
         LastWinSaved = next.Save(ProgressPath(faction));
         _archive.MarkCampaignMission(missionId);
         // S18 GS-01: mark a fresh copy of the file, not the one read when the Campaign screen opened, so unlocks the game's ArchiveTracker
@@ -156,7 +175,7 @@ public sealed class CampaignService
         ArgumentNullException.ThrowIfNull(host);
         string faction = host.Def.Faction;
         if (faction.Length == 0 || !Factions.Contains(faction)) return null;
-        if (!Campaign(faction).Missions.Any(m => m.Id == host.Def.Id)) return null;
+        if (Campaign(faction).SlotOf(host.Def.Id) == null) return null;
         // Start sets the script tier to the campaign tier, and the "mission" state part saves it, so a restored host still knows it.
         return new CampaignMissionRef(faction, host.Def.Id, Math.Clamp(host.DifficultyTier, 1, 5));
     }

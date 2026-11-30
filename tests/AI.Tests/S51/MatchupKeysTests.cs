@@ -117,11 +117,13 @@ public class MatchupKeysTests
     }
 
     [Fact]
-    public void ShippedFileHasTheLayout2ExpeditionVersusDirectorateTableOnly()
+    public void ShippedFileHasTheTwoLayout2ExpeditionTables()
     {
-        // S51 (D-353): the shipped override; see docs/balance/s51_layout2.md for the screen that chose its value.
+        // S51 (D-354) and S53 (D-357): the shipped overrides; docs/balance/s51_layout2.md and s53_layout2.md hold the screens that chose the values.
         var keys = TestWorld.LoadedTiers[2].FactionKeys;
-        Assert.Equal(new MatchupOverride(2, Exp, Dir, AaNeedsAir: 1), Assert.Single(keys.Matchups));
+        Assert.Equal(2, keys.Matchups.Count);
+        Assert.Contains(new MatchupOverride(2, Exp, Dir, AaNeedsAir: 1), keys.Matchups);
+        Assert.Contains(new MatchupOverride(2, Exp, Auth, AaCapBeforeAir: 7), keys.Matchups);
         Assert.False(keys.AaNeedsAir(Exp));   // everywhere else the Expedition keeps its capped Sparkers
     }
 }

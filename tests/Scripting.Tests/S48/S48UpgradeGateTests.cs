@@ -129,7 +129,7 @@ public sealed class S48UpgradeGateTests
             }
         }
         foreach (string id in gated.Where(upgradeIds.Contains))   // the reward is unlocked on win by exactly its own mission
-            Assert.Equal(CampaignOrder.Rewards.ContainsKey(mission) && CampaignOrder.Rewards[mission] == id, d.UnlocksOnWin.Contains(id));
+            Assert.Equal(CampaignOrder.RewardOf(TestData.DataDir, mission) == id, d.UnlocksOnWin.Contains(id));   // S53: an alternative grants its slot's reward
     }
 
     private static string PrefixOf(string faction) => faction switch { "authority" => "auth_", "directorate" => "dir_", "left_behind" => "lb_", _ => "exp_" };
