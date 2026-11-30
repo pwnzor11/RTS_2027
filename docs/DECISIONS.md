@@ -2700,3 +2700,16 @@ the guest's preferred option; difficulty: the solo tier picker plus a lobby hint
 reconnect; a dropped guest leaves, the guest may continue alone if the host leaves); medals and Archive per machine; co-op is a mode switch in
 the LAN lobby. Build the smallest version first: C-04-01 shared slot in the lobby, C-04-02 networked mission game, C-04-03 co-op progress and
 flow; then C-04-04..06. **Why:** owner, "Take all". **Status:** decided by the owner.
+
+### D-365 · 2026-11-30 · Session 55: co-op campaign C-04-01..05 built
+**Decision:** (1) C-04-01: a LAN slot may hold a co-commander (LobbySlotState CoPeer/CoName/CoReady; host option "Shared slots"; both peers in
+SetupData.PeerSlots; NetProtocol 2). (2) C-04-02: campaign missions over LAN from a host-only MissionSetupData (setup blob kind byte 1: faction,
+mission, script hash, tier, choices, start tech, peers); the guest never reads its own progress; `Tools lan soak --mission` (all 60 mission folders
+in sync over 3000 ticks with the AI on the shared slot). (3) C-04-03: `campaign_coop_<faction>.toml` per machine; lobby "Mode: Skirmish / Co-op
+campaign" (shared slots forced on, slots 2-4 closed, "Commander X (host) + Lieutenant Y"); host picks faction, mission, tier (hint "Two
+commanders: try one tier up"); briefing with Ready on both machines; the solo mission screen on both; each machine records the win, medals and
+Archive in its co-op file; a dropped co-commander leaves the partner on the slot with no AI takeover. (4) C-04-04: host leaves -> guest "The
+commander has left." with "Continue alone" (a solo mission save flagged Coop, GameSaveHeader version 11, whose win goes to the co-op file) or
+"Leave"; host "Retry" after a co-op loss returns both to the briefing. (5) C-04-05: the C-03 choice view in the co-op lobby (host picks; guest
+"Prefer" shown as "Lieutenant prefers: ..."); a guest whose co-op file took the other option sees "Win not recorded"; co-op replays play back
+exactly (format 17). Lobby codec version 5. **Why:** D-364. **Status:** lead's build within the owner's answers; owner two-PC test pending (C-04-06).

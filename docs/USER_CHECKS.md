@@ -895,3 +895,18 @@ No save or replay format change. A campaign mission's saved state gains the camp
 - After exp_11b: exp_12 and exp_04 show "HALF THE FLEET HAS SAILED FOR HOME."; exp_12 starts with one destroyer and one marine landing craft
   fewer, exp_04 gets one landing-craft shipment fewer (the 9000-tick one). Both should still feel winnable (Q-106).
 - Par medals: auth_11b 4:00, dir_08b 22:00, lb_11b 4:00, exp_08b 11:00 (the debrief's "Par time" medal).
+
+## Session 55 (2026-11-30)
+Replay format 17 (older replays are refused, D-220). Saves: GameSaveHeader version 11 (older saves load). LAN protocol 2, lobby blob 5 (both
+PCs need this build).
+- Replays: finish a campaign mission at tier 4 or 5 (ideally one after a C-03 choice, e.g. exp_12 after exp_11b), save the replay and watch it:
+  it plays the same battle without a desync warning; the old "watchable only" note is gone.
+- Par medals in the campaign: a fast win of a mission with a par (e.g. auth_01 under 8:00) now awards "Par time" (campaign starts lost the par).
+- Skirmish setup: a generated map shows "Map style: Classic" / "Map style: Zoned" after Size; Zoned 4-player games default to 2 v 2.
+- Co-op (two game windows on one PC, the second joins 127.0.0.1, or two PCs): LAN Game > Host > "Mode: Co-op campaign"; pick Authority,
+  auth_01, a tier; the guest sees "Co-op campaign: ..." and "+ Lieutenant"; Start -> both see the briefing, both press Ready -> the mission runs
+  on both, both can give orders; win -> both debriefs; campaign_coop_authority.toml appears next to settings.toml (campaign_authority.toml
+  untouched). Close the guest mid-mission: the host sees "Your partner has left." and plays on. Close the host mid-mission: the guest sees "The
+  commander has left." -> "Continue alone" -> wins go to the co-op file. Lose on purpose: the host's game-over menu has "Retry" and both return
+  to the briefing. At auth_08 (after auth_07 in the host's co-op file): the choice view shows on both; the guest's "Prefer" shows on the host as
+  "Lieutenant prefers: ...".
