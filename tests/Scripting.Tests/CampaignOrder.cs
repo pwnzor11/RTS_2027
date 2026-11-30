@@ -46,9 +46,28 @@ internal static class CampaignOrder
         return i >= 0 && i + 1 < l!.Count ? l[i + 1] : null;
     }
 
+    /// <summary>S53 C-03: the slot id of a mission (an `alternative = "x"` line maps x to the entry it follows); other missions map to themselves.</summary>
+    public static string SlotOf(string dataDir, string mission)
+    {
+        foreach (string c in Campaigns)
+        {
+            string? last = null;
+            foreach (Match m in Regex.Matches(File.ReadAllText(Path.Combine(dataDir, "campaigns", c + ".toml")), @"(?m)^(id|alternative)\s*=\s*""([^""]+)"""))
+            {
+                if (m.Groups[1].Value == "id") last = m.Groups[2].Value;
+                else if (m.Groups[2].Value == mission && last != null) return last;
+            }
+        }
+        return mission;
+    }
+
+    /// <summary>The Q5 (b) reward of a mission, through its slot (an alternative grants its slot's reward), or null.</summary>
+    public static string? RewardOf(string dataDir, string mission) => Rewards.TryGetValue(SlotOf(dataDir, mission), out string? up) ? up : null;
+
     /// <summary>The upgrades a mission must not allow (Q5 b): every reward granted by this mission or a later one in its campaign.</summary>
     public static HashSet<string> GatedUpgrades(string dataDir, string mission)
     {
+        mission = SlotOf(dataDir, mission);   // S53 C-03: an alternative is gated like its slot
         var res = new HashSet<string>();
         IReadOnlyList<string>? l = Containing(dataDir, mission);
         if (l == null) return res;
