@@ -1,0 +1,203 @@
+# Left Behind 11b: Fleet Stores (S53 C-03, design 22 section 3.3, D-355). Alternative B of the lb_11 slot (play position 10, act 4), Glass Coast north shore.
+# Same map, act, faction, next, starts_with and unlocks_on_win as lb_11 (the tech chain does not depend on the choice); rejoins at lb_12. Raid: "let them go and hit the fleet's stores".
+# Design. The Expedition's flight has gone; Calloway-Ross will not spend the band on it. The north shore holds the fleet's stores instead:
+#   - STORES: four Provision Stores (tags store1..store4) in two dumps, east of the Landing Depot (zone dump_e) and on the north beach by the beacon (zone dump_n). Burn all four.
+#   - TANKS: two Tank Farms (tank1, tank2), one in each dump. Burn both.
+#   - CLOCK: the fleet's tender comes in on the "tender" clock and restocks everything; if the stores and tanks still stand when it runs out the mission is lost.
+#   - PRESSURE: the Flight Deck sends gunship sorties at the camp until the stores and tanks are gone (the air kit is granted on the field as in lb_11: rotors, kites, flak nets). Marines guard both dumps.
+#   - Hidden bonus: ground the flight, i.e. break the Flight Deck as well (+500 cash).
+# Tiers 1-5 scale guards, sorties and the AI tier by unit count only (D-061). No par_seconds: the mission ends on the clock (D-289).
+# Zones are inclusive cell rectangles [x0, y0, x1, y1] (all `(tune)`). Pre-placed actors are placed before tick 0 (setup log).
+# Map: glass_coast_e1 (96x96, sea on every edge, open dunes between x 10 and 85, beach rows 8-9 in the north). Camp in the north-west, the beacon base on the north shore east of it.
+
+[mission]
+choice_label = "Let them go and raid the fleet's stores."
+title = "Fleet Stores"
+map = "glass_coast_e1.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2027
+schema = 2
+act = 4
+# no par_seconds: the mission ends on the tender clock (D-289)
+faction = "left_behind"
+next = "lb_12"
+locale = "locale.toml"
+
+# lb_10's starts_with plus what lb_10 unlocked (lb_up_scrap_plate, already listed: the faction's upgrades stay listed in every mission).
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one.
+# The Rotor, the Kite and the Flak Net are this mission's reward: the script grants them on the field (Tech.GrantMany) once the first gunships are seen coming.
+[starts_with]
+# S53: + lb_tow, lb_scrap_wall, lb_dust_sail: unlocked earlier in play order (the progress tech set already gives them in a play-through)
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post", "lb_tow", "lb_scrap_wall", "lb_dust_sail"]
+
+[unlocks_on_win]
+tech = ["lb_rotor", "lb_kite", "lb_flak_net"]
+
+[[players]]
+slot = 0
+name = "The Drift"
+role = "human"
+team = 0
+cash = 2500
+tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scavenger", "lb_hook_runner", "lb_slinger", "lb_spike_nest", "lb_garage_rig", "lb_buggy", "lb_gleaner", "lb_lookout", "lb_bench", "lb_harpoon_wagon", "lb_tinker", "lb_drifter_brute", "lb_still_rig", "lb_hauler", "lb_up_ash_wraps", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_salvage_rights", "lb_up_scrap_plate", "lb_rotor_pad", "lb_rolling_fort", "lb_veilwalker", "lb_organ", "lb_harpoon_post"]
+
+# The Expedition's north-shore beacon: a landing depot, a Flight Deck and a beacon. Played by the built-in AI (tier follows the mission tier); the script adds guards and the gunship sorties.
+[[players]]
+slot = 1
+name = "Expedition beacon"
+role = "ai"
+team = 1
+cash = 1500
+faction = "expedition"
+
+[zones.home]
+rect = [22, 12, 36, 24]
+
+[zones.dump_e]
+rect = [71, 6, 77, 21]
+
+[zones.dump_n]
+rect = [54, 3, 64, 9]
+
+[zones.base]
+rect = [57, 10, 72, 20]
+
+[zones.deck]
+rect = [59, 15, 66, 22]
+
+# The camp: Mother Rig down with power, a yard, a Muster Rig, a Lookout and a Rotor Pad. Two Harpoon Posts watch the east.
+[[actors]]
+type = "lb_mother_rig"
+player = 0
+cell = [28, 17]
+tag = "rig"
+
+[[actors]]
+type = "lb_dynamo_rig"
+player = 0
+cell = [33, 16]
+
+[[actors]]
+type = "lb_yard"
+player = 0
+cell = [24, 17]
+
+[[actors]]
+type = "lb_muster_rig"
+player = 0
+cell = [28, 22]
+
+[[actors]]
+type = "lb_rotor_pad"
+player = 0
+cell = [33, 18]
+
+[[actors]]
+type = "lb_lookout"
+player = 0
+cell = [31, 12]
+
+[[actors]]
+type = "lb_harpoon_post"
+player = 0
+cell = [38, 15]
+
+[[actors]]
+type = "lb_harpoon_post"
+player = 0
+cell = [38, 19]
+
+# The beacon base is placed first: Expedition buildings must stand inside the beachhead of the Landing Depot and the Landing Beacon.
+[[actors]]
+type = "exp_landing_depot"
+player = 1
+cell = [66, 12]
+tag = "depot"
+
+[[actors]]
+type = "exp_beacon"
+player = 1
+cell = [58, 12]
+tag = "beacon"
+
+# The beacon base: Landing Depot, Landing Beacon, power, a Billet, a Hover Yard, the Flight Deck and two SAM Mounts.
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [70, 12]
+
+[[actors]]
+type = "exp_billet"
+player = 1
+cell = [60, 21]
+
+[[actors]]
+type = "exp_hover_yard"
+player = 1
+cell = [68, 18]
+
+[[actors]]
+type = "exp_flight_deck"
+player = 1
+cell = [61, 17]
+tag = "deck"
+
+[[actors]]
+type = "exp_sam"
+player = 1
+cell = [62, 15]
+
+[[actors]]
+type = "exp_sam"
+player = 1
+cell = [68, 16]
+
+# The stores: four Provision Stores and two Tank Farms in two dumps, each under a Seawall Emplacement. The script adds marines.
+[[actors]]
+type = "exp_provision_store"
+player = 1
+cell = [73, 8]
+tag = "store1"
+
+[[actors]]
+type = "exp_provision_store"
+player = 1
+cell = [74, 16]
+tag = "store2"
+
+[[actors]]
+type = "exp_provision_store"
+player = 1
+cell = [58, 7]
+tag = "store3"
+
+[[actors]]
+type = "exp_provision_store"
+player = 1
+cell = [63, 8]
+tag = "store4"
+
+[[actors]]
+type = "exp_tank_farm"
+player = 1
+cell = [75, 12]
+tag = "tank1"
+
+[[actors]]
+type = "exp_tank_farm"
+player = 1
+cell = [60, 8]
+tag = "tank2"
+
+[[actors]]
+type = "exp_pillbox"
+player = 1
+cell = [72, 10]
+tag = "dump_pb1"
+
+[[actors]]
+type = "exp_pillbox"
+player = 1
+cell = [61, 9]
+tag = "dump_pb2"
