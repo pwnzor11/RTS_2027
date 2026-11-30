@@ -33,7 +33,7 @@ internal sealed class WalkFailure : Exception
 /// <see cref="MissionBot"/> (never a cached simulation), so a test can save and load the game under it
 /// (<see cref="MissionBot.BeforeTick"/> + <see cref="MissionBot.Rebind"/>). The steps are the ones of the per-mission test files.
 /// </summary>
-internal static class CampaignWalks
+internal static partial class CampaignWalks
 {
     /// <summary>The four campaigns in campaign order (data/campaigns/*.toml).</summary>
     public static readonly IReadOnlyDictionary<string, string[]> Campaigns = new Dictionary<string, string[]>
@@ -88,6 +88,13 @@ internal static class CampaignWalks
         "dir_11" => 13000,   // S49 wave B: the carrier group arrives at tick 13000 (the "fleet" timer), so a win is earlier than this
         "exp_11" => 8400,   // S49: the tankers sail at tick 7200 and reach the open sea well within 600 ticks; the mission ends at the win
         "dir_10" => 20000,   // S49: the caravan strike leaves at tick 5400; the band is broken and the speakers recovered after it
+        "auth_11b" => Auth11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Auth11b.cs
+        "dir_08b" => Dir08bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Dir08b.cs
+        "dir_11b" => Dir11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Dir11b.cs
+        "lb_08b" => Lb08bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Lb08b.cs
+        "lb_11b" => Lb11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Lb11b.cs
+        "exp_08b" => Exp08bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Exp08b.cs
+        "exp_11b" => Exp11bLimit,   // S53 C-03 wave: set in CampaignWalks.S53Exp11b.cs
         _ => 30000,
     };
 
@@ -151,6 +158,13 @@ internal static class CampaignWalks
                 case "lb_07": Lb07(bot); break;
                 case "auth_08": Auth08(bot); break;
                 case "auth_08b": Auth08b(bot); break;
+                case "auth_11b": Auth11b(bot); break;
+                case "dir_08b": Dir08b(bot); break;
+                case "dir_11b": Dir11b(bot); break;
+                case "lb_08b": Lb08b(bot); break;
+                case "lb_11b": Lb11b(bot); break;
+                case "exp_08b": Exp08b(bot); break;
+                case "exp_11b": Exp11b(bot); break;
                 case "auth_10": Auth10(bot); break;
                 case "auth_11": Auth11(bot); break;
                 case "dir_09": Dir09(bot); break;
