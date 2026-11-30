@@ -1,0 +1,272 @@
+# Directorate 11b: Tanker Run (S53, C-03 alternative B of the dir_11 slot, design 22 section 3.2, D-341 Q7). Same map (ash_reckoning, south shore), act, faction, next, starts_with and
+# unlocks_on_win as dir_11 (the tech chain does not depend on the choice); rejoins at dir_12. Raid: "let it dredge and take the fuel later".
+# Design. The Expedition's dredge works and beachhead are left standing. Loaded tankers (exp_supply_tender) leave the dredge works' tank farms in three convoys and sail east along the south shore:
+#   - They come in from the west sea edge, pass the west shore (zone west_shore, out of reach of the beachhead's garrison), then the beachhead's own shore, and leave through the east exit (zone far_sea).
+#   - A tanker that reaches the exit has got away; a tanker that is sunk before it is a kill. Win: sink at least two thirds of all tankers (state.quota). Lose: too many get away to reach the quota, or the shaft falls.
+#   - Escorts (destroyers) sail with the convoys from tier 3; the beachhead's garrison and a few shore guns watch the middle shore. The beachhead's AI plays at the chosen tier and stays home.
+#   - Hidden bonus: both tank farms of the beachhead destroyed (the fuel at rest).
+# Tiers 1-5 scale escorts, garrison and the AI tier by unit count only (Pick tables, D-061); every Reinforce squad <= 32 units. No par_seconds: the mission ends when the convoys have passed (D-289).
+# "Capture" is not offered: a tanker cannot be boarded in this ruleset (PENDING Q-C03-1 in mission.lua). Zones are inclusive cell rectangles [x0, y0, x1, y1]. Pre-placed actors are placed before tick 0 (setup log).
+
+[mission]
+choice_label = "Let it dredge and raid the tankers."
+title = "Tanker Run"
+map = "ash_reckoning.map.toml"
+script = "mission.lua"
+briefing = "briefing.md"
+seed = 2030
+schema = 2
+act = 4
+faction = "directorate"
+next = "dir_12"
+locale = "locale.toml"
+
+# Q-94 / D-341 Q5 (b): upgrade ids are gated like units. Every upgrade of the faction stays listed here (and in the human tech) so no mission loses one;
+# the "(Q5 b)" reward upgrades (design 22) are NOT removed yet, the new reward missions will move them later.
+[starts_with]
+# S53: + dir_volunteer, dir_informant, dir_agitprop: unlocked earlier in play order (the progress tech set already gives them in a play-through)
+# What dir_03 starts with plus dir_03's unlocks (commissar, rad mortar, mast, mooring, dirigible) plus dir_10's unlocks (redoubt, bunker). The delver and the ash sower are this mission's rewards.
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible", "dir_redoubt", "dir_bunker", "dir_volunteer", "dir_informant", "dir_agitprop"]
+
+[unlocks_on_win]
+# D-337 Q4: dir_delver, dir_ash_sower. Q5 (b): dir_up_hot_cores (gated: not in starts_with).
+tech = ["dir_delver", "dir_ash_sower", "dir_up_hot_cores"]
+
+[[players]]
+slot = 0
+name = "Directorate"
+role = "human"
+team = 0
+cash = 9000
+# Only these may be built (production chain prerequisites still apply).
+tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir_conscript", "dir_ashthrower", "dir_sapper", "dir_smelter_vent", "dir_cistern", "dir_assembly_bore", "dir_scraper", "dir_rocket_truck", "dir_isotope_works", "dir_mole", "dir_rocket_nest", "dir_bore_head", "dir_bunk_gallery", "dir_up_fervour", "dir_up_lead_lining", "dir_up_mass_conscription", "dir_up_order_seven", "dir_up_tunnel_bracing", "dir_commissar", "dir_rad_mortar", "dir_mast", "dir_mooring", "dir_dirigible", "dir_redoubt", "dir_bunker"]
+
+[[players]]
+slot = 1
+name = "Expedition beachhead"
+role = "ai"
+team = 1
+cash = 1500
+faction = "expedition"
+
+# The forward shift on the plain north of the beachhead.
+[zones.home]
+rect = [38, 57, 56, 69]
+
+# The beachhead ground on the south shore (the same ground as the exp_04 landing).
+[zones.beachhead]
+rect = [34, 74, 62, 90]
+
+# The ash field the dredge works stands on.
+[zones.ash_field]
+rect = [50, 79, 58, 87]
+
+# The SAM line on the north edge of the beachhead: the dirigibles must pass it.
+[zones.sam_line]
+rect = [40, 74, 59, 79]
+
+# Where the Expedition's boats come in.
+[zones.shore]
+rect = [38, 86, 56, 89]
+
+
+# The sea lanes of the convoys: the west shore the shift raids from, the beachhead's own shore, and the east exit a tanker must reach to get away.
+[zones.west_shore]
+rect = [10, 84, 31, 89]
+
+[zones.lane_west]
+rect = [4, 91, 16, 94]
+
+[zones.far_sea]
+rect = [82, 91, 92, 94]
+
+# The forward shift: a shaft, two vents, a muster hatch, a smelter vent with its scraper, and the Isotope Works' two loaned dirigibles. The rest is the player's to raise.
+[[actors]]
+type = "dir_shaft"
+player = 0
+cell = [46, 62]
+tag = "shaft"
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 0
+cell = [51, 62]
+
+[[actors]]
+type = "dir_reactor_vent"
+player = 0
+cell = [51, 66]
+
+[[actors]]
+type = "dir_muster_hatch"
+player = 0
+cell = [46, 66]
+
+[[actors]]
+type = "dir_smelter_vent"
+player = 0
+cell = [41, 59]
+
+[[actors]]
+type = "dir_scraper"
+player = 0
+cell = [45, 59]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [42, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [43, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [44, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [45, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [46, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [47, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [48, 70]
+
+[[actors]]
+type = "dir_conscript"
+player = 0
+cell = [49, 70]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [44, 72]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [46, 72]
+
+[[actors]]
+type = "dir_ashthrower"
+player = 0
+cell = [48, 72]
+
+[[actors]]
+type = "dir_sapper"
+player = 0
+cell = [43, 73]
+
+[[actors]]
+type = "dir_sapper"
+player = 0
+cell = [47, 73]
+
+[[actors]]
+type = "dir_dirigible"
+player = 0
+cell = [44, 56]
+tag = "zep1"
+
+[[actors]]
+type = "dir_dirigible"
+player = 0
+cell = [48, 56]
+tag = "zep2"
+
+# The raiding party: four rocket trucks waiting on the west shore (they reach the lane; the infantry guns do not).
+[[actors]]
+type = "dir_rocket_truck"
+player = 0
+cell = [18, 86]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 0
+cell = [20, 86]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 0
+cell = [22, 86]
+
+[[actors]]
+type = "dir_rocket_truck"
+player = 0
+cell = [24, 86]
+
+# The Expedition beachhead (the exp_04 layout): landing depot, power, a billet and a hover yard, a plotting room. The garrison, the SAM mounts and the turrets are added by the script (counts by tier).
+[[actors]]
+type = "exp_landing_depot"
+player = 1
+cell = [45, 80]
+tag = "depot"
+
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [49, 78]
+tag = "power1"
+
+[[actors]]
+type = "exp_pile_house"
+player = 1
+cell = [49, 82]
+tag = "power2"
+
+[[actors]]
+type = "exp_billet"
+player = 1
+cell = [41, 78]
+tag = "billet"
+
+[[actors]]
+type = "exp_hover_yard"
+player = 1
+cell = [41, 86]
+tag = "yard"
+
+[[actors]]
+type = "exp_plotting_room"
+player = 1
+cell = [36, 78]
+
+# The dredge works on the ash field, with the tank farms that hold what it lifts.
+[[actors]]
+type = "exp_dredge_works"
+player = 1
+cell = [54, 82]
+tag = "dredge"
+
+[[actors]]
+type = "exp_tank_farm"
+player = 1
+cell = [58, 81]
+tag = "tank1"
+
+[[actors]]
+type = "exp_tank_farm"
+player = 1
+cell = [58, 84]
+tag = "tank2"
+
+# The dredge works'' free skimmer (a pre-placed works does not ship with one): the beachhead has an income, so its AI never sells the place off.
+[[actors]]
+type = "exp_skimmer"
+player = 1
+cell = [53, 86]
