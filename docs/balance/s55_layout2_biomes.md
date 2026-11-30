@@ -4,6 +4,7 @@
 Runner: k3s-cluster `claude/rts/s55/` (bld55.sh, v55.sh; 384 pieces, ~3 h). First faction's win %, draws half.
 
 ```
+B0 ash_plains   auth v dire n= 256 A%= 55.9 draws=50
 B0 ash_plains   auth v expe n= 256 A%= 44.3 draws=15
 B0 ash_plains   auth v left n= 256 A%= 59.8 draws=26
 B0 ash_plains   dire v expe n= 256 A%= 54.5 draws=77
@@ -36,8 +37,8 @@ B0 rust_belt    left v expe n= 256 A%= 51.6 draws=8
 ('B0', 'left_behind', 'expedition') 1024 51.5
 ```
 
-Every pairing pools at 48.7-54.7. Cells outside 40-60: Ash Plains Directorate v Left Behind 36.3, Mountains Authority v Directorate 39.1
-(below 40), and Ash Auth v Exp 44.3, Ash Auth v LB 59.8, Glass Auth v LB 59.2, Glass LB v Exp 58.4 (inside 40-60, near the edge).
+Every pairing pools at 48.7-54.7. Cells below 40: Ash Plains Directorate v Left Behind 36.3 and Mountains Authority v Directorate 39.1. Near the edge but inside 40-60:
+Ash Auth v Exp 44.3, Ash Auth v LB 59.8, Glass Auth v LB 59.2, Glass LB v Exp 58.4.
 The two below 40 get a biome-scoped screen (D-363 tables).
 
 ## Screen l2bs (build e7c2ae5 with biome tables; seeds 65-128, paired with B0 chunk for chunk; C0 = no table on the new build)
@@ -57,7 +58,7 @@ Ash Plains Directorate v Left Behind (base 33.6 on these seeds):
 | DA / DA4 | Directorate adapt_build 1 / + adapt_max_production 4 | 35.9 / 30.5 | +2.3 / -3.1 |
 | DB | Directorate bore_max 3 | about 30 (partial) | about -9 |
 | LA | Left Behind adapt_build 1 | (partial) | about -15 |
-| LR10 / LR15 / LR20 / LR25 / LR (40) | Left Behind retreat_floor_pct | 41.0 / 47.7 / 57.5 / 65.1 / 74.2 | +7.4 / +14.1 / +29 / +31 / +40.6 |
+| LR10 / LR15 / LR20 / LR25 / LR (40) | Left Behind retreat_floor_pct | 41.0 / 47.7 / 57.5 / 65.1 / 74.2 | +7.4 / +14.1 / +29.4 (5 pieces) / +30.7 (6 pieces) / +40.6 |
 
 Mountains Authority v Directorate (base 35.5):
 | variant | table | A% | d |
