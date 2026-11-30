@@ -86,7 +86,6 @@ Its signal flag is a white pennant. Its slogan, the opening line of every fleet 
 '''
 unlock = "open"
 
-# DRAFT s54 (D-086): owner to approve (C-03: unlocked by seizing the mast in exp_08b, Q-104 (a))
 [[entry]]
 id = "faction_exp_mast_log"
 category = "Faction"

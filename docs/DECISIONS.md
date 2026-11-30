@@ -2669,3 +2669,8 @@ shipment (8 marines); both show "HALF THE FLEET HAS SAILED FOR HOME."; both crui
 1320, lb_11b 240, exp_08b 660; auth_08b, lb_08b, exp_11b and dir_11b end on a clock or the convoy schedule and get none. (5) T-13: wall-clock
 test asserts take the best of N with budgets about 25x the usual time. (6) Full campaign sweep sw54 (56 missions): no row moved by 2 or more.
 **Why:** D-359. **Status:** (1), (4), (5) lead's calls; (2) assumed — confirm (Q-106: smaller than "half"); (3) waits for owner approval.
+
+### D-361 · 2026-11-30 · Session 54: owner approves the C-03 ending captions and the Archive entry
+**Decision:** the three option-B ending captions (ending.directorate.02b, ending.left_behind.02b, ending.expedition.02b) and the Archive entry
+"What the Mast Carried" are approved as written (D-086); the `# DRAFT s54` markers are removed. **Why:** owner, "Text approved".
+**Status:** decided by the owner.
