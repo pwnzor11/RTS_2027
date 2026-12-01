@@ -1,31 +1,38 @@
-# Handoff: Session 56 — owner two-PC co-op test (C-04-06), Field Manual co-op pages, land integ-s55
-Last commit: `docs: session 55 wrap-up fixes` on main (PR #139 merged at the owner's request; this wrap-up is PR #140). Laptop folder:
-`git checkout main; git pull`.
-Where things stand: co-op campaign over LAN is built (C-04-01..05, D-365): two players share one base in any of the 56 missions, co-op progress
-files per machine, host leaving -> continue alone, Retry, the C-03 choice view with the guest's preference. Replays are format 17 (tier,
-choices, start tech: exact campaign replays). Layout 2: matchup tables can be biome scoped and carry build levers; two biome tables ship; every
-layout-2 biome cell is 40-60 (D-367). Skirmish "Map style" row. Save format 16 (GameSaveHeader 11), replay 17, LAN protocol 2, lobby blob 5.
-Decisions up to D-367. OPEN_QUESTIONS: none open.
+# Handoff: Session 57 — owner play-checks, choose the next feature block
+Last commit: `docs: Session 56 handoff` on `integ-s56` (PR to main; merge once Windows CI is green and the owner asks). Laptop folder:
+`git checkout main; git pull` after the merge.
+Where things stand: co-op campaign over LAN is accepted (D-368) and soaked in CI on every push (one mission per faction); the Field Manual has its
+co-op page (page 16, draft text). Layout 2: every biome cell has a 256-game number in 46.7-56.2 after the four near-edge tables (D-369). exp_11b
+tier 5 stays at 10 airships (cliff unchanged with jets). Save format 16 (GameSaveHeader 11), replay 17, LAN protocol 2, lobby blob 5.
+Decisions up to D-369. OPEN_QUESTIONS: none open.
 
-## Start here (session 56; shown to the user as the plan; nothing starts until they say go)
-1. **Land PR #140** (session-55 wrap-up: docs and four code comments) if it is still open.
-2. **Owner's two-PC co-op evening (C-04-06):** USER_CHECKS session 55 co-op steps (one build mission, one commando mission, one C-03 slot,
-   host leaving, Retry); fix what it finds.
-3. **Field Manual:** a co-op page in Part II (LAN) and the replay note (exact playback); rebuild the PDF.
-4. Smaller: exp_11b tier-5 cliff re-probe (the walk now gets jets: 11+ airships may now be winnable, D-349); C-04-06 CI soak (one mission per
-   faction in CI); the four near-edge layout-2 cells if wanted.
+## Start here (session 57; shown to the user as the plan; nothing starts until they say go)
+1. **Land the session-56 PR** if it is still open (Windows CI green; the owner asks the lead to merge).
+2. **Owner play-checks:** USER_CHECKS sessions 44-56 (Field Manual page 16 text, the layout-2 feel on Zoned maps); approve or edit the draft
+   co-op page.
+3. **Choose the next block** with the owner: open roadmap items in M16 (B-01..B-03 per-map balance on layout 1, U-13 drills, A-08/A-09 LLM
+   commander work, C-02 campaign expansion) or a new milestone. Ask in the briefing.
+4. Smaller: T-12 (Windows Net.Tests UDP flakes; they passed on the session-56 runs), design doc 19 page plan still says Part II has 12 pages
+   (now 13), check the co-op labels "Pick" and "Kick co" in the running UI (taken from source only).
 
 ## Half-finished work
-- Nothing in code. Cluster jobs all read (l2b55 baseline, l2bs, l2bt/u/v screens, l2bw decide, sw55).
+- Nothing in code. Cluster jobs all read (l2n56, l2n56b/d/e/f/g).
 
 ## Waiting on the user
-- Merge PR #140; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
+- Merge the session-56 PR; play-checks (USER_CHECKS sessions 44-56); approve the Field Manual co-op page text.
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Earlier: M9-15 two-PC LAN test (now together with C-04-06); M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery";
-  D-321 LFS migration.
-- **Delete branches** (origin): integ-s51, integ-s51-t12, integ-s52, integ-s53, integ-s54, integ-s55, wrap-s55 after its merge.
+- Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
+- **Delete branches** (origin): integ-s56 and the wp/s56-* branches after the merge (wp/* were not pushed).
 
 ## How to run this session
+- Session 56 lessons:
+  - **Seed halves:** v55w/v56a-style runners play seeds 1-64 (`FIRST = 1 + CH*8`) and pair with l2b55 at `OFF=0`; v56d/f/g play 65-128 and pair at
+    `OFF=8` (pair55b.py). A wrong OFF shows as controls that differ from the baseline: check that before suspecting the build.
+  - Screen on one half, decide on the other: Expedition anti-air caps shrank a lot on the fresh half (+11.3 -> +2.7); retreat floors and
+    adapt_build held. Some retreat floors are inert at a value (XR40) and strong at a lower one (XR20).
+  - Prove each key with one CLI game on the cloud box first (s56 `prove.py` pattern: copy data/, append the table, `ai match --seeds 1 --first 65
+    --ticks 20000`; diff the .md without timing lines); 3-4 variants take ~3 min on 2 cores.
+  - With queen cordoned the cluster has ~32 slots; keep the sum of job `--par` near that (five jobs at par 48 left the late ones queued).
 - Session 55 lessons:
   - **Prove every balance key per faction with one CLI game before a screen.** The first biome screen (13 variants, 104 pieces) was identical to
     the baseline because matchup keys never reached factions with their own tier tables (fixed, D-366). Pattern: copy data/, append one table,

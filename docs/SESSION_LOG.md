@@ -968,3 +968,16 @@ game first (now done per key in s55 biome2's table).
 **Next session should:** HANDOFF "Start here".
 **Session 55 addendum:** after the D-366 fix, screens l2bt/l2bu/l2bv and decide l2bw found retreat floors that fix both low cells; shipped
 as D-367 (Ash Dir v LB 53.0, Mountains Auth v Dir 54.3); every layout-2 biome cell is 40-60.
+
+## Session 56 · 2026-11-30 (PR #140 merged; co-op accepted; Field Manual co-op page; CI co-op soak; exp_11b re-probe; four near-edge biome tables)
+**Outcome:** owner gave push access and merged #140 by request, reported the two-PC co-op test went well (C-04-06 accepted, D-368) and asked for
+all the smaller items with heavy work on the cluster. Built: Field Manual Part II co-op page and exact-replay note, PDF rebuilt (C-04-07); CI step
+"Co-op LAN soak (one mission per faction)" (green on Windows); exp_11b tier-5 probe on the cloud box (cliff still 10 v 11 airships with jets; no
+change); layout-2 near-edge cells: screens l2n56 / l2n56b / l2n56e (seeds 1-64) and decides l2n56d / l2n56f / l2n56g (seeds 65-128), four biome
+tables shipped (D-369): Ash Auth v Exp 51.3, Ash Auth v LB 51.6, Glass Auth v LB 49.4, Glass LB v Exp 51.4.
+**Decisions:** D-368, D-369. **Questions:** none.
+**Helpers:** 1 Sonnet (Field Manual), 1 Haiku (CI soak). Lead: key proofs, cluster screens, merges, docs.
+**Problems / notes:** v55w-style runners play seeds 1-64 (FIRST = 1 + CH*8): pair them with OFF=0, not the default OFF=8 (a first pairing at
+OFF=8 made the controls look different from the baseline). The cluster ran with queen cordoned (~32 slots); five jobs at once over-committed it
+and later jobs waited.
+**Next session should:** HANDOFF "Start here".
