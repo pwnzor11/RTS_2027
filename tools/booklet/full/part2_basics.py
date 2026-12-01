@@ -1,4 +1,4 @@
-"""Part II: Getting Started (M14-05b). 12 pages.
+"""Part II: Getting Started (M14-05b). 13 pages (C-04-07 added the co-op page).
 
 Sources: keys are parsed from src/Game/Controls/GameKeys.cs + KeyNames.cs at build time (never typed by hand); menu names from
 src/Game/Menu/MainMenuModel.cs and the skirmish / LAN screens; numbers from data/rules/game.toml, buildings.toml, data/ai/difficulty.toml
@@ -164,11 +164,40 @@ def p03():
 <tr><td class="n">Start</td><td>Starts the game. With no Human slot the button reads Spectate and you watch an AI game.</td></tr></table>
 <p>A slot can be Closed, Human or AI. For an AI slot, Tier picks the difficulty (see the last page of this Part). New AI slots start at tier 2, <b>Regular</b>. Cmdr marks an AI slot as led by an LLM commander. </p>
 <h3>Replays</h3>
-<p>Choose Replays on the main menu to list your saved replays.</p>
+<p>Choose Replays on the main menu to list your saved replays. A campaign mission replay plays back exactly: it stores the difficulty tier, your campaign choices and your start tech, and a replay of a co-op mission does the same.</p>
 <h3>LAN game</h3>
 <p>LAN Game opens the browser. Choose <b>Host game</b> to open a lobby, or join a game from the list. You can also type an address in the row <b>Join by IP</b> and press Enter, and switch between <b>Join as: player</b> and <b>Join as: spectator</b>.</p>
-<p>In the lobby the host sets the map and each slot. Other players change their own faction, team and colour, or Move to an open slot. The host can Kick a player.</p>""",
+<p>In the lobby the host sets the map and each slot. Other players change their own faction, team and colour, or Move to an open slot. The host can Kick a player.</p>
+<p>The lobby can also run a campaign mission for two players. That is described on the next page.</p>""",
               'Campaign, Skirmish, Replays, LAN')
+
+
+def p03b():
+    return pg(f"""<div class="kicker">Getting started</div><h1 style="font-size:20pt">Co-op Campaign over LAN</h1><div class="bar"></div>
+<div class="rule"><b>Rule.</b> Two players play one campaign mission together. They share one base and one pool of credits. Both can give orders; each has their own camera.</div>
+<h3>Host a co-op mission</h3>
+<ul>
+<li>Choose LAN Game, then <b>Host game</b>. In the lobby, press Toggle on the row <b>Mode: Skirmish</b> so it reads <b>Mode: Co-op campaign</b>.</li>
+<li>You are the commander and decide everything. The rows <b>Campaign</b> (the faction), <b>Mission</b> and <b>Difficulty</b> step with &lt; and &gt;. The lobby hints: "Two commanders: try one tier up".</li>
+<li>The other slots close. A second player who joins becomes the lieutenant; Kick co removes them. Press <b>Start</b>, alone or with a partner.</li>
+</ul>
+<h3>Join as the lieutenant</h3>
+<ul>
+<li>Choose LAN Game and join from the list, or use <b>Join by IP</b>. Join as a player.</li>
+<li>You only see the host's choice: "Co-op campaign: faction, mission, difficulty". You do not set the mission or the difficulty.</li>
+<li>Both players see the briefing on their own screen. Each presses <b>Ready: no (Enter to get ready)</b>. The mission starts when both are ready.</li>
+</ul>
+<h3>Choices and who decides</h3>
+<p>Some campaign missions open a choice between two missions. The host picks with the Pick button. The lieutenant sees the same view, with the line "The host decides. Mark the option you would rather play." and a <b>Prefer</b> button. A marked option shows on the host's screen as "Lieutenant prefers: ...", and on the lieutenant's as "[you prefer this]". It is only a hint.</p>
+<h3>Progress, leaving and Retry</h3>
+<ul>
+<li>Co-op has its own campaign for each faction, saved on each machine; your solo campaign is untouched. The host's co-op campaign decides what is open. Each player's wins, medals and Archive entries go to their own co-op campaign.</li>
+<li>If the lieutenant leaves, the host sees "Your partner has left." and plays on with the same base. No computer player takes over.</li>
+<li>If the host leaves, the lieutenant sees "The commander has left." and can pick <b>Continue alone</b> to play on as a single-player mission, or <b>Leave</b>.</li>
+<li>After a lost mission the host's game-over menu has <b>Retry</b>. Both players return to the briefing for the same mission.</li>
+</ul>
+<div class="fieldnote">There are no co-op saves and no rejoining. Plan one sitting for each mission.</div>""",
+              'Co-op Campaign over LAN', draft=True)
 
 
 def p04():
@@ -403,4 +432,4 @@ def p12():
 
 
 def pages():
-    return [p01(), p02(), p03(), p04(), p05(), p06(), p07(), p08(), p09(), p10(), p11(), p12()]
+    return [p01(), p02(), p03(), p03b(), p04(), p05(), p06(), p07(), p08(), p09(), p10(), p11(), p12()]
