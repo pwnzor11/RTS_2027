@@ -46,6 +46,17 @@ jobs:
       - name: Headless campaign mission (Lua host, auth_01)
         run: dotnet run --project src/Game -c Release --no-build -- --mission-check auth_01 6000
 
+      - name: Co-op LAN soak (one mission per faction)
+        run: |
+          dotnet run --project src/Tools -c Release --no-build -- lan soak --mission auth_01 --ticks 2000
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project src/Tools -c Release --no-build -- lan soak --mission dir_01 --ticks 2000
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project src/Tools -c Release --no-build -- lan soak --mission lb_01 --ticks 2000
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project src/Tools -c Release --no-build -- lan soak --mission exp_01 --ticks 2000
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Verify the sandbox replay
         run: dotnet run --project src/Tools -c Release --no-build -- replay verify "$env:APPDATA/RTS_2027/replays/sandbox_last.rpl" --map data/maps/test_32.map.toml
 
