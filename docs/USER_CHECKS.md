@@ -905,7 +905,7 @@ PCs need this build).
 - Layout-2 balance by biome (D-367): no visible change except results; on a Zoned Ash Plains map the Left Behind AI pulls damaged waves back
   against the Directorate, and on Zoned Mountains the Directorate AI does so against the Authority.
 - Skirmish setup: a generated map shows "Map style: Classic" / "Map style: Zoned" after Size; Zoned 4-player games default to 2 v 2.
-- Co-op (two game windows on one PC, the second joins 127.0.0.1, or two PCs): LAN Game > Host > "Mode: Co-op campaign"; pick Authority,
+- Co-op (two game windows on one PC, the second joins 127.0.0.1, or two PCs): LAN Game > Host game > "Mode: Co-op campaign"; pick Authority,
   auth_01, a tier; the guest sees "Co-op campaign: ..." and "+ Lieutenant"; Start -> both see the briefing, both press Ready -> the mission runs
   on both, both can give orders; win -> both debriefs; campaign_coop_authority.toml appears next to settings.toml (campaign_authority.toml
   untouched). Close the guest mid-mission: the host sees "Your partner has left." and plays on. Close the host mid-mission: the guest sees "The

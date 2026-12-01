@@ -1,6 +1,6 @@
 # Handoff: Session 56 — owner two-PC co-op test (C-04-06), Field Manual co-op pages, land integ-s55
-Last commit: `docs: Session 55 handoff` on `integ-s55` (PR #139 to main; merge once Windows CI is green). Laptop folder: `git checkout main; git pull`
-after the merge.
+Last commit: `docs: session 55 wrap-up fixes` on main (PR #139 merged at the owner's request; this wrap-up is PR #140). Laptop folder:
+`git checkout main; git pull`.
 Where things stand: co-op campaign over LAN is built (C-04-01..05, D-365): two players share one base in any of the 56 missions, co-op progress
 files per machine, host leaving -> continue alone, Retry, the C-03 choice view with the guest's preference. Replays are format 17 (tier,
 choices, start tech: exact campaign replays). Layout 2: matchup tables can be biome scoped and carry build levers; two biome tables ship; every
@@ -8,7 +8,7 @@ layout-2 biome cell is 40-60 (D-367). Skirmish "Map style" row. Save format 16 (
 Decisions up to D-367. OPEN_QUESTIONS: none open.
 
 ## Start here (session 56; shown to the user as the plan; nothing starts until they say go)
-1. **Land PR #139** if it is still open (Windows CI green; the owner asks the lead to merge).
+1. **Land PR #140** (session-55 wrap-up: docs and four code comments) if it is still open.
 2. **Owner's two-PC co-op evening (C-04-06):** USER_CHECKS session 55 co-op steps (one build mission, one commando mission, one C-03 slot,
    host leaving, Retry); fix what it finds.
 3. **Field Manual:** a co-op page in Part II (LAN) and the replay note (exact playback); rebuild the PDF.
@@ -19,12 +19,11 @@ Decisions up to D-367. OPEN_QUESTIONS: none open.
 - Nothing in code. Cluster jobs all read (l2b55 baseline, l2bs, l2bt/u/v screens, l2bw decide, sw55).
 
 ## Waiting on the user
-- Merge PR #139; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
+- Merge PR #140; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
 - huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M9-15 two-PC LAN test (now together with C-04-06); M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery";
   D-321 LFS migration.
-- **Delete branches**: integ-s46, bal-s46, integ-s47, bal-s47, land/s48-w1, land/s48-w2, integ-s48, integ-s49, integ-s51, integ-s52,
-  integ-s51-t12, integ-s53, integ-s54, and integ-s55 after its merge.
+- **Delete branches** (origin): integ-s51, integ-s51-t12, integ-s52, integ-s53, integ-s54, integ-s55, wrap-s55 after its merge.
 
 ## How to run this session
 - Session 55 lessons:
@@ -43,8 +42,8 @@ Decisions up to D-367. OPEN_QUESTIONS: none open.
   - **Grep tests before changing a data field:** adding par_seconds broke four S53 tests that pinned 0 (`grep -rn ParSeconds tests`).
   - **Full campaign sweep is cheap:** 56 missions x 3 tiers x 12 seeds = 504 pieces in ~45 min (claude/rts/s54/sw54.sh, bld54.sh); compare each
     row with the earlier sweeps' lines on /work/out (sw47a/b, sw49, sw50, sw53, sw53b).
-  - Mission replays are watch-only (S18 GS-03): a value a mission reads at start (tier, choices) lives in the mission state, not the replay
-    header; a replay reruns at tier 3 with no choices (T-14).
+  - (Superseded in s55 by replay format 17, D-363: mission replays now carry tier, choices and start tech.) A value a mission reads at start
+    (tier, choices) lives in the mission state.
   - Lua has no actor removal: make an actor conditional by spawning it in OnInit instead of mission.toml; walks/tests that count it need a
     2-tick wait.
 - Session 53 lessons:

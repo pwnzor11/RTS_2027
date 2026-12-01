@@ -945,10 +945,10 @@ audits after mission merges. The server restarted once mid-session; helpers resu
 ## Session 54 · 2026-11-30 (PR #137 merged; Q-103..Q-105 answered; C-03 consequences; pars; T-13; full sweep)
 **Outcome:** owner merged #137 (by asking the lead to) and took every recommendation (D-359). Built: `Mission.Chose(id)` with the choices in
 the mission state (no save/replay format change), the exp_12/exp_04 fleet loss after exp_11b (smaller than half: Q-106), ending variants for
-dir_08b, lb_08b, exp_11b and an Archive entry for exp_08b (drafts for the owner, D-086), pars for four alternatives from sw54, T-13
+dir_08b, lb_08b, exp_11b and an Archive entry for exp_08b (owner-approved the same day, D-361), pars for four alternatives from sw54, T-13
 (wall-clock asserts best-of-N). Full campaign sweep sw54 on the cluster: 56 missions x tiers 1/3/5 x 12 seeds, no row moved by 2 or more
 against its last sweep (D-356 did not move the walks).
-**Decisions:** D-359, D-360. **Questions:** Q-106.
+**Decisions:** D-359, D-360, D-361. **Questions:** Q-106.
 **Helpers:** 2 Sonnet (choices + fleet, endings + Archive), 1 Haiku (T-13). Lead: merge, cluster bld54/sw54, pars, docs.
 **Problems / notes:** adding pars broke four S53 tests that pinned "no par": grep tests for a field before changing it in data.
 **Next session should:** HANDOFF "Start here".

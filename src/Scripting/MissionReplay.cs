@@ -39,7 +39,7 @@ public static class MissionReplay
     public static MissionDef ApplyRecordedTech(MissionDef def, ReplayMission recorded) =>
         recorded.StartTech is null ? def : WithHumanTech(def, recorded.StartTech);
 
-    /// <summary>T-14 (D-360): hands the recorded tier and campaign choices to a fresh host, exactly as a campaign start does, before the first Step.</summary>
+    /// <summary>T-14 (D-363): hands the recorded tier and campaign choices to a fresh host, exactly as a campaign start does, before the first Step.</summary>
     public static void ApplyRecordedStart(MissionHost host, ReplayMission recorded)
     {
         ArgumentNullException.ThrowIfNull(host);
