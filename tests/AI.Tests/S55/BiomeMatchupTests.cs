@@ -174,11 +174,12 @@ public class BiomeMatchupTests
     [Fact]
     public void AFileWithoutBiomeTablesPlaysExactlyAsBefore()
     {
-        // S55 (D-367): the shipped biome tables name other pairings (Left Behind v Directorate, Directorate v Authority), so for the Expedition v
-        // Authority game played here telling the driver the biome changes nothing, on any biome
-        foreach (Biome biome in new[] { Biome.AshPlains, Biome.Mountains })
+        // S55 (D-367): the shipped biome tables name other pairings on these biomes, so for the Expedition v Authority game played here telling
+        // the driver the biome changes nothing. S56 (D-369): Ash Plains now has an Expedition v Authority table, so the check uses Mountains and Rust Belt.
+        Biome[] biomes = { Biome.Mountains, Biome.RustBelt };
+        foreach (Biome biome in biomes)
             Assert.Equal(PlayGame(biome, TestWorld.LoadedTiers, null), PlayGame(biome, TestWorld.LoadedTiers, biome));
-        Assert.DoesNotContain(TestWorld.LoadedTiers[2].FactionKeys.Matchups, m => m.Biome is not null && (m.Faction is (int)Faction.Expedition or (int)Faction.Authority) && (m.Enemy is (int)Faction.Expedition or (int)Faction.Authority));
+        Assert.DoesNotContain(TestWorld.LoadedTiers[2].FactionKeys.Matchups, m => m.Biome is Biome b && Array.IndexOf(biomes, b) >= 0 && (m.Faction is (int)Faction.Expedition or (int)Faction.Authority) && (m.Enemy is (int)Faction.Expedition or (int)Faction.Authority));
     }
 
     [Fact]

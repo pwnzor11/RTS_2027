@@ -308,3 +308,20 @@ retreat_floor_pct = 15
 # Mountains Authority v Directorate 39.1 -> 54.3: the Directorate calls its waves home below 40 % health against the Authority there.
 [matchup.layout2.mountains.directorate.authority]
 retreat_floor_pct = 40
+
+# S56 (D-369): the four layout-2 cells near the 40-60 edge (docs/balance/s56_layout2_edges.md; 256 games each, seeds 1-128, paired with l2b55,
+# controls identical piece for piece). Ash Plains Authority v Expedition 44.3 -> 51.3: the Expedition keeps the layout-1 cap of 10 Sparkers there.
+[matchup.layout2.ash_plains.expedition.authority]
+aa_cap_before_air = 10
+
+# Ash Plains Authority v Left Behind 59.8 -> 51.6: the Left Behind adapts its builds to the Authority there.
+[matchup.layout2.ash_plains.left_behind.authority]
+adapt_build = 1
+
+# Glass Coast Authority v Left Behind 59.2 -> 49.4: the Authority calls its waves home below 20 % health against the Left Behind there.
+[matchup.layout2.glass_coast.authority.left_behind]
+retreat_floor_pct = 20
+
+# Glass Coast Left Behind v Expedition 58.4 -> 51.4: the Expedition keeps at most 7 anti-air-only Sparkers against the Left Behind there.
+[matchup.layout2.glass_coast.expedition.left_behind]
+aa_cap_before_air = 7
