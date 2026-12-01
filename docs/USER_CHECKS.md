@@ -912,3 +912,13 @@ PCs need this build).
   commander has left." -> "Continue alone" -> wins go to the co-op file. Lose on purpose: the host's game-over menu has "Retry" and both return
   to the briefing. At auth_08 (after auth_07 in the host's co-op file): the choice view shows on both; the guest's "Prefer" shows on the host as
   "Lieutenant prefers: ...".
+
+## Session 56 (2026-11-30)
+No save, replay or protocol format change.
+- Field Manual (docs/field_manual/RTS_2027_Field_Manual.pdf, now 152 pages): page 16 "Co-op Campaign over LAN" (draft text) reads true to the
+  game: host "Mode: Co-op campaign", the hint "Two commanders: try one tier up", "Kick co", the guest's "Prefer", "Continue alone", Retry.
+  Page 15 "Ways to Play": replays of campaign and co-op missions play back exactly.
+- CI: every push runs "Co-op LAN soak (one mission per faction)" (auth_01, dir_01, lb_01, exp_01, 2000 ticks each); it should stay green.
+- Layout-2 balance by biome (D-369), results only: on Zoned Ash Plains the Expedition AI builds up to 10 anti-air Sparkers against the
+  Authority (7 elsewhere) and the Left Behind AI adapts its builds against the Authority; on Zoned Glass Coast the Authority AI pulls damaged
+  waves back against the Left Behind and the Expedition AI keeps at most 7 Sparkers against the Left Behind.

@@ -2727,3 +2727,18 @@ and Mountains Auth v Dir. **Why:** per-biome layout-2 pass (D-362). **Status:** 
 and `[matchup.layout2.mountains.directorate.authority] retreat_floor_pct = 40` (Mountains Authority v Directorate 39.1 -> 54.3), 256 games each on
 seeds 1-128, paired with the l2b55 baseline (controls identical piece for piece). Every layout-2 biome cell is now within 40-60.
 docs/balance/s55_layout2_biomes.md. **Why:** owner chose the per-biome pass (D-362). **Status:** lead's tuning values; reversible.
+
+### D-368 · 2026-11-30 · Session 56: co-op campaign accepted on two PCs (C-04-06)
+**Decision:** the owner ran the session-55 co-op checks on two PCs (build mission, commando mission, C-03 choice slot, host leaving, Retry) and
+reported "test went well": C-04 co-op is accepted as built (D-365). CI now plays one co-op mission per faction over loopback on every push
+(`lan soak --mission auth_01|dir_01|lb_01|exp_01 --ticks 2000`, step "Co-op LAN soak (one mission per faction)"), and the Field Manual has a
+co-op page in Part II (C-04-07, page 16, draft text). exp_11b tier-5 re-probe with the jet-building walk: the cliff is unchanged (10 Great
+Dirigibles won 2/2, 11-16 lost 2/2), so tier 5 stays at 10 (D-349). **Why:** owner's answer at the session-56 start. **Status:** decided by the owner.
+
+### D-369 · 2026-11-30 · Session 56: biome tables for the four layout-2 cells near the edge
+**Decision:** `[matchup.layout2.ash_plains.expedition.authority] aa_cap_before_air = 10` (Ash Auth v Exp 44.3 -> 51.3),
+`[matchup.layout2.ash_plains.left_behind.authority] adapt_build = 1` (Ash Auth v LB 59.8 -> 51.6), `[matchup.layout2.glass_coast.authority.left_behind]
+retreat_floor_pct = 20` (Glass Auth v LB 59.2 -> 49.4), `[matchup.layout2.glass_coast.expedition.left_behind] aa_cap_before_air = 7` (Glass LB v Exp
+58.4 -> 51.4); 256 games each on seeds 1-128, paired with l2b55, controls identical piece for piece (docs/balance/s56_layout2_edges.md). The
+Ash Plains Expedition v Authority table replaces the layout-wide cap of 7 (D-357) with 10 on that biome only. **Why:** owner asked for the
+near-edge cells ("do them all"). **Status:** lead's tuning values; reversible.
