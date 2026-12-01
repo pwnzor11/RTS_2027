@@ -29,5 +29,10 @@ Every key was first proven with one CLI game per variant (seed 65, 20000 ticks):
 `[matchup.layout2.ash_plains.expedition.authority] aa_cap_before_air = 10`, `[matchup.layout2.ash_plains.left_behind.authority] adapt_build = 1`,
 `[matchup.layout2.glass_coast.authority.left_behind] retreat_floor_pct = 20`, `[matchup.layout2.glass_coast.expedition.left_behind] aa_cap_before_air = 7`.
 Each table names one (biome, faction, enemy) and so moves only its own cell. LBAA over ATA: equal effect; it makes the weaker side adapt rather than
-slowing the stronger side. XC7G over XC8G: same on seeds 65-128, closer to 50 on seeds 1-64. Screen effects shrank on the fresh seed half for the
+slowing the stronger side. XC7G over XC8G: same on seeds 65-128 (57.8 each); on seeds 1-64 XC7G 44.9 (128 games) v XC8G 50.0 (112 games), pooled 51.4 v about 53.9. Screen effects shrank on the fresh seed half for the
 Expedition caps (+11.3 -> +2.7, -11.7 -> -2.3), as earlier sessions saw; the retreat floor and adapt_build effects held on both halves.
+
+## exp_11b tier-5 re-probe (D-368)
+Cloud box, main 81263e8 (MissionBot now queues aircraft, so the exp_11b walk builds jets), Scripting.Tests SeedSweep `RTS_SWEEP=exp_11b:5`, seeds 1-2,
+RaidFour's tier-5 Great Dirigible count patched in a scratch copy of mission.lua: 10 -> won 2/2 (both at tick 10021), 11 / 12 / 14 / 16 -> lost 2/2.
+The cliff is where session 53 found it (10 v 11); tier 5 stays 10 (D-349).

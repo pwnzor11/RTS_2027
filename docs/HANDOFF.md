@@ -12,7 +12,7 @@ Decisions up to D-369. OPEN_QUESTIONS: none open.
    co-op page.
 3. **Choose the next block** with the owner: open roadmap items in M16 (B-01..B-03 per-map balance on layout 1, U-13 drills, A-08/A-09 LLM
    commander work, C-02 campaign expansion) or a new milestone. Ask in the briefing.
-4. Smaller: T-12 (Windows Net.Tests UDP flakes; they passed on the session-56 runs), design doc 19 page plan still says Part II has 12 pages
+4. Smaller: design doc 19 page plan still says Part II has 12 pages
    (now 13), check the co-op labels "Pick" and "Kick co" in the running UI (taken from source only).
 
 ## Half-finished work
