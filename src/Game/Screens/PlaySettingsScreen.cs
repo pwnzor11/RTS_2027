@@ -38,6 +38,7 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "Sticky Shift (tap to hold)", st => st.StickyShift, (st, v) => st with { StickyShift = v });   // S56 modern X7
         Toggle(rows, "Range of hovered enemy defence", st => st.HoverEnemyRange, (st, v) => st with { HoverEnemyRange = v });   // S56 modern I1
         Toggle(rows, "Reverse wheel zoom", st => st.ReverseWheelZoom, (st, v) => st with { ReverseWheelZoom = v });   // S56
+        Choice(rows, "Hover info delay", PlayChoices.HoverDelays, st => st.HoverDelayMs, (st, v) => st with { HoverDelayMs = v }, PlayChoices.HoverDelayText);   // S56 QOL-06
         Choice(rows, "Edge scroll band", PlayChoices.EdgeBands, st => st.EdgeScrollBand, (st, v) => st with { EdgeScrollBand = v }, PlayChoices.EdgeBandText);   // S56 cnc#41
         Choice(rows, "Double-click speed", PlayChoices.DoubleClickMs, st => st.DoubleClickMs, (st, v) => st with { DoubleClickMs = v }, PlayChoices.DoubleClickText);   // S56 cnc#42
         rows.Add(new MenuItem(() => "Back", Back));

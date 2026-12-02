@@ -2487,7 +2487,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         var hit = HoverAt(snap, _camera.WorldFromScreen(_mouse));
         if (hit is not { } h) { _hoverKey = null; return; }
         if (h.Key != _hoverKey) { _hoverKey = h.Key; _hoverSinceMs = _nowMs; }
-        if (_nowMs - _hoverSinceMs >= HoverInfo.DwellMs) _hoverLines = h.Lines;
+        if (_s.Settings.HoverDelayMs > 0 && _nowMs - _hoverSinceMs >= _s.Settings.HoverDelayMs) _hoverLines = h.Lines;   // S56: Settings > Play options > Hover info delay
     }
 
     private (HoverKey Key, List<string> Lines)? HoverAt(SimSnapshot snap, Vector2 world)

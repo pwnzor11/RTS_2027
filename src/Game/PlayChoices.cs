@@ -53,4 +53,19 @@ public static class PlayChoices
         500 => "Slow (500 ms)",
         _ => "Normal (350 ms)",
     };
+
+    /// <summary>Hover info delays in milliseconds: 0 = off, fast, normal (today, 500) and slow.</summary>
+    public static readonly IReadOnlyList<int> HoverDelays = new[] { 0, 250, 500, 1000 };
+
+    /// <summary>The hover delay snapped to a choice.</summary>
+    public static int SnapHoverDelay(int ms) => Snap(HoverDelays, ms);
+
+    /// <summary>"Off", "Fast (0.25 s)", "Normal (0.5 s)" or "Slow (1 s)".</summary>
+    public static string HoverDelayText(int ms) => SnapHoverDelay(ms) switch
+    {
+        0 => "Off",
+        250 => "Fast (0.25 s)",
+        1000 => "Slow (1 s)",
+        _ => "Normal (0.5 s)",
+    };
 }
