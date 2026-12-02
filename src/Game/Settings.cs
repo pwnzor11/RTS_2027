@@ -111,7 +111,8 @@ public sealed record Settings(
     bool StickyShift = false,
     bool HoverEnemyRange = false,
     bool ReverseWheelZoom = false,
-    int HoverDelayMs = 500)
+    int HoverDelayMs = 500,
+    bool ShowMatchClock = true)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -274,7 +275,8 @@ public sealed record Settings(
             root.TryGetValue("sticky_shift", out object? v_ss) && v_ss is bool b_ss ? b_ss : d.StickyShift,
             root.TryGetValue("hover_enemy_range", out object? v_her) && v_her is bool b_her ? b_her : d.HoverEnemyRange,
             root.TryGetValue("reverse_wheel_zoom", out object? v_rwz) && v_rwz is bool b_rwz ? b_rwz : d.ReverseWheelZoom,
-            PlayChoices.SnapHoverDelay(Int(root, "hover_delay_ms", d.HoverDelayMs, 0, 5000)));
+            PlayChoices.SnapHoverDelay(Int(root, "hover_delay_ms", d.HoverDelayMs, 0, 5000)),
+            root.TryGetValue("show_match_clock", out object? v_smc) && v_smc is bool b_smc ? b_smc : d.ShowMatchClock);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -373,6 +375,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"reverse_wheel_zoom = {(ReverseWheelZoom ? "true" : "false")}"));
         sb.AppendLine("# Hover info delay in milliseconds: 0 (off), 250, 500 (normal) or 1000");
         sb.AppendLine(FormattableString.Invariant($"hover_delay_ms = {PlayChoices.SnapHoverDelay(HoverDelayMs)}"));
+        sb.AppendLine("# Show the match clock in the HUD lines");
+        sb.AppendLine(FormattableString.Invariant($"show_match_clock = {(ShowMatchClock ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

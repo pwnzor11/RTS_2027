@@ -2453,7 +2453,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             lines.Add($"tick {snapshot.Tick}  hash {snapshot.StateHash:x16}  fps {_s.Fps}  zoom {_camera.ZoomLabel}");
         if (_skirmishMode && !_spectatorMode && _sim is not null)
             lines.Add(EconomyReadout.Line(_income.IncomePerMinute(Me), _harvestersWorking, _harvestersTotal));   // QOL-04
-        if (_sim is not null) lines.Add(MatchClock.Format(snapshot.Tick));   // QOL-18: elapsed game time
+        if (_sim is not null && _s.Settings.ShowMatchClock) lines.Add(MatchClock.Format(snapshot.Tick));   // QOL-18: elapsed game time
         if (_sim is { Paused: true }) lines.Add(debugMode ? "PAUSED (. = step)" : "PAUSED");
         if (_sim is { Paused: true } && _pausedOrders.Count > 0) lines.Add(QolText.OrdersHeld(_pausedOrders.Count));   // A43-QOL-08
         else if (SpeedAllowed && _sim is { } speedSim && speedSim.SpeedPercent != GameSpeed.Normal)
