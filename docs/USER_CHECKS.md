@@ -926,3 +926,21 @@ Save format 17, replay format 18 (older dev saves and replays are refused, D-220
   marks a sidebar tab whose structure is ready; rows "Edge scroll band", "Double-click speed", "Classic mouse (left click orders)", "Smooth camera
   jumps", "Sticky Shift (tap to hold)", "Range of hovered enemy defence", "Reverse wheel zoom", "Hover info delay", "Show match clock".
 - No visible change from the aura speed-up (M-28): auras, repair and tow behave as before.
+
+## Session 57 — U-13 wave 3 (QoL)
+Pick: docs/reviews/2026-12-02_s57_qol_pick.md. Front end only: no save, replay or LAN change. The settings rows are in Settings > Play options > "More play options...".
+- Alt+S / Alt+R: sell mode / repair mode on or off, like the SELL and REPAIR buttons; press the key again or Esc to leave. Try: Alt+S, click one of your buildings.
+- Middle-click a sidebar cameo: every queued item of that type is cancelled (refunds as for single cancels). Try: Shift+click a rifleman cameo (five queue), middle-click it.
+- Frame rate limit (30, 60 or 120 a second; 60 is as before): change the row and the game follows at once.
+- Alert time on screen (Short, Normal or Long): the alert lines at the top right of the map stay for 3, 4.5 or 9 seconds.
+- Stalled marker on tabs (on): a blinking red square at the left of a tab whose queue is stuck (no money or no power); the ready marker stays yellow at the right.
+  Try: queue a tank, switch to another tab and let the credits run out.
+- Sticky Ctrl (tap to hold) (off): tap Ctrl alone and it stays on until the next click or key; try Ctrl then right-click for attack ground.
+- Alt+PageUp / Alt+PageDown: master volume up or down by 10 (the title bar shows "RTS_2027 - volume 80%"; saved like the Settings slider).
+- Alt+Z: back to the start zoom (Settings > Play options > Start zoom) about the middle of the view.
+- Show all rally points (off): every production building with a rally point shows its flag and line, not only the selected one.
+- Bank reminder (Off, 2000, 5000 or 10000 credits): a toast "6000 credits unspent" after a minute above the level, then every two minutes.
+- Camera glide speed (Slow, Normal, Fast): only matters with "Smooth camera jumps" on; try Home or End.
+- Sidebar tooltip delay (Instant, Short, Long, Off): how long the mouse rests on a cameo or tab before its tooltip shows.
+- Shift+Home: with two Construction Yards, steps back to the previous base (Home goes on to the next one).
+- Shift+` (the type-cycle key) with a mixed selection: steps back through the unit types (the plain key goes forward).
