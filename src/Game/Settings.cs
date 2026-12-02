@@ -114,7 +114,8 @@ public sealed record Settings(
     int HoverDelayMs = 500,
     bool ShowMatchClock = true,
     int FrameRateLimit = 60,
-    int AlertTimePercent = 100)
+    int AlertTimePercent = 100,
+    bool StalledMarkers = true)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -280,7 +281,8 @@ public sealed record Settings(
             PlayChoices.SnapHoverDelay(Int(root, "hover_delay_ms", d.HoverDelayMs, 0, 5000)),
             root.TryGetValue("show_match_clock", out object? v_smc) && v_smc is bool b_smc ? b_smc : d.ShowMatchClock,
             PlayChoices.SnapFrameRate(Int(root, "frame_rate_limit", d.FrameRateLimit, 1, 1000)),
-            PlayChoices.SnapAlertTime(Int(root, "alert_time_percent", d.AlertTimePercent, 1, 1000)));
+            PlayChoices.SnapAlertTime(Int(root, "alert_time_percent", d.AlertTimePercent, 1, 1000)),
+            root.TryGetValue("stalled_markers", out object? v_stm) && v_stm is bool b_stm ? b_stm : d.StalledMarkers);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -385,6 +387,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"frame_rate_limit = {PlayChoices.SnapFrameRate(FrameRateLimit)}"));
         sb.AppendLine("# How long alert lines stay on screen, in percent of normal: 67 (short), 100 (normal) or 200 (long)");
         sb.AppendLine(FormattableString.Invariant($"alert_time_percent = {PlayChoices.SnapAlertTime(AlertTimePercent)}"));
+        sb.AppendLine("# A red marker on a sidebar tab whose production is stalled (no money or no power)");
+        sb.AppendLine(FormattableString.Invariant($"stalled_markers = {(StalledMarkers ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

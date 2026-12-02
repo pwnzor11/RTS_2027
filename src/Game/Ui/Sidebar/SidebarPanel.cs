@@ -137,6 +137,9 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     /// <summary>S56: draw a marker on a tab where a finished structure waits to be placed (Settings > Play options > Ready marker on tabs).</summary>
     public bool ShowReadyMarks { get; set; } = true;
 
+    /// <summary>S57 modern P7: draw a red marker on a tab whose production is stalled (Settings > Play options > Stalled marker on tabs).</summary>
+    public bool ShowStalledMarks { get; set; } = true;
+
     /// <summary>True while the Aircraft tab is shown (the player can build aircraft).</summary>
     public bool HasAircraftTab => _hasAircraft;
 
@@ -399,6 +402,17 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
                 if ((int)tab >= l.Tabs.Count) continue;
                 Rectangle t = l.Tabs[(int)tab];
                 Shapes.Fill(batch, pixel, new Rectangle(t.Right - dot - 2, t.Y + 2, dot, dot), new Color(255, 214, 64));
+            }
+        }
+
+        if (ShowStalledMarks && TabMarks.Lit(snapshot.Tick))   // S57 modern P7: a queue on another tab is stuck
+        {
+            int dot = Math.Max(4, (int)(6 * _ui));
+            foreach (SidebarTab tab in TabMarks.Stalled(_hud, _tab))
+            {
+                if ((int)tab >= l.Tabs.Count) continue;
+                Rectangle t = l.Tabs[(int)tab];
+                Shapes.Fill(batch, pixel, new Rectangle(t.X + 2, t.Y + 2, dot, dot), new Color(232, 74, 46));
             }
         }
 
