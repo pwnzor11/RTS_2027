@@ -137,6 +137,7 @@ public static class GameKeys
         new(GameAction.JumpEdgeRight, "jump_edge_right", Camera, "Jump the view to the right edge of the map", Keys.Right, DefaultAlt: true),
         new(GameAction.JumpEdgeUp, "jump_edge_up", Camera, "Jump the view to the top edge of the map", Keys.Up, DefaultAlt: true),
         new(GameAction.JumpEdgeDown, "jump_edge_down", Camera, "Jump the view to the bottom edge of the map", Keys.Down, DefaultAlt: true),
+        new(GameAction.SlowHold, "slow_hold", System, "Hold for slow motion (half speed; single-player skirmish)", Keys.OemMinus, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -204,7 +205,7 @@ public static class GameKeys
             F(Orders, "Alt + click (map or minimap)", "Ping: a marker for you and, in a LAN game, your team"),
             F(Orders, "Right drag", "Spread the selection along the line you draw (one Move each)"),
             F(System, "Esc", "Leave a mode, then open the pause menu"),
-            A(GameAction.Pause), A(GameAction.QuickSave), A(GameAction.QuickLoad), A(GameAction.GameSpeedUp), A(GameAction.GameSpeedDown),
+            A(GameAction.Pause), A(GameAction.QuickSave), A(GameAction.QuickLoad), A(GameAction.GameSpeedUp), A(GameAction.GameSpeedDown), A(GameAction.SlowHold),
             F(System, "F1 or ?", "This list (F1 opens the console in the sandbox)"),
             A(GameAction.Talk),
             A(GameAction.DebugFog), A(GameAction.DebugOccupancy), A(GameAction.DebugPaths), A(GameAction.DebugRanges),

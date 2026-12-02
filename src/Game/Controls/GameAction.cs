@@ -195,4 +195,6 @@ public enum GameAction
     JumpEdgeUp,
     /// <summary>S56 cnc#4: jump the view to the bottom edge of the map.</summary>
     JumpEdgeDown,
+    /// <summary>S56 modern F4: hold for slow motion (half speed while held; single-player skirmish only).</summary>
+    SlowHold,
 }

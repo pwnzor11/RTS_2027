@@ -979,11 +979,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
     // M9: a LAN match locks the speed to 1x (Q-M9-h).
     private bool Networked => _lan is not null;
 
+    private readonly SlowHold _slowHold = new();   // S56 modern F4
     private bool SpeedAllowed => _skirmishMode && !_spectatorMode && Skirmish is not null && _sim is not null && !Networked;
 
     private void HandleSpeedKeys(InputFrame input, bool typing)
     {
         if (!SpeedAllowed || typing || _sim is null) return;
+        _sim.SpeedPercent = _slowHold.Update(input.IsDown(GameAction.SlowHold), _sim.SpeedPercent);   // S56 modern F4
+        if (_slowHold.Active) return;
         int delta = 0;
         if (input.ConsumePressed(GameAction.GameSpeedUp)) delta = 1;
         else if (input.ConsumePressed(GameAction.GameSpeedDown)) delta = -1;
