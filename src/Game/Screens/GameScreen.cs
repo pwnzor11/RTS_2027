@@ -585,6 +585,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         TickAutosave();                                // D-205
         TickStartCue();                                // D-205
         ApplyDoubleClickSpeed();   // S56
+        if (_sidebar is not null) _sidebar.ShowReadyMarks = _s.Settings.ReadyMarkers;
         HandleCameraKeys(input);
         HandleSelectionKeys(input);   // M11-10c: select-all-army and the control groups
         UpdateIdle(input, typing || chatTyping);   // M13-15: idle buttons, keys and alerts

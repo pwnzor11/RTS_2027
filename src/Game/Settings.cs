@@ -104,7 +104,8 @@ public sealed record Settings(
     int StartZoomPercent = 100,
     bool PauseOnFocusLoss = true,
     int EdgeScrollBand = 12,
-    int DoubleClickMs = 350)
+    int DoubleClickMs = 350,
+    bool ReadyMarkers = true)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -260,7 +261,8 @@ public sealed record Settings(
             SnapStartZoom(Int(root, "start_zoom_percent", d.StartZoomPercent, 50, 200)),
             root.TryGetValue("pause_on_focus_loss", out object? pf) && pf is bool pfb ? pfb : d.PauseOnFocusLoss,
             PlayChoices.SnapEdgeBand(Int(root, "edge_scroll_band", d.EdgeScrollBand, 1, 200)),
-            PlayChoices.SnapDoubleClick(Int(root, "double_click_ms", d.DoubleClickMs, 100, 2000)));
+            PlayChoices.SnapDoubleClick(Int(root, "double_click_ms", d.DoubleClickMs, 100, 2000)),
+            root.TryGetValue("ready_markers", out object? v_rm) && v_rm is bool b_rm ? b_rm : d.ReadyMarkers);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -345,6 +347,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"edge_scroll_band = {PlayChoices.SnapEdgeBand(EdgeScrollBand)}"));
         sb.AppendLine("# Double-click window in milliseconds: 250 (fast), 350 (normal) or 500 (slow)");
         sb.AppendLine(FormattableString.Invariant($"double_click_ms = {PlayChoices.SnapDoubleClick(DoubleClickMs)}"));
+        sb.AppendLine("# A marker on a sidebar tab where a finished structure or defence waits to be placed");
+        sb.AppendLine(FormattableString.Invariant($"ready_markers = {(ReadyMarkers ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();
