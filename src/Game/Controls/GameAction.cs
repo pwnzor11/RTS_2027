@@ -187,4 +187,12 @@ public enum GameAction
     CameoArchive,
     /// <summary>U-12: open or close the tech-tree viewer.</summary>
     TechTree,
+    /// <summary>S56 cnc#4: jump the view to the left edge of the map.</summary>
+    JumpEdgeLeft,
+    /// <summary>S56 cnc#4: jump the view to the right edge of the map.</summary>
+    JumpEdgeRight,
+    /// <summary>S56 cnc#4: jump the view to the top edge of the map.</summary>
+    JumpEdgeUp,
+    /// <summary>S56 cnc#4: jump the view to the bottom edge of the map.</summary>
+    JumpEdgeDown,
 }

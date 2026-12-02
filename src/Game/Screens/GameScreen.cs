@@ -2127,6 +2127,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_sim is null) return;
         if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase();
         if (input.ConsumePressed(GameAction.CentreOnSelection)) CentreOnSelection();   // QOL-05
+        JumpToEdgeKeys(input);   // S56 cnc#4
         if (input.ConsumePressed(GameAction.ZoomIn)) ZoomByKey(1);    // S47 cnc#3: the wheel's job for a touchpad, about the middle of the map view
         if (input.ConsumePressed(GameAction.ZoomOut)) ZoomByKey(-1);
         if (input.ConsumePressed(GameAction.LastAlert) && _alerts.JumpTarget(_source.Current.Tick) is { } alertAt) CentreCameraOn(alertAt);   // M11-10d
@@ -2139,6 +2140,20 @@ public sealed class GameScreen : IScreen, IFocusPausable
             if (ctrl) _bookmarks[i] = _camera.WorldFromScreen(new Point(map.Width / 2, map.Height / 2));
             else if (_bookmarks[i] is { } at) CentreCameraOn(at);
         }
+    }
+
+    // S56 cnc#4: Alt + an arrow key puts the view flush with that edge of the map.
+    private void JumpToEdgeKeys(InputFrame input)
+    {
+        int dx = 0, dy = 0;
+        if (input.ConsumePressed(GameAction.JumpEdgeLeft)) dx = -1;
+        if (input.ConsumePressed(GameAction.JumpEdgeRight)) dx = 1;
+        if (input.ConsumePressed(GameAction.JumpEdgeUp)) dy = -1;
+        if (input.ConsumePressed(GameAction.JumpEdgeDown)) dy = 1;
+        if (dx == 0 && dy == 0) return;
+        Viewport map = MapViewport();
+        SimSnapshot snap = _source.Current;
+        _camera.MoveTo(CameraEdgeJump.Jump(_camera.Position, dx, dy, snap.MapWidth, snap.MapHeight, new Vector2(map.Width, map.Height) / _camera.Zoom));
     }
 
     // QOL-05: the centre of the selected units, or of the selected building when no unit is selected.
