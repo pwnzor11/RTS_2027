@@ -104,10 +104,12 @@ public class S56OpenerCatalogTests
     }
 
     [Fact]
-    public void Shipped_HasFourToEightOpenersPerFaction_AndTempoValues()
+    public void Shipped_HasOnlyScreenedOpeners_AndTempoValues()
     {
+        // s56 screen: only openers near even against plain tier 5 ship; the rest wait in openers_unscreened.toml (docs/balance/s56_openers.md)
         var c = Shipped;
-        foreach (Faction f in Playable) Assert.InRange(c.For(f).Count, 4, 8);
+        foreach (Faction f in Playable) Assert.InRange(c.For(f).Count, 0, OpenerCatalog.MaxPerFaction);
+        Assert.Equal(new[] { "fast_expand", "turtle_economy" }, c.For(Faction.Authority).Select(o => o.Id));
         Assert.Equal((1250, 800), (c.SlowPermille, c.FastPermille));
     }
 
@@ -157,5 +159,18 @@ public class S56OpenerCatalogTests
     {
         foreach (DifficultyProfile p in TestWorld.LoadedTiers)
             Assert.Equal(Shipped.All.Count, p.Openers.All.Count);
+    }
+
+    [Fact]
+    public void Parked_unscreened_openers_still_load_and_name_real_buildings()
+    {
+        string dir = TempDirWith(File.ReadAllText(Path.Combine(AiDir, "openers_unscreened.toml")));
+        try
+        {
+            OpenerCatalog c = OpenerCatalog.Load(dir);
+            Assert.Equal(20, c.All.Count);
+            foreach (OpenerDef o in c.All) Assert.Equal(1000, o.InfantrySharePermille + o.VehicleSharePermille + o.AirSharePermille);
+        }
+        finally { Directory.Delete(dir, true); }
     }
 }

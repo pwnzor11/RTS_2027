@@ -63,6 +63,23 @@ public class S56BuildPlanAiTests
 
     private static DifficultyProfile Tier3 => TestWorld.LoadedTiers[2];
 
+    /// <summary>Tier 3 with the shipped openers plus the parked (unscreened) ones, so the mechanism tests keep their two_factory_rush case after the
+    /// s56 screen moved it out of openers.toml. Authority order: fast_expand 0, turtle_economy 1, two_factory_rush 2, tech_to_air 3, early_superweapon 4.</summary>
+    private static readonly Lazy<DifficultyProfile> Tier3AllLazy = new(() =>
+    {
+        string difficulty = DifficultyLoader.PathBesideRules(TestWorld.RulesDir);
+        string ai = Path.GetDirectoryName(difficulty)!;
+        string dir = Path.Combine(Path.GetTempPath(), "s56-openers-all-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        File.Copy(difficulty, Path.Combine(dir, Path.GetFileName(difficulty)));
+        File.WriteAllText(Path.Combine(dir, OpenerCatalog.FileName),
+            File.ReadAllText(Path.Combine(ai, OpenerCatalog.FileName)) + "\n" + File.ReadAllText(Path.Combine(ai, "openers_unscreened.toml")));
+        try { return DifficultyLoader.Load(Path.Combine(dir, Path.GetFileName(difficulty)))[2]; }   // the loader attaches the catalog beside the file to every tier and faction table
+        finally { Directory.Delete(dir, true); }
+    });
+
+    private static DifficultyProfile Tier3All => Tier3AllLazy.Value;
+
     [Fact]
     public void NoPlan_EveryPartIsIdentical_WithAndWithoutTheCatalog()
     {
@@ -80,9 +97,9 @@ public class S56BuildPlanAiTests
     [Fact]
     public void Plan_AtTickZero_AiFollowsTheOpener()
     {
-        OpenerDef rush = Tier3.Openers.For(Faction.Authority).First(o => o.Id == "two_factory_rush");
-        int index = Tier3.Openers.For(Faction.Authority).ToList().IndexOf(rush);
-        var rig = new Rig(Tier3);
+        OpenerDef rush = Tier3All.Openers.For(Faction.Authority).First(o => o.Id == "two_factory_rush");
+        int index = Tier3All.Openers.For(Faction.Authority).ToList().IndexOf(rush);
+        var rig = new Rig(Tier3All);
         rig.Plan(index, BuildTempo.Normal);
         rig.Run(9000);
         Assert.Equal(new BuildPlan((byte)index, BuildTempo.Normal, 3, 1), rig.Sim.ViewFor(0).BuildPlan);
@@ -95,9 +112,9 @@ public class S56BuildPlanAiTests
     [Fact]
     public void Plan_ChangesTheOutcome_VersusNoPlan()
     {
-        var plain = new Rig(Tier3);
-        var planned = new Rig(Tier3);
-        planned.Plan(1, BuildTempo.Normal);
+        var plain = new Rig(Tier3All);
+        var planned = new Rig(Tier3All);
+        planned.Plan(2, BuildTempo.Normal);
         plain.Run(4000); planned.Run(4000);
         Assert.NotEqual(plain.Placed, planned.Placed);
     }
@@ -105,8 +122,8 @@ public class S56BuildPlanAiTests
     [Fact]
     public void RePick_ReplacesOnlyTheUnbuiltTail()
     {
-        var rig = new Rig(Tier3);
-        rig.Plan(1, BuildTempo.Normal);   // two_factory_rush
+        var rig = new Rig(Tier3All);
+        rig.Plan(2, BuildTempo.Normal);   // two_factory_rush
         rig.Run(7197);                    // tick 7200
         Assert.Equal(7200, rig.Sim.Tick);
         string[] before = rig.Ai.BuildOrder.ToArray();
