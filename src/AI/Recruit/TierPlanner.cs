@@ -207,7 +207,7 @@ internal sealed class TierPlanner
     public int HarvestersWanted(RecruitKnowledge k)
     {
         int refinery = SimRules.IndexOf(k.Rules.Buildings, _faction.RefineryId, b => b.Id);
-        bool expanded = (_p.ExpansionTick > 0 || Bias.Expand) && refinery >= 0 && k.BuildingCount[refinery] >= 2;
+        bool expanded = (ExpansionTickNow > 0 || Bias.Expand) && refinery >= 0 && k.BuildingCount[refinery] >= 2;
         return _p.HarvesterTarget + _faction.ExtraHarvesters + (expanded ? 1 : 0);
     }
 
@@ -229,7 +229,7 @@ internal sealed class TierPlanner
     /// <summary>The aircraft (an air-locomotion vehicle type) to queue now in the Aircraft lane (M4-04) (Air flag, unlocked, fewer than <see cref="MaxAircraft"/> flying or queued), or -1.</summary>
     public int WantedAircraft(RecruitKnowledge k)
     {
-        if (!_p.Air || _faction.AirProducerId is null) return -1;
+        if (!(_p.Air || Plan.WantsAir) || _faction.AirProducerId is null) return -1;
         SimRules rules = k.Rules;
         // M4-12: the best buildable aircraft of the faction, not just the first: a ground attacker of the highest tier (the bomber, the
         // Great Dirigible); a pure anti-air fighter only once enemy aircraft were seen
@@ -251,7 +251,7 @@ internal sealed class TierPlanner
         foreach (QueueItemView it in k.Queue(ProductionCategory.Aircraft).Items) have++;
         foreach (ViewActor a in k.Army) if (a.Kind == ActorKind.Vehicle && rules.Vehicles[a.TypeIndex].Locomotion == Locomotion.Air) have++;
         foreach (ViewActor a in k.Home) if (a.Kind == ActorKind.Vehicle && rules.Vehicles[a.TypeIndex].Locomotion == Locomotion.Air) have++;
-        return have < Bias.AircraftCap ? _aircraft : -1;
+        return have < Bias.AircraftCap + (Plan.WantsAir && Plan.AirShare >= 250 ? 1 : 0) ? _aircraft : -1;   // S56: a big air share keeps one more flying
     }
 
     public void AircraftQueued() => AircraftOrdered++;
@@ -359,6 +359,12 @@ internal sealed class TierPlanner
     /// <summary>M5-02: the commander's directive as knob values, set by the AI each decision (<see cref="DirectiveBias.Plain"/> = none).</summary>
     public DirectiveBias Bias { get; set; } = DirectiveBias.Plain;
 
+    /// <summary>S56 A-09: the LLM build plan as knob values, set by the AI each decision (<see cref="PlanBias.Plain"/> = none).</summary>
+    public PlanBias Plan { get; set; } = PlanBias.Plain;
+
+    /// <summary>S56 A-09: the expansion tick in force (the profile's own without a plan).</summary>
+    private int ExpansionTickNow => Plan.ExpansionTick(_p.ExpansionTick);
+
     /// <summary>S24 (D-241 TechTo): the tier the commander ordered (2..5), 0 = no order. The gates up to it join the build order at once.</summary>
     public int TechTier { get; set; }
 
@@ -390,7 +396,7 @@ internal sealed class TierPlanner
             if (build.StepsOf(_faction.RefineryId) <= Math.Max(have, 1)) build.InsertAfter(_faction.RefineryId, _faction.RefineryId);
         }
         bool techOrder = TechTier >= 2;   // S24 TechTo: the gates go in regardless of the clock and the army size
-        if (((_p.ExpansionTick > 0 && tick >= _p.ExpansionTick) || Bias.Expand) && build.StepsOf(_faction.RefineryId) < 2)
+        if (((ExpansionTickNow > 0 && tick >= ExpansionTickNow) || Bias.Expand) && build.StepsOf(_faction.RefineryId) < 2)
         {
             // Q-65 (D-182): the high-tier Directorate (air flag) bought its second Smelter Vent behind the whole tech list and ran on one Scraper
             // for 6 000+ ticks; the expansion refinery now goes right after the Assembly Bore, like the other factions' economy-first order.
@@ -410,8 +416,8 @@ internal sealed class TierPlanner
             build.Extend(research);
         // M4-12: tier climbing on a schedule (flag UseUpgrades): the tier-2 gate, then the tier-3 gate. A lost gate is rebuilt (the build
         // order counts owned structures), so the tier comes back.
-        if ((up && techArmy && tick >= tune.Tier2GateTick * Bias.GatePermille / 1000 || techOrder) && _faction.Tier2GateId is string g2 && build.StepsOf(g2) < 1) build.Extend(g2);
-        if ((up && tick >= Tier3GateTick * Bias.GatePermille / 1000 && k.Army.Count >= ArmyBeforeTier3 * Bias.Tier3ArmyPermille / 1000 || TechTier >= 3) && _faction.Tier3GateId is string g3
+        if ((up && techArmy && tick >= tune.Tier2GateTick * Bias.GatePermille / 1000 * Plan.TempoPermille / 1000 || techOrder) && _faction.Tier2GateId is string g2 && build.StepsOf(g2) < 1) build.Extend(g2);
+        if ((up && tick >= Tier3GateTick * Bias.GatePermille / 1000 * Plan.TempoPermille / 1000 && k.Army.Count >= ArmyBeforeTier3 * Bias.Tier3ArmyPermille / 1000 || TechTier >= 3) && _faction.Tier3GateId is string g3
             && k.View.Tier >= 2 && build.StepsOf(g3) < 1) build.Extend(g3);   // (tune) M4-12 round 2: time AND army
         // M4-12: a garrisonable defence near the base (flag RespondToAttacks: tier 2+); the garrison manager fills it with idle infantry
         if (_p.RespondToAttacks && _faction.GarrisonId is string gar && k.Army.Count >= ArmyBeforeGarrison && build.StepsOf(gar) < 1) build.Extend(gar);

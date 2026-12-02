@@ -42,7 +42,7 @@ public sealed class M6ContractTests
     [Fact]
     public void FormatVersions_ArePinned()
     {
-        Assert.Equal(16, SimWriter.SaveVersion);   // VET-1 took 11, M7-02 12
+        Assert.Equal(17, SimWriter.SaveVersion);   // VET-1 took 11, M7-02 12
         Assert.Equal(17, ReplayWriter.Version);
         Assert.Equal(12, RulesHash.FormatVersion);
     }
@@ -52,9 +52,9 @@ public sealed class M6ContractTests
     {
         var sim = ScriptedGame.NewSim(ScriptedGame.Setup());
         string[] names = sim.StateParts.Select(p => p.Name).ToArray();
-        Assert.Equal(new[] { "stats", "directive", "rigs", "salvage", "veterancy", "shipments", "beachhead", "naval", "commander_orders", "props", "mines", "beacon_orders" }, names[^12..]);   // S44 M-15 appended "beacon_orders", M-01 "mines"; VET-1 appended "veterancy", M7-02 the last three
-        Assert.Same(sim.Rigs, sim.StateParts[^10]);
-        Assert.Same(sim.Salvage, sim.StateParts[^9]);
+        Assert.Equal(new[] { "stats", "directive", "rigs", "salvage", "veterancy", "shipments", "beachhead", "naval", "commander_orders", "props", "mines", "beacon_orders", "build_plan" }, names[^13..]);   // S44 M-15 appended "beacon_orders", M-01 "mines"; VET-1 appended "veterancy", M7-02 the last three
+        Assert.Same(sim.Rigs, sim.StateParts[^11]);
+        Assert.Same(sim.Salvage, sim.StateParts[^10]);
     }
 
     [Fact]

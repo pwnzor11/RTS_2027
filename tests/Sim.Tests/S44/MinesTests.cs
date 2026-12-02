@@ -210,7 +210,7 @@ public sealed class MinesTests
         a.Step(new[] { Lay(a, la) });
         b.Step(Array.Empty<Command>());
         Assert.NotEqual(a.ComputeStateHash(), b.ComputeStateHash());
-        Assert.Equal("mines", a.StateParts[^2].Name);   // S44 M-15 appended "beacon_orders" after it
+        Assert.Equal("mines", a.StateParts[^3].Name);   // S44 M-15 appended "beacon_orders" after it, S56 A-09 "build_plan"
         _ = lb;
     }
 

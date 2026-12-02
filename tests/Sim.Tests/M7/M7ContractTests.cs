@@ -314,15 +314,15 @@ public sealed class M7ContractTests
     [Fact]
     public void Formats_AndPartOrder_ArePinned()
     {
-        Assert.Equal(16, SimWriter.SaveVersion);
+        Assert.Equal(17, SimWriter.SaveVersion);
         Assert.Equal(17, ReplayWriter.Version);
         Assert.Equal(17, ReplayWriter.OldestReadableVersion);
         var sim = ScriptedGame.NewSim(ScriptedGame.Setup());
         string[] names = sim.StateParts.Select(p => p.Name).ToArray();
-        Assert.Equal(new[] { "salvage", "veterancy", "shipments", "beachhead", "naval", "commander_orders", "props", "mines", "beacon_orders" }, names[^9..]);   // S44 M-01: "mines" appended, M-15 "beacon_orders"
-        Assert.Same(sim.Shipments, sim.StateParts[^7]);
-        Assert.Same(sim.Beachhead, sim.StateParts[^6]);
-        Assert.Same(sim.Naval, sim.StateParts[^5]);
+        Assert.Equal(new[] { "salvage", "veterancy", "shipments", "beachhead", "naval", "commander_orders", "props", "mines", "beacon_orders", "build_plan" }, names[^10..]);   // S44 M-01: "mines" appended, M-15 "beacon_orders"
+        Assert.Same(sim.Shipments, sim.StateParts[^8]);
+        Assert.Same(sim.Beachhead, sim.StateParts[^7]);
+        Assert.Same(sim.Naval, sim.StateParts[^6]);
     }
 
     [Fact]
