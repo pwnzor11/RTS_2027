@@ -118,7 +118,8 @@ public sealed record Settings(
     bool StalledMarkers = true,
     bool StickyCtrl = false,
     bool ShowAllRallies = false,
-    int BankReminderCredits = 0)
+    int BankReminderCredits = 0,
+    int GlideSpeedPercent = 100)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -288,7 +289,8 @@ public sealed record Settings(
             root.TryGetValue("stalled_markers", out object? v_stm) && v_stm is bool b_stm ? b_stm : d.StalledMarkers,
             root.TryGetValue("sticky_ctrl", out object? v_sct) && v_sct is bool b_sct ? b_sct : d.StickyCtrl,
             root.TryGetValue("show_all_rallies", out object? v_sar) && v_sar is bool b_sar ? b_sar : d.ShowAllRallies,
-            PlayChoices.SnapBankReminder(Int(root, "bank_reminder_credits", d.BankReminderCredits, 0, 1000000)));
+            PlayChoices.SnapBankReminder(Int(root, "bank_reminder_credits", d.BankReminderCredits, 0, 1000000)),
+            PlayChoices.SnapGlideSpeed(Int(root, "glide_speed_percent", d.GlideSpeedPercent, 1, 1000)));
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -401,6 +403,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"show_all_rallies = {(ShowAllRallies ? "true" : "false")}"));
         sb.AppendLine("# Bank reminder: a toast when this many credits sit unspent for a minute; 0 = off, 2000, 5000 or 10000");
         sb.AppendLine(FormattableString.Invariant($"bank_reminder_credits = {PlayChoices.SnapBankReminder(BankReminderCredits)}"));
+        sb.AppendLine("# Speed of smooth camera jumps in percent of normal: 50 (slow), 100 (normal) or 200 (fast)");
+        sb.AppendLine(FormattableString.Invariant($"glide_speed_percent = {PlayChoices.SnapGlideSpeed(GlideSpeedPercent)}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

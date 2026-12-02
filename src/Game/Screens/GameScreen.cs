@@ -625,7 +625,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             if (keyDirection + edge != Vector2.Zero || input.MiddleDragging) _glideTarget = null;
             else
             {
-                _camera.MoveTo(CameraGlide.Step(_camera.Position, glide, (float)t.ElapsedGameTime.TotalSeconds, out bool arrived));
+                _camera.MoveTo(CameraGlide.Step(_camera.Position, glide, (float)t.ElapsedGameTime.TotalSeconds, CameraGlide.RateFor(_s.Settings.GlideSpeedPercent), out bool arrived));
                 if (arrived) _glideTarget = null;
             }
         }

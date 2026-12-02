@@ -65,6 +65,7 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "Sticky Ctrl (tap to hold)", st => st.StickyCtrl, (st, v) => st with { StickyCtrl = v });   // S57 modern X7
         Toggle(rows, "Show all rally points", st => st.ShowAllRallies, (st, v) => st with { ShowAllRallies = v });   // S57 QOL-10
         Choice(rows, "Bank reminder", PlayChoices.BankReminders, st => st.BankReminderCredits, (st, v) => st with { BankReminderCredits = v }, PlayChoices.BankReminderText);   // S57 modern F3
+        Choice(rows, "Camera glide speed", PlayChoices.GlideSpeeds, st => st.GlideSpeedPercent, (st, v) => st with { GlideSpeedPercent = v }, PlayChoices.GlideSpeedText);   // S57 modern C3
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>

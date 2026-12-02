@@ -114,4 +114,18 @@ public static class PlayChoices
         10000 => "10000 credits",
         _ => "5000 credits",
     };
+
+    /// <summary>S57: camera glide speed in percent of normal: slow, normal (today) and fast.</summary>
+    public static readonly IReadOnlyList<int> GlideSpeeds = new[] { 50, 100, 200 };
+
+    /// <summary>The glide speed snapped to a choice.</summary>
+    public static int SnapGlideSpeed(int percent) => Snap(GlideSpeeds, percent);
+
+    /// <summary>"Slow", "Normal" or "Fast".</summary>
+    public static string GlideSpeedText(int percent) => SnapGlideSpeed(percent) switch
+    {
+        50 => "Slow",
+        200 => "Fast",
+        _ => "Normal",
+    };
 }
