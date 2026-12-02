@@ -45,6 +45,32 @@ internal sealed class ProductionManager
     /// <summary>M5-02: the commander's directive as knob values, set by the AI each decision (<see cref="DirectiveBias.Plain"/> = none).</summary>
     public DirectiveBias Bias { get; set; } = DirectiveBias.Plain;
 
+    /// <summary>S56 A-09: the LLM build plan as knob values, set by the AI each decision (<see cref="PlanBias.Plain"/> = none: nothing below changes).</summary>
+    public PlanBias Plan { get; set; } = PlanBias.Plain;
+
+    /// <summary>S56 A-09: credits ordered per lane since the plan was applied (infantry, vehicle, aircraft). Saved with the plan block of the AI state.</summary>
+    internal readonly long[] PlanSpent = new long[3];
+
+    /// <summary>S56 A-09: credits a lane may run ahead of its share before it waits for the others.</summary>
+    public const int PlanSlack = 500;   // (tune)
+
+    private static int LaneIndex(ProductionCategory cat) => cat == ProductionCategory.Infantry ? 0 : cat == ProductionCategory.Aircraft ? 2 : 1;
+
+    private void Spend(ProductionCategory cat, int cost) { if (Plan.Set) PlanSpent[LaneIndex(cat)] += cost; }
+
+    /// <summary>S56 A-09: true when a lane has spent more than its plan share allows (plus <see cref="PlanSlack"/>) and the other lane can still
+    /// buy something, so the credits go there instead.</summary>
+    private bool PlanOver(RecruitKnowledge k, ProductionCategory cat, int[] otherBag, ProductionCategory otherCat)
+    {
+        if (!Plan.Set) return false;
+        int lane = LaneIndex(cat);
+        long total = PlanSpent[0] + PlanSpent[1] + PlanSpent[2];
+        int share = lane == 0 ? Plan.InfantryShare : Plan.VehicleShare;
+        if (PlanSpent[lane] * 1000 <= share * total + (long)PlanSlack * 1000) return false;
+        foreach (int t in otherBag) if (k.Buildable(otherCat, t)) return true;
+        return false;
+    }
+
     /// <summary>Units queued so far (infantry + vehicles).</summary>
     public int Queued { get; private set; }
 
@@ -162,6 +188,7 @@ internal sealed class ProductionManager
         Func<int, int> cost)
     {
         if (k.Queue(cat).Items.Count > 0) return;
+        if (Plan.Set && (cat == ProductionCategory.Infantry ? PlanOver(k, cat, _veh, ProductionCategory.Vehicle) : PlanOver(k, cat, _inf, ProductionCategory.Infantry))) return;   // S56 A-09
         if (_tier is { Profile.ArmyCap: > 0 } && (_tier.Profile.ArmyCapUntilTick == 0 || k.View.Tick < _tier.Profile.ArmyCapUntilTick) && k.Army.Count + k.Home.Count + k.Detached.Count >= _tier.Profile.ArmyCap) return;   // S15 lbknob: swarm cap
         if (cat == ProductionCategory.Infantry && _tactics != null && _tactics.HoldInfantry(k)) return;   // M7-10
         int type = cat == ProductionCategory.Vehicle ? PeekVehicle(k.Rules) : mix[idx % mix.Length];
@@ -182,6 +209,7 @@ internal sealed class ProductionManager
             if (aircraft && k.Queue(lane).Items.Count > 0) return;
             if (!k.Buildable(lane, wanted) || k.Hud.Cash + k.Hud.Stored < cost(wanted) + OrderReserve) return;
             sink.Build(lane, wanted);
+            Spend(aircraft ? ProductionCategory.Aircraft : cat, cost(wanted));   // S56 A-09
             if (aircraft) _tier!.AircraftQueued();
             Queued++;
             return;
@@ -198,11 +226,13 @@ internal sealed class ProductionManager
                 if (k.Buildable(cat, t) && cost(t) + OrderReserve <= funds && (best < 0 || cost(t) > cost(best))) best = t;
             if (best < 0) return;
             sink.Build(cat, best);
+            Spend(cat, cost(best));   // S56 A-09
             Queued++;
             return;
         }
         if (funds < cost(type) + reserve) return;
         sink.Build(cat, type);
+        Spend(cat, cost(type));   // S56 A-09
         if (cat == ProductionCategory.Vehicle && _first) _first = false;
         else
         {
