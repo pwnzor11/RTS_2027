@@ -39,7 +39,7 @@ QoL items (D-369). Save format 17, replay 18, LAN protocol 2, lobby blob 5. Deci
     were needed to see that the plan adds ~nothing. Always run the matching no-plan arm.
   - **Anthropic API on the cluster:** the key goes into a Kubernetes Secret piped over SSH stdin from secrets.env (never printed or written to a file),
     and `kjob.py --secret-env ANTHROPIC_API_KEY:anthropic-key:key` maps it into the pod. Reading secrets.env needs the owner's explicit OK in chat.
-    `ai commander` now prints tokens in/out per game. One tier-5 game ≈ 23 000 input and 2 000-3 000 output tokens (12-40 calls).
+    `ai commander` now prints tokens in/out per game. A full tier-5 game averages about 50 000-57 000 input and 3 600-8 200 output tokens (Sonnet lowest output, Haiku highest); the short pilot games used about 23 000 in.
   - Re-pins after a new state part: goldens (RTS_UPDATE_GOLDEN=1), CombatTests final hash, WaveCommitTests, SkirmishDefaultHashTests, every
     `Equal(17, Replay...)` version pin (Sim and Scripting tests: grep `Equal(1[0-9], .*Version`), ReplayTests' "reads versions" text and its
     InlineData list, MissionHeaderTests' future version.

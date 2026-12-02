@@ -918,7 +918,7 @@ Save format 17, replay format 18 (older dev saves and replays are refused, D-220
 - Two windows as two PCs (test aid): set `RTS_2027_USER_DIR` before starting the game (`scratch\s56\coop\host.bat` and `guest.bat` do it): each
   window keeps its own settings.toml and co-op files in that folder; without the variable the folder is %APPDATA%\RTS_2027 as before.
 - Field Manual: Part II has a "Co-op Campaign" page after "Ways to Play", and the Replays paragraph says replays play campaign missions exactly.
-- LLM commander with a build plan (needs an LLM provider, Authority AI with Cmdr on): in the first second the chat shows "<name> opens with a fast
+- LLM commander with a build plan (needs an LLM provider, Authority AI with Cmdr on): shortly after the game starts (once the provider replies) the chat shows "<name> opens with a fast
   expansion." or "... a defended economy."; at most once later "<name> switches to <title>." (first lost fight or minute 6). With chat off, no line.
 - QoL (Settings > Play options and Controls; docs/reviews/2026-12-01_s56_qol_pick.md): Alt+Left/Right/Up/Down jumps the view to that map edge and
   Alt+Home goes back; Alt+F follows the selection until you scroll (toast "Camera follows the selection" / "Camera follow off"); Alt+M switches all
