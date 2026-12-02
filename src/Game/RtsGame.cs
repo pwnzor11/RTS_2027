@@ -43,6 +43,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     private KeyboardState _previousKeys;
     private KeyboardState _previousSeen;   // S56: last frame's keyboard as the game saw it (sticky Shift)
     private readonly StickyShift _stickyShift = new();
+    private bool _muteKey;   // S56: Alt+M has sound switched off (this run only)
     private MouseState _previousMouse;
     private int _framesCounted;
     private double _fpsWindowSeconds;
@@ -211,11 +212,18 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
             _services.Settings.Save();
         }
 
+        if (input.ConsumePressed(GameAction.MuteSound))   // S56: Alt + M
+        {
+            _muteKey = !_muteKey;
+            Window.Title = _muteKey ? "RTS_2027 - sound off (Alt+M)" : "RTS_2027 - sound on";
+            _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
+        }
+
         if (input.ConsumePressed(GameAction.Screenshot)) _screenshotRequested = true;   // S47: taken at the end of this frame's draw
 
         if (_services is { } svc)
         {
-            bool mutedNow = AudioSettings.MutedNow(svc.Settings, IsActive);   // S47 cnc#35: Settings > Play options > Mute in background
+            bool mutedNow = AudioSettings.MutedNow(svc.Settings, IsActive, _muteKey);   // S47 cnc#35: Settings > Play options > Mute in background
             if (mutedNow != _mutedInBackground)
             {
                 _mutedInBackground = mutedNow;

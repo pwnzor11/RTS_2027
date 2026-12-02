@@ -140,6 +140,7 @@ public static class GameKeys
         new(GameAction.SlowHold, "slow_hold", System, "Hold for slow motion (half speed; single-player skirmish)", Keys.OemMinus, DefaultAlt: true),
         new(GameAction.CameraBack, "camera_back", Camera, "Go back to the view before the last jump (again: the one before)", Keys.Home, DefaultAlt: true),
         new(GameAction.CameraFollow, "camera_follow", Camera, "Camera follows the selected units until you scroll (toggle)", Keys.F, DefaultAlt: true),
+        new(GameAction.MuteSound, "mute_sound", System, "Switch all sound off or on", Keys.M, KeyContext.Both, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -214,7 +215,7 @@ public static class GameKeys
             A(GameAction.DebugStep), A(GameAction.DebugSpectator),
             A(GameAction.SpecView), A(GameAction.SpecSpeed1), A(GameAction.SpecSpeed2), A(GameAction.SpecSpeed4), A(GameAction.SpecSpeed8),
             A(GameAction.SpecDetail),
-            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.CameoArchive),
+            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.MuteSound), A(GameAction.CameoArchive),
             A(GameAction.TechTree),
         };
     }

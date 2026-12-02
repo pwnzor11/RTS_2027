@@ -201,4 +201,6 @@ public enum GameAction
     CameraBack,
     /// <summary>S56 modern: the camera follows the selected units until you scroll (toggle).</summary>
     CameraFollow,
+    /// <summary>S56 cnc#35 follow-up: switch all sound off or on (the saved volumes are not changed). Works in every game and menu.</summary>
+    MuteSound,
 }
