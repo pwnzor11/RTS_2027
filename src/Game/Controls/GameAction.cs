@@ -210,4 +210,6 @@ public enum GameAction
     VolumeUp,
     /// <summary>S57 U-13 (cnc#35 follow-up): master volume down by 10 (Alt + Page Down).</summary>
     VolumeDown,
+    /// <summary>S57 U-13 (cnc#3 follow-up): go back to the start zoom about the middle of the view (Alt + Z).</summary>
+    ZoomReset,
 }

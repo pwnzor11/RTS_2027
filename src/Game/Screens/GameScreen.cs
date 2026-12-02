@@ -2189,6 +2189,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
         if (input.ConsumePressed(GameAction.ZoomIn)) ZoomByKey(1);    // S47 cnc#3: the wheel's job for a touchpad, about the middle of the map view
         if (input.ConsumePressed(GameAction.ZoomOut)) ZoomByKey(-1);
+        if (input.ConsumePressed(GameAction.ZoomReset))   // S57 cnc#3 (follow-up): Alt + Z, back to Settings > Play options > Start zoom
+            _camera.SetZoomPercent(_s.Settings.StartZoomPercent, (_sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height)).Center);
         if (input.ConsumePressed(GameAction.LastAlert) && _alerts.JumpTarget(_source.Current.Tick) is { } alertAt) CentreCameraOn(alertAt);   // M11-10d
         bool ctrl = input.IsDown(Keys.LeftControl) || input.IsDown(Keys.RightControl);
         GameAction[] keys = { GameAction.Bookmark1, GameAction.Bookmark2, GameAction.Bookmark3, GameAction.Bookmark4 };
