@@ -34,6 +34,7 @@ public sealed class PlaySettingsScreen : IScreen
             new MenuButton("<", () => StepZoom(-1)), new MenuButton(">", () => StepZoom(1))));
         Toggle(rows, "Ready marker on tabs", st => st.ReadyMarkers, (st, v) => st with { ReadyMarkers = v });   // S56 cnc#33
         Toggle(rows, "Classic mouse (left click orders)", st => st.ClassicMouse, (st, v) => st with { ClassicMouse = v });   // S56 cnc#43
+        Toggle(rows, "Smooth camera jumps", st => st.SmoothCamera, (st, v) => st with { SmoothCamera = v });   // S56 modern C3
         Choice(rows, "Edge scroll band", PlayChoices.EdgeBands, st => st.EdgeScrollBand, (st, v) => st with { EdgeScrollBand = v }, PlayChoices.EdgeBandText);   // S56 cnc#41
         Choice(rows, "Double-click speed", PlayChoices.DoubleClickMs, st => st.DoubleClickMs, (st, v) => st with { DoubleClickMs = v }, PlayChoices.DoubleClickText);   // S56 cnc#42
         rows.Add(new MenuItem(() => "Back", Back));

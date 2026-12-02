@@ -611,6 +611,15 @@ public sealed class GameScreen : IScreen, IFocusPausable
             _s.Settings.EdgeScroll, _s.WindowActive(), busy, _s.Settings.EdgeScrollBand, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar
         bool shift = input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift);
         _camera.PanScreen(CameraScroll.FrameDelta(keyDirection + edge, _s.Settings.ScrollSpeed, shift, (float)t.ElapsedGameTime.TotalSeconds));
+        if (_glideTarget is { } glide)   // S56 modern C3: any manual scroll ends the glide
+        {
+            if (keyDirection + edge != Vector2.Zero || input.MiddleDragging) _glideTarget = null;
+            else
+            {
+                _camera.MoveTo(CameraGlide.Step(_camera.Position, glide, (float)t.ElapsedGameTime.TotalSeconds, out bool arrived));
+                if (arrived) _glideTarget = null;
+            }
+        }
 
         // Middle-drag: the map follows the cursor, so the view moves opposite to the mouse.
         if (input.MiddleDragging) _camera.PanScreen(-input.MouseDelta.ToVector2());
@@ -2360,12 +2369,21 @@ public sealed class GameScreen : IScreen, IFocusPausable
     /// <summary>Centres the map view on a world point, clamped to the map (the same move as the start view).</summary>
     private void CentreCameraOn(Vector2 centre)
     {
+        Vector2 before = _camera.Position;
         int mapWidth = _s.Viewport.Width - SidebarLayout.WidthFor(_s.Viewport.Width, _s.UiFactor);
         Vector2 size = new Vector2(Math.Max(1, mapWidth), _s.Viewport.Height) / _camera.Zoom;
         Vector2 target = centre - size / 2f;
         _camera.PanScreen((target - _camera.WorldFromScreen(Point.Zero)) * _camera.Zoom);
         _camera.Clamp(_source.Current.MapWidth, _source.Current.MapHeight, new Viewport(0, 0, Math.Max(1, mapWidth), _s.Viewport.Height));
+        if (_s.Settings.SmoothCamera && _source.Current.Tick > 20 && before != _camera.Position)   // S56 modern C3: glide there instead of snapping
+        {
+            _glideTarget = _camera.Position;
+            _camera.MoveTo(before);
+        }
+        else _glideTarget = null;
     }
+
+    private Vector2? _glideTarget;   // S56: where a smooth camera jump is heading
 
     // M10-19: a finished skirmish against the AI counts toward the profile records (not spectating, not a mission, not the sandbox).
     private void RecordSkirmishResult()
