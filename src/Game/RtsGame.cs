@@ -41,6 +41,8 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     private Texture2D _pixel = null!;
     private GameServices _services = null!;
     private KeyboardState _previousKeys;
+    private KeyboardState _previousSeen;   // S56: last frame's keyboard as the game saw it (sticky Shift)
+    private readonly StickyShift _stickyShift = new();
     private MouseState _previousMouse;
     private int _framesCounted;
     private double _fpsWindowSeconds;
@@ -195,7 +197,11 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
 
         KeyboardState keys = Keyboard.GetState();
         MouseState mouse = Mouse.GetState();
-        var input = new InputFrame(keys, _previousKeys, mouse, _previousMouse, _typed);
+        KeyboardState seen = keys;   // S56 modern X7: sticky Shift adds a held Shift to what the game sees
+        if (_services?.Settings.StickyShift == true) seen = _stickyShift.Apply(keys, _previousKeys, mouse, _previousMouse);
+        else if (_stickyShift.Latched) _stickyShift.Reset();
+        var input = new InputFrame(seen, _previousSeen, mouse, _previousMouse, _typed);
+        _previousSeen = seen;
         _typed.Clear();
 
         if (input.ConsumePressed(GameAction.ToggleFullscreen) && _services is not null)   // S47: Alt + Enter, as in most Windows games

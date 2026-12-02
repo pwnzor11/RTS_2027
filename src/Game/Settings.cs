@@ -107,7 +107,8 @@ public sealed record Settings(
     int DoubleClickMs = 350,
     bool ReadyMarkers = true,
     bool ClassicMouse = false,
-    bool SmoothCamera = false)
+    bool SmoothCamera = false,
+    bool StickyShift = false)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -266,7 +267,8 @@ public sealed record Settings(
             PlayChoices.SnapDoubleClick(Int(root, "double_click_ms", d.DoubleClickMs, 100, 2000)),
             root.TryGetValue("ready_markers", out object? v_rm) && v_rm is bool b_rm ? b_rm : d.ReadyMarkers,
             root.TryGetValue("classic_mouse", out object? v_cm) && v_cm is bool b_cm ? b_cm : d.ClassicMouse,
-            root.TryGetValue("smooth_camera", out object? v_sc) && v_sc is bool b_sc ? b_sc : d.SmoothCamera);
+            root.TryGetValue("smooth_camera", out object? v_sc) && v_sc is bool b_sc ? b_sc : d.SmoothCamera,
+            root.TryGetValue("sticky_shift", out object? v_ss) && v_ss is bool b_ss ? b_ss : d.StickyShift);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -357,6 +359,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"classic_mouse = {(ClassicMouse ? "true" : "false")}"));
         sb.AppendLine("# Camera jumps (Home, alerts, groups) glide instead of snapping");
         sb.AppendLine(FormattableString.Invariant($"smooth_camera = {(SmoothCamera ? "true" : "false")}"));
+        sb.AppendLine("# Sticky Shift: tap Shift once and it stays on until the next click or key");
+        sb.AppendLine(FormattableString.Invariant($"sticky_shift = {(StickyShift ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();
