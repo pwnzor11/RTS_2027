@@ -2187,7 +2187,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private void HandleCameraKeys(InputFrame input)
     {
         if (_sim is null) return;
-        if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase();
+        if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase(ShiftHeld(input));   // S57 cnc#2 (follow-up): Shift + Home steps back
         if (input.ConsumePressed(GameAction.CentreOnSelection)) CentreOnSelection();   // QOL-05
         JumpToEdgeKeys(input);   // S56 cnc#4
         if (input.ConsumePressed(GameAction.CameraFollow))   // S56
@@ -2278,7 +2278,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     private int _lastBase = -1;
 
-    private void CentreCameraOnOwnBase()
+    private void CentreCameraOnOwnBase(bool back = false)
     {
         if (_sim is null) return;
         Vector2? centre = null;
@@ -2297,7 +2297,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
                 if (b.Player == Me && !b.Ghost && b.TypeIndex == yardType)
                     yards.Add(new Vector2((b.Cell.X + b.FootprintW / 2f) * Camera.CellPx, (b.Cell.Y + b.FootprintH / 2f) * Camera.CellPx));
         Rectangle view = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
-        int at = BaseCycle.Next(yards, _camera.WorldFromScreen(view.Center), _lastBase);
+        int at = back ? BaseCycle.Previous(yards, _camera.WorldFromScreen(view.Center), _lastBase) : BaseCycle.Next(yards, _camera.WorldFromScreen(view.Center), _lastBase);
         _lastBase = at;
         if (at >= 0) centre = yards[at];
 
