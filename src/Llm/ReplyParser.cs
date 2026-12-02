@@ -15,6 +15,7 @@ public static class ReplyParser
     private const int MaxSay = 200;
     private const int MaxCell = 4095;
     private const int MaxOrders = 4;
+    private const int MaxOpenerId = 64;
     private const int MaxMinute = 600;
     /// <summary>S47 (M16-A-08): longest counter-building hold the model may ask for, in game minutes.</summary>
     public const int MaxCounterMinutes = 10;
@@ -86,7 +87,26 @@ public static class ReplyParser
         string? say = null;
         if (root.TryGetProperty("say", out var s) && s.ValueKind == JsonValueKind.String)
             say = CleanSay(s.GetString());
-        return new CommanderReply(draft, say, ReadOrders(root));
+        return new CommanderReply(draft, say, ReadOrders(root), ReadPlan(root));
+    }
+
+    /// <summary>S56 A-09: <c>{"plan":{"opener":"&lt;id&gt;","tempo":"slow|normal|fast"}}</c>. A missing or unknown tempo is not a plan; a missing
+    /// or empty opener id is not a plan. Whether the id exists is checked later, against the faction's catalog. Never affects the rest of the reply.</summary>
+    private static PlanDraft? ReadPlan(JsonElement root)
+    {
+        if (!root.TryGetProperty("plan", out var p) || p.ValueKind != JsonValueKind.Object) return null;
+        if (!p.TryGetProperty("opener", out var o) || o.ValueKind != JsonValueKind.String) return null;
+        string id = (o.GetString() ?? "").Trim();
+        if (id.Length == 0 || id.Length > MaxOpenerId) return null;
+        if (!p.TryGetProperty("tempo", out var t) || t.ValueKind != JsonValueKind.String) return null;
+        BuildTempo? tempo = Norm(t.GetString()) switch
+        {
+            "slow" => BuildTempo.Slow,
+            "normal" => BuildTempo.Normal,
+            "fast" => BuildTempo.Fast,
+            _ => null,
+        };
+        return tempo is { } tp ? new PlanDraft(id, tp) : null;
     }
 
     private static DirectiveDraft ReadDirective(JsonElement d)

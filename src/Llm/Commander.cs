@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using Rts.AI;
+using Rts.Data;
 using Rts.Sim.Core;
+using Rts.Sim.Rules;
 using Rts.Sim.View;
 
 namespace Rts.Llm;
@@ -37,9 +39,17 @@ public sealed class Commander : IDirectiveSource, ICommanderChannel, IDisposable
     private readonly object _gate = new();
     private readonly List<string> _heard = new();
     private readonly List<OrderDraft> _orders = new();   // S24 (M5-12): game thread only, taken by TakeOrders
+    private readonly OpenerCatalog _openerCatalog;       // S56 A-09
+    private readonly Faction _openerFaction;
+    private readonly IReadOnlyList<OpenerDef> _openers;  // this faction's list; empty = never ask for a plan
+    private readonly OpenerPicks _picks = new();
+    private PlanOffer _requestOffer;                     // the offer the request in flight carried
+    private CommanderReply? _pendingPlan;                // a plan reply waiting for TakePlanCommand
+    private PlanOffer _pendingOffer;
+    private PlanDraft? _currentPlan;                     // the last plan command sent
 
     // game thread only
-    private int _nextCallTick = CadenceTicks;
+    private int _nextCallTick;
     private int _requestTick;
     private int _calls;
     private bool _capNoticePosted;
@@ -62,7 +72,7 @@ public sealed class Commander : IDirectiveSource, ICommanderChannel, IDisposable
     /// <param name="chat">The shared chat log.</param>
     /// <param name="timeoutSeconds">The provider's configured call timeout (A43-NETLLM-04): a reply that arrives inside it is never stale; 0 = none known.</param>
     public Commander(byte player, IChatProvider? provider, CommanderPersona persona, string faction, int callCap, bool chatOn, CommanderChatLog chat,
-        int timeoutSeconds = 0)
+        int timeoutSeconds = 0, OpenerCatalog? openers = null)
     {
         ArgumentNullException.ThrowIfNull(persona);
         ArgumentNullException.ThrowIfNull(chat);
@@ -75,6 +85,11 @@ public sealed class Commander : IDirectiveSource, ICommanderChannel, IDisposable
         _staleTicks = Math.Max(CadenceTicks, (int)Math.Min(int.MaxValue, Math.Max(0, timeoutSeconds) * 20L));   // 20 ticks per second
         _chat = chat;
         _online = provider is not null;
+        _openerCatalog = openers ?? OpenerCatalog.Empty;
+        bool known = Enum.TryParse(_faction, true, out Faction f);
+        _openerFaction = known ? f : Faction.Neutral;
+        _openers = known ? _openerCatalog.For(f) : Array.Empty<OpenerDef>();
+        _nextCallTick = _openers.Count > 0 ? 0 : CadenceTicks;   // S56 A-09: with openers the first call (the plan) is at tick 0
     }
 
     /// <inheritdoc />
@@ -151,6 +166,12 @@ public sealed class Commander : IDirectiveSource, ICommanderChannel, IDisposable
         if (reply.Say is { } say && _chatOn)
             _chat.Add(new CommanderLine(tick, Player, Speaker, say));
         _orders.AddRange(reply.OrderList);
+        if (reply.Plan is not null && _requestOffer != PlanOffer.None && _pendingPlan is null)
+        {
+            _pendingPlan = reply;   // S56 A-09: checked against the catalog and sent by TakePlanCommand
+            _pendingOffer = _requestOffer;
+            _planTick = tick;
+        }
         if (reply.Directive is not { } d) return false;
 
         return Issue(_counter.Apply(d, tick), tick, out packedArg, out focusCell);
@@ -171,6 +192,30 @@ public sealed class Commander : IDirectiveSource, ICommanderChannel, IDisposable
         OrderDraft[] taken = _orders.ToArray();
         _orders.Clear();
         return taken;
+    }
+
+    private int _planTick;
+
+    /// <summary>S56 A-09: the plan the last reply chose, as a <see cref="CommandKind.BuildPlan"/> command, once. Game thread only. Appends the
+    /// command and returns true only for an opener the faction has, at most <see cref="BuildPlanCodec.MaxPicks"/> times a game; then posts the chat line
+    /// (<see cref="PlanText"/>) when chat is on. A re-pick that repeats the current plan sends nothing.</summary>
+    public bool TakePlanCommand(int execTick, byte player, ref ushort sequence, List<Command> outCommands)
+    {
+        if (_pendingPlan is not { } reply) return false;
+        PlanOffer offer = _pendingOffer;
+        _pendingPlan = null;
+        if (_picks.Sent >= BuildPlanCodec.MaxPicks) return false;
+        if (offer == PlanOffer.Repick && reply.Plan == _currentPlan) return false;
+        if (!reply.AddPlanCommand(_openerCatalog, _openerFaction, outCommands, execTick, player, ref sequence)) return false;
+        _picks.Record();
+        _currentPlan = reply.Plan;
+        if (_chatOn)
+        {
+            string title = _openers[DirectiveCommands.OpenerIndex(_openerCatalog, _openerFaction, reply.Plan!.Value.OpenerId)].Title;
+            _chat.Add(new CommanderLine(_planTick, Player, Speaker,
+                offer == PlanOffer.Repick ? PlanText.Switches(Speaker, title) : PlanText.Opens(Speaker, title), System: true));
+        }
+        return true;
     }
 
     private void TryStart(PlayerView view)
@@ -195,8 +240,11 @@ public sealed class Commander : IDirectiveSource, ICommanderChannel, IDisposable
             _heard.Clear();
         }
         string summary = BattlefieldSummary.Build(view, _history, chat.Length == 0 ? null : chat);
-        var request = new ChatRequest(CommanderPrompt.System(_persona, _faction),
-            new[] { new ChatMessage(ChatRole.User, CommanderPrompt.User(summary)) }, CommanderPrompt.MaxTokens);
+        PlanOffer offer = _picks.Next(view.Tick, _history, _openers.Count > 0);   // S56 A-09: a spent offer is not repeated
+        string? curId = _currentPlan?.OpenerId, curTempo = _currentPlan?.Tempo.ToString().ToLowerInvariant();
+        var request = new ChatRequest(CommanderPrompt.System(_persona, _faction, _openers, offer, curId, curTempo),
+            new[] { new ChatMessage(ChatRole.User, CommanderPrompt.User(summary, offer)) }, CommanderPrompt.MaxTokens);
+        _requestOffer = offer;
 
         _calls++;
         _requestTick = view.Tick;

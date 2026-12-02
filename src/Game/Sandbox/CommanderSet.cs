@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using Rts.AI;
+using Rts.Data;
 using Rts.Game.Screens;
 using Rts.Game.Ui.Llm;
 using Rts.Llm;
@@ -32,6 +33,7 @@ public sealed class CommanderSet : IDisposable
         var set = new CommanderSet();
         LlmConfig cfg = LlmHooks.Defaults.Resolve(app.ProviderKind, app.LlmBaseUrl, app.LlmModel);
         IReadOnlyList<CommanderPersona>? personas = null;
+        OpenerCatalog? openers = null;   // S56 A-09: loaded once, on the first commander
         foreach ((byte player, SkirmishSlot slot) in slots)
         {
             if (!slot.Commander || driver.AiOf(player) is null) continue;
@@ -39,7 +41,7 @@ public sealed class CommanderSet : IDisposable
             personas ??= PersonaCatalog.Load(Path.Combine(AppContext.BaseDirectory, "data", "llm", "personas.toml"));
             string faction = slot.Faction.ToString();
             var commander = new Commander(player, provider, PersonaCatalog.Pick(personas, faction, player), faction, app.LlmCallCap,
-                app.LlmChatOn, set.Chat, cfg.TimeoutSeconds);
+                app.LlmChatOn, set.Chat, cfg.TimeoutSeconds, openers ??= LoadOpeners());
             driver.SetDirectiveSource(player, commander);
             driver.SetOrderSource(player, new CommanderOrders(commander));   // S24 (M5-12): its standing orders go out with the directive
             set._commanders.Add(commander);
@@ -47,7 +49,16 @@ public sealed class CommanderSet : IDisposable
         return set;
     }
 
-    /// <summary>S24 (M5-12): turns a commander's parsed orders into order commands for the <see cref="AiDriver"/>.</summary>
+    /// <summary>S56 A-09: data/ai/openers.toml beside the game. A missing or broken file gives no openers: the commander then never asks for a plan
+    /// (the tier plays as today); the skirmish still starts.</summary>
+    private static OpenerCatalog LoadOpeners()
+    {
+        try { return OpenerCatalog.Load(Path.Combine(AppContext.BaseDirectory, "data", "ai")); }
+        catch (Exception e) when (e is RulesException or IOException) { return OpenerCatalog.Empty; }
+    }
+
+    /// <summary>S24 (M5-12): turns a commander's parsed orders into order commands for the <see cref="AiDriver"/>.
+    /// S56 A-09: also the commander's build-plan command, when it picked one.</summary>
     private sealed class CommanderOrders : IOrderSource
     {
         private readonly Commander _commander;
@@ -57,6 +68,7 @@ public sealed class CommanderSet : IDisposable
         {
             IReadOnlyList<OrderDraft> orders = _commander.TakeOrders();
             if (orders.Count > 0) new CommanderReply(null, null, orders).AddOrderCommands(outCommands, execTick, player, ref sequence);
+            _commander.TakePlanCommand(execTick, player, ref sequence, outCommands);
         }
     }
 

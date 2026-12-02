@@ -74,9 +74,13 @@ public readonly record struct OrderDraft(
     int Amount,
     int Minute);
 
+/// <summary>S56 A-09: the model's build-plan pick as the text it named: an opener id of its faction's list and a tempo. The id is checked against the
+/// catalog when the command is built (<see cref="DirectiveCommands.AddPlanCommand"/>), not by the parser.</summary>
+public readonly record struct PlanDraft(string OpenerId, BuildTempo Tempo);
+
 /// <summary>A parsed commander reply: the directive (null = keep the last one), the standing orders (at most four; empty = none)
 /// and the in-character line (null = silent).</summary>
-public sealed record CommanderReply(DirectiveDraft? Directive, string? Say, IReadOnlyList<OrderDraft>? Orders = null)
+public sealed record CommanderReply(DirectiveDraft? Directive, string? Say, IReadOnlyList<OrderDraft>? Orders = null, PlanDraft? Plan = null)
 {
     /// <summary>The orders, never null (empty when the reply carried none).</summary>
     public IReadOnlyList<OrderDraft> OrderList => Orders ?? Array.Empty<OrderDraft>();
