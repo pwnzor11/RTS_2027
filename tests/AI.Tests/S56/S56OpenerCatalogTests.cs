@@ -106,10 +106,13 @@ public class S56OpenerCatalogTests
     [Fact]
     public void Shipped_HasOnlyScreenedOpeners_AndTempoValues()
     {
-        // s56 screen: only openers near even against plain tier 5 ship; the rest wait in openers_unscreened.toml (docs/balance/s56_openers.md)
+        // s57 screen: only openers that held 40-65 % over 64 games against plain tier 5 ship; the rest wait in openers_unscreened.toml (docs/balance/s57_openers.md)
         var c = Shipped;
         foreach (Faction f in Playable) Assert.InRange(c.For(f).Count, 0, OpenerCatalog.MaxPerFaction);
-        Assert.Equal(new[] { "fast_expand", "turtle_economy" }, c.For(Faction.Authority).Select(o => o.Id));
+        Assert.Equal(new[] { "fast_expand", "two_factory_rush", "tech_to_air", "early_superweapon" }, c.For(Faction.Authority).Select(o => o.Id));
+        Assert.Equal(new[] { "turtle_economy", "early_superweapon", "fast_expand", "tech_to_air" }, c.For(Faction.Directorate).Select(o => o.Id));
+        Assert.Equal(new[] { "fast_expand", "two_factory_rush", "tech_to_air", "turtle_economy", "early_superweapon" }, c.For(Faction.LeftBehind).Select(o => o.Id));
+        Assert.Equal(new[] { "fast_expand", "two_factory_rush", "tech_to_air", "turtle_economy", "naval_push" }, c.For(Faction.Expedition).Select(o => o.Id));
         Assert.Equal((1250, 800), (c.SlowPermille, c.FastPermille));
     }
 
@@ -168,7 +171,7 @@ public class S56OpenerCatalogTests
         try
         {
             OpenerCatalog c = OpenerCatalog.Load(dir);
-            Assert.Equal(20, c.All.Count);
+            Assert.Equal(4, c.All.Count);
             foreach (OpenerDef o in c.All) Assert.Equal(1000, o.InfantrySharePermille + o.VehicleSharePermille + o.AirSharePermille);
         }
         finally { Directory.Delete(dir, true); }

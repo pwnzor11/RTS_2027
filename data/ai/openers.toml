@@ -8,19 +8,22 @@
 #   title                    lower-case phrase usable in "<name> opens with <title>"
 #   summary                  one line shown to the model
 #   repertoire               structure ids in build order; replaces the unbuilt tail of the tier's build order (built steps stay)
-#   expansion_tick_permille  multiplies the tier's expansion_tick (500 = twice as early); a tier with no expansion uses a base of 4800
+#   expansion_tick_permille  multiplies the tier's expansion_tick (500 = twice as early); a tier with no expansion uses a base of 4800.
+#                            s57: inert when the repertoire already lists two refineries (the expansion only adds a missing one)
 #   infantry_share, vehicle_share, air_share   unit spending targets, permille, sum 1000
 
-[tempo]
-slow_permille = 1250   # lead: screen later
-fast_permille = 800    # lead: screen later
 
-# S56 screen (docs/balance/s56_openers.md): only openers that hold about even against plain tier 5 ship here. The rest wait in
-# data/ai/openers_unscreened.toml (not loaded) until a tuning pass: Authority two_factory_rush 12 %, tech_to_air 2 %, early_superweapon 3 %
-# (overrun by minute 5-6), and every Directorate, Left Behind and Expedition opener (not screened yet: those factions play as today).
+[tempo]
+slow_permille = 1250   # s57: screened (fast_expand / turtle_economy at slow and fast, docs/balance/s57_openers.md)
+fast_permille = 800
+
+# S57 screen (docs/balance/s57_openers.md): every opener here held 40-65 % over 64 games against plain tier 5 in its faction's mirror
+# (ai commander --random-openers, one opener per data copy, seeds 1-32 x swap, map 64, build with the D-374 share-yield fix).
+# The parked ones wait in data/ai/openers_unscreened.toml (not loaded). Each entry's comment gives its two 32-game results and the pool.
 
 # ---- authority ----
 
+# s57 r4/r5: 57.8 / 67.2, pooled 62.5 % (64)
 [[opener]]
 id = "fast_expand"
 faction = "authority"
@@ -32,14 +35,212 @@ infantry_share = 400
 vehicle_share = 600
 air_share = 0
 
+# s57 rework rush6: 65.6 / 45.3, pooled 55.5 % (64)
 [[opener]]
-id = "turtle_economy"
+id = "two_factory_rush"
 faction = "authority"
-title = "a defended economy"
-summary = "Two refineries behind Blockhouses and Turrets. Slow to attack, hard to dislodge."
-repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory"]
+title = "a two-factory rush"
+summary = "Two refineries first, then two factories. Many tanks once the economy stands."
+repertoire = ["auth_power", "auth_refinery", "auth_refinery", "auth_barracks", "auth_power", "auth_factory", "auth_factory"]
+expansion_tick_permille = 1000
+infantry_share = 300
+vehicle_share = 700
+air_share = 0
+
+# s57 rework air11: 56.2 / 48.4, pooled 52.3 % (64)
+[[opener]]
+id = "tech_to_air"
+faction = "authority"
+title = "a quick climb to air power"
+summary = "A defended two-refinery base, then the Engineering Bay and an Airfield. Aircraft join the army."
+repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory", "auth_engineering", "auth_airfield"]
+expansion_tick_permille = 500
+infantry_share = 450
+vehicle_share = 400
+air_share = 150
+
+# s57 rework sw6: 60.9 / 68.8, pooled 64.8 % (64)
+[[opener]]
+id = "early_superweapon"
+faction = "authority"
+title = "an early superweapon"
+summary = "A defended two-refinery base, then the tech line to the Atomic Battery."
+repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory", "auth_engineering", "auth_signals_hq", "auth_atomic_battery"]
 expansion_tick_permille = 700
 infantry_share = 450
 vehicle_share = 550
 air_share = 0
 
+# ---- directorate ----
+
+# s57: 51.6 / 70.3, pooled 60.9 % (64)
+[[opener]]
+id = "turtle_economy"
+faction = "directorate"
+title = "a defended economy"
+summary = "Two Smelter Vents behind Pillboxes and Redoubts. Slow to attack, hard to dislodge."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_cistern", "dir_smelter_vent", "dir_pillbox", "dir_redoubt", "dir_assembly_bore", "dir_rocket_nest"]
+expansion_tick_permille = 700
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+
+# s57 rework d_sw2: 53.1 / 62.5, pooled 57.8 % (64)
+[[opener]]
+id = "early_superweapon"
+faction = "directorate"
+title = "an early superweapon"
+summary = "Two Smelter Vents behind Pillboxes and a Redoubt, then the tech line to the Sunrise."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_cistern", "dir_smelter_vent", "dir_pillbox", "dir_redoubt", "dir_assembly_bore", "dir_isotope_works", "dir_committee_hall", "dir_sunrise"]
+expansion_tick_permille = 500
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+
+# s57 rework d_fe2: 60.9 / 65.6, pooled 63.3 % (64)
+[[opener]]
+id = "fast_expand"
+faction = "directorate"
+title = "a fast expansion"
+summary = "Muster Hatch before the second Smelter Vent, then the Assembly Bore. Strong economy with a guard from the start."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_smelter_vent", "dir_reactor_vent", "dir_assembly_bore", "dir_cistern"]
+expansion_tick_permille = 700
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+# s57 rework d_air3: 53.1 / 57.8, pooled 55.5 % (64)
+[[opener]]
+id = "tech_to_air"
+faction = "directorate"
+title = "a quick climb to air power"
+summary = "Two Smelter Vents behind Pillboxes and a Redoubt, then the Isotope Works and a Mooring. Aircraft join the army."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_cistern", "dir_smelter_vent", "dir_pillbox", "dir_redoubt", "dir_assembly_bore", "dir_isotope_works", "dir_mooring"]
+expansion_tick_permille = 500
+infantry_share = 450
+vehicle_share = 400
+air_share = 150
+
+# ---- left_behind ----
+
+# s57: 46.9 / 65.6, pooled 56.2 % (64)
+[[opener]]
+id = "fast_expand"
+faction = "left_behind"
+title = "a fast expansion"
+summary = "Build a second Yard early, then Muster Rig and Garage Rig. Strong economy, weak early army."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_yard", "lb_muster_rig", "lb_garage_rig", "lb_dynamo_rig", "lb_spike_nest"]
+expansion_tick_permille = 500
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+
+# s57 rework l_rush2: 50.0 / 70.3, pooled 60.2 % (64)
+[[opener]]
+id = "two_factory_rush"
+faction = "left_behind"
+title = "a two-garage rush"
+summary = "Two Yards and a Muster Rig, then two Garage Rigs. Many vehicles once the scrap flows."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_yard", "lb_muster_rig", "lb_garage_rig", "lb_garage_rig", "lb_dynamo_rig"]
+expansion_tick_permille = 1000
+infantry_share = 300
+vehicle_share = 700
+air_share = 0
+
+# s57 rework l_air2: 39.1 / 64.1, pooled 51.6 % (64)
+[[opener]]
+id = "tech_to_air"
+faction = "left_behind"
+title = "a quick climb to air power"
+summary = "Two Yards, a Garage Rig and a Spike Nest, then the Lookout, the Bench and a Rotor Pad. Rotors join the army."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_yard", "lb_muster_rig", "lb_garage_rig", "lb_dynamo_rig", "lb_spike_nest", "lb_lookout", "lb_bench", "lb_rotor_pad"]
+expansion_tick_permille = 500
+infantry_share = 450
+vehicle_share = 400
+air_share = 150
+
+# s57: 46.9 / 68.8, pooled 57.8 % (64)
+[[opener]]
+id = "turtle_economy"
+faction = "left_behind"
+title = "a defended economy"
+summary = "Two Yards behind Spike Nests and Harpoon Posts. Slow to attack, hard to dislodge."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_yard", "lb_muster_rig", "lb_spike_nest", "lb_garage_rig", "lb_harpoon_post", "lb_spike_nest", "lb_dynamo_rig"]
+expansion_tick_permille = 700
+infantry_share = 550
+vehicle_share = 450
+air_share = 0
+
+# s57 rework l_sw2: 59.4 / 64.1, pooled 61.7 % (64)
+[[opener]]
+id = "early_superweapon"
+faction = "left_behind"
+title = "an early superweapon"
+summary = "Two Yards behind Spike Nests and a Harpoon Post, then the Bench and the Second Drift."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_yard", "lb_muster_rig", "lb_spike_nest", "lb_garage_rig", "lb_harpoon_post", "lb_spike_nest", "lb_dynamo_rig", "lb_lookout", "lb_bench", "lb_rotor_pad", "lb_second_drift"]
+expansion_tick_permille = 700
+infantry_share = 550
+vehicle_share = 450
+air_share = 0
+
+# ---- expedition ----
+
+# s57: 65.6 / 53.1, pooled 59.4 % (64)
+[[opener]]
+id = "fast_expand"
+faction = "expedition"
+title = "a fast expansion"
+summary = "Build a second Dredge Works early, then Billet and Hover Yard. Strong economy, weak early army."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_dredge_works", "exp_billet", "exp_anchorage", "exp_hover_yard", "exp_pile_house"]
+expansion_tick_permille = 500
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+# s57: 53.1 / 50.0, pooled 51.6 % (64)
+[[opener]]
+id = "two_factory_rush"
+faction = "expedition"
+title = "a two-yard rush"
+summary = "A Hover Yard and a Quay right after the first Dredge Works. Many vehicles early, thin economy."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_hover_yard", "exp_quay", "exp_billet", "exp_pile_house", "exp_pillbox"]
+expansion_tick_permille = 1500
+infantry_share = 200
+vehicle_share = 800
+air_share = 0
+
+# s57: 42.2 / 48.4, pooled 45.3 % (64)
+[[opener]]
+id = "tech_to_air"
+faction = "expedition"
+title = "a quick climb to air power"
+summary = "Reach the Plotting Room and a Flight Deck early. Gunships join a small ground army."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_flight_deck", "exp_pile_house", "exp_sam"]
+expansion_tick_permille = 1000
+infantry_share = 300
+vehicle_share = 400
+air_share = 300
+
+# s57: 62.5 / 56.2, pooled 59.4 % (64)
+[[opener]]
+id = "turtle_economy"
+faction = "expedition"
+title = "a defended economy"
+summary = "Two Dredge Works behind Pillboxes and Pickets. Slow to attack, hard to dislodge."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_tank_farm", "exp_dredge_works", "exp_pillbox", "exp_picket", "exp_hover_yard", "exp_gun_battery"]
+expansion_tick_permille = 700
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+
+# s57: 46.9 / 56.2, pooled 51.6 % (64)
+[[opener]]
+id = "naval_push"
+faction = "expedition"
+title = "a push by sea"
+summary = "Quay, Shipyard and a fleet. Strong on coastal maps, weak inland."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_quay", "exp_shipyard", "exp_pile_house", "exp_pillbox"]
+expansion_tick_permille = 1000
+infantry_share = 250
+vehicle_share = 750
+air_share = 0

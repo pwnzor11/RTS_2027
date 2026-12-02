@@ -63,17 +63,76 @@ public class S56BuildPlanAiTests
 
     private static DifficultyProfile Tier3 => TestWorld.LoadedTiers[2];
 
-    /// <summary>Tier 3 with the shipped openers plus the parked (unscreened) ones, so the mechanism tests keep their two_factory_rush case after the
-    /// s56 screen moved it out of openers.toml. Authority order: fast_expand 0, turtle_economy 1, two_factory_rush 2, tech_to_air 3, early_superweapon 4.</summary>
+    /// <summary>Tier 3 with a FIXED copy of the five s56 Authority openers (S57: the mechanism tests no longer read the shipped files, which the
+    /// balance screens retune). Authority order: fast_expand 0, turtle_economy 1, two_factory_rush 2, tech_to_air 3, early_superweapon 4.</summary>
+    private const string S56AuthorityOpeners = """
+[tempo]
+slow_permille = 1250
+fast_permille = 800
+
+[[opener]]
+id = "fast_expand"
+faction = "authority"
+title = "a fast expansion"
+summary = "Build a second refinery early, then barracks and factory. Strong economy, weak early army."
+repertoire = ["auth_power", "auth_refinery", "auth_refinery", "auth_barracks", "auth_power", "auth_factory", "auth_silo"]
+expansion_tick_permille = 500
+infantry_share = 400
+vehicle_share = 600
+air_share = 0
+
+[[opener]]
+id = "turtle_economy"
+faction = "authority"
+title = "a defended economy"
+summary = "Two refineries behind Blockhouses and Turrets. Slow to attack, hard to dislodge."
+repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory"]
+expansion_tick_permille = 700
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+[[opener]]
+id = "two_factory_rush"
+faction = "authority"
+title = "a two-factory rush"
+summary = "Two factories as soon as the refinery stands. Many tanks early, thin economy."
+repertoire = ["auth_power", "auth_refinery", "auth_factory", "auth_power", "auth_factory", "auth_barracks", "auth_turret"]
+expansion_tick_permille = 1500
+infantry_share = 150
+vehicle_share = 850
+air_share = 0
+
+[[opener]]
+id = "tech_to_air"
+faction = "authority"
+title = "a quick climb to air power"
+summary = "Reach the Engineering Bay and an Airfield early. Aircraft join a small ground army."
+repertoire = ["auth_power", "auth_refinery", "auth_barracks", "auth_factory", "auth_power", "auth_engineering", "auth_airfield", "auth_flak"]
+expansion_tick_permille = 1000
+infantry_share = 250
+vehicle_share = 450
+air_share = 300
+
+[[opener]]
+id = "early_superweapon"
+faction = "authority"
+title = "an early superweapon"
+summary = "Climb the tech line to the Atomic Battery. Light army until it fires."
+repertoire = ["auth_power", "auth_refinery", "auth_factory", "auth_barracks", "auth_engineering", "auth_signals_hq", "auth_atomic_battery", "auth_power"]
+expansion_tick_permille = 800
+infantry_share = 300
+vehicle_share = 700
+air_share = 0
+""";
+
     private static readonly Lazy<DifficultyProfile> Tier3AllLazy = new(() =>
     {
         string difficulty = DifficultyLoader.PathBesideRules(TestWorld.RulesDir);
-        string ai = Path.GetDirectoryName(difficulty)!;
         string dir = Path.Combine(Path.GetTempPath(), "s56-openers-all-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         File.Copy(difficulty, Path.Combine(dir, Path.GetFileName(difficulty)));
-        File.WriteAllText(Path.Combine(dir, OpenerCatalog.FileName),
-            File.ReadAllText(Path.Combine(ai, OpenerCatalog.FileName)) + "\n" + File.ReadAllText(Path.Combine(ai, "openers_unscreened.toml")));
+        File.WriteAllText(Path.Combine(dir, OpenerCatalog.FileName), S56AuthorityOpeners);
         try { return DifficultyLoader.Load(Path.Combine(dir, Path.GetFileName(difficulty)))[2]; }   // the loader attaches the catalog beside the file to every tier and faction table
         finally { Directory.Delete(dir, true); }
     });
