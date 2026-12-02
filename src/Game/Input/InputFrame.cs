@@ -112,6 +112,9 @@ public sealed class InputFrame
     /// <summary>True while the middle button is held (this and last frame, so drags have a delta) and unconsumed.</summary>
     public bool MiddleDragging => !_middleConsumed && Mouse.MiddleButton == ButtonState.Pressed && PreviousMouse.MiddleButton == ButtonState.Pressed;
 
+    /// <summary>S57: true only on the frame the middle button went down, if unconsumed.</summary>
+    public bool MiddlePressed => !_middleConsumed && Mouse.MiddleButton == ButtonState.Pressed && PreviousMouse.MiddleButton == ButtonState.Released;
+
     /// <summary>Wheel movement this frame (raw units), 0 if consumed.</summary>
     public int WheelDelta => _wheelConsumed ? 0 : Mouse.ScrollWheelValue - PreviousMouse.ScrollWheelValue;
 

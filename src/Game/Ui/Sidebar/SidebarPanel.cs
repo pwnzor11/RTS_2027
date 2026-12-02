@@ -434,7 +434,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     private void UpdatePanel(InputFrame input, Camera camera)
     {
         SidebarLayout l = _layout;
-        bool left = input.LeftPressed, right = input.RightPressed;
+        bool left = input.LeftPressed, right = input.RightPressed, middle = input.MiddlePressed;
 
         if (l.Credits.Contains(_mouse)) _tooltip = new List<string> { "Credits", $"Cash {_hud.Cash}   Stored {_hud.Stored}", $"Storage {_hud.StorageCap}" };
         if (_supplyShown && l.SupplyRow.Contains(_mouse)) _tooltip = new List<string> { UiText.Get(UiText.SupplyLabel), $"Used {_hud.Supply.Used}   Cap {_hud.Supply.Cap}" };
@@ -490,6 +490,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
                     if (left && input.IsAltDown() && RepeatProduction.CanLoop(option.Category)) _repeat.Toggle(option.Category, option.TypeIndex);   // M13-15
                     else if (left) LeftClickCameo(option, input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift));
                     else if (right) RightClickCameo(option);
+                    else if (middle) foreach (Command cancelCmd in SidebarCommands.CancelAll(_player, _hud, option)) _source.Host.Issue(cancelCmd);   // S57 cnc#22
                 }
             }
         }
