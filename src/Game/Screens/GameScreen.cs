@@ -657,6 +657,13 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
         _alerts.Log.LifePercent = _s.Settings.AlertTimePercent;   // S57 cnc#34: Settings > Play options > Alert time on screen
         if (_sim is not null && !_spectatorMode) _alerts.Observe(_source.Previous, _source.Current, _sim.Sim.HudFor(Me), Me);   // M11-10d
+        if (_sim is not null && !_spectatorMode && _s.Settings.BankReminderCredits > 0)   // S57 modern F3: Settings > Play options > Bank reminder
+        {
+            PlayerHud bank = _sim.Sim.HudFor(Me);
+            if (_bankReminder.Update(bank.Cash + bank.Stored, _source.Current.Tick, _s.Settings.BankReminderCredits))
+                _toast.Show(UiText.Format(UiText.BankReminderToast, "credits", (bank.Cash + bank.Stored).ToString(System.Globalization.CultureInfo.InvariantCulture)), _nowMs, 4000);
+        }
+
         _camera.Clamp(_source.Current.MapWidth, _source.Current.MapHeight, MapViewport());
         Vector2 view = _camera.WorldFromScreen(new Point(MapViewport().Width / 2, MapViewport().Height / 2));   // M3-INT: positional audio
         Audio.AudioListener.SetFromWorldPixels(view.X, view.Y, Camera.CellPx);
@@ -2233,6 +2240,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     // QOL-05: the centre of the selected units, or of the selected building when no unit is selected.
     private readonly SubtypeCycle _subtypes = new();
+    private readonly BankReminder _bankReminder = new();   // S57 modern F3
 
     private void CycleSubtype()
     {

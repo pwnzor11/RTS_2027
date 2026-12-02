@@ -99,4 +99,19 @@ public static class PlayChoices
         200 => "Long (9 s)",
         _ => "Normal (4.5 s)",
     };
+
+    /// <summary>S57: bank reminder levels in credits: 0 = off, then 2000, 5000 and 10000.</summary>
+    public static readonly IReadOnlyList<int> BankReminders = new[] { 0, 2000, 5000, 10000 };
+
+    /// <summary>The bank reminder level snapped to a choice.</summary>
+    public static int SnapBankReminder(int credits) => Snap(BankReminders, credits);
+
+    /// <summary>"Off", "2000 credits", "5000 credits" or "10000 credits".</summary>
+    public static string BankReminderText(int credits) => SnapBankReminder(credits) switch
+    {
+        0 => "Off",
+        2000 => "2000 credits",
+        10000 => "10000 credits",
+        _ => "5000 credits",
+    };
 }
