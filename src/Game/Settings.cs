@@ -109,7 +109,8 @@ public sealed record Settings(
     bool ClassicMouse = false,
     bool SmoothCamera = false,
     bool StickyShift = false,
-    bool HoverEnemyRange = false)
+    bool HoverEnemyRange = false,
+    bool ReverseWheelZoom = false)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -270,7 +271,8 @@ public sealed record Settings(
             root.TryGetValue("classic_mouse", out object? v_cm) && v_cm is bool b_cm ? b_cm : d.ClassicMouse,
             root.TryGetValue("smooth_camera", out object? v_sc) && v_sc is bool b_sc ? b_sc : d.SmoothCamera,
             root.TryGetValue("sticky_shift", out object? v_ss) && v_ss is bool b_ss ? b_ss : d.StickyShift,
-            root.TryGetValue("hover_enemy_range", out object? v_her) && v_her is bool b_her ? b_her : d.HoverEnemyRange);
+            root.TryGetValue("hover_enemy_range", out object? v_her) && v_her is bool b_her ? b_her : d.HoverEnemyRange,
+            root.TryGetValue("reverse_wheel_zoom", out object? v_rwz) && v_rwz is bool b_rwz ? b_rwz : d.ReverseWheelZoom);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -365,6 +367,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"sticky_shift = {(StickyShift ? "true" : "false")}"));
         sb.AppendLine("# Show the weapon range of an enemy defence while the mouse is on it");
         sb.AppendLine(FormattableString.Invariant($"hover_enemy_range = {(HoverEnemyRange ? "true" : "false")}"));
+        sb.AppendLine("# Reverse the mouse wheel zoom direction (on: wheel up zooms out)");
+        sb.AppendLine(FormattableString.Invariant($"reverse_wheel_zoom = {(ReverseWheelZoom ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

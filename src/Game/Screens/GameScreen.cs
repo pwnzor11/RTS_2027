@@ -633,7 +633,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (input.MiddleDragging) _camera.PanScreen(-input.MouseDelta.ToVector2());
 
         int wheelDelta = input.WheelDelta;
-        if (wheelDelta != 0) _camera.ZoomBy(wheelDelta > 0 ? 1 : -1, input.MousePosition);   // S18 GAMEUI-02: zoom about the cursor
+        if (wheelDelta != 0) _camera.ZoomBy(WheelZoom.Steps(wheelDelta, _s.Settings.ReverseWheelZoom), input.MousePosition);   // S18 GAMEUI-02: zoom about the cursor
 
         if (_lan is not null)
         {
