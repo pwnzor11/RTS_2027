@@ -20,6 +20,14 @@ public static class AudioSettings
     /// <summary>S56 cnc#35 follow-up: as above, and also muted while the mute key (Alt+M) has sound switched off.</summary>
     public static bool MutedNow(Settings settings, bool windowActive, bool muteKey) => muteKey || MutedNow(settings, windowActive);
 
+    /// <summary>S57 cnc#35 follow-up: the master volume one step (10) up (<paramref name="direction"/> 1) or down (-1), kept between 0 and 100 and on a multiple of 10.</summary>
+    public static int StepMaster(int master, int direction)
+    {
+        int m = Math.Clamp(master, 0, 100);
+        int stepped = direction >= 0 ? (m / 10 + 1) * 10 : ((m + 9) / 10 - 1) * 10;
+        return Math.Clamp(stepped, 0, 100);
+    }
+
     /// <summary>As <see cref="Apply(IAudio, Settings)"/>; with <paramref name="muted"/> the master level is 0 (sound off) without touching the saved volumes.</summary>
     public static void Apply(IAudio audio, Settings settings, bool muted)
     {

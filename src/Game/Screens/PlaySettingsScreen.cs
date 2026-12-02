@@ -20,11 +20,22 @@ public sealed class PlaySettingsScreen : IScreen
     private Point _mouse;
 
     /// <summary>Creates the screen. <paramref name="settingsPath"/> overrides where settings are saved (tests); null = the default file.</summary>
-    public PlaySettingsScreen(GameServices services, string? settingsPath = null)
+    /// <param name="services">The game services.</param>
+    /// <param name="settingsPath">Where settings are saved (tests); null = the default file.</param>
+    /// <param name="more">S57: true for the second page, "More play options" (the wave-3 rows).</param>
+    public PlaySettingsScreen(GameServices services, string? settingsPath = null, bool more = false)
     {
         _s = services;
         _path = settingsPath;
         var rows = new List<MenuItem>();
+        if (!more) AddFirstPage(rows);
+        else AddMorePage(rows);
+        rows.Add(new MenuItem(() => "Back", Back));
+        _panel = new MenuPanel(more ? "More play options" : "Play options", rows);
+    }
+
+    private void AddFirstPage(List<MenuItem> rows)
+    {
         Toggle(rows, "Sidebar follows selection", s => s.SidebarFollowsSelection, (s, v) => s with { SidebarFollowsSelection = v });
         Toggle(rows, "Box select favours fighters", s => s.BoxSelectFightersFirst, (s, v) => s with { BoxSelectFightersFirst = v });   // S47 cnc#8
         Toggle(rows, "Mute sound in the background", s => s.MuteInBackground, (s, v) => s with { MuteInBackground = v });   // S47 cnc#35
@@ -42,8 +53,20 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "Show match clock", st => st.ShowMatchClock, (st, v) => st with { ShowMatchClock = v });   // S56
         Choice(rows, "Edge scroll band", PlayChoices.EdgeBands, st => st.EdgeScrollBand, (st, v) => st with { EdgeScrollBand = v }, PlayChoices.EdgeBandText);   // S56 cnc#41
         Choice(rows, "Double-click speed", PlayChoices.DoubleClickMs, st => st.DoubleClickMs, (st, v) => st with { DoubleClickMs = v }, PlayChoices.DoubleClickText);   // S56 cnc#42
-        rows.Add(new MenuItem(() => "Back", Back));
-        _panel = new MenuPanel("Play options", rows);
+        rows.Add(new MenuItem(() => "More play options...", () => _s.Screens.Push(new PlaySettingsScreen(_s, _path, true))));   // S57
+    }
+
+    // S57 U-13 wave 3: the settings rows of the third wave.
+    private void AddMorePage(List<MenuItem> rows)
+    {
+        Choice(rows, "Frame rate limit", PlayChoices.FrameRates, st => st.FrameRateLimit, (st, v) => st with { FrameRateLimit = v }, PlayChoices.FrameRateText);   // S57 cnc#41
+        Choice(rows, "Alert time on screen", PlayChoices.AlertTimes, st => st.AlertTimePercent, (st, v) => st with { AlertTimePercent = v }, PlayChoices.AlertTimeText);   // S57 cnc#34
+        Toggle(rows, "Stalled marker on tabs", st => st.StalledMarkers, (st, v) => st with { StalledMarkers = v });   // S57 modern P7
+        Toggle(rows, "Sticky Ctrl (tap to hold)", st => st.StickyCtrl, (st, v) => st with { StickyCtrl = v });   // S57 modern X7
+        Toggle(rows, "Show all rally points", st => st.ShowAllRallies, (st, v) => st with { ShowAllRallies = v });   // S57 QOL-10
+        Choice(rows, "Bank reminder", PlayChoices.BankReminders, st => st.BankReminderCredits, (st, v) => st with { BankReminderCredits = v }, PlayChoices.BankReminderText);   // S57 modern F3
+        Choice(rows, "Camera glide speed", PlayChoices.GlideSpeeds, st => st.GlideSpeedPercent, (st, v) => st with { GlideSpeedPercent = v }, PlayChoices.GlideSpeedText);   // S57 modern C3
+        Choice(rows, "Sidebar tooltip delay", PlayChoices.TipDelays, st => st.SidebarTipDelayMs, (st, v) => st with { SidebarTipDelayMs = v }, PlayChoices.TipDelayText);   // S57 QOL-06
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>

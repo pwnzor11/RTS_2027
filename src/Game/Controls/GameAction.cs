@@ -202,5 +202,14 @@ public enum GameAction
     /// <summary>S56 modern: the camera follows the selected units until you scroll (toggle).</summary>
     CameraFollow,
     /// <summary>S56 cnc#35 follow-up: switch all sound off or on (the saved volumes are not changed). Works in every game and menu.</summary>
-    MuteSound,
+    MuteSound,    /// <summary>S57 U-13 (cnc#19): sell mode on or off, the same as the SELL button (Alt + S).</summary>
+    SellMode,
+    /// <summary>S57 U-13 (cnc#19): repair mode on or off, the same as the REPAIR button (Alt + R).</summary>
+    RepairMode,
+    /// <summary>S57 U-13 (cnc#35 follow-up): master volume up by 10 (Alt + Page Up).</summary>
+    VolumeUp,
+    /// <summary>S57 U-13 (cnc#35 follow-up): master volume down by 10 (Alt + Page Down).</summary>
+    VolumeDown,
+    /// <summary>S57 U-13 (cnc#3 follow-up): go back to the start zoom about the middle of the view (Alt + Z).</summary>
+    ZoomReset,
 }

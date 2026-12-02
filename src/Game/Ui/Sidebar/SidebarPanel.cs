@@ -137,6 +137,14 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     /// <summary>S56: draw a marker on a tab where a finished structure waits to be placed (Settings > Play options > Ready marker on tabs).</summary>
     public bool ShowReadyMarks { get; set; } = true;
 
+    /// <summary>S57 modern P7: draw a red marker on a tab whose production is stalled (Settings > Play options > Stalled marker on tabs).</summary>
+    public bool ShowStalledMarks { get; set; } = true;
+
+    /// <summary>S57 QOL-06 (follow-up): the sidebar tooltip delay in milliseconds (0 = instant, -1 = never; Settings > Play options > Sidebar tooltip delay).</summary>
+    public int TooltipDelayMs { get; set; }
+
+    private readonly TipDelay _tipDelay = new();
+
     /// <summary>True while the Aircraft tab is shown (the player can build aircraft).</summary>
     public bool HasAircraftTab => _hasAircraft;
 
@@ -209,6 +217,8 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
         if (input.ConsumePressed(GameAction.TabVehicles)) SelectTab(SidebarTab.Vehicles);
         if (input.ConsumePressed(GameAction.TabUpgrades)) SelectTab(SidebarTab.Upgrades);
         if (input.ConsumePressed(GameAction.PlaceLast)) PlaceLast();   // A43-QOL-14
+        if (input.ConsumePressed(GameAction.SellMode)) SetMode(ModeKeys.Toggle(Mode, SidebarMode.Sell));   // S57 cnc#19
+        if (input.ConsumePressed(GameAction.RepairMode)) SetMode(ModeKeys.Toggle(Mode, SidebarMode.Repair));   // S57 cnc#19
         if (_hasAircraft && input.ConsumePressed(GameAction.TabAircraft)) SelectTab(SidebarTab.Aircraft);
         HandleCameoKeys(input);   // M13-15
 
@@ -400,6 +410,17 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
             }
         }
 
+        if (ShowStalledMarks && TabMarks.Lit(snapshot.Tick))   // S57 modern P7: a queue on another tab is stuck
+        {
+            int dot = Math.Max(4, (int)(6 * _ui));
+            foreach (SidebarTab tab in TabMarks.Stalled(_hud, _tab))
+            {
+                if ((int)tab >= l.Tabs.Count) continue;
+                Rectangle t = l.Tabs[(int)tab];
+                Shapes.Fill(batch, pixel, new Rectangle(t.X + 2, t.Y + 2, dot, dot), new Color(232, 74, 46));
+            }
+        }
+
         DrawGrid(batch, pixel, l);
         if (LeftBehindText.ShowUnpackHint(_hud, snapshot, _player)) DrawUnpackHint(batch, pixel, l);   // M6-09
         _minimap.Draw(batch, pixel, l.Minimap, snapshot, _cameraTopLeft, _viewSizeWorld);
@@ -432,7 +453,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     private void UpdatePanel(InputFrame input, Camera camera)
     {
         SidebarLayout l = _layout;
-        bool left = input.LeftPressed, right = input.RightPressed;
+        bool left = input.LeftPressed, right = input.RightPressed, middle = input.MiddlePressed;
 
         if (l.Credits.Contains(_mouse)) _tooltip = new List<string> { "Credits", $"Cash {_hud.Cash}   Stored {_hud.Stored}", $"Storage {_hud.StorageCap}" };
         if (_supplyShown && l.SupplyRow.Contains(_mouse)) _tooltip = new List<string> { UiText.Get(UiText.SupplyLabel), $"Used {_hud.Supply.Used}   Cap {_hud.Supply.Cap}" };
@@ -488,6 +509,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
                     if (left && input.IsAltDown() && RepeatProduction.CanLoop(option.Category)) _repeat.Toggle(option.Category, option.TypeIndex);   // M13-15
                     else if (left) LeftClickCameo(option, input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift));
                     else if (right) RightClickCameo(option);
+                    else if (middle) foreach (Command cancelCmd in SidebarCommands.CancelAll(_player, _hud, option)) _source.Host.Issue(cancelCmd);   // S57 cnc#22
                 }
             }
         }
@@ -1220,7 +1242,13 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
 
     private void DrawTooltip(SpriteBatch batch, Texture2D pixel)
     {
-        if (_tooltip is null || _tooltip.Count == 0) return;
+        if (_tooltip is null || _tooltip.Count == 0)
+        {
+            _tipDelay.Visible(null, Environment.TickCount64, TooltipDelayMs);
+            return;
+        }
+
+        if (!_tipDelay.Visible(_tooltip[0], Environment.TickCount64, TooltipDelayMs)) return;   // S57 QOL-06 (follow-up)
         float scale = _ui;
         int lh = BitmapFont.LineHeight(scale, FontWeight.Regular);
         int w = _tooltip.Max(line => BitmapFont.Measure(line, scale, FontWeight.Regular)) + 12;

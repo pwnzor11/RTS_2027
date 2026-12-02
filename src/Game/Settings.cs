@@ -112,7 +112,15 @@ public sealed record Settings(
     bool HoverEnemyRange = false,
     bool ReverseWheelZoom = false,
     int HoverDelayMs = 500,
-    bool ShowMatchClock = true)
+    bool ShowMatchClock = true,
+    int FrameRateLimit = 60,
+    int AlertTimePercent = 100,
+    bool StalledMarkers = true,
+    bool StickyCtrl = false,
+    bool ShowAllRallies = false,
+    int BankReminderCredits = 0,
+    int GlideSpeedPercent = 100,
+    int SidebarTipDelayMs = 0)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -276,7 +284,15 @@ public sealed record Settings(
             root.TryGetValue("hover_enemy_range", out object? v_her) && v_her is bool b_her ? b_her : d.HoverEnemyRange,
             root.TryGetValue("reverse_wheel_zoom", out object? v_rwz) && v_rwz is bool b_rwz ? b_rwz : d.ReverseWheelZoom,
             PlayChoices.SnapHoverDelay(Int(root, "hover_delay_ms", d.HoverDelayMs, 0, 5000)),
-            root.TryGetValue("show_match_clock", out object? v_smc) && v_smc is bool b_smc ? b_smc : d.ShowMatchClock);
+            root.TryGetValue("show_match_clock", out object? v_smc) && v_smc is bool b_smc ? b_smc : d.ShowMatchClock,
+            PlayChoices.SnapFrameRate(Int(root, "frame_rate_limit", d.FrameRateLimit, 1, 1000)),
+            PlayChoices.SnapAlertTime(Int(root, "alert_time_percent", d.AlertTimePercent, 1, 1000)),
+            root.TryGetValue("stalled_markers", out object? v_stm) && v_stm is bool b_stm ? b_stm : d.StalledMarkers,
+            root.TryGetValue("sticky_ctrl", out object? v_sct) && v_sct is bool b_sct ? b_sct : d.StickyCtrl,
+            root.TryGetValue("show_all_rallies", out object? v_sar) && v_sar is bool b_sar ? b_sar : d.ShowAllRallies,
+            PlayChoices.SnapBankReminder(Int(root, "bank_reminder_credits", d.BankReminderCredits, 0, 1000000)),
+            PlayChoices.SnapGlideSpeed(Int(root, "glide_speed_percent", d.GlideSpeedPercent, 1, 1000)),
+            PlayChoices.SnapTipDelay(Int(root, "sidebar_tip_delay_ms", d.SidebarTipDelayMs, -1, 5000)));
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -377,6 +393,22 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"hover_delay_ms = {PlayChoices.SnapHoverDelay(HoverDelayMs)}"));
         sb.AppendLine("# Show the match clock in the HUD lines");
         sb.AppendLine(FormattableString.Invariant($"show_match_clock = {(ShowMatchClock ? "true" : "false")}"));
+        sb.AppendLine("# Frame rate limit: 30, 60 (normal) or 120 frames a second");
+        sb.AppendLine(FormattableString.Invariant($"frame_rate_limit = {PlayChoices.SnapFrameRate(FrameRateLimit)}"));
+        sb.AppendLine("# How long alert lines stay on screen, in percent of normal: 67 (short), 100 (normal) or 200 (long)");
+        sb.AppendLine(FormattableString.Invariant($"alert_time_percent = {PlayChoices.SnapAlertTime(AlertTimePercent)}"));
+        sb.AppendLine("# A red marker on a sidebar tab whose production is stalled (no money or no power)");
+        sb.AppendLine(FormattableString.Invariant($"stalled_markers = {(StalledMarkers ? "true" : "false")}"));
+        sb.AppendLine("# Sticky Ctrl: tap Ctrl once and it stays on until the next click or key");
+        sb.AppendLine(FormattableString.Invariant($"sticky_ctrl = {(StickyCtrl ? "true" : "false")}"));
+        sb.AppendLine("# Show the rally flags and lines of all your production buildings, not only the selected one");
+        sb.AppendLine(FormattableString.Invariant($"show_all_rallies = {(ShowAllRallies ? "true" : "false")}"));
+        sb.AppendLine("# Bank reminder: a toast when this many credits sit unspent for a minute; 0 = off, 2000, 5000 or 10000");
+        sb.AppendLine(FormattableString.Invariant($"bank_reminder_credits = {PlayChoices.SnapBankReminder(BankReminderCredits)}"));
+        sb.AppendLine("# Speed of smooth camera jumps in percent of normal: 50 (slow), 100 (normal) or 200 (fast)");
+        sb.AppendLine(FormattableString.Invariant($"glide_speed_percent = {PlayChoices.SnapGlideSpeed(GlideSpeedPercent)}"));
+        sb.AppendLine("# Sidebar tooltip delay in milliseconds: 0 (instant), 400, 800, or -1 (off)");
+        sb.AppendLine(FormattableString.Invariant($"sidebar_tip_delay_ms = {PlayChoices.SnapTipDelay(SidebarTipDelayMs)}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

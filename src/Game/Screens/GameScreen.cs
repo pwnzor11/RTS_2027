@@ -586,6 +586,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
         TickStartCue();                                // D-205
         ApplyDoubleClickSpeed();   // S56
         if (_sidebar is not null) _sidebar.ShowReadyMarks = _s.Settings.ReadyMarkers;
+        if (_sidebar is not null) _sidebar.ShowStalledMarks = _s.Settings.StalledMarkers;   // S57 modern P7
+        if (_sidebar is not null) _sidebar.TooltipDelayMs = _s.Settings.SidebarTipDelayMs;   // S57 QOL-06 (follow-up)
         HandleCameraKeys(input);
         HandleSelectionKeys(input);   // M11-10c: select-all-army and the control groups
         UpdateIdle(input, typing || chatTyping);   // M13-15: idle buttons, keys and alerts
@@ -624,7 +626,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             if (keyDirection + edge != Vector2.Zero || input.MiddleDragging) _glideTarget = null;
             else
             {
-                _camera.MoveTo(CameraGlide.Step(_camera.Position, glide, (float)t.ElapsedGameTime.TotalSeconds, out bool arrived));
+                _camera.MoveTo(CameraGlide.Step(_camera.Position, glide, (float)t.ElapsedGameTime.TotalSeconds, CameraGlide.RateFor(_s.Settings.GlideSpeedPercent), out bool arrived));
                 if (arrived) _glideTarget = null;
             }
         }
@@ -654,7 +656,15 @@ public sealed class GameScreen : IScreen, IFocusPausable
         }
         // ---- end M11-05 ----
 
+        _alerts.Log.LifePercent = _s.Settings.AlertTimePercent;   // S57 cnc#34: Settings > Play options > Alert time on screen
         if (_sim is not null && !_spectatorMode) _alerts.Observe(_source.Previous, _source.Current, _sim.Sim.HudFor(Me), Me);   // M11-10d
+        if (_sim is not null && !_spectatorMode && _s.Settings.BankReminderCredits > 0)   // S57 modern F3: Settings > Play options > Bank reminder
+        {
+            PlayerHud bank = _sim.Sim.HudFor(Me);
+            if (_bankReminder.Update(bank.Cash + bank.Stored, _source.Current.Tick, _s.Settings.BankReminderCredits))
+                _toast.Show(UiText.Format(UiText.BankReminderToast, "credits", (bank.Cash + bank.Stored).ToString(System.Globalization.CultureInfo.InvariantCulture)), _nowMs, 4000);
+        }
+
         _camera.Clamp(_source.Current.MapWidth, _source.Current.MapHeight, MapViewport());
         Vector2 view = _camera.WorldFromScreen(new Point(MapViewport().Width / 2, MapViewport().Height / 2));   // M3-INT: positional audio
         Audio.AudioListener.SetFromWorldPixels(view.X, view.Y, Camera.CellPx);
@@ -733,6 +743,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
         _s.Scene.Draw(sb, _s.Pixel, frame, _camera, _s.Viewport);
         DrawPausedPlan(sb);   // A43-QOL-08
         DrawSelectedBuilding(sb, snapshot);
+        if (_s.Settings.ShowAllRallies && _sim is { } rallySim)   // S57 QOL-10 (follow-up): Settings > Play options > Show all rally points
+            foreach (RallyLines.Flag f in RallyLines.Flags(snapshot.Buildings, Me, _selectedBuilding, t => rallySim.Rules.Buildings[t].Produces, lane => rallySim.Sim.Production.RallyCell(Me, lane)))
+                OrderFeedback.DrawRally(sb, _s.Pixel, _camera, f.From, f.Rally);
         DrawQueuedPaths(sb);   // M13-15: the waypoints of the selected units
         DrawOrderLines(sb);   // QOL-10
         _feedback.Draw(sb, _s.Pixel, _camera);
@@ -2073,7 +2086,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (input.ConsumePressed(GameAction.SelectVehicles)) SelectMapWide(Selection.Army(_renderUnits, Me, v => v.Kind == UnitKind.Vehicle && IsFighter(v)).ToList(), input);   // QOL-11
         if (input.ConsumePressed(GameAction.SelectInfantry)) SelectMapWide(Selection.Army(_renderUnits, Me, v => v.Kind == UnitKind.Infantry && IsFighter(v)).ToList(), input);   // QOL-11
         if (input.ConsumePressed(GameAction.CycleProductionBuilding)) CycleProduction();   // QOL-05
-        if (input.ConsumePressed(GameAction.CycleSubtype) && _selection.Count > 1) CycleSubtype();   // S47 cnc#9
+        if (input.ConsumePressed(GameAction.CycleSubtype) && _selection.Count > 1) CycleSubtype(ShiftHeld(input));   // S47 cnc#9
         if (input.ConsumePressed(GameAction.AutoTypeGroups))   // QOL-17
         {
             _groups.AutoByType = !_groups.AutoByType;
@@ -2174,7 +2187,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private void HandleCameraKeys(InputFrame input)
     {
         if (_sim is null) return;
-        if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase();
+        if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase(ShiftHeld(input));   // S57 cnc#2 (follow-up): Shift + Home steps back
         if (input.ConsumePressed(GameAction.CentreOnSelection)) CentreOnSelection();   // QOL-05
         JumpToEdgeKeys(input);   // S56 cnc#4
         if (input.ConsumePressed(GameAction.CameraFollow))   // S56
@@ -2187,6 +2200,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
         if (input.ConsumePressed(GameAction.ZoomIn)) ZoomByKey(1);    // S47 cnc#3: the wheel's job for a touchpad, about the middle of the map view
         if (input.ConsumePressed(GameAction.ZoomOut)) ZoomByKey(-1);
+        if (input.ConsumePressed(GameAction.ZoomReset))   // S57 cnc#3 (follow-up): Alt + Z, back to Settings > Play options > Start zoom
+            _camera.SetZoomPercent(_s.Settings.StartZoomPercent, (_sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height)).Center);
         if (input.ConsumePressed(GameAction.LastAlert) && _alerts.JumpTarget(_source.Current.Tick) is { } alertAt) CentreCameraOn(alertAt);   // M11-10d
         bool ctrl = input.IsDown(Keys.LeftControl) || input.IsDown(Keys.RightControl);
         GameAction[] keys = { GameAction.Bookmark1, GameAction.Bookmark2, GameAction.Bookmark3, GameAction.Bookmark4 };
@@ -2226,12 +2241,13 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     // QOL-05: the centre of the selected units, or of the selected building when no unit is selected.
     private readonly SubtypeCycle _subtypes = new();
+    private readonly BankReminder _bankReminder = new();   // S57 modern F3
 
-    private void CycleSubtype()
+    private void CycleSubtype(bool backwards)
     {
         var types = new Dictionary<UnitKey, (UnitKind, int)>();
         foreach (RenderUnit u in _renderUnits) types[UnitKey.Of(u.View)] = (u.View.Kind, u.View.TypeIndex);
-        IReadOnlyList<UnitKey>? next = _subtypes.Next(_selection.Units, k => types.TryGetValue(k, out (UnitKind, int) t) ? t : null);
+        IReadOnlyList<UnitKey>? next = _subtypes.Next(_selection.Units, k => types.TryGetValue(k, out (UnitKind, int) t) ? t : null, backwards);
         if (next is null) return;
         _selection.Replace(next);
         Audio.AudioBootstrap.Director?.Notify(Audio.AudioEventKind.UnitSelect);
@@ -2262,7 +2278,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     private int _lastBase = -1;
 
-    private void CentreCameraOnOwnBase()
+    private void CentreCameraOnOwnBase(bool back = false)
     {
         if (_sim is null) return;
         Vector2? centre = null;
@@ -2281,7 +2297,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
                 if (b.Player == Me && !b.Ghost && b.TypeIndex == yardType)
                     yards.Add(new Vector2((b.Cell.X + b.FootprintW / 2f) * Camera.CellPx, (b.Cell.Y + b.FootprintH / 2f) * Camera.CellPx));
         Rectangle view = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
-        int at = BaseCycle.Next(yards, _camera.WorldFromScreen(view.Center), _lastBase);
+        int at = back ? BaseCycle.Previous(yards, _camera.WorldFromScreen(view.Center), _lastBase) : BaseCycle.Next(yards, _camera.WorldFromScreen(view.Center), _lastBase);
         _lastBase = at;
         if (at >= 0) centre = yards[at];
 

@@ -68,4 +68,79 @@ public static class PlayChoices
         1000 => "Slow (1 s)",
         _ => "Normal (0.5 s)",
     };
+
+    /// <summary>S57: frame rate limits in frames a second: 30, 60 (today) and 120.</summary>
+    public static readonly IReadOnlyList<int> FrameRates = new[] { 30, 60, 120 };
+
+    /// <summary>The frame rate limit snapped to a choice.</summary>
+    public static int SnapFrameRate(int fps) => Snap(FrameRates, fps);
+
+    /// <summary>"30 a second", "60 a second" (normal) or "120 a second".</summary>
+    public static string FrameRateText(int fps) => SnapFrameRate(fps) switch
+    {
+        30 => "30 a second",
+        120 => "120 a second",
+        _ => "60 a second",
+    };
+
+    /// <summary>The time between frames, in 100-nanosecond ticks, for a frame rate limit (60 gives the 166 667 the game always used).</summary>
+    public static long FrameTicks(int fps) => (long)Math.Round(10_000_000.0 / SnapFrameRate(fps));
+
+    /// <summary>S57: how long alert lines stay, in percent of normal: short, normal (today) and long.</summary>
+    public static readonly IReadOnlyList<int> AlertTimes = new[] { 67, 100, 200 };
+
+    /// <summary>The alert time snapped to a choice.</summary>
+    public static int SnapAlertTime(int percent) => Snap(AlertTimes, percent);
+
+    /// <summary>"Short (3 s)", "Normal (4.5 s)" or "Long (9 s)".</summary>
+    public static string AlertTimeText(int percent) => SnapAlertTime(percent) switch
+    {
+        67 => "Short (3 s)",
+        200 => "Long (9 s)",
+        _ => "Normal (4.5 s)",
+    };
+
+    /// <summary>S57: bank reminder levels in credits: 0 = off, then 2000, 5000 and 10000.</summary>
+    public static readonly IReadOnlyList<int> BankReminders = new[] { 0, 2000, 5000, 10000 };
+
+    /// <summary>The bank reminder level snapped to a choice.</summary>
+    public static int SnapBankReminder(int credits) => Snap(BankReminders, credits);
+
+    /// <summary>"Off", "2000 credits", "5000 credits" or "10000 credits".</summary>
+    public static string BankReminderText(int credits) => SnapBankReminder(credits) switch
+    {
+        0 => "Off",
+        2000 => "2000 credits",
+        10000 => "10000 credits",
+        _ => "5000 credits",
+    };
+
+    /// <summary>S57: camera glide speed in percent of normal: slow, normal (today) and fast.</summary>
+    public static readonly IReadOnlyList<int> GlideSpeeds = new[] { 50, 100, 200 };
+
+    /// <summary>The glide speed snapped to a choice.</summary>
+    public static int SnapGlideSpeed(int percent) => Snap(GlideSpeeds, percent);
+
+    /// <summary>"Slow", "Normal" or "Fast".</summary>
+    public static string GlideSpeedText(int percent) => SnapGlideSpeed(percent) switch
+    {
+        50 => "Slow",
+        200 => "Fast",
+        _ => "Normal",
+    };
+
+    /// <summary>S57: sidebar tooltip delays in milliseconds: 0 = instant (today), short, long, and -1 = off.</summary>
+    public static readonly IReadOnlyList<int> TipDelays = new[] { 0, 400, 800, -1 };
+
+    /// <summary>The tooltip delay snapped to a choice.</summary>
+    public static int SnapTipDelay(int ms) => Snap(TipDelays, ms);
+
+    /// <summary>"Instant", "Short (0.4 s)", "Long (0.8 s)" or "Off".</summary>
+    public static string TipDelayText(int ms) => SnapTipDelay(ms) switch
+    {
+        400 => "Short (0.4 s)",
+        800 => "Long (0.8 s)",
+        -1 => "Off",
+        _ => "Instant",
+    };
 }

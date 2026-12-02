@@ -43,6 +43,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     private KeyboardState _previousKeys;
     private KeyboardState _previousSeen;   // S56: last frame's keyboard as the game saw it (sticky Shift)
     private readonly StickyShift _stickyShift = new();
+    private readonly StickyCtrl _stickyCtrl = new();   // S57 modern X7 (follow-up)
     private bool _muteKey;   // S56: Alt+M has sound switched off (this run only)
     private MouseState _previousMouse;
     private int _framesCounted;
@@ -87,7 +88,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         Window.ClientSizeChanged += (_, _) => RememberWindowSize();   // U-07: the size the player leaves the window at is kept
 
         IsFixedTimeStep = true;
-        TargetElapsedTime = TimeSpan.FromTicks(166_667); // 60 Hz draw
+        TargetElapsedTime = TimeSpan.FromTicks(PlayChoices.FrameTicks(_settings.FrameRateLimit)); // 60 Hz draw unless Settings > Play options > Frame rate limit says otherwise
 
         _graphics.ApplyChanges();
         base.Initialize();
@@ -201,6 +202,8 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         KeyboardState seen = keys;   // S56 modern X7: sticky Shift adds a held Shift to what the game sees
         if (_services?.Settings.StickyShift == true) seen = _stickyShift.Apply(keys, _previousKeys, mouse, _previousMouse);
         else if (_stickyShift.Latched) _stickyShift.Reset();
+        if (_services?.Settings.StickyCtrl == true) seen = _stickyCtrl.Apply(keys, _previousKeys, mouse, _previousMouse, seen);   // S57 modern X7 (follow-up)
+        else if (_stickyCtrl.Latched) _stickyCtrl.Reset();
         var input = new InputFrame(seen, _previousSeen, mouse, _previousMouse, _typed);
         _previousSeen = seen;
         _typed.Clear();
@@ -219,6 +222,16 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
             _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
         }
 
+        int volumeStep = input.ConsumePressed(GameAction.VolumeUp) ? 1 : input.ConsumePressed(GameAction.VolumeDown) ? -1 : 0;   // S57 cnc#35 (follow-up): Alt + Page Up / Page Down
+        if (volumeStep != 0 && _services is { } vs)
+        {
+            vs.Settings = vs.Settings with { MasterVolume = AudioSettings.StepMaster(vs.Settings.MasterVolume, volumeStep) };
+            AudioSettings.Apply(vs.Audio, vs.Settings, _mutedInBackground);
+            vs.Settings.Save();
+            Window.Title = "RTS_2027 - volume " + vs.Settings.MasterVolume + "%";
+            _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
+        }
+
         if (input.ConsumePressed(GameAction.Screenshot)) _screenshotRequested = true;   // S47: taken at the end of this frame's draw
 
         if (_services is { } svc)
@@ -229,6 +242,9 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
                 _mutedInBackground = mutedNow;
                 AudioSettings.Apply(svc.Audio, svc.Settings, mutedNow);
             }
+
+            long frameTicks = PlayChoices.FrameTicks(svc.Settings.FrameRateLimit);   // S57 cnc#41 (feel): Settings > Play options > Frame rate limit, at once
+            if (TargetElapsedTime.Ticks != frameTicks) TargetElapsedTime = TimeSpan.FromTicks(frameTicks);
 
             if (svc.Settings.VSync != _graphics.SynchronizeWithVerticalRetrace)   // S47 cnc#41: Settings > Play options > VSync, at once
             {
