@@ -167,11 +167,17 @@ def p03():
 <p>Choose Replays on the main menu to list your saved replays. A replay plays the same battle again exactly, campaign missions included: it keeps the mission's difficulty tier, the choices made and the starting tech.</p>
 <h3>LAN game</h3>
 <p>LAN Game opens the browser. Choose <b>Host game</b> to open a lobby, or join a game from the list. You can also type an address in the row <b>Join by IP</b> and press Enter, and switch between <b>Join as: player</b> and <b>Join as: spectator</b>.</p>
-<p>In the lobby the host sets the map and each slot. Other players change their own faction, team and colour, or Move to an open slot. The host can Kick a player.</p>
-<h3>Co-op campaign</h3>
-<p>Two players can play any campaign mission together and share one base. The host opens a lobby and switches the mode row to <b>Mode: Co-op campaign</b>, then picks the faction, the mission and the tier from the host's own campaign progress. The second player joins as the <b>Lieutenant</b>; the lobby shows the line <b>Co-op campaign:</b> with the faction, mission and tier. Both see the briefing and press Ready; both can give every order.</p>
-<p>A co-op win is saved on each PC in its own co-op progress file, kept apart from the solo campaign. If the Lieutenant leaves, the host sees "Your partner has left." and plays on. If the host leaves, the Lieutenant sees "The commander has left." and can choose <b>Continue alone</b>. After a loss the host can choose <b>Retry</b> and both return to the briefing. At a choice point both players see the two options; the Lieutenant can mark one as preferred and the host sees "Lieutenant prefers:" with that mission before choosing.</p>""",
+<p>In the lobby the host sets the map and each slot. Other players change their own faction, team and colour, or Move to an open slot. The host can Kick a player.</p>""",
               'Campaign, Skirmish, Replays, LAN')
+
+
+def p03b():
+    return pg(f"""<div class="kicker">Getting started</div><h1 style="font-size:20pt">Co-op Campaign</h1><div class="bar"></div>
+<p>Two players can play any campaign mission together and share one base. The host opens a lobby and switches the mode row to <b>Mode: Co-op campaign</b>, then picks the faction, the mission and the tier from the host's own campaign progress. The second player joins as the <b>Lieutenant</b>; the lobby shows the line <b>Co-op campaign:</b> with the faction, mission and tier. Both see the briefing and press Ready; both can give every order.</p>
+<p>A co-op win is saved on each PC in its own co-op progress file, kept apart from the solo campaign. If the Lieutenant leaves, the host sees "Your partner has left." and plays on. If the host leaves, the Lieutenant sees "The commander has left." and can choose <b>Continue alone</b>. After a loss the host can choose <b>Retry</b> and both return to the briefing. At a choice point both players see the two options; the Lieutenant can mark one as preferred and the host sees "Lieutenant prefers:" with that mission before choosing.</p>
+<h3>Your progress</h3>
+<p>The host's progress decides which missions and tech the pair can use; the Lieutenant's own record does not matter. Your solo campaign files are never touched by a co-op game.</p>""",
+              'Co-op campaign')
 
 
 def p04():
@@ -406,4 +412,4 @@ def p12():
 
 
 def pages():
-    return [p01(), p02(), p03(), p04(), p05(), p06(), p07(), p08(), p09(), p10(), p11(), p12()]
+    return [p01(), p02(), p03(), p03b(), p04(), p05(), p06(), p07(), p08(), p09(), p10(), p11(), p12()]
