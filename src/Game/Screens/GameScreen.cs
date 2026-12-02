@@ -758,6 +758,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             Rectangle mapView = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
             _lanOverlay.Draw(sb, _s.Pixel, _lan, mapView, _s.UiScale, _mouse, LanChatAnchor());
         }
+        DrawHoverRange(sb);   // S56 modern I1
         DrawHoverInfo(sb);   // QOL-06
         DrawMapCursor(sb);   // last, so it sits above everything
     }
@@ -2502,6 +2503,20 @@ public sealed class GameScreen : IScreen, IFocusPausable
         }
 
         return null;
+    }
+
+    // S56 modern I1: the weapon range of the enemy defence under the mouse (Settings > Play options).
+    private void DrawHoverRange(SpriteBatch sb)
+    {
+        if (_hoverKey is not { } key || _sim is null) return;
+        foreach (BuildingView b in _source.Current.Buildings)
+        {
+            if (b.Id != key.Id) continue;
+            bool enemy = _sim.Sim.RelationOf(Me, b.Player) == Rts.Sim.Core.Relation.Enemy;
+            if (HoverRange.Wanted(_s.Settings.HoverEnemyRange, key.Kind == ActorKind.Building, b.Ghost, enemy))
+                RangeOverlay.DrawBuilding(sb, _s.Pixel, _camera, _sim.Rules, b);
+            return;
+        }
     }
 
     private void DrawHoverInfo(SpriteBatch sb)
