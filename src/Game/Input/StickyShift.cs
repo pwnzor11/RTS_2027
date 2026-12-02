@@ -43,18 +43,21 @@ public sealed class StickyShift
     public KeyboardState Apply(KeyboardState keys, KeyboardState previous, Microsoft.Xna.Framework.Input.MouseState mouse, Microsoft.Xna.Framework.Input.MouseState previousMouse)
     {
         bool shiftDown = keys.IsKeyDown(Keys.LeftShift) || keys.IsKeyDown(Keys.RightShift);
-        bool activity = MouseWentUp(mouse, previousMouse);
-        foreach (Keys k in keys.GetPressedKeys())
-        {
-            if (previous.IsKeyDown(k) || IsModifier(k)) continue;
-            activity = true;
-            break;
-        }
+        bool activity = Activity(keys, previous, mouse, previousMouse);
 
         bool effective = Update(shiftDown, activity);
         if (!effective || shiftDown) return keys;
         var down = new List<Keys>(keys.GetPressedKeys()) { Keys.LeftShift };
         return new KeyboardState(down.ToArray());
+    }
+
+    /// <summary>S57: a key (other than a modifier) went down, or the left or right mouse button went up, this frame.</summary>
+    internal static bool Activity(KeyboardState keys, KeyboardState previous, Microsoft.Xna.Framework.Input.MouseState mouse, Microsoft.Xna.Framework.Input.MouseState previousMouse)
+    {
+        if (MouseWentUp(mouse, previousMouse)) return true;
+        foreach (Keys k in keys.GetPressedKeys())
+            if (!previous.IsKeyDown(k) && !IsModifier(k)) return true;
+        return false;
     }
 
     private static bool IsModifier(Keys k) =>

@@ -43,6 +43,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     private KeyboardState _previousKeys;
     private KeyboardState _previousSeen;   // S56: last frame's keyboard as the game saw it (sticky Shift)
     private readonly StickyShift _stickyShift = new();
+    private readonly StickyCtrl _stickyCtrl = new();   // S57 modern X7 (follow-up)
     private bool _muteKey;   // S56: Alt+M has sound switched off (this run only)
     private MouseState _previousMouse;
     private int _framesCounted;
@@ -201,6 +202,8 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         KeyboardState seen = keys;   // S56 modern X7: sticky Shift adds a held Shift to what the game sees
         if (_services?.Settings.StickyShift == true) seen = _stickyShift.Apply(keys, _previousKeys, mouse, _previousMouse);
         else if (_stickyShift.Latched) _stickyShift.Reset();
+        if (_services?.Settings.StickyCtrl == true) seen = _stickyCtrl.Apply(keys, _previousKeys, mouse, _previousMouse, seen);   // S57 modern X7 (follow-up)
+        else if (_stickyCtrl.Latched) _stickyCtrl.Reset();
         var input = new InputFrame(seen, _previousSeen, mouse, _previousMouse, _typed);
         _previousSeen = seen;
         _typed.Clear();

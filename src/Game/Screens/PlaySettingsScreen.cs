@@ -62,6 +62,7 @@ public sealed class PlaySettingsScreen : IScreen
         Choice(rows, "Frame rate limit", PlayChoices.FrameRates, st => st.FrameRateLimit, (st, v) => st with { FrameRateLimit = v }, PlayChoices.FrameRateText);   // S57 cnc#41
         Choice(rows, "Alert time on screen", PlayChoices.AlertTimes, st => st.AlertTimePercent, (st, v) => st with { AlertTimePercent = v }, PlayChoices.AlertTimeText);   // S57 cnc#34
         Toggle(rows, "Stalled marker on tabs", st => st.StalledMarkers, (st, v) => st with { StalledMarkers = v });   // S57 modern P7
+        Toggle(rows, "Sticky Ctrl (tap to hold)", st => st.StickyCtrl, (st, v) => st with { StickyCtrl = v });   // S57 modern X7
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>
