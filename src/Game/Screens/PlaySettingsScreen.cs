@@ -60,6 +60,7 @@ public sealed class PlaySettingsScreen : IScreen
     private void AddMorePage(List<MenuItem> rows)
     {
         Choice(rows, "Frame rate limit", PlayChoices.FrameRates, st => st.FrameRateLimit, (st, v) => st with { FrameRateLimit = v }, PlayChoices.FrameRateText);   // S57 cnc#41
+        Choice(rows, "Alert time on screen", PlayChoices.AlertTimes, st => st.AlertTimePercent, (st, v) => st with { AlertTimePercent = v }, PlayChoices.AlertTimeText);   // S57 cnc#34
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>

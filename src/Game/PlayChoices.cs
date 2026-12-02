@@ -85,4 +85,18 @@ public static class PlayChoices
 
     /// <summary>The time between frames, in 100-nanosecond ticks, for a frame rate limit (60 gives the 166 667 the game always used).</summary>
     public static long FrameTicks(int fps) => (long)Math.Round(10_000_000.0 / SnapFrameRate(fps));
+
+    /// <summary>S57: how long alert lines stay, in percent of normal: short, normal (today) and long.</summary>
+    public static readonly IReadOnlyList<int> AlertTimes = new[] { 67, 100, 200 };
+
+    /// <summary>The alert time snapped to a choice.</summary>
+    public static int SnapAlertTime(int percent) => Snap(AlertTimes, percent);
+
+    /// <summary>"Short (3 s)", "Normal (4.5 s)" or "Long (9 s)".</summary>
+    public static string AlertTimeText(int percent) => SnapAlertTime(percent) switch
+    {
+        67 => "Short (3 s)",
+        200 => "Long (9 s)",
+        _ => "Normal (4.5 s)",
+    };
 }

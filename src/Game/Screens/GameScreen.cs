@@ -654,6 +654,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         }
         // ---- end M11-05 ----
 
+        _alerts.Log.LifePercent = _s.Settings.AlertTimePercent;   // S57 cnc#34: Settings > Play options > Alert time on screen
         if (_sim is not null && !_spectatorMode) _alerts.Observe(_source.Previous, _source.Current, _sim.Sim.HudFor(Me), Me);   // M11-10d
         _camera.Clamp(_source.Current.MapWidth, _source.Current.MapHeight, MapViewport());
         Vector2 view = _camera.WorldFromScreen(new Point(MapViewport().Width / 2, MapViewport().Height / 2));   // M3-INT: positional audio
