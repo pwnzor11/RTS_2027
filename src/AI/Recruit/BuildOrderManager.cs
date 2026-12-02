@@ -42,8 +42,9 @@ internal sealed class BuildOrderManager
         _orderTypes.Clear();
     }
 
-    /// <summary>S56 A-09: a build plan's opener. Steps already built (or queued) stay; every unbuilt step is dropped and the opener's repertoire is
-    /// appended, skipping copies the kept steps already cover. Resolved on the next Think.</summary>
+    /// <summary>S56 A-09: a build plan's opener. Steps already built (or queued) stay; the opener's repertoire comes next (skipping copies the kept
+    /// steps already cover); then the rest of the old order follows in its old order, minus the copies the opener already covers, so an opener
+    /// reorders the opening and never cuts the tier's later structures (s56 screen: dropping the tail lost 32 of 32 games). Resolved on the next Think.</summary>
     public void ReplaceTail(RecruitKnowledge k, IReadOnlyList<string> repertoire)
     {
         SimRules rules = k.Rules;
@@ -64,6 +65,14 @@ internal sealed class BuildOrderManager
             if (SimRules.IndexOf(rules.Buildings, id, b => b.Id) < 0) continue;
             wanted[id] = wanted.GetValueOrDefault(id) + 1;
             if (counted.GetValueOrDefault(id) >= wanted[id]) continue;   // duplicate of a built step: skipped
+            kept.Add(id);
+            counted[id] = counted.GetValueOrDefault(id) + 1;
+        }
+        var need = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (string id in _order)   // the old order's later steps, in order, where the opener does not already supply that copy
+        {
+            need[id] = need.GetValueOrDefault(id) + 1;
+            if (counted.GetValueOrDefault(id) >= need[id]) continue;
             kept.Add(id);
             counted[id] = counted.GetValueOrDefault(id) + 1;
         }
