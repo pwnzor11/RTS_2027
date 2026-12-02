@@ -147,7 +147,7 @@ public sealed record Settings(
 
     /// <summary>The settings file path: the user's application-data folder, then RTS_2027/settings.toml.</summary>
     public static string DefaultPath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RTS_2027", "settings.toml");
+        Path.Combine(Rts.Game.UserDirs.Root, "settings.toml");
 
     /// <summary>The one UI scale rule for a window: automatic from its height times <see cref="UiScalePercent"/>, clamped to what fits (see <see cref="Ui.UiScale.Resolve"/>).</summary>
     public Ui.UiScaleResult ResolveUiScale(int windowWidth, int windowHeight) => Ui.UiScale.Resolve(windowWidth, windowHeight, UiScalePercent);

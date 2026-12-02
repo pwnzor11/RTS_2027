@@ -13,7 +13,7 @@ public static class Screenshots
 {
     /// <summary>The folder the screenshots go to.</summary>
     public static string DefaultFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RTS_2027", "screenshots");
+        Path.Combine(Rts.Game.UserDirs.Root, "screenshots");
 
     /// <summary>The file name for a screenshot taken at <paramref name="local"/>: <c>rts2027_20261126_142530.png</c>.</summary>
     public static string FileName(DateTime local) => FormattableString.Invariant($"rts2027_{local:yyyyMMdd_HHmmss}.png");
