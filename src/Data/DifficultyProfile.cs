@@ -65,6 +65,10 @@ public sealed record DifficultyProfile(
     /// <summary>D-167: per-faction AI keys from the <c>[faction.*]</c> tables (the same on every tier of one file).</summary>
     public FactionAiKeys FactionKeys { get; init; } = FactionAiKeys.Default;
 
+    /// <summary>S56 A-09: the named openers (data/ai/openers.toml) an LLM build plan picks from; <see cref="OpenerCatalog.Empty"/> when none were loaded. The tiered AI
+    /// reads it only when its player has a build plan, so a profile without openers plays exactly as before.</summary>
+    public OpenerCatalog Openers { get; init; } = OpenerCatalog.Empty;
+
     /// <summary>Harvesters wanted alive (1..6). With <see cref="ReplaceHarvesters"/> missing ones are built; expansion adds one.</summary>
     public int HarvesterTarget { get; init; } = 1;
 

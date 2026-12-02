@@ -1,0 +1,267 @@
+# S56 A-09 (docs/design/23_llm_build_plan.md): named openers an LLM build plan picks from. Owner of the numbers: the lead.
+# A plan is an AI input only (D-110): no resource or speed advantage (D-061). No plan = the tier plays as today.
+#
+# [tempo]   multiplies the opener's timings (expansion tick, tier-gate ticks), permille: 1000 = the tier's own value.
+# [[opener]] one per entry, FILE ORDER MATTERS: a plan stores the index of the opener among its faction's openers.
+#   id                       unique per faction
+#   faction                  authority | directorate | left_behind | expedition
+#   title                    lower-case phrase usable in "<name> opens with <title>"
+#   summary                  one line shown to the model
+#   repertoire               structure ids in build order; replaces the unbuilt tail of the tier's build order (built steps stay)
+#   expansion_tick_permille  multiplies the tier's expansion_tick (500 = twice as early); a tier with no expansion uses a base of 4800
+#   infantry_share, vehicle_share, air_share   unit spending targets, permille, sum 1000
+
+[tempo]
+slow_permille = 1250   # lead: screen later
+fast_permille = 800    # lead: screen later
+
+
+# ---- authority ----
+
+[[opener]]
+id = "fast_expand"
+faction = "authority"
+title = "a fast expansion"
+summary = "Build a second refinery early, then barracks and factory. Strong economy, weak early army."
+repertoire = ["auth_power", "auth_refinery", "auth_refinery", "auth_barracks", "auth_power", "auth_factory", "auth_silo"]
+expansion_tick_permille = 500
+infantry_share = 400
+vehicle_share = 600
+air_share = 0
+
+[[opener]]
+id = "two_factory_rush"
+faction = "authority"
+title = "a two-factory rush"
+summary = "Two factories as soon as the refinery stands. Many tanks early, thin economy."
+repertoire = ["auth_power", "auth_refinery", "auth_factory", "auth_power", "auth_factory", "auth_barracks", "auth_turret"]
+expansion_tick_permille = 1500
+infantry_share = 150
+vehicle_share = 850
+air_share = 0
+
+[[opener]]
+id = "tech_to_air"
+faction = "authority"
+title = "a quick climb to air power"
+summary = "Reach the Engineering Bay and an Airfield early. Aircraft join a small ground army."
+repertoire = ["auth_power", "auth_refinery", "auth_barracks", "auth_factory", "auth_power", "auth_engineering", "auth_airfield", "auth_flak"]
+expansion_tick_permille = 1000
+infantry_share = 250
+vehicle_share = 450
+air_share = 300
+
+[[opener]]
+id = "turtle_economy"
+faction = "authority"
+title = "a defended economy"
+summary = "Two refineries behind Blockhouses and Turrets. Slow to attack, hard to dislodge."
+repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory"]
+expansion_tick_permille = 700
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+[[opener]]
+id = "early_superweapon"
+faction = "authority"
+title = "an early superweapon"
+summary = "Climb the tech line to the Atomic Battery. Light army until it fires."
+repertoire = ["auth_power", "auth_refinery", "auth_factory", "auth_barracks", "auth_engineering", "auth_signals_hq", "auth_atomic_battery", "auth_power"]
+expansion_tick_permille = 800
+infantry_share = 300
+vehicle_share = 700
+air_share = 0
+
+# ---- directorate ----
+
+[[opener]]
+id = "fast_expand"
+faction = "directorate"
+title = "a fast expansion"
+summary = "Build a second Smelter Vent early, then Muster Hatch and Assembly Bore. Strong economy, weak early army."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_reactor_vent", "dir_assembly_bore", "dir_cistern"]
+expansion_tick_permille = 500
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+[[opener]]
+id = "two_factory_rush"
+faction = "directorate"
+title = "a two-bore rush"
+summary = "Two Assembly Bores as soon as the Smelter Vent stands. Many vehicles early, thin economy."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_assembly_bore", "dir_reactor_vent", "dir_assembly_bore", "dir_muster_hatch", "dir_pillbox"]
+expansion_tick_permille = 1500
+infantry_share = 200
+vehicle_share = 800
+air_share = 0
+
+[[opener]]
+id = "tech_to_air"
+faction = "directorate"
+title = "a quick climb to air power"
+summary = "Reach the Isotope Works and a Mooring early. Aircraft join a small ground army."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_assembly_bore", "dir_reactor_vent", "dir_isotope_works", "dir_mooring", "dir_rocket_nest"]
+expansion_tick_permille = 1000
+infantry_share = 300
+vehicle_share = 400
+air_share = 300
+
+[[opener]]
+id = "turtle_economy"
+faction = "directorate"
+title = "a defended economy"
+summary = "Two Smelter Vents behind Pillboxes and Redoubts. Slow to attack, hard to dislodge."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_cistern", "dir_smelter_vent", "dir_pillbox", "dir_redoubt", "dir_assembly_bore", "dir_rocket_nest"]
+expansion_tick_permille = 700
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+
+[[opener]]
+id = "early_superweapon"
+faction = "directorate"
+title = "an early superweapon"
+summary = "Climb the tech line to the Sunrise. Light army until it fires."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_assembly_bore", "dir_reactor_vent", "dir_isotope_works", "dir_committee_hall", "dir_sunrise"]
+expansion_tick_permille = 800
+infantry_share = 400
+vehicle_share = 600
+air_share = 0
+
+[[opener]]
+id = "radiation_siege"
+faction = "directorate"
+title = "a radiation siege"
+summary = "Isotope Works and Rad Mortars early. Slow, strong against defences and clumps."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_assembly_bore", "dir_pillbox", "dir_isotope_works", "dir_rad_mortar", "dir_reactor_vent", "dir_rad_mortar"]
+expansion_tick_permille = 1000
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+# ---- left_behind ----
+
+[[opener]]
+id = "fast_expand"
+faction = "left_behind"
+title = "a fast expansion"
+summary = "Build a second Yard early, then Muster Rig and Garage Rig. Strong economy, weak early army."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_yard", "lb_muster_rig", "lb_garage_rig", "lb_dynamo_rig", "lb_spike_nest"]
+expansion_tick_permille = 500
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+
+[[opener]]
+id = "two_factory_rush"
+faction = "left_behind"
+title = "a two-garage rush"
+summary = "Two Garage Rigs right after the first Yard. Many vehicles early, thin economy."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_garage_rig", "lb_garage_rig", "lb_muster_rig", "lb_dynamo_rig", "lb_spike_nest"]
+expansion_tick_permille = 1500
+infantry_share = 200
+vehicle_share = 800
+air_share = 0
+
+[[opener]]
+id = "tech_to_air"
+faction = "left_behind"
+title = "a quick climb to air power"
+summary = "Reach the Bench and a Rotor Pad early. Rotors join a small ground army."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_dynamo_rig", "lb_lookout", "lb_bench", "lb_rotor_pad", "lb_flak_net"]
+expansion_tick_permille = 1000
+infantry_share = 350
+vehicle_share = 350
+air_share = 300
+
+[[opener]]
+id = "turtle_economy"
+faction = "left_behind"
+title = "a defended economy"
+summary = "Two Yards behind Spike Nests and Harpoon Posts. Slow to attack, hard to dislodge."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_yard", "lb_muster_rig", "lb_spike_nest", "lb_garage_rig", "lb_harpoon_post", "lb_spike_nest", "lb_dynamo_rig"]
+expansion_tick_permille = 700
+infantry_share = 550
+vehicle_share = 450
+air_share = 0
+
+[[opener]]
+id = "early_superweapon"
+faction = "left_behind"
+title = "an early superweapon"
+summary = "Climb the tech line to the Second Drift. Light army until it fires."
+repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_dynamo_rig", "lb_lookout", "lb_bench", "lb_rotor_pad", "lb_second_drift"]
+expansion_tick_permille = 800
+infantry_share = 400
+vehicle_share = 500
+air_share = 100
+
+# ---- expedition ----
+
+[[opener]]
+id = "fast_expand"
+faction = "expedition"
+title = "a fast expansion"
+summary = "Build a second Dredge Works early, then Billet and Hover Yard. Strong economy, weak early army."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_dredge_works", "exp_billet", "exp_anchorage", "exp_hover_yard", "exp_pile_house"]
+expansion_tick_permille = 500
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+[[opener]]
+id = "two_factory_rush"
+faction = "expedition"
+title = "a two-yard rush"
+summary = "A Hover Yard and a Quay right after the first Dredge Works. Many vehicles early, thin economy."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_hover_yard", "exp_quay", "exp_billet", "exp_pile_house", "exp_pillbox"]
+expansion_tick_permille = 1500
+infantry_share = 200
+vehicle_share = 800
+air_share = 0
+
+[[opener]]
+id = "tech_to_air"
+faction = "expedition"
+title = "a quick climb to air power"
+summary = "Reach the Plotting Room and a Flight Deck early. Gunships join a small ground army."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_flight_deck", "exp_pile_house", "exp_sam"]
+expansion_tick_permille = 1000
+infantry_share = 300
+vehicle_share = 400
+air_share = 300
+
+[[opener]]
+id = "turtle_economy"
+faction = "expedition"
+title = "a defended economy"
+summary = "Two Dredge Works behind Pillboxes and Pickets. Slow to attack, hard to dislodge."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_tank_farm", "exp_dredge_works", "exp_pillbox", "exp_picket", "exp_hover_yard", "exp_gun_battery"]
+expansion_tick_permille = 700
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+
+[[opener]]
+id = "early_superweapon"
+faction = "expedition"
+title = "an early superweapon"
+summary = "Climb the tech line to the Salvo Array. Light army until it fires."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_core_hall", "exp_salvo_array"]
+expansion_tick_permille = 800
+infantry_share = 400
+vehicle_share = 600
+air_share = 0
+
+[[opener]]
+id = "naval_push"
+faction = "expedition"
+title = "a push by sea"
+summary = "Quay, Shipyard and a fleet. Strong on coastal maps, weak inland."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_quay", "exp_shipyard", "exp_pile_house", "exp_pillbox"]
+expansion_tick_permille = 1000
+infantry_share = 250
+vehicle_share = 750
+air_share = 0
