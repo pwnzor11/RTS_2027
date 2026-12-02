@@ -26,7 +26,8 @@ public static class CommanderMatchCommand
     private const string Usage =
         "usage: ai commander --a <aiId>[:<tier>] --b <aiId>[:<tier>] --provider openai|anthropic [--model <name>] [--seed 1] [--ticks 30000] [--size 64] [--out ./commander_run]\n" +
         "       the key is read from OPENAI_API_KEY (openai) or ANTHROPIC_API_KEY (anthropic), never from a flag. --model defaults to the provider's default model.\n" +
-        "       ai commander --random-directives --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--random-counters] [--random-only posture,focus,...] ...   (S24: seeded random directives and orders, no model, no key; S36: --random-only keeps only the listed fields, the rest plain, same random stream)";
+        "       ai commander --random-directives --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--random-counters] [--random-only posture,focus,...] ...   (S24: seeded random directives and orders, no model, no key; S36: --random-only keeps only the listed fields, the rest plain, same random stream)\n" +
+        "       ai commander --random-openers --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--swap 0|1] ...   (S56 A-09: the random-opener control: a seeded random opener and tempo from the same menu at tick 0, one re-pick on the model's rule, no model, no key, no directives; add --random-directives to make the directives random too)";
 
     private static readonly string[] Options = ["a", "b", "provider", "model", "seed", "ticks", "size", "out", "swap", "random-only"];
     private const int DefaultTier = 2;
@@ -43,20 +44,23 @@ public static class CommanderMatchCommand
         RunWith(args, name => Environment.GetEnvironmentVariable(name), (cfg, key) => ProviderFactory.Create(cfg, key));
 
     /// <summary>The command with its environment and provider injected (tests use a fake provider and a fake environment).</summary>
-    internal static int RunWith(string[] args, Func<string, string?> env, Func<LlmConfig, string, IChatProvider?> makeProvider)
+    internal static int RunWith(string[] args, Func<string, string?> env, Func<LlmConfig, string, IChatProvider?> makeProvider,
+        Func<string, OpenerCatalog>? loadOpeners = null)
     {
         // S24 (M5-12): a bare switch, so it is taken out before the --name value parser sees it
-        bool randomMode = args.Contains("--random-directives", StringComparer.Ordinal);
+        bool randomDirectives = args.Contains("--random-directives", StringComparer.Ordinal);
         bool randomCounters = args.Contains("--random-counters", StringComparer.Ordinal);   // S47 (M16-A-08): also random counter-building holds
-        args = args.Where(a => a != "--random-directives" && a != "--random-counters").ToArray();
-        if (randomCounters && !randomMode) return UsageError("--random-counters needs --random-directives");
+        bool randomOpeners = args.Contains("--random-openers", StringComparer.Ordinal);   // S56 A-09: the random-opener control
+        bool randomMode = randomDirectives || randomOpeners;   // no model, no key
+        args = args.Where(a => a != "--random-directives" && a != "--random-counters" && a != "--random-openers").ToArray();
+        if (randomCounters && !randomDirectives) return UsageError("--random-counters needs --random-directives");
         if (!MatchSetup.TryParse(args, Options, out var flags, out var positional, out string? error) || positional.Count > 0)
             return UsageError(error ?? $"unexpected argument '{positional[0]}'");
         if (!flags.TryGetValue("a", out string? aArg) || !flags.TryGetValue("b", out string? bArg)) return UsageError("--a and --b are required");
 
         LlmProviderKind kind = LlmProviderKind.None;
         string keyVar = "";
-        string providerLabel = "none (random directives, seeded)";
+        string providerLabel = randomDirectives ? "none (random directives, seeded)" : "none (random openers, seeded)";
         if (!randomMode)
         {
             if (!flags.TryGetValue("provider", out string? providerArg)) return UsageError("--provider is required (openai or anthropic)");
@@ -113,15 +117,33 @@ public static class CommanderMatchCommand
         }
         CallRecorder? recorder = provider is null ? null : new CallRecorder(provider);
         RandomFields keep = RandomFields.All;
-        if (flags.TryGetValue("random-only", out string? onlyArg) && (!randomMode || !RandomFieldsOf.TryParse(onlyArg, out keep)))
+        if (flags.TryGetValue("random-only", out string? onlyArg) && (!randomDirectives || !RandomFieldsOf.TryParse(onlyArg, out keep)))
             return UsageError("--random-only needs --random-directives and a comma list of posture, focus, mix, strong, expand, cell, directive, orders, clear, attack, hold, raid, expandto, tech, reserve, all, none");
-        RandomCommanderSource? random = randomMode ? new RandomCommanderSource((ulong)seed, size) { Keep = keep, Counters = randomCounters } : null;
 
         // Side A is the commander's slot 0 with its persona and faction name, as the game gives a commander slot.
         const string faction = "Authority";
+        OpenerCatalog openers;
+        try { openers = (loadOpeners ?? (dir => OpenerCatalog.Load(dir)))(Path.GetDirectoryName(DifficultyLoader.PathBesideRules(rulesDir))!); }
+        catch (RulesException ex)
+        {
+            foreach (RulesProblem p in ex.Problems) Console.Error.WriteLine($"{p.File}: {p.Key}: {p.Message}");
+            return 1;
+        }
+        if (randomOpeners && openers.For(Faction.Authority).Count == 0)
+        {
+            Console.Error.WriteLine($"error: --random-openers needs openers for {faction} in data/ai/{OpenerCatalog.FileName}; there are none");
+            return 1;
+        }
+        RandomCommanderSource? random = randomMode
+            ? new RandomCommanderSource((ulong)seed, size)
+            {
+                Keep = keep, Counters = randomCounters, Openers = randomOpeners ? openers : null, OpenerFaction = Faction.Authority,
+                OpenersOnly = randomOpeners && !randomDirectives,
+            }
+            : null;
         IReadOnlyList<CommanderPersona> personas = PersonaCatalog.Load(Path.Combine(AppContext.BaseDirectory, "data", "llm", "personas.toml"));
         using Commander? commander = recorder is null ? null
-            : new Commander(0, recorder, PersonaCatalog.Pick(personas, faction, 0), faction, 0, true, new CommanderChatLog());
+            : new Commander(0, recorder, PersonaCatalog.Pick(personas, faction, 0), faction, 0, true, new CommanderChatLog(), 0, openers);
 
         string fullOut;
         try
@@ -184,7 +206,7 @@ public static class CommanderMatchCommand
         // Orders go in with the same delay as the directive the driver issues for this slot.
         int orderDelay = Math.Max(1, driver.CommandDelayOverride ?? p.A.Profile.CommandDelayTicks);
         ushort orderSequence = DirectiveCommands.OrderSequenceBase;
-        string speaker = random is not null ? "random directives" : commander!.Speaker;
+        string speaker = random is not null ? (random.OpenersOnly ? "random openers" : "random directives") : commander!.Speaker;
 
         var replay = new ReplayWriter(replayStream, sim, BuildInfo.Version, RulesBundle.ReadDirectory(p.RulesDir));
         var pending = new List<Command>();
@@ -198,6 +220,12 @@ public static class CommanderMatchCommand
             IReadOnlyList<OrderDraft> orders = commander is not null ? commander.TakeOrders() : random!.TakeOrders();
             if (orders.Count > 0)
                 new CommanderReply(null, null, orders).AddOrderCommands(pending, sim.Tick + orderDelay, 0, ref orderSequence);
+            // S56 A-09: the build plan (the model's pick, or the control's random pick) goes in the same way
+            bool planSent = commander is not null
+                ? commander.TakePlanCommand(sim.Tick + orderDelay, 0, ref orderSequence, pending)
+                : random!.TakePlanCommand(sim.Tick + orderDelay, 0, ref orderSequence, pending);
+            if (planSent && random?.LastPlan is { } rp)
+                log.WriteLine(Redact($"tick={sim.Tick} random plan opener={rp.OpenerId} tempo={rp.Tempo.ToString().ToLowerInvariant()}"));
             if (commander is not null && commander.CallsMade > callsSeen)
             {
                 // A request started on this tick: wait for its reply so the game does not run past the 600-tick reply window.
@@ -238,7 +266,8 @@ public static class CommanderMatchCommand
         md.AppendLine($"- Side A (LLM commander {speaker}): {p.A.Label}");
         md.AppendLine($"- Side B (standard AI): {p.B.Label}");
         md.AppendLine($"- Provider: {p.Provider}, model: {p.Model}");
-        if (p.Random) md.AppendLine($"- Mode: --random-directives (seeded random directives and orders, same call schedule; no model calls); fields kept: {random!.Keep}; counter holds: {(random.Counters ? "on (--random-counters)" : "off")}");
+        if (p.Random && random!.OpenersOnly) md.AppendLine("- Mode: --random-openers (the random-opener control: seeded random opener and tempo from the faction's menu at tick 0, one re-pick on the model's rule; no model calls, no directives)");
+        else if (p.Random) md.AppendLine($"- Mode: --random-directives (seeded random directives and orders, same call schedule; no model calls); fields kept: {random!.Keep}; counter holds: {(random.Counters ? "on (--random-counters)" : "off")}" + (random.Openers is not null ? "; random openers: on (--random-openers)" : ""));
         md.AppendLine($"- Seed {p.Seed}, map {p.Size} cells, tick limit {p.Ticks}, starts {(p.Swap ? "swapped (commander at start 1)" : "normal (commander at start 0)")}");
         md.AppendLine($"- Winner: {winnerText}");
         md.AppendLine($"- Ended at tick {sim.Tick} ({sim.Tick / 20} s of game time)");
@@ -262,6 +291,7 @@ public static class CommanderMatchCommand
             head = $"directive: posture={Name(PostureNames, d.Posture)} focus={Name(FocusNames, d.Focus)} target={target} " +
                    $"mix={Name(MixNames, d.Mix)} strong={(d.StrongMix ? "yes" : "no")} expand={(d.Expand ? "yes" : "no")} cell={cell}";
         }
+        if (reply.Plan is { } plan) head += $" plan: opener={plan.OpenerId} tempo={plan.Tempo.ToString().ToLowerInvariant()}";
         if (reply.OrderList.Count == 0) return head;
         return head + " orders: " + string.Join("; ", reply.OrderList.Select(o =>
             $"slot{o.Slot}={OrderNames[(int)o.Kind]} cell={(o.CellX < 0 ? "none" : $"{o.CellX},{o.CellY}")} amount={o.Amount} minute={o.Minute}"));
