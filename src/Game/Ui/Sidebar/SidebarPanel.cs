@@ -210,6 +210,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
         if (input.ConsumePressed(GameAction.TabUpgrades)) SelectTab(SidebarTab.Upgrades);
         if (input.ConsumePressed(GameAction.PlaceLast)) PlaceLast();   // A43-QOL-14
         if (input.ConsumePressed(GameAction.SellMode)) SetMode(ModeKeys.Toggle(Mode, SidebarMode.Sell));   // S57 cnc#19
+        if (input.ConsumePressed(GameAction.RepairMode)) SetMode(ModeKeys.Toggle(Mode, SidebarMode.Repair));   // S57 cnc#19
         if (_hasAircraft && input.ConsumePressed(GameAction.TabAircraft)) SelectTab(SidebarTab.Aircraft);
         HandleCameoKeys(input);   // M13-15
 

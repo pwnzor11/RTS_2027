@@ -204,4 +204,6 @@ public enum GameAction
     /// <summary>S56 cnc#35 follow-up: switch all sound off or on (the saved volumes are not changed). Works in every game and menu.</summary>
     MuteSound,    /// <summary>S57 U-13 (cnc#19): sell mode on or off, the same as the SELL button (Alt + S).</summary>
     SellMode,
+    /// <summary>S57 U-13 (cnc#19): repair mode on or off, the same as the REPAIR button (Alt + R).</summary>
+    RepairMode,
 }

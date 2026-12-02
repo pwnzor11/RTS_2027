@@ -142,6 +142,7 @@ public static class GameKeys
         new(GameAction.CameraFollow, "camera_follow", Camera, "Camera follows the selected units until you scroll (toggle)", Keys.F, DefaultAlt: true),
         new(GameAction.MuteSound, "mute_sound", System, "Switch all sound off or on", Keys.M, KeyContext.Both, DefaultAlt: true),
         new(GameAction.SellMode, "sell_mode", System, "Sell mode on or off (click a building to sell it)", Keys.S, DefaultAlt: true),
+        new(GameAction.RepairMode, "repair_mode", System, "Repair mode on or off (click a building to repair it)", Keys.R, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -205,7 +206,7 @@ public static class GameKeys
             A(GameAction.TabUpgrades), A(GameAction.TabAircraft),
             A(GameAction.CameoSlot1), A(GameAction.CameoSlot2), A(GameAction.CameoSlot3), A(GameAction.CameoSlot4), A(GameAction.CameoSlot5), A(GameAction.CameoSlot6), A(GameAction.CameoSlot7), A(GameAction.CameoSlot8), A(GameAction.CameoSlot9), A(GameAction.CameoSlot10), A(GameAction.CameoSlot11), A(GameAction.CameoSlot12),
             A(GameAction.RangeRings),
-            A(GameAction.PlaceLast), A(GameAction.RepairAll), A(GameAction.SellMarked), A(GameAction.SellMode),
+            A(GameAction.PlaceLast), A(GameAction.RepairAll), A(GameAction.SellMarked), A(GameAction.SellMode), A(GameAction.RepairMode),
             F(Orders, "Alt + click (map or minimap)", "Ping: a marker for you and, in a LAN game, your team"),
             F(Orders, "Right drag", "Spread the selection along the line you draw (one Move each)"),
             F(System, "Esc", "Leave a mode, then open the pause menu"),
