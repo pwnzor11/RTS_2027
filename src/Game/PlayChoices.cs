@@ -68,4 +68,21 @@ public static class PlayChoices
         1000 => "Slow (1 s)",
         _ => "Normal (0.5 s)",
     };
+
+    /// <summary>S57: frame rate limits in frames a second: 30, 60 (today) and 120.</summary>
+    public static readonly IReadOnlyList<int> FrameRates = new[] { 30, 60, 120 };
+
+    /// <summary>The frame rate limit snapped to a choice.</summary>
+    public static int SnapFrameRate(int fps) => Snap(FrameRates, fps);
+
+    /// <summary>"30 a second", "60 a second" (normal) or "120 a second".</summary>
+    public static string FrameRateText(int fps) => SnapFrameRate(fps) switch
+    {
+        30 => "30 a second",
+        120 => "120 a second",
+        _ => "60 a second",
+    };
+
+    /// <summary>The time between frames, in 100-nanosecond ticks, for a frame rate limit (60 gives the 166 667 the game always used).</summary>
+    public static long FrameTicks(int fps) => (long)Math.Round(10_000_000.0 / SnapFrameRate(fps));
 }

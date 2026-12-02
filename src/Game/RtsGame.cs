@@ -87,7 +87,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         Window.ClientSizeChanged += (_, _) => RememberWindowSize();   // U-07: the size the player leaves the window at is kept
 
         IsFixedTimeStep = true;
-        TargetElapsedTime = TimeSpan.FromTicks(166_667); // 60 Hz draw
+        TargetElapsedTime = TimeSpan.FromTicks(PlayChoices.FrameTicks(_settings.FrameRateLimit)); // 60 Hz draw unless Settings > Play options > Frame rate limit says otherwise
 
         _graphics.ApplyChanges();
         base.Initialize();
@@ -229,6 +229,9 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
                 _mutedInBackground = mutedNow;
                 AudioSettings.Apply(svc.Audio, svc.Settings, mutedNow);
             }
+
+            long frameTicks = PlayChoices.FrameTicks(svc.Settings.FrameRateLimit);   // S57 cnc#41 (feel): Settings > Play options > Frame rate limit, at once
+            if (TargetElapsedTime.Ticks != frameTicks) TargetElapsedTime = TimeSpan.FromTicks(frameTicks);
 
             if (svc.Settings.VSync != _graphics.SynchronizeWithVerticalRetrace)   // S47 cnc#41: Settings > Play options > VSync, at once
             {
