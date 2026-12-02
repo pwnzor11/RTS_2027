@@ -36,7 +36,7 @@ public sealed class M7ContractTests
         Assert.Equal(RuleCounts.ArmorClasses, Enum.GetValues<ArmorClass>().Length);
         Assert.Equal((3, 4, 5), ((int)WeaponTargets.Naval, (int)WeaponTargets.Submerged, (int)WeaponTargets.NavalAndSubmerged));
         Assert.Equal((19, 20, 21, 22), ((int)MissionKind.Unload, (int)MissionKind.Submerge, (int)MissionKind.Sortie, (int)MissionKind.ConvoySail));
-        Assert.Equal(30, Enum.GetValues<Rts.Sim.Core.CommandKind>().Length);   // S44 M-15: DropBeacon = 29;   // M7 adds no CommandKind; M11-10i added Hold = 25; S19 AttackGround = 26; S19 QueueOrder = 27; S24 CommanderOrder = 28
+        Assert.Equal(31, Enum.GetValues<Rts.Sim.Core.CommandKind>().Length);   // S56 A-09 BuildPlan = 30; S44 M-15: DropBeacon = 29;   // M7 adds no CommandKind; M11-10i added Hold = 25; S19 AttackGround = 26; S19 QueueOrder = 27; S24 CommanderOrder = 28
     }
 
     [Fact]
