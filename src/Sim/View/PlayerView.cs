@@ -48,6 +48,9 @@ public readonly struct PlayerView
     /// empty slots are <see cref="CommanderOrder.Empty"/>). Allocates; call once per decision.</summary>
     public IReadOnlyList<CommanderOrder> CommanderOrders => _sim.CommanderOrdersOf(Player);
 
+    /// <summary>S56 A-09: the viewing player's LLM build plan (<see cref="Core.BuildPlan.None"/> until the first pick). The tiered AI reads it in Think.</summary>
+    public BuildPlan BuildPlan => _sim.BuildPlanOf(Player);
+
     /// <summary>The viewing player's cash.</summary>
     public int Cash => _sim.Players.Cash[Player];
 
