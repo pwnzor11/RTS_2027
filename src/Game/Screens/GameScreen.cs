@@ -584,6 +584,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
         HandleSaveKeys(input, typing || chatTyping);   // D-205: F5 quicksave, F9 quickload
         TickAutosave();                                // D-205
         TickStartCue();                                // D-205
+        ApplyDoubleClickSpeed();   // S56
+        if (_sidebar is not null) _sidebar.ShowReadyMarks = _s.Settings.ReadyMarkers;
         HandleCameraKeys(input);
         HandleSelectionKeys(input);   // M11-10c: select-all-army and the control groups
         UpdateIdle(input, typing || chatTyping);   // M13-15: idle buttons, keys and alerts
@@ -606,15 +608,32 @@ public sealed class GameScreen : IScreen, IFocusPausable
         bool busy = _dragStart is not null || input.MiddleDragging || _sidebar is { MinimapDragging: true } || _console is { IsOpen: true } || chatTyping;
         Point client = _s.ClientSize();   // M11-10b: the band is in client pixels, as the mouse is
         Vector2 edge = CameraScroll.EdgeDirection(input.MousePosition, CameraScroll.ClientRect(client.X, client.Y, _s.Viewport.Width, _s.Viewport.Height),
-            _s.Settings.EdgeScroll, _s.WindowActive(), busy, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar
+            _s.Settings.EdgeScroll, _s.WindowActive(), busy, _s.Settings.EdgeScrollBand, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar
         bool shift = input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift);
         _camera.PanScreen(CameraScroll.FrameDelta(keyDirection + edge, _s.Settings.ScrollSpeed, shift, (float)t.ElapsedGameTime.TotalSeconds));
+        if (_sim is not null && !_spectatorMode)   // S56: camera follow
+        {
+            bool wasFollowing = _follow.Active;
+            Vector2? at = _follow.Update(_selection.Count > 0 ? GroupCentre(_selection.Units) : null, keyDirection + edge != Vector2.Zero || input.MiddleDragging);
+            if (at is { } followAt) CentreCameraOn(followAt, jump: false);
+            else if (wasFollowing && !_follow.Active) _toast.Show(UiText.Get(UiText.FollowOff), _nowMs);
+        }
+
+        if (_glideTarget is { } glide)   // S56 modern C3: any manual scroll ends the glide
+        {
+            if (keyDirection + edge != Vector2.Zero || input.MiddleDragging) _glideTarget = null;
+            else
+            {
+                _camera.MoveTo(CameraGlide.Step(_camera.Position, glide, (float)t.ElapsedGameTime.TotalSeconds, out bool arrived));
+                if (arrived) _glideTarget = null;
+            }
+        }
 
         // Middle-drag: the map follows the cursor, so the view moves opposite to the mouse.
         if (input.MiddleDragging) _camera.PanScreen(-input.MouseDelta.ToVector2());
 
         int wheelDelta = input.WheelDelta;
-        if (wheelDelta != 0) _camera.ZoomBy(wheelDelta > 0 ? 1 : -1, input.MousePosition);   // S18 GAMEUI-02: zoom about the cursor
+        if (wheelDelta != 0) _camera.ZoomBy(WheelZoom.Steps(wheelDelta, _s.Settings.ReverseWheelZoom), input.MousePosition);   // S18 GAMEUI-02: zoom about the cursor
 
         if (_lan is not null)
         {
@@ -747,6 +766,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             Rectangle mapView = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
             _lanOverlay.Draw(sb, _s.Pixel, _lan, mapView, _s.UiScale, _mouse, LanChatAnchor());
         }
+        DrawHoverRange(sb);   // S56 modern I1
         DrawHoverInfo(sb);   // QOL-06
         DrawMapCursor(sb);   // last, so it sits above everything
     }
@@ -968,11 +988,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
     // M9: a LAN match locks the speed to 1x (Q-M9-h).
     private bool Networked => _lan is not null;
 
+    private readonly SlowHold _slowHold = new();   // S56 modern F4
     private bool SpeedAllowed => _skirmishMode && !_spectatorMode && Skirmish is not null && _sim is not null && !Networked;
 
     private void HandleSpeedKeys(InputFrame input, bool typing)
     {
         if (!SpeedAllowed || typing || _sim is null) return;
+        _sim.SpeedPercent = _slowHold.Update(input.IsDown(GameAction.SlowHold), _sim.SpeedPercent);   // S56 modern F4
+        if (_slowHold.Active) return;
         int delta = 0;
         if (input.ConsumePressed(GameAction.GameSpeedUp)) delta = 1;
         else if (input.ConsumePressed(GameAction.GameSpeedDown)) delta = -1;
@@ -1158,6 +1181,11 @@ public sealed class GameScreen : IScreen, IFocusPausable
                     _clickTap.Reset();   // Shift+click on the ground keeps the selection
                     ToggleMark(Camera.CellAt(_camera.WorldFromScreen(mouse)));   // A43-QOL-15: Shift + click on an own building marks it for the sell key
                 }
+                else if (ClassicMouse.LeftClickOrders(_s.Settings.ClassicMouse, _selection.Count > 0, false, OwnBuildingAt(Camera.CellAt(_camera.WorldFromScreen(mouse))), CtrlHeld(input)) && _orders is not null)
+                {
+                    _clickTap.Reset();
+                    _orders.RightClick(mouse, _camera, _renderUnits);   // S56 cnc#43: the classic left click gives the order
+                }
                 else
                 {
                     _selection.Clear();
@@ -1175,6 +1203,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
             // The release was consumed or happened while another screen had the input: forget the half-made drag.
             _dragStart = null;
             _dragging = false;
+        }
+
+        if (input.RightPressed && _console is not { IsOpen: true }
+            && ClassicMouse.RightDeselects(_s.Settings.ClassicMouse, _selection.Count > 0, _orders is { AttackMoveArmed: true }, !_selectedBuilding.IsNone))
+        {
+            _selection.Clear();   // S56 cnc#43: the classic right click deselects
+            _clickTap.Reset();
+            return;
         }
 
         if (input.RightPressed && _orders is not null && _console is not { IsOpen: true })
@@ -1729,6 +1765,19 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     // ---- buildings: selection for rally points ------------------------------------------------------
 
+    // S56: true when one of your own buildings covers the cell (skirmish only, as SelectBuildingAt).
+    private bool OwnBuildingAt(CellCoord cell)
+    {
+        if (_sim is null || !_skirmishMode) return false;
+        foreach (BuildingView b in _source.Current.Buildings)
+        {
+            if (b.Ghost || b.Player != Me) continue;
+            if (cell.X >= b.Cell.X && cell.X < b.Cell.X + b.FootprintW && cell.Y >= b.Cell.Y && cell.Y < b.Cell.Y + b.FootprintH) return true;
+        }
+
+        return false;
+    }
+
     private void SelectBuildingAt(CellCoord cell)
     {
         ClearBuildingSelection();
@@ -2127,6 +2176,15 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_sim is null) return;
         if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase();
         if (input.ConsumePressed(GameAction.CentreOnSelection)) CentreOnSelection();   // QOL-05
+        JumpToEdgeKeys(input);   // S56 cnc#4
+        if (input.ConsumePressed(GameAction.CameraFollow))   // S56
+            _toast.Show(UiText.Get(_follow.Toggle() ? UiText.FollowOn : UiText.FollowOff), _nowMs);
+        if (input.ConsumePressed(GameAction.CameraBack) && _cameraBack.Back() is { } backTo)   // S56 modern C2
+        {
+            _glideTarget = null;
+            _camera.MoveTo(backTo);
+        }
+
         if (input.ConsumePressed(GameAction.ZoomIn)) ZoomByKey(1);    // S47 cnc#3: the wheel's job for a touchpad, about the middle of the map view
         if (input.ConsumePressed(GameAction.ZoomOut)) ZoomByKey(-1);
         if (input.ConsumePressed(GameAction.LastAlert) && _alerts.JumpTarget(_source.Current.Tick) is { } alertAt) CentreCameraOn(alertAt);   // M11-10d
@@ -2139,6 +2197,31 @@ public sealed class GameScreen : IScreen, IFocusPausable
             if (ctrl) _bookmarks[i] = _camera.WorldFromScreen(new Point(map.Width / 2, map.Height / 2));
             else if (_bookmarks[i] is { } at) CentreCameraOn(at);
         }
+    }
+
+    // S56: Settings > Play options > Double-click speed applies to every double-click and double-tap in play.
+    private void ApplyDoubleClickSpeed()
+    {
+        long window = _s.Settings.DoubleClickMs;
+        _buildingTap.Window = window;
+        _groupTap.Window = window;
+        _clickTap.Window = window;
+    }
+
+    // S56 cnc#4: Alt + an arrow key puts the view flush with that edge of the map.
+    private void JumpToEdgeKeys(InputFrame input)
+    {
+        int dx = 0, dy = 0;
+        if (input.ConsumePressed(GameAction.JumpEdgeLeft)) dx = -1;
+        if (input.ConsumePressed(GameAction.JumpEdgeRight)) dx = 1;
+        if (input.ConsumePressed(GameAction.JumpEdgeUp)) dy = -1;
+        if (input.ConsumePressed(GameAction.JumpEdgeDown)) dy = 1;
+        if (dx == 0 && dy == 0) return;
+        Viewport map = MapViewport();
+        SimSnapshot snap = _source.Current;
+        Vector2 from = _camera.Position;
+        _camera.MoveTo(CameraEdgeJump.Jump(from, dx, dy, snap.MapWidth, snap.MapHeight, new Vector2(map.Width, map.Height) / _camera.Zoom));
+        _cameraBack.Jumped(from, _camera.Position);
     }
 
     // QOL-05: the centre of the selected units, or of the selected building when no unit is selected.
@@ -2306,14 +2389,27 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private Point LanChatAnchor() => new(8, _s.Viewport.Height - Hud.HeightOf(1, _s.UiScale) - 12);
 
     /// <summary>Centres the map view on a world point, clamped to the map (the same move as the start view).</summary>
-    private void CentreCameraOn(Vector2 centre)
+    private void CentreCameraOn(Vector2 centre, bool jump = true)
     {
+        Vector2 before = _camera.Position;
         int mapWidth = _s.Viewport.Width - SidebarLayout.WidthFor(_s.Viewport.Width, _s.UiFactor);
         Vector2 size = new Vector2(Math.Max(1, mapWidth), _s.Viewport.Height) / _camera.Zoom;
         Vector2 target = centre - size / 2f;
         _camera.PanScreen((target - _camera.WorldFromScreen(Point.Zero)) * _camera.Zoom);
         _camera.Clamp(_source.Current.MapWidth, _source.Current.MapHeight, new Viewport(0, 0, Math.Max(1, mapWidth), _s.Viewport.Height));
+        if (!jump) return;   // S56: following the selection is not a jump (no history, no glide)
+        if (_source.Current.Tick > 20) _cameraBack.Jumped(before, _camera.Position);   // S56 modern C2
+        if (_s.Settings.SmoothCamera && _source.Current.Tick > 20 && before != _camera.Position)   // S56 modern C3: glide there instead of snapping
+        {
+            _glideTarget = _camera.Position;
+            _camera.MoveTo(before);
+        }
+        else _glideTarget = null;
     }
+
+    private readonly CameraFollow _follow = new();   // S56
+    private readonly CameraBack _cameraBack = new();   // S56 modern C2
+    private Vector2? _glideTarget;   // S56: where a smooth camera jump is heading
 
     // M10-19: a finished skirmish against the AI counts toward the profile records (not spectating, not a mission, not the sandbox).
     private void RecordSkirmishResult()
@@ -2357,7 +2453,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             lines.Add($"tick {snapshot.Tick}  hash {snapshot.StateHash:x16}  fps {_s.Fps}  zoom {_camera.ZoomLabel}");
         if (_skirmishMode && !_spectatorMode && _sim is not null)
             lines.Add(EconomyReadout.Line(_income.IncomePerMinute(Me), _harvestersWorking, _harvestersTotal));   // QOL-04
-        if (_sim is not null) lines.Add(MatchClock.Format(snapshot.Tick));   // QOL-18: elapsed game time
+        if (_sim is not null && _s.Settings.ShowMatchClock) lines.Add(MatchClock.Format(snapshot.Tick));   // QOL-18: elapsed game time
         if (_sim is { Paused: true }) lines.Add(debugMode ? "PAUSED (. = step)" : "PAUSED");
         if (_sim is { Paused: true } && _pausedOrders.Count > 0) lines.Add(QolText.OrdersHeld(_pausedOrders.Count));   // A43-QOL-08
         else if (SpeedAllowed && _sim is { } speedSim && speedSim.SpeedPercent != GameSpeed.Normal)
@@ -2391,7 +2487,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         var hit = HoverAt(snap, _camera.WorldFromScreen(_mouse));
         if (hit is not { } h) { _hoverKey = null; return; }
         if (h.Key != _hoverKey) { _hoverKey = h.Key; _hoverSinceMs = _nowMs; }
-        if (_nowMs - _hoverSinceMs >= HoverInfo.DwellMs) _hoverLines = h.Lines;
+        if (_s.Settings.HoverDelayMs > 0 && _nowMs - _hoverSinceMs >= _s.Settings.HoverDelayMs) _hoverLines = h.Lines;   // S56: Settings > Play options > Hover info delay
     }
 
     private (HoverKey Key, List<string> Lines)? HoverAt(SimSnapshot snap, Vector2 world)
@@ -2429,6 +2525,20 @@ public sealed class GameScreen : IScreen, IFocusPausable
         }
 
         return null;
+    }
+
+    // S56 modern I1: the weapon range of the enemy defence under the mouse (Settings > Play options).
+    private void DrawHoverRange(SpriteBatch sb)
+    {
+        if (_hoverKey is not { } key || _sim is null) return;
+        foreach (BuildingView b in _source.Current.Buildings)
+        {
+            if (b.Id != key.Id) continue;
+            bool enemy = _sim.Sim.RelationOf(Me, b.Player) == Rts.Sim.Core.Relation.Enemy;
+            if (HoverRange.Wanted(_s.Settings.HoverEnemyRange, key.Kind == ActorKind.Building, b.Ghost, enemy))
+                RangeOverlay.DrawBuilding(sb, _s.Pixel, _camera, _sim.Rules, b);
+            return;
+        }
     }
 
     private void DrawHoverInfo(SpriteBatch sb)

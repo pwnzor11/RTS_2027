@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+namespace Rts.Game;
+
+/// <summary>
+/// S56 U-13: the few-step choices of the Settings > Play options rows (edge-scroll band, double-click speed, hover delay): the allowed values,
+/// snapping a saved value to the nearest one, stepping with wrap-around, and the row texts. Pure.
+/// </summary>
+public static class PlayChoices
+{
+    /// <summary>Edge-scroll band widths in pixels: narrow, normal (today), wide.</summary>
+    public static readonly IReadOnlyList<int> EdgeBands = new[] { 6, 12, 24 };
+
+    /// <summary>The allowed value nearest to <paramref name="value"/>.</summary>
+    public static int Snap(IReadOnlyList<int> choices, int value)
+    {
+        int best = choices[0];
+        foreach (int c in choices) if (Math.Abs(c - value) < Math.Abs(best - value)) best = c;
+        return best;
+    }
+
+    /// <summary>The allowed value <paramref name="direction"/> places on from <paramref name="value"/>, wrapping round the list.</summary>
+    public static int Step(IReadOnlyList<int> choices, int value, int direction)
+    {
+        int at = 0;
+        int snapped = Snap(choices, value);
+        for (int i = 0; i < choices.Count; i++) if (choices[i] == snapped) at = i;
+        int n = choices.Count;
+        return choices[((at + direction) % n + n) % n];
+    }
+
+    /// <summary>The edge-scroll band snapped to a choice.</summary>
+    public static int SnapEdgeBand(int px) => Snap(EdgeBands, px);
+
+    /// <summary>"Narrow (6 px)", "Normal (12 px)" or "Wide (24 px)".</summary>
+    public static string EdgeBandText(int px) => SnapEdgeBand(px) switch
+    {
+        6 => "Narrow (6 px)",
+        24 => "Wide (24 px)",
+        _ => "Normal (12 px)",
+    };
+
+    /// <summary>Double-click windows in milliseconds: fast, normal (today, 350) and slow.</summary>
+    public static readonly IReadOnlyList<int> DoubleClickMs = new[] { 250, 350, 500 };
+
+    /// <summary>The double-click window snapped to a choice.</summary>
+    public static int SnapDoubleClick(int ms) => Snap(DoubleClickMs, ms);
+
+    /// <summary>"Fast (250 ms)", "Normal (350 ms)" or "Slow (500 ms)".</summary>
+    public static string DoubleClickText(int ms) => SnapDoubleClick(ms) switch
+    {
+        250 => "Fast (250 ms)",
+        500 => "Slow (500 ms)",
+        _ => "Normal (350 ms)",
+    };
+
+    /// <summary>Hover info delays in milliseconds: 0 = off, fast, normal (today, 500) and slow.</summary>
+    public static readonly IReadOnlyList<int> HoverDelays = new[] { 0, 250, 500, 1000 };
+
+    /// <summary>The hover delay snapped to a choice.</summary>
+    public static int SnapHoverDelay(int ms) => Snap(HoverDelays, ms);
+
+    /// <summary>"Off", "Fast (0.25 s)", "Normal (0.5 s)" or "Slow (1 s)".</summary>
+    public static string HoverDelayText(int ms) => SnapHoverDelay(ms) switch
+    {
+        0 => "Off",
+        250 => "Fast (0.25 s)",
+        1000 => "Slow (1 s)",
+        _ => "Normal (0.5 s)",
+    };
+}

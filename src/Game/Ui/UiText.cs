@@ -78,6 +78,12 @@ public static class UiText
     /// <summary>M13-15: toast after the game speed changed in play. Placeholder: <c>{speed}</c> (0.5x, 0.75x, 1x, 1.5x, 2x).</summary>
     public const string SpeedToast = "ui.speed.toast";
 
+    /// <summary>S56: toast when the camera follow key switches follow on.</summary>
+    public const string FollowOn = "ui.follow.on";
+
+    /// <summary>S56: toast when camera follow switches off (the key, or you scrolled).</summary>
+    public const string FollowOff = "ui.follow.off";
+
     /// <summary>M13-15: the skirmish setup row of the game speed. Placeholder: <c>{speed}</c>.</summary>
     public const string SpeedSetup = "ui.speed.setup";
 
@@ -262,6 +268,8 @@ public static class UiText
         [MustTouchShore] = "Must touch the shore",
         [SellConfirm] = "Confirm",
         [SpeedToast] = "Game speed {speed}",
+        [FollowOn] = "Camera follows the selection",
+        [FollowOff] = "Camera follow off",
         [SpeedSetup] = "Game speed: {speed}",
         [SpeedHud] = "SPEED {speed}",
         [AlertUpgradeComplete] = "Upgrade complete",

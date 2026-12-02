@@ -102,7 +102,17 @@ public sealed record Settings(
     bool MuteInBackground = false,
     bool VSync = true,
     int StartZoomPercent = 100,
-    bool PauseOnFocusLoss = true)
+    bool PauseOnFocusLoss = true,
+    int EdgeScrollBand = 12,
+    int DoubleClickMs = 350,
+    bool ReadyMarkers = true,
+    bool ClassicMouse = false,
+    bool SmoothCamera = false,
+    bool StickyShift = false,
+    bool HoverEnemyRange = false,
+    bool ReverseWheelZoom = false,
+    int HoverDelayMs = 500,
+    bool ShowMatchClock = true)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -256,7 +266,17 @@ public sealed record Settings(
             root.TryGetValue("mute_in_background", out object? mb) && mb is bool mbb ? mbb : d.MuteInBackground,
             root.TryGetValue("vsync", out object? vs) && vs is bool vsb ? vsb : d.VSync,
             SnapStartZoom(Int(root, "start_zoom_percent", d.StartZoomPercent, 50, 200)),
-            root.TryGetValue("pause_on_focus_loss", out object? pf) && pf is bool pfb ? pfb : d.PauseOnFocusLoss);
+            root.TryGetValue("pause_on_focus_loss", out object? pf) && pf is bool pfb ? pfb : d.PauseOnFocusLoss,
+            PlayChoices.SnapEdgeBand(Int(root, "edge_scroll_band", d.EdgeScrollBand, 1, 200)),
+            PlayChoices.SnapDoubleClick(Int(root, "double_click_ms", d.DoubleClickMs, 100, 2000)),
+            root.TryGetValue("ready_markers", out object? v_rm) && v_rm is bool b_rm ? b_rm : d.ReadyMarkers,
+            root.TryGetValue("classic_mouse", out object? v_cm) && v_cm is bool b_cm ? b_cm : d.ClassicMouse,
+            root.TryGetValue("smooth_camera", out object? v_sc) && v_sc is bool b_sc ? b_sc : d.SmoothCamera,
+            root.TryGetValue("sticky_shift", out object? v_ss) && v_ss is bool b_ss ? b_ss : d.StickyShift,
+            root.TryGetValue("hover_enemy_range", out object? v_her) && v_her is bool b_her ? b_her : d.HoverEnemyRange,
+            root.TryGetValue("reverse_wheel_zoom", out object? v_rwz) && v_rwz is bool b_rwz ? b_rwz : d.ReverseWheelZoom,
+            PlayChoices.SnapHoverDelay(Int(root, "hover_delay_ms", d.HoverDelayMs, 0, 5000)),
+            root.TryGetValue("show_match_clock", out object? v_smc) && v_smc is bool b_smc ? b_smc : d.ShowMatchClock);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -337,6 +357,26 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"start_zoom_percent = {SnapStartZoom(StartZoomPercent)}"));
         sb.AppendLine("# A single-player game pauses while the window is in the background (off: it keeps running).");
         sb.AppendLine(FormattableString.Invariant($"pause_on_focus_loss = {(PauseOnFocusLoss ? "true" : "false")}"));
+        sb.AppendLine("# Edge scroll band width in pixels: 6 (narrow), 12 (normal) or 24 (wide)");
+        sb.AppendLine(FormattableString.Invariant($"edge_scroll_band = {PlayChoices.SnapEdgeBand(EdgeScrollBand)}"));
+        sb.AppendLine("# Double-click window in milliseconds: 250 (fast), 350 (normal) or 500 (slow)");
+        sb.AppendLine(FormattableString.Invariant($"double_click_ms = {PlayChoices.SnapDoubleClick(DoubleClickMs)}"));
+        sb.AppendLine("# A marker on a sidebar tab where a finished structure or defence waits to be placed");
+        sb.AppendLine(FormattableString.Invariant($"ready_markers = {(ReadyMarkers ? "true" : "false")}"));
+        sb.AppendLine("# Classic C&C mouse: a left click orders the selection, a right click deselects (off = the usual right-click orders)");
+        sb.AppendLine(FormattableString.Invariant($"classic_mouse = {(ClassicMouse ? "true" : "false")}"));
+        sb.AppendLine("# Camera jumps (Home, alerts, groups) glide instead of snapping");
+        sb.AppendLine(FormattableString.Invariant($"smooth_camera = {(SmoothCamera ? "true" : "false")}"));
+        sb.AppendLine("# Sticky Shift: tap Shift once and it stays on until the next click or key");
+        sb.AppendLine(FormattableString.Invariant($"sticky_shift = {(StickyShift ? "true" : "false")}"));
+        sb.AppendLine("# Show the weapon range of an enemy defence while the mouse is on it");
+        sb.AppendLine(FormattableString.Invariant($"hover_enemy_range = {(HoverEnemyRange ? "true" : "false")}"));
+        sb.AppendLine("# Reverse the mouse wheel zoom direction (on: wheel up zooms out)");
+        sb.AppendLine(FormattableString.Invariant($"reverse_wheel_zoom = {(ReverseWheelZoom ? "true" : "false")}"));
+        sb.AppendLine("# Hover info delay in milliseconds: 0 (off), 250, 500 (normal) or 1000");
+        sb.AppendLine(FormattableString.Invariant($"hover_delay_ms = {PlayChoices.SnapHoverDelay(HoverDelayMs)}"));
+        sb.AppendLine("# Show the match clock in the HUD lines");
+        sb.AppendLine(FormattableString.Invariant($"show_match_clock = {(ShowMatchClock ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

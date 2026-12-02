@@ -134,6 +134,9 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     /// <summary>The selected tab.</summary>
     public SidebarTab Tab => _tab;
 
+    /// <summary>S56: draw a marker on a tab where a finished structure waits to be placed (Settings > Play options > Ready marker on tabs).</summary>
+    public bool ShowReadyMarks { get; set; } = true;
+
     /// <summary>True while the Aircraft tab is shown (the player can build aircraft).</summary>
     public bool HasAircraftTab => _hasAircraft;
 
@@ -384,6 +387,17 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
             // Five or six tabs share the width: when the key letter does not fit, the bare caption does.
             if (BitmapFont.Measure(caption, _ui, FontWeight.Regular) > l.Tabs[i].Width - 4) caption = SidebarTabs.Caption(tab);
             DrawButton(batch, pixel, l.Tabs[i], caption, tab == _tab, _ui, isTab: true);
+        }
+
+        if (ShowReadyMarks && TabMarks.Lit(snapshot.Tick))   // S56 cnc#33: a finished structure waits on another tab
+        {
+            int dot = Math.Max(4, (int)(6 * _ui));
+            foreach (SidebarTab tab in TabMarks.Ready(_hud, _tab))
+            {
+                if ((int)tab >= l.Tabs.Count) continue;
+                Rectangle t = l.Tabs[(int)tab];
+                Shapes.Fill(batch, pixel, new Rectangle(t.Right - dot - 2, t.Y + 2, dot, dot), new Color(255, 214, 64));
+            }
         }
 
         DrawGrid(batch, pixel, l);
