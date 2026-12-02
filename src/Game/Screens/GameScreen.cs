@@ -2169,6 +2169,12 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase();
         if (input.ConsumePressed(GameAction.CentreOnSelection)) CentreOnSelection();   // QOL-05
         JumpToEdgeKeys(input);   // S56 cnc#4
+        if (input.ConsumePressed(GameAction.CameraBack) && _cameraBack.Back() is { } backTo)   // S56 modern C2
+        {
+            _glideTarget = null;
+            _camera.MoveTo(backTo);
+        }
+
         if (input.ConsumePressed(GameAction.ZoomIn)) ZoomByKey(1);    // S47 cnc#3: the wheel's job for a touchpad, about the middle of the map view
         if (input.ConsumePressed(GameAction.ZoomOut)) ZoomByKey(-1);
         if (input.ConsumePressed(GameAction.LastAlert) && _alerts.JumpTarget(_source.Current.Tick) is { } alertAt) CentreCameraOn(alertAt);   // M11-10d
@@ -2203,7 +2209,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (dx == 0 && dy == 0) return;
         Viewport map = MapViewport();
         SimSnapshot snap = _source.Current;
-        _camera.MoveTo(CameraEdgeJump.Jump(_camera.Position, dx, dy, snap.MapWidth, snap.MapHeight, new Vector2(map.Width, map.Height) / _camera.Zoom));
+        Vector2 from = _camera.Position;
+        _camera.MoveTo(CameraEdgeJump.Jump(from, dx, dy, snap.MapWidth, snap.MapHeight, new Vector2(map.Width, map.Height) / _camera.Zoom));
+        _cameraBack.Jumped(from, _camera.Position);
     }
 
     // QOL-05: the centre of the selected units, or of the selected building when no unit is selected.
@@ -2379,6 +2387,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         Vector2 target = centre - size / 2f;
         _camera.PanScreen((target - _camera.WorldFromScreen(Point.Zero)) * _camera.Zoom);
         _camera.Clamp(_source.Current.MapWidth, _source.Current.MapHeight, new Viewport(0, 0, Math.Max(1, mapWidth), _s.Viewport.Height));
+        if (_source.Current.Tick > 20) _cameraBack.Jumped(before, _camera.Position);   // S56 modern C2
         if (_s.Settings.SmoothCamera && _source.Current.Tick > 20 && before != _camera.Position)   // S56 modern C3: glide there instead of snapping
         {
             _glideTarget = _camera.Position;
@@ -2387,6 +2396,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         else _glideTarget = null;
     }
 
+    private readonly CameraBack _cameraBack = new();   // S56 modern C2
     private Vector2? _glideTarget;   // S56: where a smooth camera jump is heading
 
     // M10-19: a finished skirmish against the AI counts toward the profile records (not spectating, not a mission, not the sandbox).

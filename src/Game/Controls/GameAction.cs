@@ -197,4 +197,6 @@ public enum GameAction
     JumpEdgeDown,
     /// <summary>S56 modern F4: hold for slow motion (half speed while held; single-player skirmish only).</summary>
     SlowHold,
+    /// <summary>S56 modern C2: go back to the view you had before the last camera jump.</summary>
+    CameraBack,
 }
