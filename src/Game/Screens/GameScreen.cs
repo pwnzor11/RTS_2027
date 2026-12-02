@@ -2086,7 +2086,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (input.ConsumePressed(GameAction.SelectVehicles)) SelectMapWide(Selection.Army(_renderUnits, Me, v => v.Kind == UnitKind.Vehicle && IsFighter(v)).ToList(), input);   // QOL-11
         if (input.ConsumePressed(GameAction.SelectInfantry)) SelectMapWide(Selection.Army(_renderUnits, Me, v => v.Kind == UnitKind.Infantry && IsFighter(v)).ToList(), input);   // QOL-11
         if (input.ConsumePressed(GameAction.CycleProductionBuilding)) CycleProduction();   // QOL-05
-        if (input.ConsumePressed(GameAction.CycleSubtype) && _selection.Count > 1) CycleSubtype();   // S47 cnc#9
+        if (input.ConsumePressed(GameAction.CycleSubtype) && _selection.Count > 1) CycleSubtype(ShiftHeld(input));   // S47 cnc#9
         if (input.ConsumePressed(GameAction.AutoTypeGroups))   // QOL-17
         {
             _groups.AutoByType = !_groups.AutoByType;
@@ -2243,11 +2243,11 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private readonly SubtypeCycle _subtypes = new();
     private readonly BankReminder _bankReminder = new();   // S57 modern F3
 
-    private void CycleSubtype()
+    private void CycleSubtype(bool backwards)
     {
         var types = new Dictionary<UnitKey, (UnitKind, int)>();
         foreach (RenderUnit u in _renderUnits) types[UnitKey.Of(u.View)] = (u.View.Kind, u.View.TypeIndex);
-        IReadOnlyList<UnitKey>? next = _subtypes.Next(_selection.Units, k => types.TryGetValue(k, out (UnitKind, int) t) ? t : null);
+        IReadOnlyList<UnitKey>? next = _subtypes.Next(_selection.Units, k => types.TryGetValue(k, out (UnitKind, int) t) ? t : null, backwards);
         if (next is null) return;
         _selection.Replace(next);
         Audio.AudioBootstrap.Director?.Notify(Audio.AudioEventKind.UnitSelect);
