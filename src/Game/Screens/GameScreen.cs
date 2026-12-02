@@ -584,6 +584,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         HandleSaveKeys(input, typing || chatTyping);   // D-205: F5 quicksave, F9 quickload
         TickAutosave();                                // D-205
         TickStartCue();                                // D-205
+        ApplyDoubleClickSpeed();   // S56
         HandleCameraKeys(input);
         HandleSelectionKeys(input);   // M11-10c: select-all-army and the control groups
         UpdateIdle(input, typing || chatTyping);   // M13-15: idle buttons, keys and alerts
@@ -2140,6 +2141,15 @@ public sealed class GameScreen : IScreen, IFocusPausable
             if (ctrl) _bookmarks[i] = _camera.WorldFromScreen(new Point(map.Width / 2, map.Height / 2));
             else if (_bookmarks[i] is { } at) CentreCameraOn(at);
         }
+    }
+
+    // S56: Settings > Play options > Double-click speed applies to every double-click and double-tap in play.
+    private void ApplyDoubleClickSpeed()
+    {
+        long window = _s.Settings.DoubleClickMs;
+        _buildingTap.Window = window;
+        _groupTap.Window = window;
+        _clickTap.Window = window;
     }
 
     // S56 cnc#4: Alt + an arrow key puts the view flush with that edge of the map.

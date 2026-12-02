@@ -103,7 +103,8 @@ public sealed record Settings(
     bool VSync = true,
     int StartZoomPercent = 100,
     bool PauseOnFocusLoss = true,
-    int EdgeScrollBand = 12)
+    int EdgeScrollBand = 12,
+    int DoubleClickMs = 350)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -258,7 +259,8 @@ public sealed record Settings(
             root.TryGetValue("vsync", out object? vs) && vs is bool vsb ? vsb : d.VSync,
             SnapStartZoom(Int(root, "start_zoom_percent", d.StartZoomPercent, 50, 200)),
             root.TryGetValue("pause_on_focus_loss", out object? pf) && pf is bool pfb ? pfb : d.PauseOnFocusLoss,
-            PlayChoices.SnapEdgeBand(Int(root, "edge_scroll_band", d.EdgeScrollBand, 1, 200)));
+            PlayChoices.SnapEdgeBand(Int(root, "edge_scroll_band", d.EdgeScrollBand, 1, 200)),
+            PlayChoices.SnapDoubleClick(Int(root, "double_click_ms", d.DoubleClickMs, 100, 2000)));
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -341,6 +343,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"pause_on_focus_loss = {(PauseOnFocusLoss ? "true" : "false")}"));
         sb.AppendLine("# Edge scroll band width in pixels: 6 (narrow), 12 (normal) or 24 (wide)");
         sb.AppendLine(FormattableString.Invariant($"edge_scroll_band = {PlayChoices.SnapEdgeBand(EdgeScrollBand)}"));
+        sb.AppendLine("# Double-click window in milliseconds: 250 (fast), 350 (normal) or 500 (slow)");
+        sb.AppendLine(FormattableString.Invariant($"double_click_ms = {PlayChoices.SnapDoubleClick(DoubleClickMs)}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

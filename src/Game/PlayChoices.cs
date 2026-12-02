@@ -39,4 +39,18 @@ public static class PlayChoices
         24 => "Wide (24 px)",
         _ => "Normal (12 px)",
     };
+
+    /// <summary>Double-click windows in milliseconds: fast, normal (today, 350) and slow.</summary>
+    public static readonly IReadOnlyList<int> DoubleClickMs = new[] { 250, 350, 500 };
+
+    /// <summary>The double-click window snapped to a choice.</summary>
+    public static int SnapDoubleClick(int ms) => Snap(DoubleClickMs, ms);
+
+    /// <summary>"Fast (250 ms)", "Normal (350 ms)" or "Slow (500 ms)".</summary>
+    public static string DoubleClickText(int ms) => SnapDoubleClick(ms) switch
+    {
+        250 => "Fast (250 ms)",
+        500 => "Slow (500 ms)",
+        _ => "Normal (350 ms)",
+    };
 }
