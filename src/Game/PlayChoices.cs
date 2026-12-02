@@ -128,4 +128,19 @@ public static class PlayChoices
         200 => "Fast",
         _ => "Normal",
     };
+
+    /// <summary>S57: sidebar tooltip delays in milliseconds: 0 = instant (today), short, long, and -1 = off.</summary>
+    public static readonly IReadOnlyList<int> TipDelays = new[] { 0, 400, 800, -1 };
+
+    /// <summary>The tooltip delay snapped to a choice.</summary>
+    public static int SnapTipDelay(int ms) => Snap(TipDelays, ms);
+
+    /// <summary>"Instant", "Short (0.4 s)", "Long (0.8 s)" or "Off".</summary>
+    public static string TipDelayText(int ms) => SnapTipDelay(ms) switch
+    {
+        400 => "Short (0.4 s)",
+        800 => "Long (0.8 s)",
+        -1 => "Off",
+        _ => "Instant",
+    };
 }

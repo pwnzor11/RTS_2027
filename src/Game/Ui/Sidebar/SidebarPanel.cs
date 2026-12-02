@@ -140,6 +140,11 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     /// <summary>S57 modern P7: draw a red marker on a tab whose production is stalled (Settings > Play options > Stalled marker on tabs).</summary>
     public bool ShowStalledMarks { get; set; } = true;
 
+    /// <summary>S57 QOL-06 (follow-up): the sidebar tooltip delay in milliseconds (0 = instant, -1 = never; Settings > Play options > Sidebar tooltip delay).</summary>
+    public int TooltipDelayMs { get; set; }
+
+    private readonly TipDelay _tipDelay = new();
+
     /// <summary>True while the Aircraft tab is shown (the player can build aircraft).</summary>
     public bool HasAircraftTab => _hasAircraft;
 
@@ -1237,7 +1242,13 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
 
     private void DrawTooltip(SpriteBatch batch, Texture2D pixel)
     {
-        if (_tooltip is null || _tooltip.Count == 0) return;
+        if (_tooltip is null || _tooltip.Count == 0)
+        {
+            _tipDelay.Visible(null, Environment.TickCount64, TooltipDelayMs);
+            return;
+        }
+
+        if (!_tipDelay.Visible(_tooltip[0], Environment.TickCount64, TooltipDelayMs)) return;   // S57 QOL-06 (follow-up)
         float scale = _ui;
         int lh = BitmapFont.LineHeight(scale, FontWeight.Regular);
         int w = _tooltip.Max(line => BitmapFont.Measure(line, scale, FontWeight.Regular)) + 12;

@@ -119,7 +119,8 @@ public sealed record Settings(
     bool StickyCtrl = false,
     bool ShowAllRallies = false,
     int BankReminderCredits = 0,
-    int GlideSpeedPercent = 100)
+    int GlideSpeedPercent = 100,
+    int SidebarTipDelayMs = 0)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -290,7 +291,8 @@ public sealed record Settings(
             root.TryGetValue("sticky_ctrl", out object? v_sct) && v_sct is bool b_sct ? b_sct : d.StickyCtrl,
             root.TryGetValue("show_all_rallies", out object? v_sar) && v_sar is bool b_sar ? b_sar : d.ShowAllRallies,
             PlayChoices.SnapBankReminder(Int(root, "bank_reminder_credits", d.BankReminderCredits, 0, 1000000)),
-            PlayChoices.SnapGlideSpeed(Int(root, "glide_speed_percent", d.GlideSpeedPercent, 1, 1000)));
+            PlayChoices.SnapGlideSpeed(Int(root, "glide_speed_percent", d.GlideSpeedPercent, 1, 1000)),
+            PlayChoices.SnapTipDelay(Int(root, "sidebar_tip_delay_ms", d.SidebarTipDelayMs, -1, 5000)));
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -405,6 +407,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"bank_reminder_credits = {PlayChoices.SnapBankReminder(BankReminderCredits)}"));
         sb.AppendLine("# Speed of smooth camera jumps in percent of normal: 50 (slow), 100 (normal) or 200 (fast)");
         sb.AppendLine(FormattableString.Invariant($"glide_speed_percent = {PlayChoices.SnapGlideSpeed(GlideSpeedPercent)}"));
+        sb.AppendLine("# Sidebar tooltip delay in milliseconds: 0 (instant), 400, 800, or -1 (off)");
+        sb.AppendLine(FormattableString.Invariant($"sidebar_tip_delay_ms = {PlayChoices.SnapTipDelay(SidebarTipDelayMs)}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();
