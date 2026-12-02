@@ -143,6 +143,8 @@ public static class GameKeys
         new(GameAction.MuteSound, "mute_sound", System, "Switch all sound off or on", Keys.M, KeyContext.Both, DefaultAlt: true),
         new(GameAction.SellMode, "sell_mode", System, "Sell mode on or off (click a building to sell it)", Keys.S, DefaultAlt: true),
         new(GameAction.RepairMode, "repair_mode", System, "Repair mode on or off (click a building to repair it)", Keys.R, DefaultAlt: true),
+        new(GameAction.VolumeUp, "volume_up", System, "Master volume up by 10", Keys.PageUp, KeyContext.Both, DefaultAlt: true),
+        new(GameAction.VolumeDown, "volume_down", System, "Master volume down by 10", Keys.PageDown, KeyContext.Both, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -218,7 +220,7 @@ public static class GameKeys
             A(GameAction.DebugStep), A(GameAction.DebugSpectator),
             A(GameAction.SpecView), A(GameAction.SpecSpeed1), A(GameAction.SpecSpeed2), A(GameAction.SpecSpeed4), A(GameAction.SpecSpeed8),
             A(GameAction.SpecDetail),
-            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.MuteSound), A(GameAction.CameoArchive),
+            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.MuteSound), A(GameAction.VolumeUp), A(GameAction.VolumeDown), A(GameAction.CameoArchive),
             A(GameAction.TechTree),
         };
     }

@@ -222,6 +222,16 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
             _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
         }
 
+        int volumeStep = input.ConsumePressed(GameAction.VolumeUp) ? 1 : input.ConsumePressed(GameAction.VolumeDown) ? -1 : 0;   // S57 cnc#35 (follow-up): Alt + Page Up / Page Down
+        if (volumeStep != 0 && _services is { } vs)
+        {
+            vs.Settings = vs.Settings with { MasterVolume = AudioSettings.StepMaster(vs.Settings.MasterVolume, volumeStep) };
+            AudioSettings.Apply(vs.Audio, vs.Settings, _mutedInBackground);
+            vs.Settings.Save();
+            Window.Title = "RTS_2027 - volume " + vs.Settings.MasterVolume + "%";
+            _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
+        }
+
         if (input.ConsumePressed(GameAction.Screenshot)) _screenshotRequested = true;   // S47: taken at the end of this frame's draw
 
         if (_services is { } svc)

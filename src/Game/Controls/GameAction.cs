@@ -206,4 +206,8 @@ public enum GameAction
     SellMode,
     /// <summary>S57 U-13 (cnc#19): repair mode on or off, the same as the REPAIR button (Alt + R).</summary>
     RepairMode,
+    /// <summary>S57 U-13 (cnc#35 follow-up): master volume up by 10 (Alt + Page Up).</summary>
+    VolumeUp,
+    /// <summary>S57 U-13 (cnc#35 follow-up): master volume down by 10 (Alt + Page Down).</summary>
+    VolumeDown,
 }
