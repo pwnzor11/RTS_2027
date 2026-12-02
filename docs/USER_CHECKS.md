@@ -944,3 +944,9 @@ Pick: docs/reviews/2026-12-02_s57_qol_pick.md. Front end only: no save, replay o
 - Sidebar tooltip delay (Instant, Short, Long, Off): how long the mouse rests on a cameo or tab before its tooltip shows.
 - Shift+Home: with two Construction Yards, steps back to the previous base (Home goes on to the next one).
 - Shift+` (the type-cycle key) with a mixed selection: steps back through the unit types (the plain key goes forward).
+
+## Session 57 — LLM commander openers (A-09)
+- Skirmish with an LLM commander slot on any faction: the first chat line names an opener for that faction; Directorate, Left Behind and
+  Expedition commanders now have menus too (before s57 only Authority had openers). The plan never gives the AI money or speed (D-061).
+- With an Expedition AI commander: its base should keep building units after the opener (before the D-374 fix it sat on unspent credits for minutes).
+- Plain skirmish without a commander is unchanged (no-plan games are byte-identical).

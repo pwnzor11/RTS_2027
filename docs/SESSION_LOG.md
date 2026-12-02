@@ -982,3 +982,16 @@ Lead: contracts, user-dir aid, Field Manual, re-pins, cluster runs, docs.
 **Problems / notes:** the game window ignored computer-use input; two game instances do not fit the cloud box; the safety check refused reading
 secrets.env until the owner said so in chat.
 **Next session should:** HANDOFF "Start here".
+
+## Session 57 · 2026-12-02 (A-09 opener tuning and the share-yield fix; commander factions; directive ablation; Sonnet re-run; U-13 wave 3)
+**Outcome:** owner said go with push access and merge-when-green, API spend for the Sonnet arms (key Secret kept), a 15-item QoL wave, and the cluster
+for everything heavy. Built: `ai commander --faction-a/--faction-b` (the old harness played Authority mirrors in the sim, D-377); U-13 wave 3 (D-378);
+the plan share-yield fix (D-374), found because every Expedition opener lost and a copy of its default order lost 8/8. Cluster: six screen rounds
+(about 4 200 games) on two builds, ablations of every directive field and order kind (448 games), plain controls; the opener menu now has 18
+openers in four factions, 4 parked (D-375). Anthropic API: Sonnet plan 51.6 % v no plan 43.8 % (paired +7.8, D-376).
+**Decisions:** D-374..D-378. **Questions:** none open (PENDING Q-s56-1 in code).
+**Helpers:** 3 Sonnet (commander factions, QoL wave 3, Expedition plan debug). Lead: screens, variants, tempo split, ablations, menu data and test pins,
+API arms, docs.
+**Problems / notes:** my first slow-tempo variants set fast_permille above its 1000 cap and every game failed to start (the tally counted them as
+draws; tally57.py now marks errors); the round-3 screen ran on the pre-fix build and was stopped when the fix landed.
+**Next session should:** HANDOFF "Start here".

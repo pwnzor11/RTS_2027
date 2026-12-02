@@ -53,6 +53,12 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after session 57 (2026-12-02)
+Done on integ-s57: A-09 tuning (D-374 plan share-yield fix: every Expedition opener had lost 80-100 %; D-375: 18 openers in four factions ship,
+4 parked; tempos screened; D-376 directive ablation and the Sonnet re-run: plan +7.8 paired, not yet beyond noise); `ai commander --faction-a/-b`
+(D-377); U-13 wave 3, 15 items (D-378). Open: parked openers (Authority turtle_economy too strong, Directorate rush and radiation_siege, Expedition
+superweapon); Sonnet's hold-at-home and strong-mix habits; PENDING Q-s56-1 values; about 25 QoL candidates.
+
 ## Status after session 55 (2026-11-30)
 Done on integ-s55: PR #138 landed; T-14 (replay format 17: tier, choices, start tech; exact campaign replays; par fix in campaign starts);
 biome-scoped matchup tables; skirmish Map style row + Field Manual note; MissionBot aircraft queue; C-04 design round (design 24, Q-107..Q-115

@@ -1,32 +1,49 @@
-# Handoff: Session 57 — A-09 opener tuning, M9-15 two-PC test, smaller items
-Last commit: `docs: Session 56 handoff` on integ-s56 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
-Where things stand: co-op over LAN accepted on the automated tests (D-368). A-09 option A is built: an LLM commander picks an opener + tempo at
-minute 0 and may re-pick once; the plan shows as a chat line (D-370). Only Authority fast_expand and turtle_economy ship; the other openers wait
-in data/ai/openers_unscreened.toml (D-371). Swap test on the Anthropic API: every model beats the random-opener control, but the plan adds
-nothing measurable over no plan (D-372, docs/balance/s56_openers.md). M-28 is finished (aura recompute on the live index). U-13 wave 2 adds 15
-QoL items (D-369). Save format 17, replay 18, LAN protocol 2, lobby blob 5. Decisions up to D-373. OPEN_QUESTIONS: none open
-(PENDING Q-s56-1 in code: the AI's expansion base tick 4800 for tiers without one, plan slack 500, air-share thresholds; lead's tuning values).
+# Handoff: Session 58 — commander habits (hold at home, strong mix), parked openers, M9-15 two-PC test
+Last commit: `docs: Session 57 handoff` on integ-s57 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
+Where things stand: A-09 openers are tuned: 18 openers ship in four factions, 4 parked (D-375, docs/balance/s57_openers.md). The plan share-yield bug is
+fixed (D-374: a lane over its share no longer idles credits waiting for a lane that cannot buy; every Expedition opener had lost 80-100 %). `ai commander`
+takes `--faction-a/--faction-b` (D-377). Directive ablation: random posture and random attack orders cost strength, the rest is neutral; Sonnet with the
+new menu 51.6 % v without a plan 43.8 % (paired +7.8, not yet beyond noise, D-376). U-13 wave 3 adds 15 QoL items (D-378). Save format 17, replay 18,
+LAN protocol 2, lobby blob 5. Decisions up to D-378. OPEN_QUESTIONS: none open (PENDING Q-s56-1 in code: expansion base 4800, plan slack 500, air
+thresholds; lead's values).
 
-## Start here (session 57; shown to the user as the plan; nothing starts until they say go)
-1. **A-09 opener tuning:** tune the three parked Authority openers (two_factory_rush, tech_to_air, early_superweapon) until each holds 40-60 % against
-   plain tier 5 (scr56b pattern: one opener per variant data copy, `--random-openers`, 32 games); screen the slow/fast tempos the same way; let the
-   Tools commander path pick the commander's faction so the other factions' openers can be screened; then re-run Sonnet with v without a plan
-   (cmd56 `sonnet` v `sonnetnoplan`, about 1.6M input tokens per arm).
-2. **M9-15 two-PC LAN test** (owner, when convenient; the co-op steps of USER_CHECKS session 55 fit the same evening).
-3. Smaller: look at why every commander arm is below plain tier 5 (sonnetnoplan 42 %: directives cost strength); U-13 wave 3 if wanted (about 40
-   QoL candidates remain).
+## Start here (session 58; shown to the user as the plan; nothing starts until they say go)
+1. **Sonnet's habits:** add seeded arms that copy what Sonnet does (hold orders at its own corner nearly every minute; a strong anti-infantry mix) and
+   measure each against the neutral-directive arm (s57 abl57 pattern, 32-64 games). If one costs strength, change how the AI obeys it (D-376).
+2. **Settle the plan's value:** a second Sonnet plan / no-plan pair on seeds 17-32 (about 1.9M + 1.6M input tokens) so the +7.8 has 64 paired games.
+3. **Parked openers:** Authority turtle_economy is too strong (71 %); Directorate two_factory_rush (37 %) and radiation_siege (38 %); Expedition
+   early_superweapon (6-22 %). Same method (one opener per data copy, 32 games, decide on seeds 17-32).
+4. **M9-15 two-PC LAN test** (owner, when convenient; the co-op steps of USER_CHECKS session 55 fit the same evening).
+5. Smaller: U-13 wave 4 if wanted (about 25 candidates remain); add `--faction-a/-b` to the one-line `ai commander` usage in AiCommands.cs.
 
 ## Half-finished work
-- Nothing in code. Cluster jobs all read (scr56, scr56b, cmd56 six arms, base56). The Kubernetes secret `anthropic-key` (namespace work) holds the
-  owner's API key for the commander jobs; delete it when the A-09 work is done (`kubectl -n work delete secret anthropic-key`).
+- Nothing in code. Cluster jobs all read (s57scr, s57scr2, s57f, s57r4, s57r5, s57r6, s57abl, s57abl2, s57plain(b), s57cmdnp, s57cmds; s57r3 stopped
+  when the fix landed). The Kubernetes secret `anthropic-key` (namespace work) stays for later A-09 work at the owner's request.
 
 ## Waiting on the user
-- Merge of the session-56 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-56; s56 QoL list).
+- Merge of the session-57 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-57; s57 QoL list and commander openers).
 - M9-15 two-PC LAN test; huntsman: power brick, BIOS After Power Loss = Power On, NVMe reseat (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- The laptop's `scratch\s56\` (the co-op test build and its zip parts) can be deleted.
+- The laptop's `scratch\s56\` can be deleted. Branches to delete (origin): integ-s56, integ-s57 after its merge.
 
 ## How to run this session
+- Session 57 lessons:
+  - **A bug can look like a balance problem.** Every Expedition opener lost; a copy of the faction's own default order lost 8/8 on the cloud box in
+    80 s. That one probe turned a tuning round into a bug hunt (D-374). Run the "opener = default order" control before tuning a faction's openers.
+  - **Re-screen everything after an AI fix.** The share-yield fix moved every plan game: turtle_economy 48 -> 80 %, dead openers 0-12 -> 55-65 %.
+    The round running on the old build was stopped and rerun.
+  - **Check loader ranges before a variant.** fast_permille is capped at 1000 (slow 500-3000): the slow-tempo variants never started and the old
+    tally counted the errors as draws. tally57.py now reports E (no winner line).
+  - **The random pick draws the tempo:** a fixed-tempo test sets both tempo values (fast: both 800); slow needs fast at 1000 and a split by the
+    logged tempo (directives.log "random plan ... tempo=").
+  - **32-game blocks of one opener swing up to 25 points** between seeds 1-16 and 17-32; ship only on 64-game pools (D-375).
+  - `expansion_tick_permille` does nothing when the opener already lists two refineries (identical games).
+  - Mechanism tests now load a fixed s56 Authority catalog (S56BuildPlanAiTests.S56AuthorityOpeners); only S56OpenerCatalogTests pins the shipped
+    menu (ids per faction, parked count).
+  - Cluster pattern for opener screens: k3s-cluster `claude/rts/s57/scr57d.sh` (list lines "<var> <faction> <seed offset>", "plain <faction> <offset>"),
+    mkvar57*.py writes the variant files, tally57.py / s57pl.py (plain md files) / s57pair.py (API arms paired, tokens, picks).
+  - Throughput on the s57 cluster (queen cordoned, par 32): 14-25 tier-5 games a minute; a 1 000-game round took 40-85 min. API arms: 32 Sonnet
+    games at par 6 in ~30 min.
 - Session 56 lessons:
   - **Computer use cannot drive the game.** Explorer grants are click-only (no starting programs, no dragging windows), and clicks and keys sent
     to the MonoGame window did not register. A UI check needs the owner at the keyboard; plan it as owner time.
