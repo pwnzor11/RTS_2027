@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.Data;
 using Rts.Sim.Core;
+using Rts.Sim.Rules;
 
 namespace Rts.Llm;
 
@@ -39,6 +41,32 @@ public static class DirectiveCommands
             outCommands.Add(CommanderOrderCodec.ToCommand(execTick, player, sequence, o.Kind, o.Slot, cell, o.Amount, due));
             unchecked { sequence++; }
         }
+    }
+
+    /// <summary>S56 A-09: appends one <see cref="CommandKind.BuildPlan"/> command for the plan of <paramref name="reply"/> and advances
+    /// <paramref name="sequence"/>. The command's opener is the index of the named id (case ignored) in <c>catalog.For(faction)</c>.
+    /// No plan, an id the faction does not have or an empty list gives no command and returns false.</summary>
+    public static bool AddPlanCommand(this CommanderReply reply, OpenerCatalog catalog, Faction faction, List<Command> outCommands, int execTick,
+        byte player, ref ushort sequence)
+    {
+        ArgumentNullException.ThrowIfNull(reply);
+        ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(outCommands);
+        if (reply.Plan is not { } plan) return false;
+        int index = OpenerIndex(catalog, faction, plan.OpenerId);
+        if (index < 0 || index > BuildPlanCodec.MaxOpener || !BuildPlanCodec.IsValid(plan.Tempo)) return false;
+        outCommands.Add(BuildPlanCodec.ToCommand(execTick, player, sequence, index, plan.Tempo));
+        unchecked { sequence++; }
+        return true;
+    }
+
+    /// <summary>Index of <paramref name="id"/> in the faction's opener list (file order), or -1.</summary>
+    public static int OpenerIndex(OpenerCatalog catalog, Faction faction, string id)
+    {
+        IReadOnlyList<OpenerDef> list = catalog.For(faction);
+        for (int i = 0; i < list.Count; i++)
+            if (string.Equals(list[i].Id, id, StringComparison.OrdinalIgnoreCase)) return i;
+        return -1;
     }
 
     /// <summary>The draft a stored directive came from (for "last 3 directives" in the prompt). <see cref="Directive.None"/> gives null.</summary>

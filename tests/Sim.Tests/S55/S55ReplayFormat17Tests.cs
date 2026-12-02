@@ -10,8 +10,8 @@ public sealed class S55ReplayFormat17Tests
     [Fact]
     public void Versions_are_17()
     {
-        Assert.Equal(17, ReplayWriter.Version);
-        Assert.Equal(17, ReplayWriter.OldestReadableVersion);
+        Assert.Equal(18, ReplayWriter.Version);
+        Assert.Equal(18, ReplayWriter.OldestReadableVersion);
     }
 
     [Fact]

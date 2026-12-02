@@ -32,6 +32,16 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "VSync", s => s.VSync, (s, v) => s with { VSync = v });   // S47 cnc#41
         rows.Add(new MenuItem(() => $"Start zoom: {ZoomText(_s.Settings.StartZoomPercent)}", () => StepZoom(1), StepZoom,   // S47 cnc#42
             new MenuButton("<", () => StepZoom(-1)), new MenuButton(">", () => StepZoom(1))));
+        Toggle(rows, "Ready marker on tabs", st => st.ReadyMarkers, (st, v) => st with { ReadyMarkers = v });   // S56 cnc#33
+        Toggle(rows, "Classic mouse (left click orders)", st => st.ClassicMouse, (st, v) => st with { ClassicMouse = v });   // S56 cnc#43
+        Toggle(rows, "Smooth camera jumps", st => st.SmoothCamera, (st, v) => st with { SmoothCamera = v });   // S56 modern C3
+        Toggle(rows, "Sticky Shift (tap to hold)", st => st.StickyShift, (st, v) => st with { StickyShift = v });   // S56 modern X7
+        Toggle(rows, "Range of hovered enemy defence", st => st.HoverEnemyRange, (st, v) => st with { HoverEnemyRange = v });   // S56 modern I1
+        Toggle(rows, "Reverse wheel zoom", st => st.ReverseWheelZoom, (st, v) => st with { ReverseWheelZoom = v });   // S56
+        Choice(rows, "Hover info delay", PlayChoices.HoverDelays, st => st.HoverDelayMs, (st, v) => st with { HoverDelayMs = v }, PlayChoices.HoverDelayText);   // S56 QOL-06
+        Toggle(rows, "Show match clock", st => st.ShowMatchClock, (st, v) => st with { ShowMatchClock = v });   // S56
+        Choice(rows, "Edge scroll band", PlayChoices.EdgeBands, st => st.EdgeScrollBand, (st, v) => st with { EdgeScrollBand = v }, PlayChoices.EdgeBandText);   // S56 cnc#41
+        Choice(rows, "Double-click speed", PlayChoices.DoubleClickMs, st => st.DoubleClickMs, (st, v) => st with { DoubleClickMs = v }, PlayChoices.DoubleClickText);   // S56 cnc#42
         rows.Add(new MenuItem(() => "Back", Back));
         _panel = new MenuPanel("Play options", rows);
     }
@@ -55,6 +65,18 @@ public sealed class PlaySettingsScreen : IScreen
     {
         _s.Settings = StepStartZoom(_s.Settings, direction);
         MenuSounds.Play(_s.Audio, MenuSounds.Move);
+    }
+
+    private void Choice(List<MenuItem> rows, string name, IReadOnlyList<int> choices, Func<Settings, int> get, Func<Settings, int, Settings> set, Func<int, string> text)
+    {
+        void Step(int direction)
+        {
+            _s.Settings = set(_s.Settings, PlayChoices.Step(choices, get(_s.Settings), direction));
+            MenuSounds.Play(_s.Audio, MenuSounds.Move);
+        }
+
+        rows.Add(new MenuItem(() => $"{name}: {text(get(_s.Settings))}", () => Step(1), Step,
+            new MenuButton("<", () => Step(-1)), new MenuButton(">", () => Step(1))));
     }
 
     private void Toggle(List<MenuItem> rows, string name, Func<Settings, bool> get, Func<Settings, bool, Settings> set)

@@ -81,6 +81,6 @@ public class SaveIntegrityTests
     [Fact]
     public void SaveVersion_Is16()
     {
-        Assert.Equal(16, SimWriter.SaveVersion);
+        Assert.Equal(17, SimWriter.SaveVersion);
     }
 }

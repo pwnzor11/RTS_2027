@@ -133,6 +133,14 @@ public static class GameKeys
         new(GameAction.HideHud, "hide_hud", System, "Hide or show the HUD (panels, cards, sidebar, minimap; for screenshots)", Keys.F11),
         new(GameAction.CameoArchive, "cameo_archive", System, "While a sidebar cameo is hovered: open its Archive entry", Keys.OemQuotes),
         new(GameAction.TechTree, "tech_tree", System, "Open or close the tech-tree viewer", Keys.OemQuestion, KeyContext.Both),
+        new(GameAction.JumpEdgeLeft, "jump_edge_left", Camera, "Jump the view to the left edge of the map", Keys.Left, DefaultAlt: true),
+        new(GameAction.JumpEdgeRight, "jump_edge_right", Camera, "Jump the view to the right edge of the map", Keys.Right, DefaultAlt: true),
+        new(GameAction.JumpEdgeUp, "jump_edge_up", Camera, "Jump the view to the top edge of the map", Keys.Up, DefaultAlt: true),
+        new(GameAction.JumpEdgeDown, "jump_edge_down", Camera, "Jump the view to the bottom edge of the map", Keys.Down, DefaultAlt: true),
+        new(GameAction.SlowHold, "slow_hold", System, "Hold for slow motion (half speed; single-player skirmish)", Keys.OemPeriod, DefaultAlt: true),
+        new(GameAction.CameraBack, "camera_back", Camera, "Go back to the view before the last jump (again: the one before)", Keys.Home, DefaultAlt: true),
+        new(GameAction.CameraFollow, "camera_follow", Camera, "Camera follows the selected units until you scroll (toggle)", Keys.F, DefaultAlt: true),
+        new(GameAction.MuteSound, "mute_sound", System, "Switch all sound off or on", Keys.M, KeyContext.Both, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -172,7 +180,7 @@ public static class GameKeys
             F(Camera, "Middle-drag", "Drag the view"),
             F(Camera, "Mouse wheel", "Zoom"),
             F(Camera, "Minimap click or drag", "Move the view"),
-            A(GameAction.CentreBase), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
+            A(GameAction.CentreBase), A(GameAction.CameraBack), A(GameAction.CameraFollow), A(GameAction.JumpEdgeLeft), A(GameAction.JumpEdgeRight), A(GameAction.JumpEdgeUp), A(GameAction.JumpEdgeDown), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
             F(Selection, "Left click", "Select a unit or structure"),
             F(Selection, "Left drag", "Select units in a box"),
             F(Selection, "Shift + click or drag", "Add to the selection (Shift + click on a selected unit removes it)"),
@@ -200,14 +208,14 @@ public static class GameKeys
             F(Orders, "Alt + click (map or minimap)", "Ping: a marker for you and, in a LAN game, your team"),
             F(Orders, "Right drag", "Spread the selection along the line you draw (one Move each)"),
             F(System, "Esc", "Leave a mode, then open the pause menu"),
-            A(GameAction.Pause), A(GameAction.QuickSave), A(GameAction.QuickLoad), A(GameAction.GameSpeedUp), A(GameAction.GameSpeedDown),
+            A(GameAction.Pause), A(GameAction.QuickSave), A(GameAction.QuickLoad), A(GameAction.GameSpeedUp), A(GameAction.GameSpeedDown), A(GameAction.SlowHold),
             F(System, "F1 or ?", "This list (F1 opens the console in the sandbox)"),
             A(GameAction.Talk),
             A(GameAction.DebugFog), A(GameAction.DebugOccupancy), A(GameAction.DebugPaths), A(GameAction.DebugRanges),
             A(GameAction.DebugStep), A(GameAction.DebugSpectator),
             A(GameAction.SpecView), A(GameAction.SpecSpeed1), A(GameAction.SpecSpeed2), A(GameAction.SpecSpeed4), A(GameAction.SpecSpeed8),
             A(GameAction.SpecDetail),
-            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.CameoArchive),
+            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.MuteSound), A(GameAction.CameoArchive),
             A(GameAction.TechTree),
         };
     }

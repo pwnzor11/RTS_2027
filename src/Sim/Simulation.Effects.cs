@@ -132,48 +132,78 @@ public sealed partial class Simulation
         }
     }
 
+    // Scratch for RecomputeAuras (M-28 finish): per-slot best-of folds, rebuilt from zero on every call. Derived, never saved or hashed.
+    private int[] _auraBestRofBuff = Array.Empty<int>(), _auraWorstRofDebuff = Array.Empty<int>();
+    private int[] _auraBestSpeedBuff = Array.Empty<int>(), _auraWorstSpeedDebuff = Array.Empty<int>(), _auraBestRepair = Array.Empty<int>();
+
+    /// <summary>Folds one source into target slot <paramref name="i"/> of <paramref name="kind"/> (the exact tests of the old per-slot walk).
+    /// Every fold is a max or a min, so the order sources and slots arrive in cannot change the result.</summary>
+    private void FoldAuraSource(in AuraSource a, ActorKind kind, MobileStore store, int i)
+    {
+        if (!store.Slots.IsIndexAlive(i) || store.Health[i] <= 0) return;
+        if (a.Kind == kind && a.Index == i) return;
+        if (!IsFriendly(a.Owner, store.Player[i])) return;
+        LeptonCoord pos = store.Position[i];
+        long dx = pos.X - a.Pos.X, dy = pos.Y - a.Pos.Y;
+        long d2 = dx * dx + dy * dy;
+        if (d2 > a.RadiusSq && d2 > a.RepairRadiusSq) return;   // out of every range this source has
+        string typeId = kind == ActorKind.Vehicle ? RulesOf(store.Player[i]).Vehicles[store.TypeIndex[i]].Id
+                                                   : RulesOf(store.Player[i]).Infantry[store.TypeIndex[i]].Id;
+        if (kind == ActorKind.Vehicle && a.Repair > _auraBestRepair[i] && d2 <= a.RepairRadiusSq && (a.Targets.Count == 0 || AuraTargetMatches(a.Targets, kind, typeId))) _auraBestRepair[i] = a.Repair;   // S44 M-11
+        if (kind == ActorKind.Vehicle && a.Tow != 0 && d2 <= a.RadiusSq && _rigs.IsPackedRig(i))
+        {
+            if (a.Tow > 1000) { if (a.Tow > _auraBestSpeedBuff[i]) _auraBestSpeedBuff[i] = a.Tow; }
+            else if (_auraWorstSpeedDebuff[i] == 0 || a.Tow < _auraWorstSpeedDebuff[i]) _auraWorstSpeedDebuff[i] = a.Tow;
+        }
+        if ((a.Rof == 1000 && a.Speed == 1000) || !AuraTargetMatches(a.Targets, kind, typeId) || d2 > a.RadiusSq) return;
+        if (a.Rof < 1000) { if (_auraBestRofBuff[i] == 0 || a.Rof < _auraBestRofBuff[i]) _auraBestRofBuff[i] = a.Rof; }
+        else if (a.Rof > 1000) { if (a.Rof > _auraWorstRofDebuff[i]) _auraWorstRofDebuff[i] = a.Rof; }
+        if (a.Speed > 1000) { if (a.Speed > _auraBestSpeedBuff[i]) _auraBestSpeedBuff[i] = a.Speed; }
+        else if (a.Speed < 1000) { if (_auraWorstSpeedDebuff[i] == 0 || a.Speed < _auraWorstSpeedDebuff[i]) _auraWorstSpeedDebuff[i] = a.Speed; }
+    }
+
     private void RecomputeAuras(List<AuraSource> sources, ActorKind kind)
     {
         MobileStore store = StoreOf(kind)!;
         int[] rofArr = kind == ActorKind.Vehicle ? _effects.VehicleRofPermille : _effects.InfantryRofPermille;
         int[] speedArr = kind == ActorKind.Vehicle ? _effects.VehicleSpeedPermille : _effects.InfantrySpeedPermille;
-        for (int i = 1; i < store.Capacity; i++)
+        int cap = store.Capacity;
+        if (_auraBestRepair.Length < cap)
+        {
+            _auraBestRofBuff = new int[cap]; _auraWorstRofDebuff = new int[cap]; _auraBestSpeedBuff = new int[cap];
+            _auraWorstSpeedDebuff = new int[cap]; _auraBestRepair = new int[cap];
+        }
+        else
+        {
+            Array.Clear(_auraBestRofBuff, 0, cap); Array.Clear(_auraWorstRofDebuff, 0, cap); Array.Clear(_auraBestSpeedBuff, 0, cap);
+            Array.Clear(_auraWorstSpeedDebuff, 0, cap); Array.Clear(_auraBestRepair, 0, cap);
+        }
+        // Each source visits only the slots near it; the index gives a superset (Chebyshev cells) and the exact lepton tests decide.
+        // One extra cell covers the floor of the source and the target positions inside their cells.
+        for (int s = 0; s < sources.Count; s++)
+        {
+            AuraSource a = sources[s];
+            long reach = Math.Max(a.RadiusSq, a.RepairRadiusSq);
+            int cells = 0;   // smallest whole cell count whose square covers the reach (integer only), plus the floor slack
+            while ((long)cells * SimConstants.LeptonsPerCell * cells * SimConstants.LeptonsPerCell < reach) cells++;
+            cells += 1;
+            if (TryLiveCandidates(kind, a.Pos.ToCell(), cells, out ReadOnlySpan<int> cand))
+            {
+                for (int k = 0; k < cand.Length; k++) FoldAuraSource(a, kind, store, cand[k]);
+            }
+            else
+            {
+                for (int i = 1; i < cap; i++) FoldAuraSource(a, kind, store, i);
+            }
+        }
+        for (int i = 1; i < cap; i++)
         {
             rofArr[i] = 0; speedArr[i] = 0;
             if (!store.Slots.IsIndexAlive(i) || store.Health[i] <= 0) continue;
-            if (sources.Count == 0)
-            {
-                if (kind == ActorKind.Vehicle) speedArr[i] = FoldSpeed(0, 0, StormSpeedPermilleAt(store.Player[i], store.Position[i]));
-                continue;
-            }
-            string typeId = kind == ActorKind.Vehicle ? RulesOf(store.Player[i]).Vehicles[store.TypeIndex[i]].Id
-                                                       : RulesOf(store.Player[i]).Infantry[store.TypeIndex[i]].Id;
-            int bestRofBuff = 0, worstRofDebuff = 0, bestSpeedBuff = 0, worstSpeedDebuff = 0;   // 0 = none
-            LeptonCoord pos = store.Position[i];
-            int bestRepair = 0;
-            bool packedRig = kind == ActorKind.Vehicle && _rigs.IsPackedRig(i);
-            for (int s = 0; s < sources.Count; s++)
-            {
-                AuraSource a = sources[s];
-                if (a.Kind == kind && a.Index == i) continue;
-                if (!IsFriendly(a.Owner, store.Player[i])) continue;
-                long dx = pos.X - a.Pos.X, dy = pos.Y - a.Pos.Y;
-                long d2 = dx * dx + dy * dy;
-                if (kind == ActorKind.Vehicle && a.Repair > bestRepair && d2 <= a.RepairRadiusSq && (a.Targets.Count == 0 || AuraTargetMatches(a.Targets, kind, typeId))) bestRepair = a.Repair;   // S44 M-11
-                if (packedRig && a.Tow != 0 && d2 <= a.RadiusSq)
-                {
-                    if (a.Tow > 1000) { if (a.Tow > bestSpeedBuff) bestSpeedBuff = a.Tow; }
-                    else if (worstSpeedDebuff == 0 || a.Tow < worstSpeedDebuff) worstSpeedDebuff = a.Tow;
-                }
-                if ((a.Rof == 1000 && a.Speed == 1000) || !AuraTargetMatches(a.Targets, kind, typeId) || d2 > a.RadiusSq) continue;
-                if (a.Rof < 1000) { if (bestRofBuff == 0 || a.Rof < bestRofBuff) bestRofBuff = a.Rof; }
-                else if (a.Rof > 1000) { if (a.Rof > worstRofDebuff) worstRofDebuff = a.Rof; }
-                if (a.Speed > 1000) { if (a.Speed > bestSpeedBuff) bestSpeedBuff = a.Speed; }
-                else if (a.Speed < 1000) { if (worstSpeedDebuff == 0 || a.Speed < worstSpeedDebuff) worstSpeedDebuff = a.Speed; }
-            }
-            rofArr[i] = bestRofBuff != 0 ? bestRofBuff : worstRofDebuff;
-            int storm = kind == ActorKind.Vehicle ? StormSpeedPermilleAt(store.Player[i], pos) : 1000;
-            speedArr[i] = FoldSpeed(bestSpeedBuff, worstSpeedDebuff, storm);
+            rofArr[i] = _auraBestRofBuff[i] != 0 ? _auraBestRofBuff[i] : _auraWorstRofDebuff[i];
+            int storm = kind == ActorKind.Vehicle ? StormSpeedPermilleAt(store.Player[i], store.Position[i]) : 1000;
+            speedArr[i] = FoldSpeed(_auraBestSpeedBuff[i], _auraWorstSpeedDebuff[i], storm);
+            int bestRepair = _auraBestRepair[i];
             if (bestRepair > 0)
             {
                 int max = RulesOf(store.Player[i]).Vehicles[store.TypeIndex[i]].MaxHealth;

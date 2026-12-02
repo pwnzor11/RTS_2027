@@ -41,6 +41,9 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     private Texture2D _pixel = null!;
     private GameServices _services = null!;
     private KeyboardState _previousKeys;
+    private KeyboardState _previousSeen;   // S56: last frame's keyboard as the game saw it (sticky Shift)
+    private readonly StickyShift _stickyShift = new();
+    private bool _muteKey;   // S56: Alt+M has sound switched off (this run only)
     private MouseState _previousMouse;
     private int _framesCounted;
     private double _fpsWindowSeconds;
@@ -195,7 +198,11 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
 
         KeyboardState keys = Keyboard.GetState();
         MouseState mouse = Mouse.GetState();
-        var input = new InputFrame(keys, _previousKeys, mouse, _previousMouse, _typed);
+        KeyboardState seen = keys;   // S56 modern X7: sticky Shift adds a held Shift to what the game sees
+        if (_services?.Settings.StickyShift == true) seen = _stickyShift.Apply(keys, _previousKeys, mouse, _previousMouse);
+        else if (_stickyShift.Latched) _stickyShift.Reset();
+        var input = new InputFrame(seen, _previousSeen, mouse, _previousMouse, _typed);
+        _previousSeen = seen;
         _typed.Clear();
 
         if (input.ConsumePressed(GameAction.ToggleFullscreen) && _services is not null)   // S47: Alt + Enter, as in most Windows games
@@ -205,11 +212,18 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
             _services.Settings.Save();
         }
 
+        if (input.ConsumePressed(GameAction.MuteSound))   // S56: Alt + M
+        {
+            _muteKey = !_muteKey;
+            Window.Title = _muteKey ? "RTS_2027 - sound off (Alt+M)" : "RTS_2027 - sound on";
+            _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
+        }
+
         if (input.ConsumePressed(GameAction.Screenshot)) _screenshotRequested = true;   // S47: taken at the end of this frame's draw
 
         if (_services is { } svc)
         {
-            bool mutedNow = AudioSettings.MutedNow(svc.Settings, IsActive);   // S47 cnc#35: Settings > Play options > Mute in background
+            bool mutedNow = AudioSettings.MutedNow(svc.Settings, IsActive, _muteKey);   // S47 cnc#35: Settings > Play options > Mute in background
             if (mutedNow != _mutedInBackground)
             {
                 _mutedInBackground = mutedNow;

@@ -13,13 +13,16 @@ public sealed class TapTracker<T> where T : struct, IEquatable<T>
     /// <summary>Longest gap between two taps that still counts as a double tap, in milliseconds.</summary>
     public const long WindowMs = 350;
 
+    /// <summary>S56: the window in force (Settings > Play options > Double-click speed). Starts at <see cref="WindowMs"/>.</summary>
+    public long Window { get; set; } = WindowMs;
+
     private T? _last;
     private long _lastMs;
 
     /// <summary>Registers a tap at <paramref name="nowMs"/>; true when it is the second tap on the same target within <see cref="WindowMs"/>.</summary>
     public bool Tap(T target, long nowMs)
     {
-        bool dbl = _last is { } previous && previous.Equals(target) && nowMs >= _lastMs && nowMs - _lastMs <= WindowMs;
+        bool dbl = _last is { } previous && previous.Equals(target) && nowMs >= _lastMs && nowMs - _lastMs <= Window;
         if (dbl)
         {
             _last = null;

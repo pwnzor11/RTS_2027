@@ -44,6 +44,10 @@ public enum CommandKind : byte
     /// within 1 cell, then a vehicle drops the beacon at once and a soldier builds it over the building's build time. Refused for water, a
     /// building or occupied cell, a player who cannot pay, or an actor without the ability. See Simulation.BeaconDelivery.cs.</summary>
     DropBeacon = 29,
+    /// <summary>S56 A-09 (design 23): an LLM build plan for one player (<see cref="BuildPlan"/>, packed by <see cref="BuildPlanCodec"/>).
+    /// Arg = <see cref="BuildPlanCodec.Pack"/> (opener index, tempo). Stored in the "build_plan" state part and read by the tiered AI; the sim
+    /// never acts on it. At most <see cref="BuildPlanCodec.MaxPicks"/> accepted per player (the first pick and one re-pick); later ones are dropped.</summary>
+    BuildPlan = 30,
 }
 
 /// <summary>

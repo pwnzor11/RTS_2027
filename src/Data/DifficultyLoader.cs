@@ -82,6 +82,9 @@ public static class DifficultyLoader
         var overrides = new List<(int Faction, int Tier, TomlTable Table, string Id)>();
         FactionAiKeys factionKeys = ParseFactions(root, file, problems, overrides);
         factionKeys = factionKeys with { Matchups = ParseMatchups(root, file, problems) };   // S51 D-353
+        OpenerCatalog openers = OpenerCatalog.Empty;   // S56 A-09: data/ai/openers.toml beside this file (a missing file = none)
+        try { openers = OpenerCatalog.Load(Path.GetDirectoryName(Path.GetFullPath(path)) ?? "."); }
+        catch (RulesException ex) { problems.AddRange(ex.Problems); }
         var result = new List<DifficultyProfile>();
         for (int t = 0; t < TierIds.Count; t++)
         {
@@ -89,7 +92,7 @@ public static class DifficultyLoader
             if (!root.TryGetValue(id, out object? raw)) { problems.Add(new RulesProblem(file, id, "tier is required")); continue; }
             if (raw is not TomlTable table) { problems.Add(new RulesProblem(file, id, "expected a [table]")); continue; }
             DifficultyProfile? p = Parse(id, t + 1, table, file, problems);
-            if (p is not null) result.Add(p with { FactionKeys = factionKeys });
+            if (p is not null) result.Add(p with { FactionKeys = factionKeys, Openers = openers });
         }
 
         result = ApplyOverrides(result, overrides, file, problems);

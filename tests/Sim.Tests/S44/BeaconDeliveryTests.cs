@@ -215,7 +215,7 @@ public sealed class BeaconDeliveryTests
         Run(s, 300); Run(loaded, 300);
         Assert.Equal(s.ComputeStateHash(), loaded.ComputeStateHash());
         Assert.True(BeaconAt(loaded, new CellCoord(25, 20)));
-        Assert.Equal("beacon_orders", s.StateParts[^1].Name);
+        Assert.Equal("beacon_orders", s.StateParts[^2].Name);   // S56 A-09 appended "build_plan"
     }
 
     [Fact]

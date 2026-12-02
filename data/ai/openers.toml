@@ -1,0 +1,45 @@
+# S56 A-09 (docs/design/23_llm_build_plan.md): named openers an LLM build plan picks from. Owner of the numbers: the lead.
+# A plan is an AI input only (D-110): no resource or speed advantage (D-061). No plan = the tier plays as today.
+#
+# [tempo]   multiplies the opener's timings (expansion tick, tier-gate ticks), permille: 1000 = the tier's own value.
+# [[opener]] one per entry, FILE ORDER MATTERS: a plan stores the index of the opener among its faction's openers.
+#   id                       unique per faction
+#   faction                  authority | directorate | left_behind | expedition
+#   title                    lower-case phrase usable in "<name> opens with <title>"
+#   summary                  one line shown to the model
+#   repertoire               structure ids in build order; replaces the unbuilt tail of the tier's build order (built steps stay)
+#   expansion_tick_permille  multiplies the tier's expansion_tick (500 = twice as early); a tier with no expansion uses a base of 4800
+#   infantry_share, vehicle_share, air_share   unit spending targets, permille, sum 1000
+
+[tempo]
+slow_permille = 1250   # lead: screen later
+fast_permille = 800    # lead: screen later
+
+# S56 screen (docs/balance/s56_openers.md): only openers that hold about even against plain tier 5 ship here. The rest wait in
+# data/ai/openers_unscreened.toml (not loaded) until a tuning pass: Authority two_factory_rush 12 %, tech_to_air 2 %, early_superweapon 3 %
+# (overrun by minute 5-6), and every Directorate, Left Behind and Expedition opener (not screened yet: those factions play as today).
+
+# ---- authority ----
+
+[[opener]]
+id = "fast_expand"
+faction = "authority"
+title = "a fast expansion"
+summary = "Build a second refinery early, then barracks and factory. Strong economy, weak early army."
+repertoire = ["auth_power", "auth_refinery", "auth_refinery", "auth_barracks", "auth_power", "auth_factory", "auth_silo"]
+expansion_tick_permille = 500
+infantry_share = 400
+vehicle_share = 600
+air_share = 0
+
+[[opener]]
+id = "turtle_economy"
+faction = "authority"
+title = "a defended economy"
+summary = "Two refineries behind Blockhouses and Turrets. Slow to attack, hard to dislodge."
+repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory"]
+expansion_tick_permille = 700
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+

@@ -42,6 +42,47 @@ internal sealed class BuildOrderManager
         _orderTypes.Clear();
     }
 
+    /// <summary>S56 A-09: a build plan's opener. Steps already built (or queued) stay; the opener's repertoire comes next (skipping copies the kept
+    /// steps already cover); then the rest of the old order follows in its old order, minus the copies the opener already covers, so an opener
+    /// reorders the opening and never cuts the tier's later structures (s56 screen: dropping the tail lost 32 of 32 games). Resolved on the next Think.</summary>
+    public void ReplaceTail(RecruitKnowledge k, IReadOnlyList<string> repertoire)
+    {
+        SimRules rules = k.Rules;
+        var kept = new List<string>();
+        var seen = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (string id in _order)
+        {
+            int t = SimRules.IndexOf(rules.Buildings, id, b => b.Id);
+            seen[id] = seen.GetValueOrDefault(id) + 1;
+            int have = t < 0 ? 0 : k.BuildingCount[t] + (t < _queued.Length ? _queued[t] : 0);
+            if (have >= seen[id]) kept.Add(id);
+        }
+        var counted = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (string id in kept) counted[id] = counted.GetValueOrDefault(id) + 1;
+        var wanted = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (string id in repertoire)
+        {
+            if (SimRules.IndexOf(rules.Buildings, id, b => b.Id) < 0) continue;
+            wanted[id] = wanted.GetValueOrDefault(id) + 1;
+            if (counted.GetValueOrDefault(id) >= wanted[id]) continue;   // duplicate of a built step: skipped
+            kept.Add(id);
+            counted[id] = counted.GetValueOrDefault(id) + 1;
+        }
+        var need = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (string id in _order)   // the old order's later steps, in order, where the opener does not already supply that copy
+        {
+            need[id] = need.GetValueOrDefault(id) + 1;
+            if (counted.GetValueOrDefault(id) >= need[id]) continue;
+            kept.Add(id);
+            counted[id] = counted.GetValueOrDefault(id) + 1;
+        }
+        _order.Clear(); _order.AddRange(kept);
+        _orderTypes.Clear();
+    }
+
+    /// <summary>S56 A-09 (tests): the order now.</summary>
+    internal IReadOnlyList<string> Order => _order;
+
     /// <summary>How many times the order lists <paramref name="id"/> (so a caller can append only the missing copies).</summary>
     public int StepsOf(string id)
     {

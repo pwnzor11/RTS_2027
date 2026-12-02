@@ -22,7 +22,7 @@ public static class LastSkirmish
 
     /// <summary>Where the last setup is kept: the user's application-data folder, then RTS_2027/skirmish.toml.</summary>
     public static string DefaultPath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RTS_2027", "skirmish.toml");
+        Path.Combine(Rts.Game.UserDirs.Root, "skirmish.toml");
 
     /// <summary>The setup as TOML text.</summary>
     public static string ToToml(SkirmishSettings s)

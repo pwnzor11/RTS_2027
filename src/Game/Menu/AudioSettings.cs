@@ -17,6 +17,9 @@ public static class AudioSettings
     /// <summary>S47 cnc#35: whether all sound is muted now: the setting is on and the window is in the background.</summary>
     public static bool MutedNow(Settings settings, bool windowActive) => settings.MuteInBackground && !windowActive;
 
+    /// <summary>S56 cnc#35 follow-up: as above, and also muted while the mute key (Alt+M) has sound switched off.</summary>
+    public static bool MutedNow(Settings settings, bool windowActive, bool muteKey) => muteKey || MutedNow(settings, windowActive);
+
     /// <summary>As <see cref="Apply(IAudio, Settings)"/>; with <paramref name="muted"/> the master level is 0 (sound off) without touching the saved volumes.</summary>
     public static void Apply(IAudio audio, Settings settings, bool muted)
     {

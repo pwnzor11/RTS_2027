@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using Rts.AI;
+using Rts.Data;
 using Rts.Sim.Core;
+using Rts.Sim.Rules;
 using Rts.Sim.View;
 
 namespace Rts.Llm;
@@ -26,6 +28,10 @@ public sealed class RandomCommanderSource : IDirectiveSource
     /// (and every seed's existing game) is the same with <see cref="Counters"/> on or off.</summary>
     private const ulong CounterStream = 0x5A47UL;
 
+    /// <summary>S56 A-09: the stream the opener picks come from; separate from <see cref="Stream"/> so the directive stream (and every
+    /// seed's existing game) is the same with openers on or off.</summary>
+    private const ulong OpenerStream = 0x5A56UL;
+
     private const int MaxOrderAmount = 3000;
     private const int MaxMinute = 10;
 
@@ -33,6 +39,27 @@ public sealed class RandomCommanderSource : IDirectiveSource
     /// 1..10 minutes (a quarter of them do not), through the same <see cref="CounterHold"/> the model's commander uses. Off by default.</summary>
     public bool Counters { get; init; }
 
+    /// <summary>S56 A-09: the "random-opener control": the same menu the model sees (<c>Openers.For(OpenerFaction)</c>), a seeded random pick of
+    /// opener and tempo at the first poll and one random re-pick on the commander's rule (<see cref="OpenerPicks"/>: first lost fight or tick
+    /// 7200), no model. Null or an empty list for the faction = never picks.</summary>
+    public OpenerCatalog? Openers { get; init; }
+
+    /// <summary>S56 A-09: the faction whose openers are picked from.</summary>
+    public Faction OpenerFaction { get; init; } = Faction.Authority;
+
+    /// <summary>S56 A-09: with <see cref="Openers"/>, send no directives and no orders at all: the control differs from the model's side only in
+    /// the opener. Off = the directives and orders stay as they are (random, <see cref="Keep"/>).</summary>
+    public bool OpenersOnly { get; init; }
+
+    /// <summary>The plan the last <see cref="TakePlanCommand"/> sent (for logs), or null.</summary>
+    public PlanDraft? LastPlan { get; private set; }
+
+    private readonly SimRandom _openerRng;
+    private readonly OpenerPicks _picks = new();
+    private readonly SummaryHistory _history = new();
+    private int _nextOpenerTick;
+    private PlanDraft? _pendingPlan;
+    private int _currentOpener = -1;
     private readonly SimRandom _rng;
     private readonly SimRandom _counterRng;
     private readonly CounterHold _counter = new();
@@ -48,6 +75,7 @@ public sealed class RandomCommanderSource : IDirectiveSource
         if (mapCells < 1) throw new ArgumentOutOfRangeException(nameof(mapCells));
         _rng = new SimRandom(seed, Stream);
         _counterRng = new SimRandom(seed, CounterStream);
+        _openerRng = new SimRandom(seed, OpenerStream);
         _mapCells = mapCells;
     }
 
@@ -56,6 +84,8 @@ public sealed class RandomCommanderSource : IDirectiveSource
     {
         packedArg = 0;
         focusCell = Directive.NoCell;
+        PollOpeners(view);
+        if (OpenersOnly && Openers is not null) return false;
         if (view.Tick < _nextTick)
         {
             if (Counters && _counter.Expire(_lastSent, view.Tick) is { } back) return Send(back, out packedArg, out focusCell);   // S47: the hold ended
@@ -74,6 +104,41 @@ public sealed class RandomCommanderSource : IDirectiveSource
             d = _counter.Apply(d, view.Tick);
         }
         return Send(d, out packedArg, out focusCell);
+    }
+
+    /// <summary>S56 A-09: the picks, on the commander's own call schedule (tick 0, then every 600 ticks) and its re-pick rule.</summary>
+    private void PollOpeners(PlayerView view)
+    {
+        if (Openers is null || view.Tick < _nextOpenerTick) return;
+        IReadOnlyList<OpenerDef> list = Openers.For(OpenerFaction);
+        if (list.Count == 0) return;
+        _nextOpenerTick = view.Tick + Commander.CadenceTicks;
+        _history.Observe(view);
+        PlanOffer offer = _picks.Next(view.Tick, _history, true);
+        if (offer == PlanOffer.None) return;
+        int index;
+        if (offer == PlanOffer.Repick && list.Count > 1 && _currentOpener >= 0)
+        {
+            index = _openerRng.Next(list.Count - 1);   // a re-pick names a different opener when there is one
+            if (index >= _currentOpener) index++;
+        }
+        else index = _openerRng.Next(list.Count);
+        var tempo = (BuildTempo)_openerRng.Next(3);
+        _pendingPlan = new PlanDraft(list[index].Id, tempo);
+    }
+
+    /// <summary>S56 A-09: the pending pick as a <see cref="CommandKind.BuildPlan"/> command, once (false when none is waiting). Same contract
+    /// as <see cref="Commander.TakePlanCommand"/>.</summary>
+    public bool TakePlanCommand(int execTick, byte player, ref ushort sequence, List<Command> outCommands)
+    {
+        if (_pendingPlan is not { } plan || Openers is null) return false;
+        _pendingPlan = null;
+        var reply = new CommanderReply(null, null, null, plan);
+        if (!reply.AddPlanCommand(Openers, OpenerFaction, outCommands, execTick, player, ref sequence)) return false;
+        _picks.Record();
+        _currentOpener = DirectiveCommands.OpenerIndex(Openers, OpenerFaction, plan.OpenerId);
+        LastPlan = plan;
+        return true;
     }
 
     private bool Send(DirectiveDraft d, out int packedArg, out CellCoord focusCell)

@@ -27,7 +27,7 @@ public static class MapPicker
     /// <summary>The folder for the player's own maps: <c>%APPDATA%/RTS_2027/maps</c>.</summary>
     // ASSUMED (M4-11, Q-M4-h): user maps are offered in the skirmish list.
     public static string UserMapsDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RTS_2027", "maps");
+        Path.Combine(Rts.Game.UserDirs.Root, "maps");
 
     /// <summary>The path of a <see cref="MapChoice.File"/>: a rooted path is used as it is, a bare name is a curated map under data/maps.</summary>
     public static string ResolveFile(string rulesDir, string file) =>
