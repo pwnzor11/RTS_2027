@@ -23,6 +23,22 @@ public static class TabMarks
         return tabs;
     }
 
+    /// <summary>
+    /// S57 U-13 (modern P7): the tabs other than <paramref name="active"/> whose queue has a stalled item at its head (no money or no power
+    /// to go on). Reads only the player's HUD view.
+    /// </summary>
+    public static IReadOnlyList<SidebarTab> Stalled(PlayerHud hud, SidebarTab active)
+    {
+        var tabs = new List<SidebarTab>();
+        foreach (QueueView q in hud.Queues)
+        {
+            if (q.Items.Count == 0 || !q.Items[0].Stalled || SidebarTabs.TabOf(q.Category) is not { } tab || tab == active || tabs.Contains(tab)) continue;
+            tabs.Add(tab);
+        }
+
+        return tabs;
+    }
+
     /// <summary>True while the marker is lit: it blinks about twice a second (20 ticks a second).</summary>
     public static bool Lit(int tick) => (tick / 5 % 2) == 0;
 }

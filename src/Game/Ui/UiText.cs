@@ -132,6 +132,9 @@ public static class UiText
     /// <summary>M13-15: toast when the weapon range rings are switched on or off. Placeholder: <c>{state}</c> (on / off).</summary>
     public const string RangeRingsToast = "ui.rings.toast";
 
+    /// <summary>S57 U-13 (modern F3): the bank reminder toast ({credits} is the amount).</summary>
+    public const string BankReminderToast = "ui.bank.toast";
+
     /// <summary>M13-15: card button and toast name of the aggressive stance.</summary>
     public const string StanceAggressive = "ui.stance.aggressive";
 
@@ -286,6 +289,7 @@ public static class UiText
         [StrongVs] = "Strong vs: {classes}",
         [WeakVs] = "Weak vs: {classes}",
         [RangeRingsToast] = "Weapon range rings {state}",
+        [BankReminderToast] = "{credits} credits unspent",
         [StanceAggressive] = "Aggro",
         [StanceDefensive] = "Defend",
         [StanceHoldFire] = "Hold",

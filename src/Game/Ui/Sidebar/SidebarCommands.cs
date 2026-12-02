@@ -112,6 +112,25 @@ public static class SidebarCommands
     }
 
     /// <summary>
+    /// S57 U-13 (cnc#22): the Cancel commands that clear every queued item of the option's type, highest position first (so each position is
+    /// still right when its turn comes), then the finished structure waiting for placement when it is of that type. Empty when none is queued.
+    /// </summary>
+    public static IReadOnlyList<Command> CancelAll(byte player, PlayerHud hud, BuildOption option)
+    {
+        var commands = new List<Command>();
+        foreach (QueueView q in hud.Queues)
+        {
+            if (q.Category != option.Category) continue;
+            for (int i = q.Items.Count - 1; i >= 0; i--)
+                if (q.Items[i].TypeIndex == option.TypeIndex)
+                    commands.Add(new Command(0, player, 0, CommandKind.Cancel, EntityId.None, EntityId.None, default, (int)option.Category, i));
+        }
+
+        if (CancelReady(player, hud, option) is Command ready) commands.Add(ready);
+        return commands;
+    }
+
+    /// <summary>
     /// The Build command that researches upgrade <paramref name="upgradeIndex"/> (index in <c>SimRules.Upgrades</c>): the Upgrade
     /// category in Arg and the index in Arg2 (see <see cref="Command"/>). The sim picks the researching building.
     /// </summary>

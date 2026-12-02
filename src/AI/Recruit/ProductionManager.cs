@@ -54,6 +54,10 @@ internal sealed class ProductionManager
     /// <summary>S56 A-09: credits a lane may run ahead of its share before it waits for the others.</summary>
     public const int PlanSlack = 500;   // (tune)
 
+    /// <summary>S57 A-09: set when the vehicle lane stood aside this decision for its plan share; the infantry lane then keeps no vehicle price in reserve
+    /// (that reserve would hold the credits back from both lanes).</summary>
+    private bool _vehicleYielded;
+
     private static int LaneIndex(ProductionCategory cat) => cat == ProductionCategory.Infantry ? 0 : cat == ProductionCategory.Aircraft ? 2 : 1;
 
     private void Spend(ProductionCategory cat, int cost) { if (Plan.Set) PlanSpent[LaneIndex(cat)] += cost; }
@@ -67,9 +71,17 @@ internal sealed class ProductionManager
         long total = PlanSpent[0] + PlanSpent[1] + PlanSpent[2];
         int share = lane == 0 ? Plan.InfantryShare : Plan.VehicleShare;
         if (PlanSpent[lane] * 1000 <= share * total + (long)PlanSlack * 1000) return false;
+        if (otherCat == ProductionCategory.Infantry && _tactics != null && _tactics.HoldInfantry(k)) return false;   // the other lane is held (the Expedition's infantry cap): yielding to it would buy nothing
+        if (ArmyCapped(k)) return false;   // the swarm cap holds the other lane too
+        if (k.Queue(otherCat).Items.Count > 0) return false;   // the other lane is busy: it cannot take the credits, so waiting would only idle them
         foreach (int t in otherBag) if (k.Buildable(otherCat, t)) return true;
         return false;
     }
+
+    /// <summary>True while the profile's swarm cap (S15 lbknob) stops every unit lane.</summary>
+    private bool ArmyCapped(RecruitKnowledge k) =>
+        _tier is { Profile.ArmyCap: > 0 } && (_tier.Profile.ArmyCapUntilTick == 0 || k.View.Tick < _tier.Profile.ArmyCapUntilTick)
+        && k.Army.Count + k.Home.Count + k.Detached.Count >= _tier.Profile.ArmyCap;
 
     /// <summary>Units queued so far (infantry + vehicles).</summary>
     public int Queued { get; private set; }
@@ -132,13 +144,14 @@ internal sealed class ProductionManager
         if (CancelHeldUnit(k, sink)) return;
         if (Broke && CancelStalledUnit(k, sink)) return;
 
+        _vehicleYielded = false;
         // Vehicles first; infantry leaves the next vehicle's price in reserve so cheap riflemen cannot starve the factory.
         // No scraper left (it is never replaced): there is no income to wait for, so nothing is held back.
         if (_noIncome) reserve = OrderReserve;   // S24: a Reserve order holds even when broke (PendingCost already carries it otherwise)
         else reserve += Bias.UnitReserve + (_tier?.Profile.UnitReserve ?? 0);   // M5-02: economy / tech first (the rescue above is never held back); S15 lbknob: per-faction pacing
         if (holdForHarvester) reserve += rules.Vehicles[harv].Cost;
         else Lane(k, sink, reserve + (Bias.Mix == DirectiveCodec.MixInfantry ? MixLaneHold : 0), ProductionCategory.Vehicle, _veh, ref _vehIdx, t => rules.Vehicles[t].Cost);
-        int vehicleReserve = holdForHarvester || _noIncome ? 0 : k.Queue(ProductionCategory.Vehicle).Items.Count == 0 && k.Buildable(ProductionCategory.Vehicle, PeekVehicle(rules))
+        int vehicleReserve = holdForHarvester || _vehicleYielded || _noIncome ? 0 : k.Queue(ProductionCategory.Vehicle).Items.Count == 0 && k.Buildable(ProductionCategory.Vehicle, PeekVehicle(rules))
             ? rules.Vehicles[PeekVehicle(rules)].Cost : 0;
         if (Bias.Mix == DirectiveCodec.MixInfantry) vehicleReserve = 0;   // M5-02: infantry first
         else if (Bias.Mix == DirectiveCodec.MixVehicles) vehicleReserve += MixLaneHold;
@@ -188,8 +201,12 @@ internal sealed class ProductionManager
         Func<int, int> cost)
     {
         if (k.Queue(cat).Items.Count > 0) return;
-        if (Plan.Set && (cat == ProductionCategory.Infantry ? PlanOver(k, cat, _veh, ProductionCategory.Vehicle) : PlanOver(k, cat, _inf, ProductionCategory.Infantry))) return;   // S56 A-09
-        if (_tier is { Profile.ArmyCap: > 0 } && (_tier.Profile.ArmyCapUntilTick == 0 || k.View.Tick < _tier.Profile.ArmyCapUntilTick) && k.Army.Count + k.Home.Count + k.Detached.Count >= _tier.Profile.ArmyCap) return;   // S15 lbknob: swarm cap
+        if (Plan.Set && (cat == ProductionCategory.Infantry ? PlanOver(k, cat, _veh, ProductionCategory.Vehicle) : PlanOver(k, cat, _inf, ProductionCategory.Infantry)))   // S56 A-09
+        {
+            if (cat == ProductionCategory.Vehicle) _vehicleYielded = true;
+            return;
+        }
+        if (ArmyCapped(k)) return;   // S15 lbknob: swarm cap
         if (cat == ProductionCategory.Infantry && _tactics != null && _tactics.HoldInfantry(k)) return;   // M7-10
         int type = cat == ProductionCategory.Vehicle ? PeekVehicle(k.Rules) : mix[idx % mix.Length];
         if (_tier != null && !(cat == ProductionCategory.Vehicle && _first)) type = _tier.PickUnit(k, cat, mix, type, _rng!);   // M3-11

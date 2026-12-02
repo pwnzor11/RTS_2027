@@ -25,4 +25,16 @@ public static class BaseCycle
         bool stillThere = Vector2.Distance(viewCentre, bases[last]) <= StayCells * Camera.CellPx;
         return stillThere ? (last + 1) % bases.Count : 0;
     }
+
+    /// <summary>
+    /// S57 U-13 (cnc#2, follow-up): the base to jump to when Shift + Home steps the other way. The same rules as <see cref="Next"/>, backwards: the first
+    /// press goes to the last base, and pressing again while the view still sits on the base jumped to goes to the one before it (wrapping).
+    /// </summary>
+    public static int Previous(IReadOnlyList<Vector2> bases, Vector2 viewCentre, int last)
+    {
+        if (bases.Count == 0) return -1;
+        if (last < 0 || last >= bases.Count) return bases.Count - 1;
+        bool stillThere = Vector2.Distance(viewCentre, bases[last]) <= StayCells * Camera.CellPx;
+        return stillThere ? (last - 1 + bases.Count) % bases.Count : bases.Count - 1;
+    }
 }

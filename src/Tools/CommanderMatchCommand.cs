@@ -24,12 +24,13 @@ namespace Rts.Tools;
 public static class CommanderMatchCommand
 {
     private const string Usage =
-        "usage: ai commander --a <aiId>[:<tier>] --b <aiId>[:<tier>] --provider openai|anthropic [--model <name>] [--seed 1] [--ticks 30000] [--size 64] [--out ./commander_run]\n" +
+        "usage: ai commander --a <aiId>[:<tier>] --b <aiId>[:<tier>] --provider openai|anthropic [--model <name>] [--seed 1] [--ticks 30000] [--size 64] [--out ./commander_run] [--faction-a authority|directorate|left_behind|expedition] [--faction-b ...]\n" +
+        "       (S57 A-09: --faction-a / --faction-b choose the commander\'s faction and the opponent\'s, default authority for both; an Expedition side gets the ocean map as in `ai match`)\n" +
         "       the key is read from OPENAI_API_KEY (openai) or ANTHROPIC_API_KEY (anthropic), never from a flag. --model defaults to the provider's default model.\n" +
         "       ai commander --random-directives --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--random-counters] [--random-only posture,focus,...] ...   (S24: seeded random directives and orders, no model, no key; S36: --random-only keeps only the listed fields, the rest plain, same random stream)\n" +
         "       ai commander --random-openers --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--swap 0|1] ...   (S56 A-09: the random-opener control: a seeded random opener and tempo from the same menu at tick 0, one re-pick on the model's rule, no model, no key, no directives; add --random-directives to make the directives random too)";
 
-    private static readonly string[] Options = ["a", "b", "provider", "model", "seed", "ticks", "size", "out", "swap", "random-only"];
+    private static readonly string[] Options = ["a", "b", "provider", "model", "seed", "ticks", "size", "out", "swap", "random-only", "faction-a", "faction-b"];
     private const int DefaultTier = 2;
     private const int WinCheckInterval = 4;
 
@@ -109,6 +110,12 @@ public static class CommanderMatchCommand
         if (!ParseSide(aArg, tiers, out AiSide? a, out error)) return UsageError(error!);
         if (!ParseSide(bArg, tiers, out AiSide? b, out error)) return UsageError(error!);
 
+        // S57 A-09: the factions, parsed as `ai match` does; absent = Authority, which keeps the earlier games byte-identical
+        if (flags.TryGetValue("faction-a", out string? fa) && !(Enum.TryParse(fa.Replace("_", ""), true, out Faction facA) && IsPlayable(facA) && (a = a! with { Faction = facA }) is not null))
+            return UsageError("--faction-a must be authority, directorate, left_behind or expedition");
+        if (flags.TryGetValue("faction-b", out string? fb) && !(Enum.TryParse(fb.Replace("_", ""), true, out Faction facB) && IsPlayable(facB) && (b = b! with { Faction = facB }) is not null))
+            return UsageError("--faction-b must be authority, directorate, left_behind or expedition");
+
         IChatProvider? provider = randomMode ? null : makeProvider(cfg!, key);
         if (!randomMode && provider is null)
         {
@@ -121,7 +128,7 @@ public static class CommanderMatchCommand
             return UsageError("--random-only needs --random-directives and a comma list of posture, focus, mix, strong, expand, cell, directive, orders, clear, attack, hold, raid, expandto, tech, reserve, all, none");
 
         // Side A is the commander's slot 0 with its persona and faction name, as the game gives a commander slot.
-        const string faction = "Authority";
+        string faction = a!.Faction.ToString();   // the name the game passes (Faction.ToString(), e.g. "LeftBehind")
         OpenerCatalog openers;
         try { openers = (loadOpeners ?? (dir => OpenerCatalog.Load(dir)))(Path.GetDirectoryName(DifficultyLoader.PathBesideRules(rulesDir))!); }
         catch (RulesException ex)
@@ -129,7 +136,7 @@ public static class CommanderMatchCommand
             foreach (RulesProblem p in ex.Problems) Console.Error.WriteLine($"{p.File}: {p.Key}: {p.Message}");
             return 1;
         }
-        if (randomOpeners && openers.For(Faction.Authority).Count == 0)
+        if (randomOpeners && openers.For(a.Faction).Count == 0)
         {
             Console.Error.WriteLine($"error: --random-openers needs openers for {faction} in data/ai/{OpenerCatalog.FileName}; there are none");
             return 1;
@@ -137,7 +144,7 @@ public static class CommanderMatchCommand
         RandomCommanderSource? random = randomMode
             ? new RandomCommanderSource((ulong)seed, size)
             {
-                Keep = keep, Counters = randomCounters, Openers = randomOpeners ? openers : null, OpenerFaction = Faction.Authority,
+                Keep = keep, Counters = randomCounters, Openers = randomOpeners ? openers : null, OpenerFaction = a.Faction,
                 OpenersOnly = randomOpeners && !randomDirectives,
             }
             : null;
@@ -172,6 +179,8 @@ public static class CommanderMatchCommand
         }
     }
 
+    private static bool IsPlayable(Faction f) => f is Faction.Authority or Faction.Directorate or Faction.LeftBehind or Faction.Expedition;
+
     private sealed record PlayPlan(AiSide A, AiSide B, int Seed, int Ticks, int Size, RuleSet Rules, string RulesDir, LlmConfig? Config,
         string Provider, string Model, string OutDir, string ReplayName, bool Swap, bool Random);
 
@@ -184,14 +193,22 @@ public static class CommanderMatchCommand
         // Redacts the key from everything written, as a second guard on top of the providers' own error texts.
         string Redact(string s) => key.Length == 0 ? s : s.Replace(key, "[redacted]", StringComparison.Ordinal);
 
-        MapData map = MapGenerator.Generate(p.Size, (ulong)p.Seed);
+        // S57 A-09: both Authority (the default) is the earlier game exactly; any other faction goes in through SimSetup.Factions and, for
+        // Expedition, the ocean map, the way `ai timeline` sets it up.
+        bool mixed = p.A.Faction != Faction.Authority || p.B.Faction != Faction.Authority;
+        IReadOnlyList<CellCoord>? landing = null;
+        MapData map;
+        if (mixed) (map, landing) = AiCommands.BuildMatchMap(null, p.A.Faction, p.B.Faction, p.Size, p.Seed);
+        else map = MapGenerator.Generate(p.Size, (ulong)p.Seed);
         if (p.Swap)   // the commander side (slot 0) starts at the other corner, as `ai timeline --swap 1` does
         {
             var st = new List<CellCoord>(map.StartPositions); st.Reverse();
             map = new MapData(map.Name, map.Theater, map.Width, map.Height, map.Template.ToArray(), map.Land.ToArray(), map.HeightLevel.ToArray(),
                 map.Overlay.ToArray(), map.Density.ToArray(), st);
         }
-        var sim = new Simulation(MatchSetup.MakeSetup((ulong)p.Seed, map, p.Rules, MatchSetup.Players));
+        SimSetup setup = MatchSetup.MakeSetup((ulong)p.Seed, map, p.Rules, MatchSetup.Players);
+        if (mixed) setup = setup with { Factions = [p.A.Faction, p.B.Faction], LandingMarkers = landing ?? Array.Empty<CellCoord>() };
+        var sim = new Simulation(setup);
         SkirmishStart.Apply(sim);
 
         if (!AiRegistry.TryCreate(p.A.AiId, p.A.Profile, out IAiPlayer? aiA) || !AiRegistry.TryCreate(p.B.AiId, p.B.Profile, out IAiPlayer? aiB))
@@ -263,8 +280,8 @@ public static class CommanderMatchCommand
         var md = new StringBuilder();
         md.AppendLine("# Commander match");
         md.AppendLine();
-        md.AppendLine($"- Side A (LLM commander {speaker}): {p.A.Label}");
-        md.AppendLine($"- Side B (standard AI): {p.B.Label}");
+        md.AppendLine($"- Side A (LLM commander {speaker}): {p.A.Label}, faction {p.A.Faction}");
+        md.AppendLine($"- Side B (standard AI): {p.B.Label}, faction {p.B.Faction}");
         md.AppendLine($"- Provider: {p.Provider}, model: {p.Model}");
         if (p.Random && random!.OpenersOnly) md.AppendLine("- Mode: --random-openers (the random-opener control: seeded random opener and tempo from the faction's menu at tick 0, one re-pick on the model's rule; no model calls, no directives)");
         else if (p.Random) md.AppendLine($"- Mode: --random-directives (seeded random directives and orders, same call schedule; no model calls); fields kept: {random!.Keep}; counter holds: {(random.Counters ? "on (--random-counters)" : "off")}" + (random.Openers is not null ? "; random openers: on (--random-openers)" : ""));

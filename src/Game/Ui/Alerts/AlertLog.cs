@@ -35,6 +35,12 @@ public sealed class AlertLog
     /// <summary>Side of an "area" in cells: attacks inside the same square count as one place.</summary>
     public const int AreaCells = 12;
 
+    /// <summary>S57 U-13 (cnc#34, feel): how long lines stay, in percent of <see cref="LifeTicks"/> (Settings > Play options > Alert time on screen). 100 = as always.</summary>
+    public int LifePercent { get; set; } = 100;
+
+    /// <summary>Ticks a line stays now: <see cref="LifeTicks"/> scaled by <see cref="LifePercent"/>, never less than the fade.</summary>
+    public int Life => Math.Max(FadeTicks + 1, LifeTicks * Math.Clamp(LifePercent, 10, 1000) / 100);
+
     private readonly record struct Key(AlertKind Kind, int AreaX, int AreaY);
 
     private sealed class Line
@@ -124,7 +130,7 @@ public sealed class AlertLog
         for (int i = _lines.Count - 1; i >= 0 && result.Count < MaxLines; i--)
         {
             Line l = _lines[i];
-            int left = LifeTicks - (tick - l.LastTick);
+            int left = Life - (tick - l.LastTick);
             byte alpha = left >= FadeTicks ? (byte)255 : (byte)Math.Clamp(255 * left / FadeTicks, 0, 255);
             string text = AlertInfo.Text(l.Kind);
             if (l.Count > 1 && AlertInfo.ShowsCount(l.Kind)) text += " x" + l.Count;
@@ -181,7 +187,7 @@ public sealed class AlertLog
 
     private void Prune(int now)
     {
-        _lines.RemoveAll(l => now - l.LastTick >= LifeTicks || now < l.LastTick);
+        _lines.RemoveAll(l => now - l.LastTick >= Life || now < l.LastTick);
         _pings.RemoveAll(p => now - p.Start >= PingTicks || now < p.Start);
     }
 }

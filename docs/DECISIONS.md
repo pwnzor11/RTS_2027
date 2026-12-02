@@ -2770,3 +2770,35 @@ with v without a plan. **Status:** result recorded; next step to confirm with th
 **Decision:** with the MissionBot aircraft fix (the walk gets jets), the tier-5 last flight still wins at 10 airships and loses at 11, 12, 13, 14,
 16, 18 and 20 (one or two seeds each; the mission is seed-independent). The cliff is unchanged since s53; the value stays 10 (D-349).
 **Status:** lead's check; no change.
+
+### D-374 · 2026-12-02 · Session 57: a plan's spending shares yield only to a lane that can buy
+**Decision:** fix in ProductionManager.PlanOver: a unit lane over its plan share now waits for the other lane only when that lane can buy now (not
+held by the faction's infantry hold, not army-capped, queue empty), and a vehicle lane that stood aside no longer makes the infantry lane reserve its
+price. Before, credits idled for thousands of ticks under a plan; every Expedition opener lost 80-100 %. No-plan games are byte-identical (every changed
+path is behind Plan.Set). Plans of every faction got stronger (Authority turtle_economy 48 -> 80 % on seeds 1-16). Test: S57ExpeditionPlanTests.
+**Why:** a bug, not a tuning choice. **Status:** done (lead-reviewed helper fix).
+
+### D-375 · 2026-12-02 · Session 57: opener menu rule and the s57 menu
+**Decision:** an opener ships when it holds 40-65 % over 64 games (seeds 1-32 x swap) against plain tier 5 in its own faction's mirror on the current
+build; 32-game blocks of one opener moved by up to 25 points, so the band is wider than s56's 40-60 and only 64-game pools count. Shipped 18
+(Authority 4, Directorate 4, Left Behind 5, Expedition 5; nine of them reworked this session); parked 4 (Authority turtle_economy at 71 %, Directorate
+two_factory_rush and radiation_siege, Expedition early_superweapon). Tempos stay slow 1250 / fast 800 (screened). docs/balance/s57_openers.md.
+**Alternatives:** keep 40-60 (would ship 7); soften turtle_economy (two softer versions came out stronger: 75 and 80 %). **Status:** lead's call
+(the lead owns these numbers, openers.toml header); owner may veto.
+
+### D-376 · 2026-12-02 · Session 57: what costs the commander strength, and the Sonnet re-run
+**Decision (finding):** a neutral directive costs nothing (53.1 %); random posture (-12) and random attack orders (-17) carry the random control's
+losses; focus, mix, strong, expand, cell, hold, reserve, tech and clear orders are neutral as random fields. Sonnet without a plan 43.8 % (s56 42.2),
+with the s57 Authority menu 51.6 %: paired +7.8 (12 better, 7 worse, 13 same), not yet beyond noise. Sonnet still opens with fast_expand every game.
+Next: seeded arms for Sonnet's own habits (hold orders at its corner nearly every minute, strong anti-infantry mix) and a 64-game plan pair.
+**Status:** result recorded; nothing changed in code.
+
+### D-377 · 2026-12-02 · Session 57: `ai commander --faction-a/--faction-b`
+**Decision:** the Tools commander path takes both factions (default Authority for both, byte-identical to before). Found on the way: before s57 the
+harness played both sides as Authority in the sim whatever the profile said, so the s56 numbers are Authority mirrors. **Status:** done.
+
+### D-378 · 2026-12-02 · Session 57: U-13 QoL wave 3
+**Decision:** 15 more front-end items (docs/reviews/2026-12-02_s57_qol_pick.md): sell and repair mode keys (Alt+S, Alt+R), middle-click a cameo to
+cancel that type, frame rate limit, alert time on screen, stalled-queue tab marker, sticky Ctrl, master volume keys (Alt+PageUp/PageDown), reset zoom
+(Alt+Z), all rally points, bank reminder, camera glide speed, sidebar tooltip delay, Shift+Home back to the previous base, Shift+` back through unit
+types. New settings live on a second "More play options..." page. Behaviour changes default off (the stalled-tab marker, which only adds information, defaults on). **Status:** done; owner play-check in USER_CHECKS.

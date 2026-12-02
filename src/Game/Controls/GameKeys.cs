@@ -48,7 +48,7 @@ public static class GameKeys
         new(GameAction.ScrollRight, "scroll_right", Camera, "Scroll the view right", Keys.Right),
         new(GameAction.ScrollUp, "scroll_up", Camera, "Scroll the view up", Keys.Up),
         new(GameAction.ScrollDown, "scroll_down", Camera, "Scroll the view down", Keys.Down),
-        new(GameAction.CentreBase, "centre_base", Camera, "Centre the view on your base", Keys.Home),
+        new(GameAction.CentreBase, "centre_base", Camera, "Centre the view on your base (again: the next base; Shift: the previous one)", Keys.Home),
         new(GameAction.Bookmark1, "bookmark_1", Camera, "Camera bookmark 1 (Ctrl + key stores it)", Keys.F6),
         new(GameAction.Bookmark2, "bookmark_2", Camera, "Camera bookmark 2 (Ctrl + key stores it)", Keys.F7),
         new(GameAction.Bookmark3, "bookmark_3", Camera, "Camera bookmark 3 (Ctrl + key stores it)", Keys.F8),
@@ -124,7 +124,7 @@ public static class GameKeys
         new(GameAction.AutoTypeGroups, "auto_type_groups", Selection, "Control groups select every unit of their types (toggle)", Keys.Insert),
         new(GameAction.ZoomIn, "zoom_in", Camera, "Zoom in (about the middle of the view)", Keys.OemPipe),
         new(GameAction.ZoomOut, "zoom_out", Camera, "Zoom out (about the middle of the view)", Keys.OemOpenBrackets),
-        new(GameAction.CycleSubtype, "cycle_subtype", Selection, "Cycle the unit types of a mixed selection (Deploy, Pack and stances then act on one type)", Keys.OemTilde),
+        new(GameAction.CycleSubtype, "cycle_subtype", Selection, "Cycle the unit types of a mixed selection (Shift: the other way; Deploy, Pack and stances then act on one type)", Keys.OemTilde),
         new(GameAction.Screenshot, "screenshot", System, "Save a screenshot (PNG in RTS_2027/screenshots in your application-data folder)", Keys.PrintScreen, KeyContext.Both),
         new(GameAction.ToggleFullscreen, "toggle_fullscreen", System, "Switch between full screen and a window", Keys.Enter, KeyContext.Both, DefaultAlt: true),
         new(GameAction.PlaceLast, "place_last", System, "Place the last structure again (Shift + drag lays a row)", Keys.OemCloseBrackets),
@@ -141,6 +141,11 @@ public static class GameKeys
         new(GameAction.CameraBack, "camera_back", Camera, "Go back to the view before the last jump (again: the one before)", Keys.Home, DefaultAlt: true),
         new(GameAction.CameraFollow, "camera_follow", Camera, "Camera follows the selected units until you scroll (toggle)", Keys.F, DefaultAlt: true),
         new(GameAction.MuteSound, "mute_sound", System, "Switch all sound off or on", Keys.M, KeyContext.Both, DefaultAlt: true),
+        new(GameAction.SellMode, "sell_mode", System, "Sell mode on or off (click a building to sell it)", Keys.S, DefaultAlt: true),
+        new(GameAction.RepairMode, "repair_mode", System, "Repair mode on or off (click a building to repair it)", Keys.R, DefaultAlt: true),
+        new(GameAction.VolumeUp, "volume_up", System, "Master volume up by 10", Keys.PageUp, KeyContext.Both, DefaultAlt: true),
+        new(GameAction.VolumeDown, "volume_down", System, "Master volume down by 10", Keys.PageDown, KeyContext.Both, DefaultAlt: true),
+        new(GameAction.ZoomReset, "zoom_reset", Camera, "Back to the start zoom (Settings > Play options > Start zoom)", Keys.Z, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -180,7 +185,7 @@ public static class GameKeys
             F(Camera, "Middle-drag", "Drag the view"),
             F(Camera, "Mouse wheel", "Zoom"),
             F(Camera, "Minimap click or drag", "Move the view"),
-            A(GameAction.CentreBase), A(GameAction.CameraBack), A(GameAction.CameraFollow), A(GameAction.JumpEdgeLeft), A(GameAction.JumpEdgeRight), A(GameAction.JumpEdgeUp), A(GameAction.JumpEdgeDown), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
+            A(GameAction.CentreBase), A(GameAction.CameraBack), A(GameAction.CameraFollow), A(GameAction.JumpEdgeLeft), A(GameAction.JumpEdgeRight), A(GameAction.JumpEdgeUp), A(GameAction.JumpEdgeDown), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.ZoomReset), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
             F(Selection, "Left click", "Select a unit or structure"),
             F(Selection, "Left drag", "Select units in a box"),
             F(Selection, "Shift + click or drag", "Add to the selection (Shift + click on a selected unit removes it)"),
@@ -204,7 +209,8 @@ public static class GameKeys
             A(GameAction.TabUpgrades), A(GameAction.TabAircraft),
             A(GameAction.CameoSlot1), A(GameAction.CameoSlot2), A(GameAction.CameoSlot3), A(GameAction.CameoSlot4), A(GameAction.CameoSlot5), A(GameAction.CameoSlot6), A(GameAction.CameoSlot7), A(GameAction.CameoSlot8), A(GameAction.CameoSlot9), A(GameAction.CameoSlot10), A(GameAction.CameoSlot11), A(GameAction.CameoSlot12),
             A(GameAction.RangeRings),
-            A(GameAction.PlaceLast), A(GameAction.RepairAll), A(GameAction.SellMarked),
+            A(GameAction.PlaceLast), A(GameAction.RepairAll), A(GameAction.SellMarked), A(GameAction.SellMode), A(GameAction.RepairMode),
+            F(Orders, "Middle click a sidebar cameo", "Cancel every queued item of that type (refunds as for a right click)"),
             F(Orders, "Alt + click (map or minimap)", "Ping: a marker for you and, in a LAN game, your team"),
             F(Orders, "Right drag", "Spread the selection along the line you draw (one Move each)"),
             F(System, "Esc", "Leave a mode, then open the pause menu"),
@@ -215,7 +221,7 @@ public static class GameKeys
             A(GameAction.DebugStep), A(GameAction.DebugSpectator),
             A(GameAction.SpecView), A(GameAction.SpecSpeed1), A(GameAction.SpecSpeed2), A(GameAction.SpecSpeed4), A(GameAction.SpecSpeed8),
             A(GameAction.SpecDetail),
-            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.MuteSound), A(GameAction.CameoArchive),
+            A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.MuteSound), A(GameAction.VolumeUp), A(GameAction.VolumeDown), A(GameAction.CameoArchive),
             A(GameAction.TechTree),
         };
     }

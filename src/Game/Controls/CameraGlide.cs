@@ -13,8 +13,14 @@ public static class CameraGlide
     /// <summary>Within this many world pixels the glide ends and the view lands on the target.</summary>
     public const float SnapPx = 1f;
 
+    /// <summary>The glide rate for a speed setting in percent of normal (Settings > Play options > Camera glide speed): 100 gives <see cref="Rate"/>.</summary>
+    public static float RateFor(int percent) => Rate * PlayChoices.SnapGlideSpeed(percent) / 100f;
+
     /// <summary>The next view position, and whether it has arrived.</summary>
-    public static Vector2 Step(Vector2 from, Vector2 target, float seconds, out bool arrived)
+    public static Vector2 Step(Vector2 from, Vector2 target, float seconds, out bool arrived) => Step(from, target, seconds, Rate, out arrived);
+
+    /// <summary>The next view position at a given <paramref name="rate"/> (see <see cref="Rate"/>), and whether it has arrived.</summary>
+    public static Vector2 Step(Vector2 from, Vector2 target, float seconds, float rate, out bool arrived)
     {
         Vector2 gap = target - from;
         if (gap.Length() <= SnapPx || seconds <= 0f && gap == Vector2.Zero)
@@ -23,7 +29,7 @@ public static class CameraGlide
             return target;
         }
 
-        float k = 1f - MathF.Exp(-Rate * Math.Max(0f, seconds));
+        float k = 1f - MathF.Exp(-rate * Math.Max(0f, seconds));
         Vector2 next = from + gap * k;
         arrived = (target - next).Length() <= SnapPx;
         return arrived ? target : next;

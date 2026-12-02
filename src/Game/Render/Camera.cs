@@ -36,6 +36,15 @@ public sealed class Camera
         _zoomIndex = best;
     }
 
+    /// <summary>S57 cnc#3 (follow-up): as <see cref="SetZoomPercent(int)"/>, keeping the world point under <paramref name="anchorScreen"/> where it is on screen.</summary>
+    public void SetZoomPercent(int percent, Point anchorScreen)
+    {
+        Vector2 anchorWorld = WorldFromScreen(anchorScreen);
+        int before = _zoomIndex;
+        SetZoomPercent(percent);
+        if (_zoomIndex != before) _position = anchorWorld - anchorScreen.ToVector2() / Zoom;
+    }
+
     /// <summary>Steps the zoom, clamped to the available levels. Positive zooms in.</summary>
     public void ZoomBy(int steps) => _zoomIndex = Math.Clamp(_zoomIndex + steps, 0, ZoomLevels.Length - 1);
 
