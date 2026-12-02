@@ -14,7 +14,7 @@ thresholds; lead's values).
 3. **Parked openers:** Authority turtle_economy is too strong (71 %); Directorate two_factory_rush (37 %) and radiation_siege (38 %); Expedition
    early_superweapon (6-22 %). Same method (one opener per data copy, 32 games, decide on seeds 17-32).
 4. **M9-15 two-PC LAN test** (owner, when convenient; the co-op steps of USER_CHECKS session 55 fit the same evening).
-5. Smaller: U-13 wave 4 if wanted (about 25 candidates remain); add `--faction-a/-b` to the one-line `ai commander` usage in AiCommands.cs.
+5. Smaller: U-13 wave 4 if wanted (about 25 candidates remain).
 
 ## Half-finished work
 - Nothing in code. Cluster jobs all read (s57scr, s57scr2, s57f, s57r4, s57r5, s57r6, s57abl, s57abl2, s57plain(b), s57cmdnp, s57cmds; s57r3 stopped

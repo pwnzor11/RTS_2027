@@ -2781,7 +2781,7 @@ path is behind Plan.Set). Plans of every faction got stronger (Authority turtle_
 ### D-375 · 2026-12-02 · Session 57: opener menu rule and the s57 menu
 **Decision:** an opener ships when it holds 40-65 % over 64 games (seeds 1-32 x swap) against plain tier 5 in its own faction's mirror on the current
 build; 32-game blocks of one opener moved by up to 25 points, so the band is wider than s56's 40-60 and only 64-game pools count. Shipped 18
-(Authority 4, Directorate 4, Left Behind 5, Expedition 5; ten of them reworked this session); parked 4 (Authority turtle_economy at 71 %, Directorate
+(Authority 4, Directorate 4, Left Behind 5, Expedition 5; nine of them reworked this session); parked 4 (Authority turtle_economy at 71 %, Directorate
 two_factory_rush and radiation_siege, Expedition early_superweapon). Tempos stay slow 1250 / fast 800 (screened). docs/balance/s57_openers.md.
 **Alternatives:** keep 40-60 (would ship 7); soften turtle_economy (two softer versions came out stronger: 75 and 80 %). **Status:** lead's call
 (the lead owns these numbers, openers.toml header); owner may veto.
@@ -2801,4 +2801,4 @@ harness played both sides as Authority in the sim whatever the profile said, so 
 **Decision:** 15 more front-end items (docs/reviews/2026-12-02_s57_qol_pick.md): sell and repair mode keys (Alt+S, Alt+R), middle-click a cameo to
 cancel that type, frame rate limit, alert time on screen, stalled-queue tab marker, sticky Ctrl, master volume keys (Alt+PageUp/PageDown), reset zoom
 (Alt+Z), all rally points, bank reminder, camera glide speed, sidebar tooltip delay, Shift+Home back to the previous base, Shift+` back through unit
-types. New settings live on a second "More play options..." page. Behaviour changes default off. **Status:** done; owner play-check in USER_CHECKS.
+types. New settings live on a second "More play options..." page. Behaviour changes default off (the stalled-tab marker, which only adds information, defaults on). **Status:** done; owner play-check in USER_CHECKS.
