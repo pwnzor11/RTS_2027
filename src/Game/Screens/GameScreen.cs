@@ -735,6 +735,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
         _s.Scene.Draw(sb, _s.Pixel, frame, _camera, _s.Viewport);
         DrawPausedPlan(sb);   // A43-QOL-08
         DrawSelectedBuilding(sb, snapshot);
+        if (_s.Settings.ShowAllRallies && _sim is { } rallySim)   // S57 QOL-10 (follow-up): Settings > Play options > Show all rally points
+            foreach (RallyLines.Flag f in RallyLines.Flags(snapshot.Buildings, Me, _selectedBuilding, t => rallySim.Rules.Buildings[t].Produces, lane => rallySim.Sim.Production.RallyCell(Me, lane)))
+                OrderFeedback.DrawRally(sb, _s.Pixel, _camera, f.From, f.Rally);
         DrawQueuedPaths(sb);   // M13-15: the waypoints of the selected units
         DrawOrderLines(sb);   // QOL-10
         _feedback.Draw(sb, _s.Pixel, _camera);
