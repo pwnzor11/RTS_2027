@@ -35,7 +35,7 @@ public sealed class S55MissionReplayTierTests
     {
         (byte[] bytes, MissionSession _, List<ulong> _) = Record("auth_02", 5, []);
         ReplayData d = ReplayReader.Read(new MemoryStream(bytes));
-        Assert.Equal(17, d.Version);
+        Assert.Equal(18, d.Version);   // S56: replay format 18 (build_plan part)
         Assert.Equal(5, d.Mission!.Tier);
         Assert.Empty(d.Mission.Choices);
 
