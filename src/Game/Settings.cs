@@ -102,7 +102,8 @@ public sealed record Settings(
     bool MuteInBackground = false,
     bool VSync = true,
     int StartZoomPercent = 100,
-    bool PauseOnFocusLoss = true)
+    bool PauseOnFocusLoss = true,
+    int EdgeScrollBand = 12)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -256,7 +257,8 @@ public sealed record Settings(
             root.TryGetValue("mute_in_background", out object? mb) && mb is bool mbb ? mbb : d.MuteInBackground,
             root.TryGetValue("vsync", out object? vs) && vs is bool vsb ? vsb : d.VSync,
             SnapStartZoom(Int(root, "start_zoom_percent", d.StartZoomPercent, 50, 200)),
-            root.TryGetValue("pause_on_focus_loss", out object? pf) && pf is bool pfb ? pfb : d.PauseOnFocusLoss);
+            root.TryGetValue("pause_on_focus_loss", out object? pf) && pf is bool pfb ? pfb : d.PauseOnFocusLoss,
+            PlayChoices.SnapEdgeBand(Int(root, "edge_scroll_band", d.EdgeScrollBand, 1, 200)));
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -337,6 +339,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"start_zoom_percent = {SnapStartZoom(StartZoomPercent)}"));
         sb.AppendLine("# A single-player game pauses while the window is in the background (off: it keeps running).");
         sb.AppendLine(FormattableString.Invariant($"pause_on_focus_loss = {(PauseOnFocusLoss ? "true" : "false")}"));
+        sb.AppendLine("# Edge scroll band width in pixels: 6 (narrow), 12 (normal) or 24 (wide)");
+        sb.AppendLine(FormattableString.Invariant($"edge_scroll_band = {PlayChoices.SnapEdgeBand(EdgeScrollBand)}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

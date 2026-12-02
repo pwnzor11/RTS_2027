@@ -32,6 +32,7 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "VSync", s => s.VSync, (s, v) => s with { VSync = v });   // S47 cnc#41
         rows.Add(new MenuItem(() => $"Start zoom: {ZoomText(_s.Settings.StartZoomPercent)}", () => StepZoom(1), StepZoom,   // S47 cnc#42
             new MenuButton("<", () => StepZoom(-1)), new MenuButton(">", () => StepZoom(1))));
+        Choice(rows, "Edge scroll band", PlayChoices.EdgeBands, st => st.EdgeScrollBand, (st, v) => st with { EdgeScrollBand = v }, PlayChoices.EdgeBandText);   // S56 cnc#41
         rows.Add(new MenuItem(() => "Back", Back));
         _panel = new MenuPanel("Play options", rows);
     }
@@ -55,6 +56,18 @@ public sealed class PlaySettingsScreen : IScreen
     {
         _s.Settings = StepStartZoom(_s.Settings, direction);
         MenuSounds.Play(_s.Audio, MenuSounds.Move);
+    }
+
+    private void Choice(List<MenuItem> rows, string name, IReadOnlyList<int> choices, Func<Settings, int> get, Func<Settings, int, Settings> set, Func<int, string> text)
+    {
+        void Step(int direction)
+        {
+            _s.Settings = set(_s.Settings, PlayChoices.Step(choices, get(_s.Settings), direction));
+            MenuSounds.Play(_s.Audio, MenuSounds.Move);
+        }
+
+        rows.Add(new MenuItem(() => $"{name}: {text(get(_s.Settings))}", () => Step(1), Step,
+            new MenuButton("<", () => Step(-1)), new MenuButton(">", () => Step(1))));
     }
 
     private void Toggle(List<MenuItem> rows, string name, Func<Settings, bool> get, Func<Settings, bool, Settings> set)

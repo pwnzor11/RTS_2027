@@ -606,7 +606,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         bool busy = _dragStart is not null || input.MiddleDragging || _sidebar is { MinimapDragging: true } || _console is { IsOpen: true } || chatTyping;
         Point client = _s.ClientSize();   // M11-10b: the band is in client pixels, as the mouse is
         Vector2 edge = CameraScroll.EdgeDirection(input.MousePosition, CameraScroll.ClientRect(client.X, client.Y, _s.Viewport.Width, _s.Viewport.Height),
-            _s.Settings.EdgeScroll, _s.WindowActive(), busy, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar
+            _s.Settings.EdgeScroll, _s.WindowActive(), busy, _s.Settings.EdgeScrollBand, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar
         bool shift = input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift);
         _camera.PanScreen(CameraScroll.FrameDelta(keyDirection + edge, _s.Settings.ScrollSpeed, shift, (float)t.ElapsedGameTime.TotalSeconds));
 
