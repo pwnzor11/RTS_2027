@@ -105,7 +105,8 @@ public sealed record Settings(
     bool PauseOnFocusLoss = true,
     int EdgeScrollBand = 12,
     int DoubleClickMs = 350,
-    bool ReadyMarkers = true)
+    bool ReadyMarkers = true,
+    bool ClassicMouse = false)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -262,7 +263,8 @@ public sealed record Settings(
             root.TryGetValue("pause_on_focus_loss", out object? pf) && pf is bool pfb ? pfb : d.PauseOnFocusLoss,
             PlayChoices.SnapEdgeBand(Int(root, "edge_scroll_band", d.EdgeScrollBand, 1, 200)),
             PlayChoices.SnapDoubleClick(Int(root, "double_click_ms", d.DoubleClickMs, 100, 2000)),
-            root.TryGetValue("ready_markers", out object? v_rm) && v_rm is bool b_rm ? b_rm : d.ReadyMarkers);
+            root.TryGetValue("ready_markers", out object? v_rm) && v_rm is bool b_rm ? b_rm : d.ReadyMarkers,
+            root.TryGetValue("classic_mouse", out object? v_cm) && v_cm is bool b_cm ? b_cm : d.ClassicMouse);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -349,6 +351,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"double_click_ms = {PlayChoices.SnapDoubleClick(DoubleClickMs)}"));
         sb.AppendLine("# A marker on a sidebar tab where a finished structure or defence waits to be placed");
         sb.AppendLine(FormattableString.Invariant($"ready_markers = {(ReadyMarkers ? "true" : "false")}"));
+        sb.AppendLine("# Classic C&C mouse: a left click orders the selection, a right click deselects (off = the usual right-click orders)");
+        sb.AppendLine(FormattableString.Invariant($"classic_mouse = {(ClassicMouse ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

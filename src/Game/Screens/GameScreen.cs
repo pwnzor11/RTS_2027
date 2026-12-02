@@ -1160,6 +1160,11 @@ public sealed class GameScreen : IScreen, IFocusPausable
                     _clickTap.Reset();   // Shift+click on the ground keeps the selection
                     ToggleMark(Camera.CellAt(_camera.WorldFromScreen(mouse)));   // A43-QOL-15: Shift + click on an own building marks it for the sell key
                 }
+                else if (ClassicMouse.LeftClickOrders(_s.Settings.ClassicMouse, _selection.Count > 0, false, OwnBuildingAt(Camera.CellAt(_camera.WorldFromScreen(mouse))), CtrlHeld(input)) && _orders is not null)
+                {
+                    _clickTap.Reset();
+                    _orders.RightClick(mouse, _camera, _renderUnits);   // S56 cnc#43: the classic left click gives the order
+                }
                 else
                 {
                     _selection.Clear();
@@ -1177,6 +1182,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
             // The release was consumed or happened while another screen had the input: forget the half-made drag.
             _dragStart = null;
             _dragging = false;
+        }
+
+        if (input.RightPressed && _console is not { IsOpen: true }
+            && ClassicMouse.RightDeselects(_s.Settings.ClassicMouse, _selection.Count > 0, _orders is { AttackMoveArmed: true }, !_selectedBuilding.IsNone))
+        {
+            _selection.Clear();   // S56 cnc#43: the classic right click deselects
+            _clickTap.Reset();
+            return;
         }
 
         if (input.RightPressed && _orders is not null && _console is not { IsOpen: true })
@@ -1730,6 +1743,19 @@ public sealed class GameScreen : IScreen, IFocusPausable
     }
 
     // ---- buildings: selection for rally points ------------------------------------------------------
+
+    // S56: true when one of your own buildings covers the cell (skirmish only, as SelectBuildingAt).
+    private bool OwnBuildingAt(CellCoord cell)
+    {
+        if (_sim is null || !_skirmishMode) return false;
+        foreach (BuildingView b in _source.Current.Buildings)
+        {
+            if (b.Ghost || b.Player != Me) continue;
+            if (cell.X >= b.Cell.X && cell.X < b.Cell.X + b.FootprintW && cell.Y >= b.Cell.Y && cell.Y < b.Cell.Y + b.FootprintH) return true;
+        }
+
+        return false;
+    }
 
     private void SelectBuildingAt(CellCoord cell)
     {

@@ -33,6 +33,7 @@ public sealed class PlaySettingsScreen : IScreen
         rows.Add(new MenuItem(() => $"Start zoom: {ZoomText(_s.Settings.StartZoomPercent)}", () => StepZoom(1), StepZoom,   // S47 cnc#42
             new MenuButton("<", () => StepZoom(-1)), new MenuButton(">", () => StepZoom(1))));
         Toggle(rows, "Ready marker on tabs", st => st.ReadyMarkers, (st, v) => st with { ReadyMarkers = v });   // S56 cnc#33
+        Toggle(rows, "Classic mouse (left click orders)", st => st.ClassicMouse, (st, v) => st with { ClassicMouse = v });   // S56 cnc#43
         Choice(rows, "Edge scroll band", PlayChoices.EdgeBands, st => st.EdgeScrollBand, (st, v) => st with { EdgeScrollBand = v }, PlayChoices.EdgeBandText);   // S56 cnc#41
         Choice(rows, "Double-click speed", PlayChoices.DoubleClickMs, st => st.DoubleClickMs, (st, v) => st with { DoubleClickMs = v }, PlayChoices.DoubleClickText);   // S56 cnc#42
         rows.Add(new MenuItem(() => "Back", Back));
