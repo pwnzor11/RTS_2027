@@ -202,5 +202,6 @@ public enum GameAction
     /// <summary>S56 modern: the camera follows the selected units until you scroll (toggle).</summary>
     CameraFollow,
     /// <summary>S56 cnc#35 follow-up: switch all sound off or on (the saved volumes are not changed). Works in every game and menu.</summary>
-    MuteSound,
+    MuteSound,    /// <summary>S57 U-13 (cnc#19): sell mode on or off, the same as the SELL button (Alt + S).</summary>
+    SellMode,
 }
