@@ -272,11 +272,13 @@ public static class CommanderMatchCommand
         md.AppendLine($"- Winner: {winnerText}");
         md.AppendLine($"- Ended at tick {sim.Tick} ({sim.Tick / 20} s of game time)");
         md.AppendLine($"- LLM calls: {callsSeen}; replies with a directive: {withDirective}; errors: {errors}");
+        if (recorder is not null) md.AppendLine($"- Tokens: input {recorder.InputTokens}; output {recorder.OutputTokens}");
         md.AppendLine($"- Files: {p.ReplayName} (replay), directives.log (one line per decision)");
         File.WriteAllText(Path.Combine(p.OutDir, "summary.md"), Redact(md.ToString()), new UTF8Encoding(false));
 
         Console.WriteLine($"wrote {p.OutDir}");
-        Console.WriteLine($"winner: {winnerText}; ticks {sim.Tick}; LLM calls {callsSeen}; errors {errors}");
+        Console.WriteLine($"winner: {winnerText}; ticks {sim.Tick}; LLM calls {callsSeen}; errors {errors}" +
+            (recorder is null ? "" : $"; tokens in {recorder.InputTokens} out {recorder.OutputTokens}"));
         return 0;
     }
 
@@ -314,6 +316,10 @@ public static class CommanderMatchCommand
 
         public CallRecorder(IChatProvider inner) => _inner = inner;
 
+        /// <summary>S56: tokens the provider reported over the whole game (input, output), for the run's cost.</summary>
+        public long InputTokens { get; private set; }
+        public long OutputTokens { get; private set; }
+
         public string Name => _inner.Name;
 
         public async Task<ChatResult> CompleteAsync(ChatRequest request, CancellationToken ct)
@@ -330,6 +336,8 @@ public static class CommanderMatchCommand
             }
             finally
             {
+                InputTokens += result.InputTokens;
+                OutputTokens += result.OutputTokens;
                 _last = new CallRecord(result, clock.Elapsed.TotalMilliseconds);
                 _finished.Release();
             }

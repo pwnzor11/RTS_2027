@@ -33,8 +33,8 @@ public sealed class VeterancyContractTests
     public void Formats_AndPartOrder_ArePinned()
     {
         Assert.Equal(17, SimWriter.SaveVersion);   // M7-02 took 12 (VET-1: 11)
-        Assert.Equal(17, ReplayWriter.Version);
-        Assert.Equal(17, ReplayWriter.OldestReadableVersion);
+        Assert.Equal(18, ReplayWriter.Version);
+        Assert.Equal(18, ReplayWriter.OldestReadableVersion);
         Assert.Equal(12, RulesHash.FormatVersion);
         var sim = ScriptedGame.NewSim(ScriptedGame.Setup());
         string[] names = sim.StateParts.Select(p => p.Name).ToArray();
