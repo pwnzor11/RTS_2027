@@ -139,6 +139,7 @@ public static class GameKeys
         new(GameAction.JumpEdgeDown, "jump_edge_down", Camera, "Jump the view to the bottom edge of the map", Keys.Down, DefaultAlt: true),
         new(GameAction.SlowHold, "slow_hold", System, "Hold for slow motion (half speed; single-player skirmish)", Keys.OemMinus, DefaultAlt: true),
         new(GameAction.CameraBack, "camera_back", Camera, "Go back to the view before the last jump (again: the one before)", Keys.Home, DefaultAlt: true),
+        new(GameAction.CameraFollow, "camera_follow", Camera, "Camera follows the selected units until you scroll (toggle)", Keys.F, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -178,7 +179,7 @@ public static class GameKeys
             F(Camera, "Middle-drag", "Drag the view"),
             F(Camera, "Mouse wheel", "Zoom"),
             F(Camera, "Minimap click or drag", "Move the view"),
-            A(GameAction.CentreBase), A(GameAction.CameraBack), A(GameAction.JumpEdgeLeft), A(GameAction.JumpEdgeRight), A(GameAction.JumpEdgeUp), A(GameAction.JumpEdgeDown), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
+            A(GameAction.CentreBase), A(GameAction.CameraBack), A(GameAction.CameraFollow), A(GameAction.JumpEdgeLeft), A(GameAction.JumpEdgeRight), A(GameAction.JumpEdgeUp), A(GameAction.JumpEdgeDown), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
             F(Selection, "Left click", "Select a unit or structure"),
             F(Selection, "Left drag", "Select units in a box"),
             F(Selection, "Shift + click or drag", "Add to the selection (Shift + click on a selected unit removes it)"),

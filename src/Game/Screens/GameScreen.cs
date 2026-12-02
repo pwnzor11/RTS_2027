@@ -611,6 +611,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
             _s.Settings.EdgeScroll, _s.WindowActive(), busy, _s.Settings.EdgeScrollBand, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar
         bool shift = input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift);
         _camera.PanScreen(CameraScroll.FrameDelta(keyDirection + edge, _s.Settings.ScrollSpeed, shift, (float)t.ElapsedGameTime.TotalSeconds));
+        if (_sim is not null && !_spectatorMode)   // S56: camera follow
+        {
+            bool wasFollowing = _follow.Active;
+            Vector2? at = _follow.Update(_selection.Count > 0 ? GroupCentre(_selection.Units) : null, keyDirection + edge != Vector2.Zero || input.MiddleDragging);
+            if (at is { } followAt) CentreCameraOn(followAt, jump: false);
+            else if (wasFollowing && !_follow.Active) _toast.Show(UiText.Get(UiText.FollowOff), _nowMs);
+        }
+
         if (_glideTarget is { } glide)   // S56 modern C3: any manual scroll ends the glide
         {
             if (keyDirection + edge != Vector2.Zero || input.MiddleDragging) _glideTarget = null;
@@ -2169,6 +2177,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase();
         if (input.ConsumePressed(GameAction.CentreOnSelection)) CentreOnSelection();   // QOL-05
         JumpToEdgeKeys(input);   // S56 cnc#4
+        if (input.ConsumePressed(GameAction.CameraFollow))   // S56
+            _toast.Show(UiText.Get(_follow.Toggle() ? UiText.FollowOn : UiText.FollowOff), _nowMs);
         if (input.ConsumePressed(GameAction.CameraBack) && _cameraBack.Back() is { } backTo)   // S56 modern C2
         {
             _glideTarget = null;
@@ -2379,7 +2389,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private Point LanChatAnchor() => new(8, _s.Viewport.Height - Hud.HeightOf(1, _s.UiScale) - 12);
 
     /// <summary>Centres the map view on a world point, clamped to the map (the same move as the start view).</summary>
-    private void CentreCameraOn(Vector2 centre)
+    private void CentreCameraOn(Vector2 centre, bool jump = true)
     {
         Vector2 before = _camera.Position;
         int mapWidth = _s.Viewport.Width - SidebarLayout.WidthFor(_s.Viewport.Width, _s.UiFactor);
@@ -2387,6 +2397,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         Vector2 target = centre - size / 2f;
         _camera.PanScreen((target - _camera.WorldFromScreen(Point.Zero)) * _camera.Zoom);
         _camera.Clamp(_source.Current.MapWidth, _source.Current.MapHeight, new Viewport(0, 0, Math.Max(1, mapWidth), _s.Viewport.Height));
+        if (!jump) return;   // S56: following the selection is not a jump (no history, no glide)
         if (_source.Current.Tick > 20) _cameraBack.Jumped(before, _camera.Position);   // S56 modern C2
         if (_s.Settings.SmoothCamera && _source.Current.Tick > 20 && before != _camera.Position)   // S56 modern C3: glide there instead of snapping
         {
@@ -2396,6 +2407,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         else _glideTarget = null;
     }
 
+    private readonly CameraFollow _follow = new();   // S56
     private readonly CameraBack _cameraBack = new();   // S56 modern C2
     private Vector2? _glideTarget;   // S56: where a smooth camera jump is heading
 

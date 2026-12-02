@@ -199,4 +199,6 @@ public enum GameAction
     SlowHold,
     /// <summary>S56 modern C2: go back to the view you had before the last camera jump.</summary>
     CameraBack,
+    /// <summary>S56 modern: the camera follows the selected units until you scroll (toggle).</summary>
+    CameraFollow,
 }
