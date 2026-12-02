@@ -912,3 +912,17 @@ PCs need this build).
   commander has left." -> "Continue alone" -> wins go to the co-op file. Lose on purpose: the host's game-over menu has "Retry" and both return
   to the briefing. At auth_08 (after auth_07 in the host's co-op file): the choice view shows on both; the guest's "Prefer" shows on the host as
   "Lieutenant prefers: ...".
+
+## Session 56 (2026-12-01)
+Save format 17, replay format 18 (older dev saves and replays are refused, D-220). LAN protocol unchanged (2).
+- Two windows as two PCs (test aid): set `RTS_2027_USER_DIR` before starting the game (`scratch\s56\coop\host.bat` and `guest.bat` do it): each
+  window keeps its own settings.toml and co-op files in that folder; without the variable the folder is %APPDATA%\RTS_2027 as before.
+- Field Manual: Part II has a "Co-op Campaign" page after "Ways to Play", and the Replays paragraph says replays play campaign missions exactly.
+- LLM commander with a build plan (needs an LLM provider, Authority AI with Cmdr on): in the first second the chat shows "<name> opens with a fast
+  expansion." or "... a defended economy."; at most once later "<name> switches to <title>." (first lost fight or minute 6). With chat off, no line.
+- QoL (Settings > Play options and Controls; docs/reviews/2026-12-01_s56_qol_pick.md): Alt+Left/Right/Up/Down jumps the view to that map edge and
+  Alt+Home goes back; Alt+F follows the selection until you scroll (toast "Camera follows the selection" / "Camera follow off"); Alt+M switches all
+  sound off and the title bar says "RTS_2027 - sound off (Alt+M)"; holding Alt+. runs a single-player skirmish at half speed; a blinking square
+  marks a sidebar tab whose structure is ready; rows "Edge scroll band", "Double-click speed", "Classic mouse (left click orders)", "Smooth camera
+  jumps", "Sticky Shift (tap to hold)", "Range of hovered enemy defence", "Reverse wheel zoom", "Hover info delay", "Show match clock".
+- No visible change from the aura speed-up (M-28): auras, repair and tow behave as before.

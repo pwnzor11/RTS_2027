@@ -1,31 +1,48 @@
-# Handoff: Session 56 — owner two-PC co-op test (C-04-06), Field Manual co-op pages, land integ-s55
-Last commit: `docs: session 55 wrap-up fixes` on main (PR #139 merged at the owner's request; this wrap-up is PR #140). Laptop folder:
-`git checkout main; git pull`.
-Where things stand: co-op campaign over LAN is built (C-04-01..05, D-365): two players share one base in any of the 56 missions, co-op progress
-files per machine, host leaving -> continue alone, Retry, the C-03 choice view with the guest's preference. Replays are format 17 (tier,
-choices, start tech: exact campaign replays). Layout 2: matchup tables can be biome scoped and carry build levers; two biome tables ship; every
-layout-2 biome cell is 40-60 (D-367). Skirmish "Map style" row. Save format 16 (GameSaveHeader 11), replay 17, LAN protocol 2, lobby blob 5.
-Decisions up to D-367. OPEN_QUESTIONS: none open.
+# Handoff: Session 57 — A-09 opener tuning, M9-15 two-PC test, smaller items
+Last commit: `docs: Session 56 handoff` on integ-s56 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
+Where things stand: co-op over LAN accepted on the automated tests (D-368). A-09 option A is built: an LLM commander picks an opener + tempo at
+minute 0 and may re-pick once; the plan shows as a chat line (D-370). Only Authority fast_expand and turtle_economy ship; the other openers wait
+in data/ai/openers_unscreened.toml (D-371). Swap test on the Anthropic API: every model beats the random-opener control, but the plan adds
+nothing measurable over no plan (D-372, docs/balance/s56_openers.md). M-28 is finished (aura recompute on the live index). U-13 wave 2 adds 15
+QoL items (D-369). Save format 17, replay 18, LAN protocol 2, lobby blob 5. Decisions up to D-373. OPEN_QUESTIONS: none open
+(PENDING Q-s56-1 in code: the AI's expansion base tick 4800 for tiers without one, plan slack 500, air-share thresholds; lead's tuning values).
 
-## Start here (session 56; shown to the user as the plan; nothing starts until they say go)
-1. **Land PR #140** (session-55 wrap-up: docs and four code comments) if it is still open.
-2. **Owner's two-PC co-op evening (C-04-06):** USER_CHECKS session 55 co-op steps (one build mission, one commando mission, one C-03 slot,
-   host leaving, Retry); fix what it finds.
-3. **Field Manual:** a co-op page in Part II (LAN) and the replay note (exact playback); rebuild the PDF.
-4. Smaller: exp_11b tier-5 cliff re-probe (the walk now gets jets: 11+ airships may now be winnable, D-349); C-04-06 CI soak (one mission per
-   faction in CI); the four near-edge layout-2 cells if wanted.
+## Start here (session 57; shown to the user as the plan; nothing starts until they say go)
+1. **A-09 opener tuning:** tune the three parked Authority openers (two_factory_rush, tech_to_air, early_superweapon) until each holds 40-60 % against
+   plain tier 5 (scr56b pattern: one opener per variant data copy, `--random-openers`, 32 games); screen the slow/fast tempos the same way; let the
+   Tools commander path pick the commander's faction so the other factions' openers can be screened; then re-run Sonnet with v without a plan
+   (cmd56 `sonnet` v `sonnetnoplan`, about 1.6M input tokens per arm).
+2. **M9-15 two-PC LAN test** (owner, when convenient; the co-op steps of USER_CHECKS session 55 fit the same evening).
+3. Smaller: look at why every commander arm is below plain tier 5 (sonnetnoplan 42 %: directives cost strength); U-13 wave 3 if wanted (about 40
+   QoL candidates remain).
 
 ## Half-finished work
-- Nothing in code. Cluster jobs all read (l2b55 baseline, l2bs, l2bt/u/v screens, l2bw decide, sw55).
+- Nothing in code. Cluster jobs all read (scr56, scr56b, cmd56 six arms, base56). The Kubernetes secret `anthropic-key` (namespace work) holds the
+  owner's API key for the commander jobs; delete it when the A-09 work is done (`kubectl -n work delete secret anthropic-key`).
 
 ## Waiting on the user
-- Merge PR #140; the two-PC co-op test; play-checks (USER_CHECKS sessions 44-55).
-- huntsman: replace the power brick, BIOS After Power Loss = Power On, reseat the NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Earlier: M9-15 two-PC LAN test (now together with C-04-06); M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery";
-  D-321 LFS migration.
-- **Delete branches** (origin): integ-s51, integ-s51-t12, integ-s52, integ-s53, integ-s54, integ-s55, wrap-s55 after its merge.
+- Merge of the session-56 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-56; s56 QoL list).
+- M9-15 two-PC LAN test; huntsman: power brick, BIOS After Power Loss = Power On, NVMe reseat (USER_CHECKS session 50). queen stays cordoned for Tdarr.
+- Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
+- The laptop's `scratch\s56\` (the co-op test build and its zip parts) can be deleted.
 
 ## How to run this session
+- Session 56 lessons:
+  - **Computer use cannot drive the game.** Explorer grants are click-only (no starting programs, no dragging windows), and clicks and keys sent
+    to the MonoGame window did not register. A UI check needs the owner at the keyboard; plan it as owner time.
+  - **The cloud box cannot run two game windows:** one instance takes ~6 GB under the software renderer and the 7 GB box kills it. Headless
+    multi-window tests need an x86 cluster node or the owner's PC.
+  - **Screen openers before any model test.** The first A-09 build lost 32 of 32 with three openers because the opener cut the tier's later build
+    steps; a 160-game screen on the cluster (~10 min) found it before the API runs. The pilot (one game per model) showed all three models picking
+    the same opener and dying on the same tick, which pointed at the opener, not the models.
+  - **Separate the plan from the directives:** the random-opener control also sends random directives; the no-plan arms (ctlnoplan, sonnetnoplan)
+    were needed to see that the plan adds ~nothing. Always run the matching no-plan arm.
+  - **Anthropic API on the cluster:** the key goes into a Kubernetes Secret piped over SSH stdin from secrets.env (never printed or written to a file),
+    and `kjob.py --secret-env ANTHROPIC_API_KEY:anthropic-key:key` maps it into the pod. Reading secrets.env needs the owner's explicit OK in chat.
+    `ai commander` now prints tokens in/out per game. One tier-5 game ≈ 23 000 input and 2 000-3 000 output tokens (12-40 calls).
+  - Re-pins after a new state part: goldens (RTS_UPDATE_GOLDEN=1), CombatTests final hash, WaveCommitTests, SkirmishDefaultHashTests, every
+    `Equal(17, Replay...)` version pin (Sim and Scripting tests: grep `Equal(1[0-9], .*Version`), ReplayTests' "reads versions" text and its
+    InlineData list, MissionHeaderTests' future version.
 - Session 55 lessons:
   - **Prove every balance key per faction with one CLI game before a screen.** The first biome screen (13 variants, 104 pieces) was identical to
     the baseline because matchup keys never reached factions with their own tier tables (fixed, D-366). Pattern: copy data/, append one table,

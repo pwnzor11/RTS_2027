@@ -968,3 +968,17 @@ game first (now done per key in s55 biome2's table).
 **Next session should:** HANDOFF "Start here".
 **Session 55 addendum:** after the D-366 fix, screens l2bt/l2bu/l2bv and decide l2bw found retreat floors that fix both low cells; shipped
 as D-367 (Ash Dir v LB 53.0, Mountains Auth v Dir 54.3); every layout-2 biome cell is 40-60.
+
+## Session 56 · 2026-12-01 (co-op acceptance; M-28 finish; U-13 wave 2; A-09 built and measured)
+**Outcome:** owner asked for the co-op test on two local windows, push access and merge-when-green, then added U-13, A-09 and M-28. Built: the
+`RTS_2027_USER_DIR` test aid and a Windows build on the laptop; computer use could not drive the game, so the owner accepted C-04-06 on the automated
+tests (D-368) plus a new per-faction co-op soak; M-28 aura recompute on the live index (hash-identical, 3-7x faster); U-13 wave 2, 15 QoL items
+(D-369); A-09 option A (D-370): BuildPlan command and "build_plan" part, openers.toml + loader, AI use, LLM plan reply/prompt/re-pick/chat line,
+`--random-openers`; Field Manual co-op page and replay note. Cluster: opener screens (found and fixed the cut build order; only two openers ship,
+D-371), the six-arm swap test on the Anthropic API (D-372), exp_11b re-probe (D-373).
+**Decisions:** D-368..D-373. **Questions:** none open (PENDING Q-s56-1 in code, lead's tuning values).
+**Helpers:** 1 Haiku (co-op soak), 4 Sonnet (M-28, A-09 sim/AI, A-09 LLM, U-13). One server restart: all four resumed from transcripts.
+Lead: contracts, user-dir aid, Field Manual, re-pins, cluster runs, docs.
+**Problems / notes:** the game window ignored computer-use input; two game instances do not fit the cloud box; the safety check refused reading
+secrets.env until the owner said so in chat.
+**Next session should:** HANDOFF "Start here".

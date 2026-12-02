@@ -2727,3 +2727,46 @@ and Mountains Auth v Dir. **Why:** per-biome layout-2 pass (D-362). **Status:** 
 and `[matchup.layout2.mountains.directorate.authority] retreat_floor_pct = 40` (Mountains Authority v Directorate 39.1 -> 54.3), 256 games each on
 seeds 1-128, paired with the l2b55 baseline (controls identical piece for piece). Every layout-2 biome cell is now within 40-60.
 docs/balance/s55_layout2_biomes.md. **Why:** owner chose the per-biome pass (D-362). **Status:** lead's tuning values; reversible.
+
+### D-368 · 2026-12-01 · Session 56: C-04-06 accepted on the automated co-op tests
+**Decision:** the owner asked the lead to run the two-window co-op test on the laptop; computer-use input did not reach the game window (and the
+cloud box cannot hold two game instances: ~6 GB each under the software renderer), so the owner chose to skip the UI check. C-04-06 is accepted on
+the automated tests: the S55 co-op suite (51 tests) plus the S56 loopback soak (one mission per faction, packet loss, guest orders, no desync).
+M9-15 (two real PCs, Wi-Fi) stays open. Test aid kept: `RTS_2027_USER_DIR` moves the user folder (settings, progress, co-op files), so two windows
+on one PC act as two machines (`scratch\s56\coop\host.bat` / `guest.bat` pattern). **Why:** owner, s56. **Status:** decided.
+
+### D-369 · 2026-12-01 · Session 56: U-13 wave 2 (15 QoL items)
+**Decision:** under D-336's rule (the lead's side picks about 15, classic C&C habits first, owner reviews in play) the package helper picked and
+built 15 front-end items, docs/reviews/2026-12-01_s56_qol_pick.md: Alt+arrow map-edge jumps, Alt+Home camera back, Alt+F camera follow, Alt+M
+mute, Alt+. hold for slow motion, edge-scroll band, double-click speed, ready marker on tabs, classic mouse, smooth camera jumps, sticky Shift,
+hovered enemy defence range, reverse wheel zoom, hover info delay, match clock. Anything that changes long-standing behaviour defaults off.
+No sim, hash or golden change. **Why:** owner added U-13 to s56. **Status:** owner reviews in play.
+
+### D-370 · 2026-12-01 · Session 56: A-09 LLM build plan, design round answered
+**Decision:** (owner, all recommendations of docs/design/23) a plan is one named opener from a per-faction menu (data/ai/openers.toml) plus a tempo
+(slow / normal / fast), asked at minute 0; one re-pick, offered at the first lost fight or minute 6 (built steps stay); the plan is shown to the
+human as a chat line ("<name> opens with <title>.", "<name> switches to <title>.", only when LLM chat is on); A-09 is judged by a 32-game swap
+test against a seeded random-opener control (stop if the model does not beat it). Lead: the plan rides on a new command (`CommandKind.BuildPlan
+= 30`) and a "build_plan" state part (appended last; save format 17, replay format 18; older dev files refused, D-220), not on Directive bits.
+`ai commander --random-openers` is the control. **Status:** decided.
+
+### D-371 · 2026-12-01 · Session 56: openers keep the tier's later build steps; only screened openers ship
+**Decision:** an opener puts its structures first and then the tier's remaining order (minus copies the opener supplies); the first build dropped
+the tier's whole unbuilt order and three Authority openers lost 32 of 32. After the fix only openers near even against plain tier 5 ship:
+Authority fast_expand (44 %) and turtle_economy (48 %). two_factory_rush (12 %), tech_to_air (2 %), early_superweapon (3 %) and every
+Directorate, Left Behind and Expedition opener wait in data/ai/openers_unscreened.toml (not loaded) for a tuning pass; those factions play as
+today. Tempo values (slow 1250, fast 800) are unscreened. docs/balance/s56_openers.md. **Why:** openers are balance content (design 23 risks).
+**Status:** lead's values; reversible.
+
+### D-372 · 2026-12-01 · Session 56: A-09 swap test result
+**Decision:** on the two-opener menu (Anthropic API, owner's credit; 32 paired games per arm, tier 5 v tier 5): random-opener control 15.6 %,
+Haiku 37.5 %, Sonnet 45.3 %, Opus 35.9 %; every model beats its random control (owner's test passed). But Sonnet without any plan scored 42.2 %
+(paired +3.1 points for the plan, noise) and random directives without openers 34.4 %: the random control loses because random openers and tempos
+hurt, not because the model plans well (it chose fast_expand at normal tempo almost every game). Lead's recommendation: keep A-09 as built (no
+cost without openers, chat flavour); build nothing beyond option A until the parked openers are tuned and the tempos screened, then re-run Sonnet
+with v without a plan. **Status:** result recorded; next step to confirm with the owner.
+
+### D-373 · 2026-12-01 · Session 56: exp_11b tier 5 stays at 10 airships
+**Decision:** with the MissionBot aircraft fix (the walk gets jets), the tier-5 last flight still wins at 10 airships and loses at 11, 12, 13, 14,
+16, 18 and 20 (one or two seeds each; the mission is seed-independent). The cliff is unchanged since s53; the value stays 10 (D-349).
+**Status:** lead's check; no change.
