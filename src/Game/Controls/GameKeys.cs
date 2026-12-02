@@ -137,7 +137,7 @@ public static class GameKeys
         new(GameAction.JumpEdgeRight, "jump_edge_right", Camera, "Jump the view to the right edge of the map", Keys.Right, DefaultAlt: true),
         new(GameAction.JumpEdgeUp, "jump_edge_up", Camera, "Jump the view to the top edge of the map", Keys.Up, DefaultAlt: true),
         new(GameAction.JumpEdgeDown, "jump_edge_down", Camera, "Jump the view to the bottom edge of the map", Keys.Down, DefaultAlt: true),
-        new(GameAction.SlowHold, "slow_hold", System, "Hold for slow motion (half speed; single-player skirmish)", Keys.OemMinus, DefaultAlt: true),
+        new(GameAction.SlowHold, "slow_hold", System, "Hold for slow motion (half speed; single-player skirmish)", Keys.OemPeriod, DefaultAlt: true),
         new(GameAction.CameraBack, "camera_back", Camera, "Go back to the view before the last jump (again: the one before)", Keys.Home, DefaultAlt: true),
         new(GameAction.CameraFollow, "camera_follow", Camera, "Camera follows the selected units until you scroll (toggle)", Keys.F, DefaultAlt: true),
         new(GameAction.MuteSound, "mute_sound", System, "Switch all sound off or on", Keys.M, KeyContext.Both, DefaultAlt: true),

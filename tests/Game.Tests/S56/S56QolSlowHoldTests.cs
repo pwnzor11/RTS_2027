@@ -23,11 +23,11 @@ public sealed class S56QolSlowHoldTests
     }
 
     [Fact]
-    public void The_key_is_Alt_minus_and_free()
+    public void The_key_is_Alt_period_and_free_also_in_the_Laptop_preset()
     {
-        Assert.Equal(new KeyChord(Keys.OemMinus, true), KeyBindings.Default.GetChord(GameAction.SlowHold));
-        Assert.Equal(new KeyChord(Keys.OemMinus, false), KeyBindings.Default.GetChord(GameAction.GameSpeedDown));
+        Assert.Equal(new KeyChord(Keys.OemPeriod, true), KeyBindings.Default.GetChord(GameAction.SlowHold));
         Assert.Empty(KeyBindings.Default.Conflicts());
+        Assert.Empty(KeyBindings.Laptop.Conflicts());
         Assert.Contains(GameKeys.Rows, r => r.Action == GameAction.SlowHold);
     }
 }
