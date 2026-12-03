@@ -305,7 +305,7 @@ internal sealed class ProductionManager
     public const bool CounterFollowsEnemy = true;
 
     /// <summary>S58 (D-379): the seen share (percent) of the countered armour from which a counter mix is followed in full.</summary>
-    public const int CounterFullSharePct = 50;   // (tune)
+    public const int CounterFullSharePct = 100;   // (tune)
 
     /// <summary>S58 (D-379): percent of the enemy army seen lately in the armour class the current counter mix beats (heavy for anti-armour,
     /// unarmoured for anti-infantry), set by the AI each decision; -1 = none seen yet or no counter mix (the mix is followed as asked).</summary>
@@ -332,7 +332,8 @@ internal sealed class ProductionManager
         long bestScore = 0;
         int count = cat == ProductionCategory.Infantry ? rules.Infantry.Count : rules.Vehicles.Count;
         // the bag first (so a tie keeps the faction's own taste), then the rest of the roster in rule order
-        for (int pass = 0; pass < 2; pass++)
+        int passes = Bias.Mix == DirectiveCodec.MixAntiArmour || Bias.Mix == DirectiveCodec.MixAntiInfantry ? 1 : 2;   // s58 variant: counters from the bag only
+        for (int pass = 0; pass < passes; pass++)
             for (int i = 0; i < (pass == 0 ? bag.Length : count); i++)
             {
                 int t = pass == 0 ? bag[i] : i;
