@@ -32,6 +32,10 @@ public sealed class RandomCommanderSource : IDirectiveSource
     /// seed's existing game) is the same with openers on or off.</summary>
     private const ulong OpenerStream = 0x5A56UL;
 
+    /// <summary>S58: the stream the habit rolls come from; separate from <see cref="Stream"/> so the directive stream (and every seed's
+    /// existing game) is the same with habits on or off.</summary>
+    private const ulong HabitStream = 0x5A58UL;
+
     private const int MaxOrderAmount = 3000;
     private const int MaxMinute = 10;
 
@@ -51,6 +55,18 @@ public sealed class RandomCommanderSource : IDirectiveSource
     /// the opener. Off = the directives and orders stay as they are (random, <see cref="Keep"/>).</summary>
     public bool OpenersOnly { get; init; }
 
+    /// <summary>S58: Sonnet's habits as a seeded control (`ai commander --habits`). Each habit is applied to a decision with its own chance
+    /// (<see cref="HabitPermille"/>, or Sonnet's own rate with <see cref="SonnetRates"/>) after <see cref="Keep"/> has masked the random
+    /// fields, so `--random-only none --habits hold` is "the neutral directive plus a hold order at home". None = off.</summary>
+    public Habits Habits { get; init; }
+
+    /// <summary>S58: the chance per decision (0..1000) that each habit in <see cref="Habits"/> is applied; 1000 = every decision.</summary>
+    public int HabitPermille { get; init; } = 1000;
+
+    /// <summary>S58: apply each habit at the rate Sonnet showed in the s57 no-plan arm (796 decisions) instead of <see cref="HabitPermille"/>:
+    /// home cell 720, hold at home 420, strong anti-infantry mix 250, economy focus 360.</summary>
+    public bool SonnetRates { get; init; }
+
     /// <summary>The plan the last <see cref="TakePlanCommand"/> sent (for logs), or null.</summary>
     public PlanDraft? LastPlan { get; private set; }
 
@@ -61,6 +77,8 @@ public sealed class RandomCommanderSource : IDirectiveSource
     private PlanDraft? _pendingPlan;
     private int _currentOpener = -1;
     private readonly SimRandom _rng;
+    private readonly SimRandom _habitRng;
+    private readonly List<ViewActor> _own = new();
     private readonly SimRandom _counterRng;
     private readonly CounterHold _counter = new();
     private DirectiveDraft? _lastSent;
@@ -76,6 +94,7 @@ public sealed class RandomCommanderSource : IDirectiveSource
         _rng = new SimRandom(seed, Stream);
         _counterRng = new SimRandom(seed, CounterStream);
         _openerRng = new SimRandom(seed, OpenerStream);
+        _habitRng = new SimRandom(seed, HabitStream);
         _mapCells = mapCells;
     }
 
@@ -94,6 +113,7 @@ public sealed class RandomCommanderSource : IDirectiveSource
         _nextTick = view.Tick + Commander.CadenceTicks;
 
         CommanderReply reply = Next();
+        if (Habits != Habits.None) reply = ApplyHabits(reply, HomeCell(view));
         _decision = reply;
         _orders.AddRange(reply.OrderList);
         DirectiveDraft d = reply.Directive!.Value;
@@ -199,6 +219,46 @@ public sealed class RandomCommanderSource : IDirectiveSource
         return new CommanderReply(directive, null, orders);
     }
 
+    /// <summary>S58: the centroid of the player's own buildings (what the summary shows as "YOUR BASE ... (around x,y)"), or the map centre
+    /// when it has none.</summary>
+    private CellCoord HomeCell(PlayerView view)
+    {
+        view.CopyOwn(_own);
+        long sx = 0, sy = 0;
+        int n = 0;
+        foreach (ViewActor a in _own)
+        {
+            if (a.Kind != ActorKind.Building) continue;
+            sx += a.Cell.X;
+            sy += a.Cell.Y;
+            n++;
+        }
+        return n == 0 ? new CellCoord(_mapCells / 2, _mapCells / 2) : new CellCoord((int)(sx / n), (int)(sy / n));
+    }
+
+    /// <summary>S58: applies the habits to one decision. Every habit's roll is drawn on every decision (four draws), so the habit stream
+    /// does not depend on which habits are on.</summary>
+    public CommanderReply ApplyHabits(CommanderReply reply, CellCoord home)
+    {
+        int rCell = _habitRng.Next(1000), rHold = _habitRng.Next(1000), rMix = _habitRng.Next(1000), rEco = _habitRng.Next(1000);
+        bool On(Habits h, int roll, int sonnet) => (Habits & h) != 0 && roll < (SonnetRates ? sonnet : HabitPermille);
+        DirectiveDraft d = reply.Directive!.Value;
+        var orders = new List<OrderDraft>(reply.OrderList);
+        short hx = (short)home.X, hy = (short)home.Y;
+        if (On(Habits.HomeCell, rCell, 720)) d = d with { FocusX = hx, FocusY = hy };
+        if (On(Habits.StrongAntiInfantry, rMix, 250)) d = d with { Mix = DirectiveCodec.MixAntiInfantry, StrongMix = true };
+        if (On(Habits.Economy, rEco, 360)) d = d with { Focus = DirectiveCodec.FocusEconomy };
+        if (On(Habits.HoldHome, rHold, 420))
+        {
+            orders.RemoveAll(o => o.Slot == HoldSlot);
+            orders.Add(new OrderDraft(HoldSlot, CommanderOrderKind.HoldCell, hx, hy, 0, 0));
+        }
+        return reply with { Directive = d, Orders = orders };
+    }
+
+    /// <summary>S58: the order slot the hold-at-home habit uses (Sonnet used slot 1 nearly every time).</summary>
+    private const byte HoldSlot = 1;
+
     private OrderDraft RandomOrder()
     {
         byte slot = (byte)_rng.Next(CommanderOrderCodec.Slots);
@@ -233,6 +293,45 @@ public enum RandomFields
     Directive = Posture | Focus | Mix | Strong | Expand | Cell,
     Orders = OrderClear | OrderAttack | OrderHold | OrderRaid | OrderExpand | OrderTech | OrderReserve,
     All = Directive | Orders,
+}
+
+/// <summary>S58: Sonnet's habits that <see cref="RandomCommanderSource.Habits"/> can copy (`ai commander --habits`).</summary>
+[Flags]
+public enum Habits
+{
+    None = 0,
+    /// <summary>The directive's focus cell at the own base.</summary>
+    HomeCell = 1,
+    /// <summary>A hold order (slot 1) at the own base: the main army stays home.</summary>
+    HoldHome = 2,
+    /// <summary>Mix anti-infantry with the strong flag.</summary>
+    StrongAntiInfantry = 4,
+    /// <summary>Focus economy.</summary>
+    Economy = 8,
+    /// <summary>All four.</summary>
+    All = HomeCell | HoldHome | StrongAntiInfantry | Economy,
+}
+
+/// <summary>S58: names of <see cref="Habits"/>.</summary>
+public static class HabitsOf
+{
+    /// <summary>Parses a comma list (homecell, hold, aistrong, economy, all, none); false on an unknown name.</summary>
+    public static bool TryParse(string text, out Habits habits)
+    {
+        habits = Habits.None;
+        foreach (string raw in text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            Habits h = raw.ToLowerInvariant() switch
+            {
+                "none" => Habits.None, "homecell" => Habits.HomeCell, "hold" => Habits.HoldHome, "aistrong" => Habits.StrongAntiInfantry,
+                "economy" => Habits.Economy, "all" => Habits.All,
+                _ => (Habits)(-1),
+            };
+            if ((int)h == -1) return false;
+            habits |= h;
+        }
+        return true;
+    }
 }
 
 /// <summary>S36 (M5-14): names and order kinds of <see cref="RandomFields"/>.</summary>
