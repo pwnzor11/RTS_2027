@@ -300,8 +300,8 @@ internal sealed class ProductionManager
     }
 
     /// <summary>S58 (D-379): a counter mix (anti-armour, anti-infantry) is followed in proportion to how much of the enemy army seen lately is the
-    /// armour it beats (<see cref="CounterFullSharePct"/> = 100: in proportion to the seen share), not at all when none of it was seen. The s58 habit test lost
-    /// 15.6 % of games against the neutral directive's 44.4 % when every decision asked for a strong anti-infantry mix against a tank army.</summary>
+    /// armour it beats (<see cref="CounterFullSharePct"/> = 100: in proportion to the seen share), not at all when none of it was seen. The s58 habit test scored
+    /// 15.6 % of games against the neutral directive's 46.1 % when every decision asked for a strong anti-infantry mix against a tank army.</summary>
     public const bool CounterFollowsEnemy = true;
 
     /// <summary>S58 (D-379): the seen share (percent) of the countered armour from which a counter mix is followed in full.</summary>

@@ -995,3 +995,16 @@ API arms, docs.
 **Problems / notes:** my first slow-tempo variants set fast_permille above its 1000 cap and every game failed to start (the tally counted them as
 draws; tally57.py now marks errors); the round-3 screen ran on the pre-fix build and was stopped when the fix landed.
 **Next session should:** HANDOFF "Start here".
+
+## Session 58 · 2026-12-03 (Sonnet habits and the counter-mix fix; plan value settled; three parked openers ship; U-13 wave 4)
+**Outcome:** the resume briefing was first given from the laptop's stale copy (session 57's plan); main already held s57, so the lead switched to the
+s58 plan and told the owner. Owner said go with the Sonnet API pair, push access and merge-when-green, every item, PENDING Q-s56-1 kept, cluster for
+everything heavy. Built: `ai commander --habits` (Sonnet-habit control); D-379 counter mixes follow the seen enemy armour (four variants measured, the
+proportional one ships); three parked openers reworked and shipped (D-381); U-13 wave 4 (D-382, Sonnet helper). Cluster: Sonnet pair seeds 17-32
+(plan +18.0 over 64 paired games, D-380), habit arms (7 + 6 + 9 + 3 arms of 64 games), opener screens (two rounds, about 1 185 games), a Sonnet no-plan
+arm on the fix (no measurable change).
+**Decisions:** D-379..D-382. **Questions:** none open (PENDING Q-s56-1 in code).
+**Helpers:** 1 Sonnet (U-13 wave 4). Lead: habit control, counter-mix fix and variants, opener variants, cluster runs, docs.
+**Problems / notes:** lowering a running job's parallelism killed pods whose retries then collided with the still-running process on the same replay
+file (5 errored games in one arm, not used); Game.Tests asset tests fail in the cloud clone because LFS files are pointer stubs (CI has them).
+**Next session should:** HANDOFF "Start here".

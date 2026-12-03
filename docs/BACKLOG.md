@@ -53,6 +53,12 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after session 58 (2026-12-03)
+Done on integ-s58: Sonnet habit arms (`ai commander --habits`); the strong anti-infantry habit cost 30 points, so counter mixes now follow the seen
+enemy armour (D-379); the plan's value settled at +18.0 over 64 paired games (D-380); three parked openers ship, 21 in the menu (D-381); U-13 wave 4,
+15 items (D-382). Open: Expedition early_superweapon (needs an AI change or a cheaper line); the hold habit's residual -5.5 (noise); PENDING
+Q-s56-1 values; about 10 QoL candidates.
+
 ## Status after session 57 (2026-12-02)
 Done on integ-s57: A-09 tuning (D-374 plan share-yield fix: every Expedition opener had lost 80-100 %; D-375: 18 openers in four factions ship,
 4 parked; tempos screened; D-376 directive ablation and the Sonnet re-run: plan +7.8 paired, not yet beyond noise); `ai commander --faction-a/-b`

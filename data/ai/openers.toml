@@ -71,7 +71,7 @@ infantry_share = 450
 vehicle_share = 550
 air_share = 0
 
-# s58 rework ta6 (was parked at 71.1 %): 50.0 / 63.3, pooled 56.7 % (62 of 64; two games lost to a cluster restart)
+# s58 rework ta6 (was parked at 71.1 %): 50.0 / 65.6, pooled 57.8 % (64)
 [[opener]]
 id = "turtle_economy"
 faction = "authority"
@@ -145,7 +145,7 @@ infantry_share = 300
 vehicle_share = 700
 air_share = 0
 
-# s58 rework rs2 (was parked at 38.3 %): 50.0 / 53.0, pooled 51.5 % (65)
+# s58 rework rs2 (was parked at 38.3 %): 51.6 / 51.6, pooled 51.6 % (64)
 [[opener]]
 id = "radiation_siege"
 faction = "directorate"

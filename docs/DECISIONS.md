@@ -2802,3 +2802,33 @@ harness played both sides as Authority in the sim whatever the profile said, so 
 cancel that type, frame rate limit, alert time on screen, stalled-queue tab marker, sticky Ctrl, master volume keys (Alt+PageUp/PageDown), reset zoom
 (Alt+Z), all rally points, bank reminder, camera glide speed, sidebar tooltip delay, Shift+Home back to the previous base, Shift+` back through unit
 types. New settings live on a second "More play options..." page. Behaviour changes default off (the stalled-tab marker, which only adds information, defaults on). **Status:** done; owner play-check in USER_CHECKS.
+
+### D-379 · 2026-12-03 · Session 58: Sonnet's habits, and counter mixes follow the seen enemy armour
+**Decision:** seeded arms copying Sonnet's habits (`ai commander --habits homecell,hold,aistrong,economy [--habit-permille N|sonnet]`, new control,
+own random stream) showed the strong anti-infantry mix is what costs strength: asked at every decision it lost 30.5 points paired against the neutral
+directive (15.6 % v 46.1 %, 64 games); hold -7.0 and economy +3.9 are inside noise, the home focus cell does nothing at balanced posture. The AI now
+follows a counter mix (anti-armour, anti-infantry) in proportion to the seen share of the armour it beats (ProductionManager.CounterFollowsEnemy,
+CounterFullSharePct = 100, read from TierPlanner's saved armour memory; no new state; before any enemy is seen the mix is followed as asked). Of four
+variants this one measured best: aistrong +10.9 (se 5.6), aistrong at 250 per 1000 +6.2, the Sonnet-rate arm +5.5 paired over the old build;
+games without a counter mix are byte-identical. Hold-order obedience is unchanged (residual -5.5, se 6.9). On Sonnet's own no-plan games (seeds 1-16,
+32 games) the fix changed nothing measurable: 43.8 % both before and after, paired +0.0 (se 5.9). docs/balance/s58_commander.md.
+**Status:** done.
+
+### D-380 · 2026-12-03 · Session 58: the plan's value is settled
+**Decision (finding):** the second Sonnet pair (s57 build and menu, seeds 17-32) gave plan 68.8 % v no plan 40.6 %; over all 64 paired games
+plan 60.2 % v no plan 42.2 %, **+18.0 points (se 7.2; 28 better, 11 worse, 25 same)**. With the opener plan Sonnet beats plain tier 5 (Authority
+mirror plain 50.8 %); without it Sonnet's directives cost strength. The A-09 option A plan stays on for model commanders. Spend for this half:
+about 3.9M input and 0.28M output tokens. **Status:** result recorded.
+
+### D-381 · 2026-12-03 · Session 58: three parked openers ship, Expedition early_superweapon stays parked
+**Decision:** on 64-game pools (D-375 rule) Authority turtle_economy rework ta6 57.8 % (was 71.1), Directorate two_factory_rush rework dr3 52.3 %
+(was 36.7) and radiation_siege rework rs2 51.6 % (was 38.3) move to data/ai/openers.toml, appended at the end of their factions (21 openers: 5 / 6 /
+5 / 5). Expedition early_superweapon stays in openers_unscreened.toml: seven reworks scored 12.5-29.0 % on seeds 1-16; the Salvo Array line needs an AI
+change or a cheaper line. **Status:** done.
+
+### D-382 · 2026-12-03 · Session 58: U-13 QoL wave 4
+**Decision:** 15 more front-end items (docs/reviews/2026-12-03_s58_qol_pick.md): Alt+N next unit (Shift: previous), Alt+C combat units in view,
+hold Alt+H for every health bar, Shift scroll speed, edge scroll delay, Alt+E edge scroll off/on for the match, group key centres the view, time left
+on cameos, Alt+A recent alerts list, jump to attacks, alert line count, Alt+] / Alt+[ next / previous sidebar tab, kills line in the HUD, "Copy
+result" on the game-over screen, Alt+O order lines. Behaviour changes default off; "Time left on cameos" (information only) defaults on.
+**Status:** done; owner play-check in USER_CHECKS.

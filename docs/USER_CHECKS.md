@@ -968,3 +968,13 @@ Pick: docs/reviews/2026-12-03_s58_qol_pick.md. Front end only: no save, replay o
 - Kills line in the HUD (off): a top-left HUD line "Kills 12  Lost 4" (enemies you killed; your units and structures lost).
 - Game over screen: a "Copy result" row (when the final table is shown) puts the headline and the table on the clipboard as text; the row then reads "Result copied". Paste it into a note to check.
 - Alt+O: shows or hides the order lines (selected units to their targets), toast "Order lines on" / "Order lines off"; it flips the saved Settings > Order lines value.
+
+## Session 58 — commander habits, counter mixes, openers
+Numbers: docs/balance/s58_commander.md. Nothing here changes a game without a commander (plain skirmish AI games are byte-identical).
+- Habit control (tools folder, any data copy): `dotnet Tools.dll ai commander --random-directives --random-only none --habits aistrong --a tiered:5 --b tiered:5 --seed 1 --size 64 --ticks 30000 --out s58check`.
+  `s58check\summary.md` has the line "- Mode: --random-directives (...); fields kept: None; habits: StrongAntiInfantry (1000/1000); counter holds: off", and every
+  line of `s58check\directives.log` reads "mix=antiinfantry strong=yes". `--habit-permille sonnet` with `--habits all` prints "(Sonnet's rates)" instead.
+- Skirmish with an LLM commander (Settings > Commander, your own key): with "Enemy is all tanks" situations the commander may still ask for an
+  anti-infantry mix, but the AI now builds those units only in proportion to the infantry it has seen, so the army stays mostly tanks.
+- Opener menu: an Authority commander can now open with "a defended economy" (turtle_economy), a Directorate one with "a two-bore rush" and "a radiation
+  siege"; the commander's plan chat line names the opener's title.
