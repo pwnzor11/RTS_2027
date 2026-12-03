@@ -5,11 +5,14 @@ using System.Runtime.InteropServices;
 namespace Rts.Game.Ui.Llm;
 
 /// <summary>Reads text from the system clipboard through SDL2 (already shipped with MonoGame DesktopGL). Returns null on any failure;
-/// never throws. Used only by Ctrl+V in the LLM text boxes.</summary>
+/// never throws. Used by Ctrl+V in the LLM text boxes and, since S58, by the game-over "Copy result" row.</summary>
 public static class ClipboardText
 {
     [DllImport("SDL2", EntryPoint = "SDL_GetClipboardText", CallingConvention = CallingConvention.Cdecl)]
     private static extern IntPtr SdlGetClipboardText();
+
+    [DllImport("SDL2", EntryPoint = "SDL_SetClipboardText", CallingConvention = CallingConvention.Cdecl)]
+    private static extern int SdlSetClipboardText([MarshalAs(UnmanagedType.LPUTF8Str)] string text);
 
     [DllImport("SDL2", EntryPoint = "SDL_free", CallingConvention = CallingConvention.Cdecl)]
     private static extern void SdlFree(IntPtr mem);
@@ -33,6 +36,19 @@ public static class ClipboardText
         catch (Exception)
         {
             return null;
+        }
+    }
+
+    /// <summary>S58 U-13: puts <paramref name="text"/> on the system clipboard. True when it worked; false on any failure (never throws).</summary>
+    public static bool Write(string text)
+    {
+        try
+        {
+            return SdlSetClipboardText(text) == 0;
+        }
+        catch (Exception)
+        {
+            return false;
         }
     }
 }

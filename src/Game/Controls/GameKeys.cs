@@ -146,6 +146,14 @@ public static class GameKeys
         new(GameAction.VolumeUp, "volume_up", System, "Master volume up by 10", Keys.PageUp, KeyContext.Both, DefaultAlt: true),
         new(GameAction.VolumeDown, "volume_down", System, "Master volume down by 10", Keys.PageDown, KeyContext.Both, DefaultAlt: true),
         new(GameAction.ZoomReset, "zoom_reset", Camera, "Back to the start zoom (Settings > Play options > Start zoom)", Keys.Z, DefaultAlt: true),
+        new(GameAction.SelectNextUnit, "select_next_unit", Selection, "Select your next unit and centre the view on it (Shift: the previous one)", Keys.N, DefaultAlt: true),
+        new(GameAction.SelectArmyOnScreen, "select_army_screen", Selection, "Select all combat units in view (Shift: add)", Keys.C, DefaultAlt: true),
+        new(GameAction.HealthBarsHold, "health_bars_hold", System, "Hold to show every health bar", Keys.H, DefaultAlt: true),
+        new(GameAction.EdgeScrollToggle, "edge_scroll_toggle", Camera, "Edge scrolling off or on for this match", Keys.E, DefaultAlt: true),
+        new(GameAction.AlertHistory, "alert_history", System, "Show or hide the list of recent alerts", Keys.A, DefaultAlt: true),
+        new(GameAction.TabNext, "tab_next", System, "Sidebar: next tab", Keys.OemCloseBrackets, DefaultAlt: true),
+        new(GameAction.TabPrevious, "tab_previous", System, "Sidebar: previous tab", Keys.OemOpenBrackets, DefaultAlt: true),
+        new(GameAction.OrderLinesToggle, "order_lines_toggle", System, "Show or hide the order lines (selected units to their targets)", Keys.O, DefaultAlt: true),
     };
 
     /// <summary>The Controls page lines, grouped in <see cref="Groups"/> order: rebindable actions and fixed inputs shown for reference.</summary>
@@ -185,14 +193,14 @@ public static class GameKeys
             F(Camera, "Middle-drag", "Drag the view"),
             F(Camera, "Mouse wheel", "Zoom"),
             F(Camera, "Minimap click or drag", "Move the view"),
-            A(GameAction.CentreBase), A(GameAction.CameraBack), A(GameAction.CameraFollow), A(GameAction.JumpEdgeLeft), A(GameAction.JumpEdgeRight), A(GameAction.JumpEdgeUp), A(GameAction.JumpEdgeDown), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.ZoomReset), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
+            A(GameAction.CentreBase), A(GameAction.CameraBack), A(GameAction.CameraFollow), A(GameAction.JumpEdgeLeft), A(GameAction.JumpEdgeRight), A(GameAction.JumpEdgeUp), A(GameAction.JumpEdgeDown), A(GameAction.LastAlert), A(GameAction.CentreOnSelection), A(GameAction.ZoomIn), A(GameAction.ZoomOut), A(GameAction.ZoomReset), A(GameAction.EdgeScrollToggle), A(GameAction.Bookmark1), A(GameAction.Bookmark2), A(GameAction.Bookmark3), A(GameAction.Bookmark4),
             F(Selection, "Left click", "Select a unit or structure"),
             F(Selection, "Left drag", "Select units in a box"),
             F(Selection, "Shift + click or drag", "Add to the selection (Shift + click on a selected unit removes it)"),
             F(Selection, "Double-click or Ctrl + click", "Select every unit of that type on screen"),
             A(GameAction.SelectAll), A(GameAction.IdleHarvester), A(GameAction.IdleFactory),
             A(GameAction.SelectTypeMapWide), A(GameAction.SelectVehicles), A(GameAction.SelectInfantry),
-            A(GameAction.CycleProductionBuilding), A(GameAction.CycleSubtype), A(GameAction.AutoTypeGroups),
+            A(GameAction.CycleProductionBuilding), A(GameAction.SelectNextUnit), A(GameAction.SelectArmyOnScreen), A(GameAction.CycleSubtype), A(GameAction.AutoTypeGroups),
             F(Selection, "Alt + double-click or Alt + Ctrl + click", "Select every unit of that type on the whole map"),
             F(Selection, "Alt + drag", "Box select the other way round: everything, or (when Play options > Box select favours fighters is off) fighters only"),
             F(Selection, "Left drag (fighters in the box)", "Harvesters and builders stay out of the selection (Play options > Box select favours fighters)"),
@@ -222,7 +230,7 @@ public static class GameKeys
             A(GameAction.SpecView), A(GameAction.SpecSpeed1), A(GameAction.SpecSpeed2), A(GameAction.SpecSpeed4), A(GameAction.SpecSpeed8),
             A(GameAction.SpecDetail),
             A(GameAction.ObjJump), A(GameAction.ObjCycle), A(GameAction.ObjList), A(GameAction.DecorToggle), A(GameAction.HideHud), A(GameAction.Screenshot), A(GameAction.ToggleFullscreen), A(GameAction.MuteSound), A(GameAction.VolumeUp), A(GameAction.VolumeDown), A(GameAction.CameoArchive),
-            A(GameAction.TechTree),
+            A(GameAction.TechTree), A(GameAction.HealthBarsHold), A(GameAction.AlertHistory), A(GameAction.TabNext), A(GameAction.TabPrevious), A(GameAction.OrderLinesToggle),
         };
     }
 }

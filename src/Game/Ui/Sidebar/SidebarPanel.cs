@@ -140,6 +140,9 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     /// <summary>S57 modern P7: draw a red marker on a tab whose production is stalled (Settings > Play options > Stalled marker on tabs).</summary>
     public bool ShowStalledMarks { get; set; } = true;
 
+    /// <summary>S58 U-13: draw the time left on the cameo being built (Settings > More play options > Time left on cameos).</summary>
+    public bool ShowTimeLeft { get; set; } = true;
+
     /// <summary>S57 QOL-06 (follow-up): the sidebar tooltip delay in milliseconds (0 = instant, -1 = never; Settings > Play options > Sidebar tooltip delay).</summary>
     public int TooltipDelayMs { get; set; }
 
@@ -216,6 +219,8 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
         if (input.ConsumePressed(GameAction.TabInfantry)) SelectTab(SidebarTab.Infantry);
         if (input.ConsumePressed(GameAction.TabVehicles)) SelectTab(SidebarTab.Vehicles);
         if (input.ConsumePressed(GameAction.TabUpgrades)) SelectTab(SidebarTab.Upgrades);
+        if (input.ConsumePressed(GameAction.TabNext)) SelectTab(TabStep.Move(_tab, _hasAircraft, 1));   // S58 U-13
+        if (input.ConsumePressed(GameAction.TabPrevious)) SelectTab(TabStep.Move(_tab, _hasAircraft, -1));   // S58 U-13
         if (input.ConsumePressed(GameAction.PlaceLast)) PlaceLast();   // A43-QOL-14
         if (input.ConsumePressed(GameAction.SellMode)) SetMode(ModeKeys.Toggle(Mode, SidebarMode.Sell));   // S57 cnc#19
         if (input.ConsumePressed(GameAction.RepairMode)) SetMode(ModeKeys.Toggle(Mode, SidebarMode.Repair));   // S57 cnc#19
@@ -1197,6 +1202,14 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
                     else if (waitingForSupply) DrawWaitingForSupply(batch, pixel, r, small);
                     else if (q.Items[0].Stalled)
                         CentredText(batch, pixel, "WAIT", new Rectangle(r.X, r.Y, r.Width, Math.Max(1, r.Height - lh - 2)), Gold, small);
+                    if (ShowTimeLeft && !q.Items[0].Held && !waitingForSupply && !q.Items[0].Stalled)   // S58 U-13: the time left, bottom left above the name strip
+                    {
+                        string left = TimeLeft.Text(TimeLeft.Seconds(q.Items[0].ProgressPermille, TimeLeft.TotalTicks(_source.Rules, o.Category, o.TypeIndex, o.Cost)));
+                        int tw = BitmapFont.Measure(left, small, FontWeight.Bold) + 6;
+                        var tr = new Rectangle(r.X + 1, r.Bottom - lh * 2 - 5, tw, lh + 2);
+                        Shapes.Fill(batch, pixel, tr, new Color(0, 0, 0, 200));
+                        Text(batch, pixel, left, new Vector2(tr.X + 3, tr.Y + 1), GoodGreen, small, FontWeight.Bold);
+                    }
                 }
             }
 

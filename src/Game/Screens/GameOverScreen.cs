@@ -19,6 +19,7 @@ public sealed class GameOverScreen : IScreen
     private readonly MenuPanel _panel;
     private readonly IReadOnlyList<string> _statsLines;
     private Point _mouse;
+    private bool _copied;   // S58: the "Copy result" row says so once it worked
 
     /// <summary>Creates the screen. <paramref name="restart"/> builds a fresh game screen.</summary>
     /// <param name="services">Shared services.</param>
@@ -39,6 +40,8 @@ public sealed class GameOverScreen : IScreen
         _statsLines = statsLines ?? Array.Empty<string>();
         var items = new List<MenuItem>();
         if (timeline is not null) items.Add(new MenuItem(() => "Graphs", () => _s.Screens.Push(GraphsScreen.For(_s, timeline))));
+        if (_statsLines.Count > 0)   // S58 U-13: the table as text on the clipboard, to paste into a chat or a note
+            items.Add(new MenuItem(() => _copied ? UiText.Get(UiText.ResultCopied) : "Copy result", () => _copied = Rts.Game.Ui.Llm.ClipboardText.Write(ResultText.Build(Title, _statsLines))));
         if (spectator)
         {
             items.Add(new MenuItem(() => "Save replay", () => saveReplay?.Invoke()));

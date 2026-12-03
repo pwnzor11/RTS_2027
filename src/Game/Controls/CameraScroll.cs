@@ -56,17 +56,17 @@ public static class CameraScroll
         return dir;
     }
 
-    /// <summary>The scroll speed in screen pixels per second at any zoom: the setting, doubled with Shift held.</summary>
-    public static float Speed(int settingPxPerSecond, bool shift) => settingPxPerSecond * (shift ? ShiftMultiplier : 1);
+    /// <summary>The scroll speed in screen pixels per second at any zoom: the setting, times <paramref name="shiftMultiplier"/> (2 as always; Settings > More play options > Shift scroll speed) with Shift held.</summary>
+    public static float Speed(int settingPxPerSecond, bool shift, int shiftMultiplier = ShiftMultiplier) => settingPxPerSecond * (shift ? Math.Max(1, shiftMultiplier) : 1);
 
     /// <summary>
     /// The camera move in screen pixels for one frame. <paramref name="direction"/> may be the sum of key and edge directions;
     /// it is limited to length 1 so keys plus edge never exceed one speed.
     /// </summary>
-    public static Vector2 FrameDelta(Vector2 direction, int settingPxPerSecond, bool shift, float seconds)
+    public static Vector2 FrameDelta(Vector2 direction, int settingPxPerSecond, bool shift, float seconds, int shiftMultiplier = ShiftMultiplier)
     {
         if (direction == Vector2.Zero) return Vector2.Zero;
         if (direction.LengthSquared() > 1f) direction.Normalize();
-        return direction * Speed(settingPxPerSecond, shift) * seconds;
+        return direction * Speed(settingPxPerSecond, shift, shiftMultiplier) * seconds;
     }
 }

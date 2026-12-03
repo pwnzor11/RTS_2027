@@ -135,6 +135,27 @@ public static class UiText
     /// <summary>S57 U-13 (modern F3): the bank reminder toast ({credits} is the amount).</summary>
     public const string BankReminderToast = "ui.bank.toast";
 
+    /// <summary>S58 U-13: toast of the edge-scroll key. Placeholder: <c>{state}</c> (on / off).</summary>
+    public const string EdgeScrollToast = "ui.edge.toast";
+
+    /// <summary>S58 U-13: toast of the order-lines key. Placeholder: <c>{state}</c> (on / off).</summary>
+    public const string OrderLinesToast = "ui.orderlines.toast";
+
+    /// <summary>S58 U-13: title line of the alert-history panel.</summary>
+    public const string AlertHistoryTitle = "ui.alerthist.title";
+
+    /// <summary>S58 U-13: the alert-history panel when nothing has happened yet.</summary>
+    public const string AlertHistoryEmpty = "ui.alerthist.empty";
+
+    /// <summary>S58 U-13: toast of the next-unit key when you have no unit.</summary>
+    public const string NoUnitToStep = "ui.nextunit.none";
+
+    /// <summary>S58 U-13: toast of the select-army-on-screen key when no fighter is in view.</summary>
+    public const string NoArmyOnScreen = "ui.armyscreen.none";
+
+    /// <summary>S58 U-13: toast after the game-over "Copy result" row.</summary>
+    public const string ResultCopied = "ui.result.copied";
+
     /// <summary>M13-15: card button and toast name of the aggressive stance.</summary>
     public const string StanceAggressive = "ui.stance.aggressive";
 
@@ -290,6 +311,13 @@ public static class UiText
         [WeakVs] = "Weak vs: {classes}",
         [RangeRingsToast] = "Weapon range rings {state}",
         [BankReminderToast] = "{credits} credits unspent",
+        [EdgeScrollToast] = "Edge scroll {state}",
+        [OrderLinesToast] = "Order lines {state}",
+        [AlertHistoryTitle] = "Recent alerts",
+        [AlertHistoryEmpty] = "No alerts yet",
+        [NoUnitToStep] = "No units",
+        [NoArmyOnScreen] = "No army units on screen",
+        [ResultCopied] = "Result copied",
         [StanceAggressive] = "Aggro",
         [StanceDefensive] = "Defend",
         [StanceHoldFire] = "Hold",

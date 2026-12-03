@@ -38,6 +38,9 @@ public sealed class AlertLog
     /// <summary>S57 U-13 (cnc#34, feel): how long lines stay, in percent of <see cref="LifeTicks"/> (Settings > Play options > Alert time on screen). 100 = as always.</summary>
     public int LifePercent { get; set; } = 100;
 
+    /// <summary>S58 U-13 (cnc#34, feel): most lines shown at once (Settings > More play options > Alert lines). <see cref="MaxLines"/> = as always.</summary>
+    public int MaxShown { get; set; } = MaxLines;
+
     /// <summary>Ticks a line stays now: <see cref="LifeTicks"/> scaled by <see cref="LifePercent"/>, never less than the fade.</summary>
     public int Life => Math.Max(FadeTicks + 1, LifeTicks * Math.Clamp(LifePercent, 10, 1000) / 100);
 
@@ -122,12 +125,13 @@ public sealed class AlertLog
         return counted;
     }
 
-    /// <summary>The lines to draw at <paramref name="tick"/>, newest first, at most <see cref="MaxLines"/>.</summary>
+    /// <summary>The lines to draw at <paramref name="tick"/>, newest first, at most <see cref="MaxShown"/> (<see cref="MaxLines"/> unless the setting changed it).</summary>
     public IReadOnlyList<AlertLine> Lines(int tick)
     {
         Prune(tick);
-        var result = new List<AlertLine>(MaxLines);
-        for (int i = _lines.Count - 1; i >= 0 && result.Count < MaxLines; i--)
+        int most = Math.Clamp(MaxShown, 1, 20);
+        var result = new List<AlertLine>(most);
+        for (int i = _lines.Count - 1; i >= 0 && result.Count < most; i--)
         {
             Line l = _lines[i];
             int left = Life - (tick - l.LastTick);

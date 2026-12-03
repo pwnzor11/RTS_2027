@@ -34,6 +34,12 @@ public sealed class AlertController
     /// <summary>The state (exposed for tests).</summary>
     public AlertLog Log { get; } = new();
 
+    /// <summary>S58 U-13: the last few counted alerts, for the alert-history key.</summary>
+    public AlertHistory History { get; } = new();
+
+    /// <summary>S58 U-13: the pending "jump to the base under attack" place.</summary>
+    public AttackJump Jump { get; } = new();
+
     /// <summary>Call once per frame with the snapshot pair of the game and the local player's HUD. Does nothing until the sim has stepped.</summary>
     public void Observe(SimSnapshot previous, SimSnapshot current, PlayerHud hud, byte local)
     {
@@ -42,15 +48,22 @@ public sealed class AlertController
         _lastTick = current.Tick;
         PlayerHud before = _previousHud ?? hud;
         _previousHud = hud;
-        if (restart) { Log.Clear(); return; }   // the first frame (or a restart) must not announce everything that already stands
+        if (restart) { Log.Clear(); History.Clear(); Jump.Clear(); return; }   // the first frame (or a restart) must not announce everything that already stands
         var frame = new AudioFrame(previous, current, local) { PreviousHud = before, CurrentHud = hud };
         _events.Clear();
         _alerts.Clear();
         _audio.Derive(frame, _events);
         _deriver.Derive(frame, _events, _alerts);
         foreach (GameAlert a in _alerts)
-            if (!AlertMix.Active.IsMuted(AlertMix.CategoryOf(a.Kind))) Log.Add(a);   // QOL-12: a muted category shows no line and no ping
+        {
+            if (AlertMix.Active.IsMuted(AlertMix.CategoryOf(a.Kind)) || !Log.Add(a)) continue;   // QOL-12: a muted category shows no line and no ping
+            History.Add(a.Kind, a.Tick);   // S58: the alert-history key
+            Jump.Offer(a);   // S58: Settings > Jump to attacks
+        }
     }
+
+    /// <summary>The world point (zoom-1 pixels) of a place given in leptons.</summary>
+    public static Vector2 WorldOf(LeptonCoord at) => new(at.X * Camera.CellPx / (float)SimConstants.LeptonsPerCell, at.Y * Camera.CellPx / (float)SimConstants.LeptonsPerCell);
 
     /// <summary>The last-alert key: the world point (zoom-1 pixels) to centre the camera on, or null when there is nothing to go to.</summary>
     public Vector2? JumpTarget(int tick)
@@ -79,6 +92,13 @@ public sealed class AlertController
             Shapes.Fill(sb, pixel, new Rectangle(row.X, row.Y, stripe, row.Height), Shapes.Alpha(tone, l.Alpha));
             BitmapFont.Draw(sb, pixel, l.Text, new Vector2(row.X + stripe + pad, row.Y + 4), Shapes.Alpha(Text, l.Alpha), scale);
         }
+    }
+
+    /// <summary>S58 U-13: draws the alert-history panel with its top-left corner at <paramref name="origin"/> (the last alerts, newest first).</summary>
+    public void DrawHistory(SpriteBatch sb, Texture2D pixel, Point origin, UiUnit scale)
+    {
+        IReadOnlyList<string> lines = History.Lines();
+        Hud.Panel(sb, pixel, origin, lines.Count == 0 ? new[] { UiText.Get(UiText.AlertHistoryEmpty) } : new[] { UiText.Get(UiText.AlertHistoryTitle) }.Concat(lines).ToArray(), scale);
     }
 
     /// <summary>Draws the alert pings on the minimap: a ring that grows and fades, red for attacks and losses, the player's colour otherwise.</summary>
