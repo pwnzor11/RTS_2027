@@ -305,7 +305,7 @@ internal sealed class ProductionManager
     public const bool CounterFollowsEnemy = true;
 
     /// <summary>S58 (D-379): the seen share (percent) of the countered armour from which a counter mix is followed in full.</summary>
-    public const int CounterFullSharePct = 50;   // (tune)
+    public const int CounterFullSharePct = 100;   // (tune)
 
     /// <summary>S58 (D-379): percent of the enemy army seen lately in the armour class the current counter mix beats (heavy for anti-armour,
     /// unarmoured for anti-infantry), set by the AI each decision; -1 = none seen yet or no counter mix (the mix is followed as asked).</summary>
