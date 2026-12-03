@@ -1,44 +1,9 @@
 # S56/S57 A-09: openers NOT loaded by the game (OpenerCatalog reads only openers.toml). They missed the 40-65 % band over 64 games against
-# plain tier 5 in the s57 screens (docs/balance/s57_openers.md). Same format as openers.toml; ids must not repeat a shipped opener's id for
+# plain tier 5 in the s57 and s58 screens (docs/balance/s57_openers.md, s58_commander.md). Same format as openers.toml; ids must not repeat a shipped opener's id for
 # its faction (the AI tests load both files together).
 
-# s57: 79.7 / 62.5, pooled 71.1 % (64): too strong after the D-374 fix; without the Turret 75.0 %, expansion 1000 79.7 % (32)
-[[opener]]
-id = "turtle_economy"
-faction = "authority"
-title = "a defended economy"
-summary = "Two refineries behind Blockhouses and Turrets. Slow to attack, hard to dislodge."
-repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory"]
-expansion_tick_permille = 700
-infantry_share = 450
-vehicle_share = 550
-air_share = 0
-
-# s57 rework d_rush2: 39.1 / 34.4, pooled 36.7 % (64); the s56 version 23.4 % (32)
-[[opener]]
-id = "two_factory_rush"
-faction = "directorate"
-title = "a two-bore rush"
-summary = "Two Smelter Vents and a Muster Hatch, then two Assembly Bores. Many vehicles once the economy stands."
-repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_reactor_vent", "dir_assembly_bore", "dir_assembly_bore"]
-expansion_tick_permille = 1000
-infantry_share = 300
-vehicle_share = 700
-air_share = 0
-
-# s57: 39.1 / 37.5, pooled 38.3 % (64)
-[[opener]]
-id = "radiation_siege"
-faction = "directorate"
-title = "a radiation siege"
-summary = "Isotope Works and Rad Mortars early. Slow, strong against defences and clumps."
-repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_assembly_bore", "dir_pillbox", "dir_isotope_works", "dir_rad_mortar", "dir_reactor_vent", "dir_rad_mortar"]
-expansion_tick_permille = 1000
-infantry_share = 450
-vehicle_share = 550
-air_share = 0
-
-# s57: 6.2 % (32); turtle-first rework e_sw2 21.9 % (32)
+# s57: 6.2 % (32); turtle-first rework e_sw2 21.9 % (32). s58 (seeds 1-16, 32 each): turtle base then the tech line 26.6 (es3), the same
+# without the Gun Battery 29.0 (es6), fast-expand base then the tech line 12.5 (es7) / 11.3 (es8), extra Pile Houses 24.2 (es9): still parked.
 [[opener]]
 id = "early_superweapon"
 faction = "expedition"

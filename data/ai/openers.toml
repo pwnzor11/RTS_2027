@@ -17,7 +17,7 @@
 slow_permille = 1250   # s57: screened (fast_expand / turtle_economy at slow and fast, docs/balance/s57_openers.md)
 fast_permille = 800
 
-# S57 screen (docs/balance/s57_openers.md): every opener here held 40-65 % over 64 games against plain tier 5 in its faction's mirror
+# S57/S58 screens (docs/balance/s57_openers.md, s58_commander.md): every opener here held 40-65 % over 64 games against plain tier 5 in its faction's mirror
 # (ai commander --random-openers, one opener per data copy, seeds 1-32 x swap, map 64, build with the D-374 share-yield fix).
 # The parked ones wait in data/ai/openers_unscreened.toml (not loaded). Each entry's comment gives its two 32-game results and the pool.
 
@@ -66,6 +66,18 @@ faction = "authority"
 title = "an early superweapon"
 summary = "A defended two-refinery base, then the tech line to the Atomic Battery."
 repertoire = ["auth_power", "auth_refinery", "auth_silo", "auth_refinery", "auth_barracks", "auth_power", "auth_blockhouse", "auth_turret", "auth_factory", "auth_engineering", "auth_signals_hq", "auth_atomic_battery"]
+expansion_tick_permille = 700
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
+
+# s58 rework ta6 (was parked at 71.1 %): 50.0 / 63.3, pooled 56.7 % (62 of 64; two games lost to a cluster restart)
+[[opener]]
+id = "turtle_economy"
+faction = "authority"
+title = "a defended economy"
+summary = "One refinery behind a Blockhouse and a Turret, then the second refinery and another Turret. Slow to attack, hard to dislodge."
+repertoire = ["auth_power", "auth_refinery", "auth_barracks", "auth_blockhouse", "auth_turret", "auth_power", "auth_silo", "auth_refinery", "auth_turret", "auth_factory"]
 expansion_tick_permille = 700
 infantry_share = 450
 vehicle_share = 550
@@ -120,6 +132,30 @@ expansion_tick_permille = 500
 infantry_share = 450
 vehicle_share = 400
 air_share = 150
+
+# s58 rework dr3 (was parked at 36.7 %): 48.4 / 56.2, pooled 52.3 % (64)
+[[opener]]
+id = "two_factory_rush"
+faction = "directorate"
+title = "a two-bore rush"
+summary = "Two Smelter Vents and a Muster Hatch, then an Assembly Bore, a Pillbox and a second Bore. Many vehicles once the economy stands."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_smelter_vent", "dir_reactor_vent", "dir_assembly_bore", "dir_pillbox", "dir_assembly_bore"]
+expansion_tick_permille = 1000
+infantry_share = 300
+vehicle_share = 700
+air_share = 0
+
+# s58 rework rs2 (was parked at 38.3 %): 50.0 / 53.0, pooled 51.5 % (65)
+[[opener]]
+id = "radiation_siege"
+faction = "directorate"
+title = "a radiation siege"
+summary = "Two Smelter Vents and an Assembly Bore behind a Pillbox, then Isotope Works and Rad Mortars. Slow, strong against defences and clumps."
+repertoire = ["dir_reactor_vent", "dir_smelter_vent", "dir_muster_hatch", "dir_smelter_vent", "dir_reactor_vent", "dir_assembly_bore", "dir_pillbox", "dir_isotope_works", "dir_rad_mortar"]
+expansion_tick_permille = 1000
+infantry_share = 450
+vehicle_share = 550
+air_share = 0
 
 # ---- left_behind ----
 
