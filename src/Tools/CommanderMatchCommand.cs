@@ -28,9 +28,10 @@ public static class CommanderMatchCommand
         "       (S57 A-09: --faction-a / --faction-b choose the commander\'s faction and the opponent\'s, default authority for both; an Expedition side gets the ocean map as in `ai match`)\n" +
         "       the key is read from OPENAI_API_KEY (openai) or ANTHROPIC_API_KEY (anthropic), never from a flag. --model defaults to the provider's default model.\n" +
         "       ai commander --random-directives --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--random-counters] [--random-only posture,focus,...] ...   (S24: seeded random directives and orders, no model, no key; S36: --random-only keeps only the listed fields, the rest plain, same random stream)\n" +
-        "       ai commander --random-openers --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--swap 0|1] ...   (S56 A-09: the random-opener control: a seeded random opener and tempo from the same menu at tick 0, one re-pick on the model's rule, no model, no key, no directives; add --random-directives to make the directives random too)";
+        "       ai commander --random-openers --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seed 1] [--swap 0|1] ...   (S56 A-09: the random-opener control: a seeded random opener and tempo from the same menu at tick 0, one re-pick on the model's rule, no model, no key, no directives; add --random-directives to make the directives random too)\n" +
+        "       ai commander --random-directives --random-only none --habits homecell,hold,aistrong,economy|all [--habit-permille 1000|sonnet] ...   (S58: Sonnet's habits as a seeded control, applied after --random-only; 'sonnet' = each habit at Sonnet's own rate)";
 
-    private static readonly string[] Options = ["a", "b", "provider", "model", "seed", "ticks", "size", "out", "swap", "random-only", "faction-a", "faction-b"];
+    private static readonly string[] Options = ["a", "b", "provider", "model", "seed", "ticks", "size", "out", "swap", "random-only", "faction-a", "faction-b", "habits", "habit-permille"];
     private const int DefaultTier = 2;
     private const int WinCheckInterval = 4;
 
@@ -127,6 +128,18 @@ public static class CommanderMatchCommand
         if (flags.TryGetValue("random-only", out string? onlyArg) && (!randomDirectives || !RandomFieldsOf.TryParse(onlyArg, out keep)))
             return UsageError("--random-only needs --random-directives and a comma list of posture, focus, mix, strong, expand, cell, directive, orders, clear, attack, hold, raid, expandto, tech, reserve, all, none");
 
+        Habits habits = Habits.None;
+        if (flags.TryGetValue("habits", out string? habitArg) && (!randomDirectives || !HabitsOf.TryParse(habitArg, out habits)))
+            return UsageError("--habits needs --random-directives and a comma list of homecell, hold, aistrong, economy, all, none");
+        int habitPermille = 1000;
+        bool sonnetRates = false;
+        if (flags.TryGetValue("habit-permille", out string? hpArg))
+        {
+            if (hpArg == "sonnet") sonnetRates = true;
+            else if (!int.TryParse(hpArg, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out habitPermille) || habitPermille > 1000)
+                return UsageError("--habit-permille needs 0..1000 or 'sonnet'");
+        }
+
         // Side A is the commander's slot 0 with its persona and faction name, as the game gives a commander slot.
         string faction = a!.Faction.ToString();   // the name the game passes (Faction.ToString(), e.g. "LeftBehind")
         OpenerCatalog openers;
@@ -145,7 +158,7 @@ public static class CommanderMatchCommand
             ? new RandomCommanderSource((ulong)seed, size)
             {
                 Keep = keep, Counters = randomCounters, Openers = randomOpeners ? openers : null, OpenerFaction = a.Faction,
-                OpenersOnly = randomOpeners && !randomDirectives,
+                OpenersOnly = randomOpeners && !randomDirectives, Habits = habits, HabitPermille = habitPermille, SonnetRates = sonnetRates,
             }
             : null;
         IReadOnlyList<CommanderPersona> personas = PersonaCatalog.Load(Path.Combine(AppContext.BaseDirectory, "data", "llm", "personas.toml"));
@@ -284,7 +297,7 @@ public static class CommanderMatchCommand
         md.AppendLine($"- Side B (standard AI): {p.B.Label}, faction {p.B.Faction}");
         md.AppendLine($"- Provider: {p.Provider}, model: {p.Model}");
         if (p.Random && random!.OpenersOnly) md.AppendLine("- Mode: --random-openers (the random-opener control: seeded random opener and tempo from the faction's menu at tick 0, one re-pick on the model's rule; no model calls, no directives)");
-        else if (p.Random) md.AppendLine($"- Mode: --random-directives (seeded random directives and orders, same call schedule; no model calls); fields kept: {random!.Keep}; counter holds: {(random.Counters ? "on (--random-counters)" : "off")}" + (random.Openers is not null ? "; random openers: on (--random-openers)" : ""));
+        else if (p.Random) md.AppendLine($"- Mode: --random-directives (seeded random directives and orders, same call schedule; no model calls); fields kept: {random!.Keep}; habits: {random.Habits}{(random.Habits == Habits.None ? "" : random.SonnetRates ? " (Sonnet's rates)" : $" ({random.HabitPermille}/1000)")}; counter holds: {(random.Counters ? "on (--random-counters)" : "off")}" + (random.Openers is not null ? "; random openers: on (--random-openers)" : ""));
         md.AppendLine($"- Seed {p.Seed}, map {p.Size} cells, tick limit {p.Ticks}, starts {(p.Swap ? "swapped (commander at start 1)" : "normal (commander at start 0)")}");
         md.AppendLine($"- Winner: {winnerText}");
         md.AppendLine($"- Ended at tick {sim.Tick} ({sim.Tick / 20} s of game time)");

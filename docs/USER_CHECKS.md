@@ -950,3 +950,31 @@ Pick: docs/reviews/2026-12-02_s57_qol_pick.md. Front end only: no save, replay o
   Expedition commanders now have menus too (before s57 only Authority had openers). The plan never gives the AI money or speed (D-061).
 - With an Expedition AI commander: its base should keep building units after the opener (before the D-374 fix it sat on unspent credits for minutes).
 - Plain skirmish without a commander is unchanged (no-plan games are byte-identical).
+
+## Session 58 — U-13 wave 4 (QoL)
+Pick: docs/reviews/2026-12-03_s58_qol_pick.md. Front end only: no save, replay or LAN change. The settings rows are in Settings > Play options > "More play options...". All new keys are Alt chords and show on the Controls page.
+- Alt+N: selects your next unit and centres the view on it (Shift+Alt+N: the previous one); with several units selected it starts at the first. Toast "No units" when you have none.
+- Alt+C: selects every combat unit in view (Shift adds; harvesters and builders stay out; plain C still selects the whole army). Toast "No army units on screen" when none is in view.
+- Hold Alt+H: every unit and building shows its health bar until you let go (like Settings > Health bars: Always, but only while held).
+- Shift scroll speed (Off (x1), x2 (normal), x3, x4; x2 is as before): how much faster the view scrolls with Shift held. Try: hold Shift and an arrow key.
+- Edge scroll delay (None, Short (0.2 s), Long (0.5 s); None is as before): the view scrolls only after the mouse has rested at the window edge for that long. Try: swipe the mouse across the edge.
+- Alt+E: edge scrolling off or on for this match, toast "Edge scroll off" / "Edge scroll on" (the saved Edge scroll setting is not changed).
+- Group key centres the view (off): with it on, one press of a control group key (1-9) also centres the view on the group (two presses always did).
+- Time left on cameos (on): the cameo being built shows its time left at the bottom left, "12s" or "1:05" (an estimate: it does not count low power). Not shown while ON HOLD, WAIT or waiting for supply.
+- Alt+A: shows or hides "Recent alerts", the last 10 alerts newest first with the match time ("14:32  Base under attack"); "No alerts yet" before the first. It sits under the top-left HUD lines.
+- Jump to attacks (off): when one of your buildings is attacked and the place is off screen, the view moves there (at most once every 20 seconds; Alt+Home goes back, and "Smooth camera jumps" glides it).
+- Alert lines (2 lines, 4 lines (normal), 6 lines): how many alert lines show at once at the top right of the map.
+- Alt+] / Alt+[: the next / previous sidebar tab (Aircraft only while you can build aircraft).
+- Kills line in the HUD (off): a top-left HUD line "Kills 12  Lost 4" (enemies you killed; your units and structures lost).
+- Game over screen: a "Copy result" row (when the final table is shown) puts the headline and the table on the clipboard as text; the row then reads "Result copied". Paste it into a note to check.
+- Alt+O: shows or hides the order lines (selected units to their targets), toast "Order lines on" / "Order lines off"; it flips the saved Settings > Order lines value.
+
+## Session 58 — commander habits, counter mixes, openers
+Numbers: docs/balance/s58_commander.md. Nothing here changes a game without a commander (plain skirmish AI games are byte-identical).
+- Habit control (tools folder, any data copy): `dotnet Tools.dll ai commander --random-directives --random-only none --habits aistrong --a tiered:5 --b tiered:5 --seed 1 --size 64 --ticks 30000 --out s58check`.
+  `s58check\summary.md` has the line "- Mode: --random-directives (...); fields kept: None; habits: StrongAntiInfantry (1000/1000); counter holds: off", and every
+  line of `s58check\directives.log` reads "mix=antiinfantry strong=yes". `--habit-permille sonnet` with `--habits all` prints "(Sonnet's rates)" instead.
+- Skirmish with an LLM commander (Settings > Commander, your own key): with "Enemy is all tanks" situations the commander may still ask for an
+  anti-infantry mix, but the AI now builds those units only in proportion to the infantry it has seen, so the army stays mostly tanks.
+- Opener menu: an Authority commander can now open with "a defended economy" (turtle_economy), a Directorate one with "a two-bore rush" and "a radiation
+  siege"; the commander's plan chat line names the opener's title.

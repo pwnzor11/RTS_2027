@@ -299,6 +299,18 @@ internal sealed class ProductionManager
         return fallback;
     }
 
+    /// <summary>S58 (D-379): a counter mix (anti-armour, anti-infantry) is followed in proportion to how much of the enemy army seen lately is the
+    /// armour it beats (<see cref="CounterFullSharePct"/> = 100: in proportion to the seen share), not at all when none of it was seen. The s58 habit test scored
+    /// 15.6 % of games against the neutral directive's 46.1 % when every decision asked for a strong anti-infantry mix against a tank army.</summary>
+    public const bool CounterFollowsEnemy = true;
+
+    /// <summary>S58 (D-379): the seen share (percent) of the countered armour from which a counter mix is followed in full.</summary>
+    public const int CounterFullSharePct = 100;   // (tune) s58: 100 (in proportion) measured better than 50 and than "counters from the bag only"
+
+    /// <summary>S58 (D-379): percent of the enemy army seen lately in the armour class the current counter mix beats (heavy for anti-armour,
+    /// unarmoured for anti-infantry), set by the AI each decision; -1 = none seen yet or no counter mix (the mix is followed as asked).</summary>
+    internal int CounterSharePct { get; set; } = -1;
+
     /// <summary>M5-02: credits the less wanted lane leaves in hand when the commander prefers infantry or vehicles.</summary>
     public const int MixLaneHold = 150;   // (tune)
 
@@ -311,7 +323,10 @@ internal sealed class ProductionManager
     {
         if (Bias.Mix != DirectiveCodec.MixAntiAir && Bias.Mix != DirectiveCodec.MixAntiStructure
             && Bias.Mix != DirectiveCodec.MixAntiArmour && Bias.Mix != DirectiveCodec.MixAntiInfantry) return bagChoice;   // S24: 5 / 6 counter the enemy's armour or infantry
-        if (_rng!.Next(1000) >= Bias.MixPermille) return bagChoice;
+        int permille = Bias.MixPermille;
+        if (CounterFollowsEnemy && CounterSharePct >= 0 && (Bias.Mix == DirectiveCodec.MixAntiArmour || Bias.Mix == DirectiveCodec.MixAntiInfantry))
+            permille = permille * Math.Min(CounterFullSharePct, CounterSharePct) / CounterFullSharePct;   // S58 (D-379); same draw below, so the stream is unchanged
+        if (_rng!.Next(1000) >= permille) return bagChoice;
         SimRules rules = k.Rules;
         int best = -1;
         long bestScore = 0;

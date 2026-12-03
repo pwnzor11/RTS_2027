@@ -1,32 +1,47 @@
-# Handoff: Session 58 — commander habits (hold at home, strong mix), parked openers, M9-15 two-PC test
-Last commit: `docs: Session 57 handoff` on integ-s57 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
-Where things stand: A-09 openers are tuned: 18 openers ship in four factions, 4 parked (D-375, docs/balance/s57_openers.md). The plan share-yield bug is
-fixed (D-374: a lane over its share no longer idles credits waiting for a lane that cannot buy; every Expedition opener had lost 80-100 %). `ai commander`
-takes `--faction-a/--faction-b` (D-377). Directive ablation: random posture and random attack orders cost strength, the rest is neutral; Sonnet with the
-new menu 51.6 % v without a plan 43.8 % (paired +7.8, not yet beyond noise, D-376). U-13 wave 3 adds 15 QoL items (D-378). Save format 17, replay 18,
-LAN protocol 2, lobby blob 5. Decisions up to D-378. OPEN_QUESTIONS: none open (PENDING Q-s56-1 in code: expansion base 4800, plan slack 500, air
-thresholds; lead's values).
+# Handoff: Session 59 — open choices after A-09 (Expedition superweapon, next milestone), M9-15 two-PC test
+Last commit: `docs: Session 58 handoff` on integ-s58 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
+Where things stand: the plan's value is settled: Sonnet with the opener plan 60.2 % v without 42.2 % over 64 paired games, +18.0 (se 7.2) (D-380).
+Sonnet-habit arms (`ai commander --habits`) found the strong anti-infantry mix cost 30 points; counter mixes now follow the seen enemy armour in
+proportion (D-379), +5 to +11 on the habit arms, no measurable change on Sonnet's own no-plan games. Three parked openers ship (21 in the menu, D-381);
+Expedition early_superweapon stays parked. U-13 wave 4 adds 15 QoL items (D-382). Save format 17, replay 18, LAN protocol 2, lobby blob 5. Decisions up
+to D-382. OPEN_QUESTIONS: none open (PENDING Q-s56-1 in code: expansion base 4800, plan slack 500, air thresholds; lead's values, unchanged).
 
-## Start here (session 58; shown to the user as the plan; nothing starts until they say go)
-1. **Sonnet's habits:** add seeded arms that copy what Sonnet does (hold orders at its own corner nearly every minute; a strong anti-infantry mix) and
-   measure each against the neutral-directive arm (s57 abl57 pattern, 32-64 games). If one costs strength, change how the AI obeys it (D-376).
-2. **Settle the plan's value:** a second Sonnet plan / no-plan pair on seeds 17-32 (about 1.9M + 1.6M input tokens) so the +7.8 has 64 paired games.
-3. **Parked openers:** Authority turtle_economy is too strong (71 %); Directorate two_factory_rush (37 %) and radiation_siege (38 %); Expedition
-   early_superweapon (6-22 %). Same method (one opener per data copy, 32 games, decide on seeds 17-32).
-4. **M9-15 two-PC LAN test** (owner, when convenient; the co-op steps of USER_CHECKS session 55 fit the same evening).
-5. Smaller: U-13 wave 4 if wanted (about 25 candidates remain).
+## Start here (session 59; shown to the user as the plan; nothing starts until they say go)
+1. **Ask the owner what comes next.** A-09 has done what the plan asked (plan value shown, 21 openers). Candidates: M9-15 two-PC LAN test (owner time),
+   the next roadmap milestone, B-01..B-03 deeper balance, or more A-09 work.
+2. **Expedition early_superweapon (if wanted):** seven order reworks scored 11-29 %. Options: an AI rule "army before tech" for superweapon plans,
+   or a cheaper Expedition tech line (a balance change: owner's call).
+3. **Commander follow-ups (optional, small):** the hold habit's residual -5.5 (se 6.9) and Sonnet's no-plan deficit; a 64-game repeat would say
+   whether either is real. Sonnet with a plan on the fixed build has not been run (about 1.9M input tokens for 32 games).
+4. Smaller: U-13 wave 5 if wanted (about 10 candidates remain; most need an owner choice: colours, left-hand preset).
 
 ## Half-finished work
-- Nothing in code. Cluster jobs all read (s57scr, s57scr2, s57f, s57r4, s57r5, s57r6, s57abl, s57abl2, s57plain(b), s57cmdnp, s57cmds; s57r3 stopped
-  when the fix landed). The Kubernetes secret `anthropic-key` (namespace work) stays for later A-09 work at the owner's request.
+- Nothing in code. Cluster jobs all read (s58cs, s58cn, s58hab, s58hab2, s58hab3, s58hab4, s58scr, s58scr2, s58fix). The Kubernetes secret
+  `anthropic-key` (namespace work) stays for later A-09 work at the owner's request (s57); delete it when A-09 is finished
+  (`kubectl -n work delete secret anthropic-key`).
 
 ## Waiting on the user
-- Merge of the session-57 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-57; s57 QoL list and commander openers).
+- Merge of the session-58 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-58; s58 QoL list and commander checks).
 - M9-15 two-PC LAN test; huntsman: power brick, BIOS After Power Loss = Power On, NVMe reseat (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- The laptop's `scratch\s56\` can be deleted. Branches to delete (origin): integ-s56, integ-s57 after its merge.
+- The laptop's `scratch\s56\` can be deleted; the laptop's RTS_2027 folder was behind main at the start of s58 (pull it). Branches to delete
+  (origin): integ-s56, integ-s57, integ-s58 after its merge, and the measurement branches s58-cv2, s58-cv3, s58-cv4 (the session could not delete them).
 
 ## How to run this session
+- Session 58 lessons:
+  - **Check main before briefing.** The laptop folder lagged one session behind GitHub; the first briefing listed work already done. Attach the repo
+    (or `git fetch`) and compare HANDOFF's `Last commit:` with origin/main, not only with the laptop's log.
+  - **Copy the model's habits as seeded arms before changing obedience.** `--random-only none --habits <x>` isolates one habit; `--habit-permille
+    sonnet` uses the model's own rates. The habit arm showed a 30-point loss that random-field ablation (s57) hid, because a random mix is
+    rarely strong anti-infantry many minutes in a row.
+  - **A fix that helps a control may not move the model.** The counter fix gave +11 on the habit arm and 0.0 on Sonnet's own games: always re-run the
+    model arm before claiming the gain.
+  - **Measure obedience variants as separate commits.** Branches s58-cv2..cv4 (measurement only) built in ~100 s each on huntsman with
+    `--arch amd64`; four variants x three arms ran in ~40 min next to an opener screen.
+  - **Never lower a running job's parallelism to make room:** Kubernetes deletes pods, their retries start while the old process may still hold the
+    replay file on NFS ("being used by another process"), and the arm gets error lines. Submit builds before series, or let a series drain.
+  - `--fast` can still land on a Pi when the x86 slots are full of series pods; `--arch amd64` waited correctly.
+  - Game.Tests asset tests fail in a cloud clone without LFS (pointer stubs); expect ~28 such failures locally, CI has the files.
 - Session 57 lessons:
   - **A bug can look like a balance problem.** Every Expedition opener lost; a copy of the faction's own default order lost 8/8 on the cloud box in
     80 s. That one probe turned a tuning round into a bug hunt (D-374). Run the "opener = default order" control before tuning a faction's openers.

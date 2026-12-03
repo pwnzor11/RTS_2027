@@ -120,7 +120,14 @@ public sealed record Settings(
     bool ShowAllRallies = false,
     int BankReminderCredits = 0,
     int GlideSpeedPercent = 100,
-    int SidebarTipDelayMs = 0)
+    int SidebarTipDelayMs = 0,
+    int ShiftScrollMultiplier = 2,
+    int EdgeScrollDelayMs = 0,
+    bool GroupRecallCentres = false,
+    bool ShowTimeLeft = true,
+    bool JumpToAttack = false,
+    int AlertLines = 4,
+    bool ShowKillLine = false)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -292,7 +299,14 @@ public sealed record Settings(
             root.TryGetValue("show_all_rallies", out object? v_sar) && v_sar is bool b_sar ? b_sar : d.ShowAllRallies,
             PlayChoices.SnapBankReminder(Int(root, "bank_reminder_credits", d.BankReminderCredits, 0, 1000000)),
             PlayChoices.SnapGlideSpeed(Int(root, "glide_speed_percent", d.GlideSpeedPercent, 1, 1000)),
-            PlayChoices.SnapTipDelay(Int(root, "sidebar_tip_delay_ms", d.SidebarTipDelayMs, -1, 5000)));
+            PlayChoices.SnapTipDelay(Int(root, "sidebar_tip_delay_ms", d.SidebarTipDelayMs, -1, 5000)),
+            PlayChoices.SnapShiftScroll(Int(root, "shift_scroll_multiplier", d.ShiftScrollMultiplier, 1, 16)),
+            PlayChoices.SnapEdgeDelay(Int(root, "edge_scroll_delay_ms", d.EdgeScrollDelayMs, 0, 5000)),
+            root.TryGetValue("group_recall_centres", out object? v_grc) && v_grc is bool b_grc ? b_grc : d.GroupRecallCentres,
+            root.TryGetValue("show_time_left", out object? v_stl) && v_stl is bool b_stl ? b_stl : d.ShowTimeLeft,
+            root.TryGetValue("jump_to_attack", out object? v_jta) && v_jta is bool b_jta ? b_jta : d.JumpToAttack,
+            PlayChoices.SnapAlertLines(Int(root, "alert_lines", d.AlertLines, 1, 20)),
+            root.TryGetValue("show_kill_line", out object? v_skl) && v_skl is bool b_skl ? b_skl : d.ShowKillLine);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -409,6 +423,20 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"glide_speed_percent = {PlayChoices.SnapGlideSpeed(GlideSpeedPercent)}"));
         sb.AppendLine("# Sidebar tooltip delay in milliseconds: 0 (instant), 400, 800, or -1 (off)");
         sb.AppendLine(FormattableString.Invariant($"sidebar_tip_delay_ms = {PlayChoices.SnapTipDelay(SidebarTipDelayMs)}"));
+        sb.AppendLine("# How much faster Shift makes the view scroll: 1 (no change), 2 (normal), 3 or 4");
+        sb.AppendLine(FormattableString.Invariant($"shift_scroll_multiplier = {PlayChoices.SnapShiftScroll(ShiftScrollMultiplier)}"));
+        sb.AppendLine("# How long the mouse must rest at the window edge before the view scrolls, in milliseconds: 0 (at once), 200 or 500");
+        sb.AppendLine(FormattableString.Invariant($"edge_scroll_delay_ms = {PlayChoices.SnapEdgeDelay(EdgeScrollDelayMs)}"));
+        sb.AppendLine("# Recalling a control group with its key also centres the view on it");
+        sb.AppendLine(FormattableString.Invariant($"group_recall_centres = {(GroupRecallCentres ? "true" : "false")}"));
+        sb.AppendLine("# Show the time left on the sidebar cameo that is being built");
+        sb.AppendLine(FormattableString.Invariant($"show_time_left = {(ShowTimeLeft ? "true" : "false")}"));
+        sb.AppendLine("# Move the view to a base that comes under attack");
+        sb.AppendLine(FormattableString.Invariant($"jump_to_attack = {(JumpToAttack ? "true" : "false")}"));
+        sb.AppendLine("# Most alert lines on screen at once: 2, 4 (normal) or 6");
+        sb.AppendLine(FormattableString.Invariant($"alert_lines = {PlayChoices.SnapAlertLines(AlertLines)}"));
+        sb.AppendLine("# Show your kills and losses as a line in the HUD");
+        sb.AppendLine(FormattableString.Invariant($"show_kill_line = {(ShowKillLine ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();
