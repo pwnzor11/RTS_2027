@@ -67,6 +67,14 @@ public sealed class PlaySettingsScreen : IScreen
         Choice(rows, "Bank reminder", PlayChoices.BankReminders, st => st.BankReminderCredits, (st, v) => st with { BankReminderCredits = v }, PlayChoices.BankReminderText);   // S57 modern F3
         Choice(rows, "Camera glide speed", PlayChoices.GlideSpeeds, st => st.GlideSpeedPercent, (st, v) => st with { GlideSpeedPercent = v }, PlayChoices.GlideSpeedText);   // S57 modern C3
         Choice(rows, "Sidebar tooltip delay", PlayChoices.TipDelays, st => st.SidebarTipDelayMs, (st, v) => st with { SidebarTipDelayMs = v }, PlayChoices.TipDelayText);   // S57 QOL-06
+        // S58 U-13 wave 4
+        Choice(rows, "Shift scroll speed", PlayChoices.ShiftScrolls, st => st.ShiftScrollMultiplier, (st, v) => st with { ShiftScrollMultiplier = v }, PlayChoices.ShiftScrollText);   // S58 cnc#41
+        Choice(rows, "Edge scroll delay", PlayChoices.EdgeDelays, st => st.EdgeScrollDelayMs, (st, v) => st with { EdgeScrollDelayMs = v }, PlayChoices.EdgeDelayText);   // S58 cnc#41
+        Toggle(rows, "Group key centres the view", st => st.GroupRecallCentres, (st, v) => st with { GroupRecallCentres = v });   // S58 modern
+        Toggle(rows, "Time left on cameos", st => st.ShowTimeLeft, (st, v) => st with { ShowTimeLeft = v });   // S58 modern
+        Toggle(rows, "Jump to attacks", st => st.JumpToAttack, (st, v) => st with { JumpToAttack = v });   // S58 modern
+        Choice(rows, "Alert lines", PlayChoices.AlertLineCounts, st => st.AlertLines, (st, v) => st with { AlertLines = v }, PlayChoices.AlertLinesText);   // S58 cnc#34
+        Toggle(rows, "Kills line in the HUD", st => st.ShowKillLine, (st, v) => st with { ShowKillLine = v });   // S58 modern
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>

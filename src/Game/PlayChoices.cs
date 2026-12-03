@@ -143,4 +143,46 @@ public static class PlayChoices
         -1 => "Off",
         _ => "Instant",
     };
+    /// <summary>S58: how much faster Shift makes the view scroll: 1 (no change), 2 (today), 3 and 4.</summary>
+    public static readonly IReadOnlyList<int> ShiftScrolls = new[] { 1, 2, 3, 4 };
+
+    /// <summary>The Shift scroll multiplier snapped to a choice.</summary>
+    public static int SnapShiftScroll(int times) => Snap(ShiftScrolls, times);
+
+    /// <summary>"Off (x1)", "x2 (normal)", "x3" or "x4".</summary>
+    public static string ShiftScrollText(int times) => SnapShiftScroll(times) switch
+    {
+        1 => "Off (x1)",
+        3 => "x3",
+        4 => "x4",
+        _ => "x2 (normal)",
+    };
+
+    /// <summary>S58: how long the mouse must rest at the window edge before the view scrolls, in milliseconds: 0 (today), 200 and 500.</summary>
+    public static readonly IReadOnlyList<int> EdgeDelays = new[] { 0, 200, 500 };
+
+    /// <summary>The edge scroll delay snapped to a choice.</summary>
+    public static int SnapEdgeDelay(int ms) => Snap(EdgeDelays, ms);
+
+    /// <summary>"None", "Short (0.2 s)" or "Long (0.5 s)".</summary>
+    public static string EdgeDelayText(int ms) => SnapEdgeDelay(ms) switch
+    {
+        200 => "Short (0.2 s)",
+        500 => "Long (0.5 s)",
+        _ => "None",
+    };
+
+    /// <summary>S58: most alert lines on screen at once: 2, 4 (today) and 6.</summary>
+    public static readonly IReadOnlyList<int> AlertLineCounts = new[] { 2, 4, 6 };
+
+    /// <summary>The alert line count snapped to a choice.</summary>
+    public static int SnapAlertLines(int lines) => Snap(AlertLineCounts, lines);
+
+    /// <summary>"2 lines", "4 lines (normal)" or "6 lines".</summary>
+    public static string AlertLinesText(int lines) => SnapAlertLines(lines) switch
+    {
+        2 => "2 lines",
+        6 => "6 lines",
+        _ => "4 lines (normal)",
+    };
 }

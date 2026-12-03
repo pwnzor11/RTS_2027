@@ -212,4 +212,20 @@ public enum GameAction
     VolumeDown,
     /// <summary>S57 U-13 (cnc#3 follow-up): go back to the start zoom about the middle of the view (Alt + Z).</summary>
     ZoomReset,
+    /// <summary>S58 U-13 (classic "next unit"): select the next one of your units, centre the view on it; Shift steps back (Alt + N).</summary>
+    SelectNextUnit,
+    /// <summary>S58 U-13: select every combat unit in view (Alt + C).</summary>
+    SelectArmyOnScreen,
+    /// <summary>S58 U-13: hold to show every health bar (Alt + H).</summary>
+    HealthBarsHold,
+    /// <summary>S58 U-13: switch edge scrolling off or on for this match (Alt + E).</summary>
+    EdgeScrollToggle,
+    /// <summary>S58 U-13: show or hide the list of the last alerts (Alt + A).</summary>
+    AlertHistory,
+    /// <summary>S58 U-13: the next sidebar tab (Alt + ]).</summary>
+    TabNext,
+    /// <summary>S58 U-13: the previous sidebar tab (Alt + [).</summary>
+    TabPrevious,
+    /// <summary>S58 U-13: show or hide the order lines (Alt + O).</summary>
+    OrderLinesToggle,
 }

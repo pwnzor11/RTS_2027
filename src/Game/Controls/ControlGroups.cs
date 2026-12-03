@@ -21,6 +21,9 @@ public sealed class ControlGroups
     /// </summary>
     public bool AutoByType { get; set; }
 
+    /// <summary>S58 U-13: whether a recall centres the view: always on the second tap, and on the first too with Settings > Group key centres the view.</summary>
+    public static bool RecallCentres(bool setting, bool twice) => setting || twice;
+
     private readonly List<EntityId>[] _structures = Enumerable.Range(0, Count).Select(_ => new List<EntityId>()).ToArray();
 
     private readonly List<UnitKey>[] _groups = Enumerable.Range(0, Count).Select(_ => new List<UnitKey>()).ToArray();

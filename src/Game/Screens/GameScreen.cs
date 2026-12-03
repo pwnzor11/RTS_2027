@@ -588,6 +588,15 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_sidebar is not null) _sidebar.ShowReadyMarks = _s.Settings.ReadyMarkers;
         if (_sidebar is not null) _sidebar.ShowStalledMarks = _s.Settings.StalledMarkers;   // S57 modern P7
         if (_sidebar is not null) _sidebar.TooltipDelayMs = _s.Settings.SidebarTipDelayMs;   // S57 QOL-06 (follow-up)
+        if (_sidebar is not null) _sidebar.ShowTimeLeft = _s.Settings.ShowTimeLeft;   // S58: Settings > More play options > Time left on cameos
+        if (!(typing || chatTyping) && input.ConsumePressed(GameAction.OrderLinesToggle))   // S58 U-13
+        {
+            _s.Settings = OrderLineToggle.Flip(_s.Settings);
+            _toast.Show(UiText.Format(UiText.OrderLinesToast, "state", _s.Settings.ShowOrderLines ? "on" : "off"), _nowMs);
+        }
+
+        if (!(typing || chatTyping) && input.ConsumePressed(GameAction.AlertHistory)) _alertHistoryOpen = !_alertHistoryOpen;   // S58 U-13
+        _healthHeld = !(typing || chatTyping) && input.IsDown(GameAction.HealthBarsHold);   // S58 U-13
         HandleCameraKeys(input);
         HandleSelectionKeys(input);   // M11-10c: select-all-army and the control groups
         UpdateIdle(input, typing || chatTyping);   // M13-15: idle buttons, keys and alerts
@@ -610,9 +619,10 @@ public sealed class GameScreen : IScreen, IFocusPausable
         bool busy = _dragStart is not null || input.MiddleDragging || _sidebar is { MinimapDragging: true } || _console is { IsOpen: true } || chatTyping;
         Point client = _s.ClientSize();   // M11-10b: the band is in client pixels, as the mouse is
         Vector2 edge = CameraScroll.EdgeDirection(input.MousePosition, CameraScroll.ClientRect(client.X, client.Y, _s.Viewport.Width, _s.Viewport.Height),
-            _s.Settings.EdgeScroll, _s.WindowActive(), busy, _s.Settings.EdgeScrollBand, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar
+            _edgeSwitch.Allows(_s.Settings.EdgeScroll), _s.WindowActive(), busy, _s.Settings.EdgeScrollBand, sidebar: SidebarInClientPixels(client));   // D-205: a 3 px band over the sidebar; S58: Alt + E switch
+        edge = _edgeDwell.Gate(edge, _nowMs, _s.Settings.EdgeScrollDelayMs);   // S58 U-13: Settings > More play options > Edge scroll delay
         bool shift = input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift);
-        _camera.PanScreen(CameraScroll.FrameDelta(keyDirection + edge, _s.Settings.ScrollSpeed, shift, (float)t.ElapsedGameTime.TotalSeconds));
+        _camera.PanScreen(CameraScroll.FrameDelta(keyDirection + edge, _s.Settings.ScrollSpeed, shift, (float)t.ElapsedGameTime.TotalSeconds, _s.Settings.ShiftScrollMultiplier));   // S58: Shift scroll speed
         if (_sim is not null && !_spectatorMode)   // S56: camera follow
         {
             bool wasFollowing = _follow.Active;
@@ -657,7 +667,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
         // ---- end M11-05 ----
 
         _alerts.Log.LifePercent = _s.Settings.AlertTimePercent;   // S57 cnc#34: Settings > Play options > Alert time on screen
+        _alerts.Log.MaxShown = _s.Settings.AlertLines;   // S58 cnc#34: Settings > More play options > Alert lines
         if (_sim is not null && !_spectatorMode) _alerts.Observe(_source.Previous, _source.Current, _sim.Sim.HudFor(Me), Me);   // M11-10d
+        if (_sim is not null && !_spectatorMode && _alerts.Jump.Take(_s.Settings.JumpToAttack, _source.Current.Tick) is { } attackAt)   // S58 U-13: Settings > More play options > Jump to attacks
+        {
+            Vector2 attackWorld = Rts.Game.Ui.Alerts.AlertController.WorldOf(attackAt);
+            Viewport attackView = MapViewport();
+            if (!Rts.Game.Ui.Alerts.AttackJump.InView(attackWorld, _camera.WorldFromScreen(Point.Zero), _camera.WorldFromScreen(new Point(attackView.Width, attackView.Height)))) CentreCameraOn(attackWorld);
+        }
         if (_sim is not null && !_spectatorMode && _s.Settings.BankReminderCredits > 0)   // S57 modern F3: Settings > Play options > Bank reminder
         {
             PlayerHud bank = _sim.Sim.HudFor(Me);
@@ -728,7 +745,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         IReadOnlyList<LeptonCoord> projectiles = _sim is null ? Array.Empty<LeptonCoord>() : _sim.Projectiles;
         var frame = new SceneFrame(snapshot, _renderUnits, projectiles, _sim?.Sim, _sim?.Rules, _overlays, _selection, DragRectangle(), _groups);
 
-        _s.Scene.HealthBarsAlways = _s.Settings.HealthBarsAlways;
+        _s.Scene.HealthBarsAlways = HealthBarHold.Always(_s.Settings.HealthBarsAlways, _healthHeld);   // S58 U-13: Alt + H shows every bar while held
         _s.Scene.LargerInfantry = _s.Settings.LargerInfantry;   // D-184
         _s.Scene.WeatherEnabled = _s.Settings.Weather;   // M10-12
         _s.Scene.ShakeEnabled = _s.Settings.ScreenShake;   // M10-14
@@ -884,6 +901,10 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private readonly List<ViewActor> _idleHarvesters = new();
     private int _harvestersTotal, _harvestersWorking;   // QOL-04: the economy line of the HUD (skirmish only)
     private bool _hudHidden;   // QOL-18: the HUD key hides the overlays for a clean screenshot
+    private bool _alertHistoryOpen;   // S58 U-13: the alert-history panel
+    private bool _healthHeld;   // S58 U-13: the hold key for every health bar
+    private readonly EdgeDwell _edgeDwell = new();   // S58 U-13 (cnc#41, feel)
+    private readonly EdgeScrollSwitch _edgeSwitch = new();   // S58 U-13: Alt + E
     private readonly record struct HoverKey(ActorKind Kind, EntityId Id, bool Ghost);   // QOL-06
     private HoverKey? _hoverKey;
     private long _hoverSinceMs;
@@ -2086,6 +2107,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (input.ConsumePressed(GameAction.SelectVehicles)) SelectMapWide(Selection.Army(_renderUnits, Me, v => v.Kind == UnitKind.Vehicle && IsFighter(v)).ToList(), input);   // QOL-11
         if (input.ConsumePressed(GameAction.SelectInfantry)) SelectMapWide(Selection.Army(_renderUnits, Me, v => v.Kind == UnitKind.Infantry && IsFighter(v)).ToList(), input);   // QOL-11
         if (input.ConsumePressed(GameAction.CycleProductionBuilding)) CycleProduction();   // QOL-05
+        if (input.ConsumePressed(GameAction.SelectNextUnit)) StepUnit(ShiftHeld(input));   // S58 U-13
+        if (input.ConsumePressed(GameAction.SelectArmyOnScreen))   // S58 U-13
+        {
+            Viewport view = MapViewport();
+            List<UnitKey> inView = Selection.ArmyInside(_renderUnits, _camera.WorldFromScreen(new Point(0, 0)), _camera.WorldFromScreen(new Point(view.Width, view.Height)), Me, IsFighter).ToList();
+            if (inView.Count == 0) _toast.Show(UiText.Get(UiText.NoArmyOnScreen), _nowMs);   // say so and keep the selection
+            else SelectMapWide(inView, input);   // Shift adds, as for the map-wide selects
+        }
         if (input.ConsumePressed(GameAction.CycleSubtype) && _selection.Count > 1) CycleSubtype(ShiftHeld(input));   // S47 cnc#9
         if (input.ConsumePressed(GameAction.AutoTypeGroups))   // QOL-17
         {
@@ -2122,7 +2151,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             _selection.Replace(Selection.WithoutCarried(members, _renderUnits));   // S19 D-205: carried members stay in the group but are not selected
             ClearBuildingSelection();
             Audio.AudioBootstrap.Director?.Notify(Audio.AudioEventKind.UnitSelect);
-            if (twice && GroupCentre(members) is { } centre) CentreCameraOn(centre);
+            if (ControlGroups.RecallCentres(_s.Settings.GroupRecallCentres, twice) && GroupCentre(members) is { } centre) CentreCameraOn(centre);   // S58: Settings > Group key centres the view
         }
     }
 
@@ -2150,7 +2179,22 @@ public sealed class GameScreen : IScreen, IFocusPausable
         FollowTabOf(f.TypeIndex);
         foreach (EntityId id in ids) if (id != f.Id) _marked.Add(id);
         Audio.AudioBootstrap.Director?.Notify(Audio.AudioEventKind.UnitSelect);
-        if (twice) CentreOnSelection();
+        if (ControlGroups.RecallCentres(_s.Settings.GroupRecallCentres, twice)) CentreOnSelection();
+    }
+
+    // S58 U-13 (classic "next unit"): select the next (Shift: previous) own unit and centre the view on it.
+    private void StepUnit(bool backwards)
+    {
+        if (UnitStepper.Step(_renderUnits, Me, _selection.Units, backwards) is not { } next)
+        {
+            _toast.Show(UiText.Get(UiText.NoUnitToStep), _nowMs);
+            return;
+        }
+
+        _selection.Replace(new[] { next });
+        ClearBuildingSelection();
+        Audio.AudioBootstrap.Director?.Notify(Audio.AudioEventKind.UnitSelect);
+        CentreOnSelection();
     }
 
     // QOL-03 / QOL-11: a combat unit by the rules (harvesters, builders, engineers and salvagers are not).
@@ -2190,6 +2234,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (input.ConsumePressed(GameAction.CentreBase)) CentreCameraOnOwnBase(ShiftHeld(input));   // S57 cnc#2 (follow-up): Shift + Home steps back
         if (input.ConsumePressed(GameAction.CentreOnSelection)) CentreOnSelection();   // QOL-05
         JumpToEdgeKeys(input);   // S56 cnc#4
+        if (input.ConsumePressed(GameAction.EdgeScrollToggle))   // S58 U-13
+            _toast.Show(UiText.Format(UiText.EdgeScrollToast, "state", _edgeSwitch.Toggle() ? "on" : "off"), _nowMs);
         if (input.ConsumePressed(GameAction.CameraFollow))   // S56
             _toast.Show(UiText.Get(_follow.Toggle() ? UiText.FollowOn : UiText.FollowOff), _nowMs);
         if (input.ConsumePressed(GameAction.CameraBack) && _cameraBack.Back() is { } backTo)   // S56 modern C2
@@ -2470,6 +2516,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_skirmishMode && !_spectatorMode && _sim is not null)
             lines.Add(EconomyReadout.Line(_income.IncomePerMinute(Me), _harvestersWorking, _harvestersTotal));   // QOL-04
         if (_sim is not null && _s.Settings.ShowMatchClock) lines.Add(MatchClock.Format(snapshot.Tick));   // QOL-18: elapsed game time
+        if (_sim is not null && !_spectatorMode && _s.Settings.ShowKillLine) lines.Add(KillLine.Format(_sim.Sim.StatsOf(Me)));   // S58 U-13: Settings > More play options > Kills line
         if (_sim is { Paused: true }) lines.Add(debugMode ? "PAUSED (. = step)" : "PAUSED");
         if (_sim is { Paused: true } && _pausedOrders.Count > 0) lines.Add(QolText.OrdersHeld(_pausedOrders.Count));   // A43-QOL-08
         else if (SpeedAllowed && _sim is { } speedSim && speedSim.SpeedPercent != GameSpeed.Normal)
@@ -2595,6 +2642,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         var scale = _s.UiScale;
         List<string> hud = HudLines(snapshot);
         Hud.Panel(sb, _s.Pixel, new Point(8, 8), hud, scale);
+        if (_alertHistoryOpen && _sim is not null && !_spectatorMode) _alerts.DrawHistory(sb, _s.Pixel, new Point(8, 8 + Hud.HeightOf(hud.Count, scale) + 8), scale);   // S58 U-13
 
         // S18 UXG-03: the dialogue and ticker sit above the selection card, never under it. S18 UXG-10: the game-over table owns the screen.
         int missionBottom = _card is { Visible: true } card ? card.Layout.ClearBottom(_s.Viewport.Height - 8, 4) : _s.Viewport.Height - 8;

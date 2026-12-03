@@ -170,6 +170,20 @@ public sealed class Selection
         }
     }
 
+    /// <summary>
+    /// S58 U-13 (select the army on screen): the units of <paramref name="localPlayer"/> inside the world box [min, max] for which
+    /// <paramref name="isCombat"/> is true (harvesters, builders and other non-fighters are the caller's to leave out). Carried units are left out.
+    /// </summary>
+    public static IEnumerable<UnitKey> ArmyInside(IReadOnlyList<RenderUnit> units, Vector2 min, Vector2 max, byte localPlayer, Func<UnitView, bool> isCombat)
+    {
+        foreach (RenderUnit unit in units)
+        {
+            if (unit.View.Player != localPlayer || unit.View.Carried || !isCombat(unit.View)) continue;
+            Vector2 p = unit.World;
+            if (p.X >= min.X && p.X <= max.X && p.Y >= min.Y && p.Y <= max.Y) yield return UnitKey.Of(unit.View);
+        }
+    }
+
     /// <summary>The first unit in <paramref name="units"/> with the key, or null when it is not in the list.</summary>
     private static UnitView? ViewOf(IReadOnlyList<RenderUnit> units, UnitKey key)
     {
