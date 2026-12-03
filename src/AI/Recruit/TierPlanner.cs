@@ -58,6 +58,16 @@ internal sealed class TierPlanner
     /// <summary>True once any enemy unit was seen.</summary>
     public bool SeenEnemy { get; private set; }
 
+    /// <summary>S58 (D-379): percent (0..100) of the smoothed armour mix of the enemy units seen recently that is <paramref name="c"/>, read from
+    /// the saved armour memory (no state of its own); -1 before any enemy unit was seen.</summary>
+    public int ArmorSharePct(ArmorClass c)
+    {
+        if (!SeenEnemy) return -1;
+        int all = 0;
+        foreach (int v in _armor) all += v;
+        return all == 0 ? -1 : _armor[(int)c] * 100 / all;
+    }
+
     /// <summary>Harvesters built to replace lost ones.</summary>
     public int HarvestersReplaced { get; private set; }
 

@@ -392,6 +392,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _build.Think(_k, sink);
         _economy.Think(_k, sink);
         if (_profile.Repair) _repair.Think(_k, sink);
+        _production.CounterSharePct = bias.Mix == DirectiveCodec.MixAntiArmour ? _planner.ArmorSharePct(ArmorClass.Heavy)
+            : bias.Mix == DirectiveCodec.MixAntiInfantry ? _planner.ArmorSharePct(ArmorClass.Unarmored) : -1;   // S58 (D-379)
         _production!.Think(_k, sink, _build.PendingCost);
         if (_profile.UseUpgrades) _upgrades.Think(_k, sink, _build.PendingCost, _planner.Behind);   // M4-16: no research while behind
         // squads: pull units out of the wave pool before the military manager counts and orders it
