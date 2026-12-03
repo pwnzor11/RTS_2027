@@ -332,7 +332,8 @@ internal sealed class ProductionManager
         long bestScore = 0;
         int count = cat == ProductionCategory.Infantry ? rules.Infantry.Count : rules.Vehicles.Count;
         // the bag first (so a tie keeps the faction's own taste), then the rest of the roster in rule order
-        for (int pass = 0; pass < 2; pass++)
+        int passes = Bias.Mix == DirectiveCodec.MixAntiArmour || Bias.Mix == DirectiveCodec.MixAntiInfantry ? 1 : 2;   // s58 variant: counters from the bag only
+        for (int pass = 0; pass < passes; pass++)
             for (int i = 0; i < (pass == 0 ? bag.Length : count); i++)
             {
                 int t = pass == 0 ? bag[i] : i;
