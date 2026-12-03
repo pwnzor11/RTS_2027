@@ -171,7 +171,7 @@ public class S56OpenerCatalogTests
         try
         {
             OpenerCatalog c = OpenerCatalog.Load(dir);
-            Assert.Equal(1, c.All.Count);   // s58: only Expedition early_superweapon is still parked
+            Assert.Single(c.All);   // s58: only Expedition early_superweapon is still parked
             foreach (OpenerDef o in c.All) Assert.Equal(1000, o.InfantrySharePermille + o.VehicleSharePermille + o.AirSharePermille);
         }
         finally { Directory.Delete(dir, true); }
