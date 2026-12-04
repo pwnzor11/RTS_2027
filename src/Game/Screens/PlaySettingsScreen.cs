@@ -75,6 +75,9 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "Jump to attacks", st => st.JumpToAttack, (st, v) => st with { JumpToAttack = v });   // S58 modern
         Choice(rows, "Alert lines", PlayChoices.AlertLineCounts, st => st.AlertLines, (st, v) => st with { AlertLines = v }, PlayChoices.AlertLinesText);   // S58 cnc#34
         Toggle(rows, "Kills line in the HUD", st => st.ShowKillLine, (st, v) => st with { ShowKillLine = v });   // S58 modern
+        // S59 U-13 wave 5
+        Toggle(rows, "Big sidebar cameos", st => st.BigCameos, (st, v) => st with { BigCameos = v });   // S59 cnc#41-style icon zoom
+        Toggle(rows, "High-contrast HUD", st => st.HighContrastHud, (st, v) => st with { HighContrastHud = v });   // S59 modern
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>

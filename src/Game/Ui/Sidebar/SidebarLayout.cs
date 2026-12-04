@@ -19,7 +19,6 @@ public sealed class SidebarLayout
     private const int RowUnits = 20;
     private const int CreditsUnits = 24;
     private const int SupplyRowUnits = 14;
-    private const int MinCameoWidthUnits = 56;
     private const int MaxColumns = 3;
 
     private SidebarLayout(Rectangle panel, Rectangle mapView, Rectangle credits, Rectangle supplyRow, Rectangle shipmentRow, Rectangle powerRow, Rectangle powerBar, Rectangle sell,
@@ -123,7 +122,7 @@ public sealed class SidebarLayout
     /// <param name="mapHeight">C6: map height in cells.</param>
     /// <param name="textFactor">The Text size factor (<see cref="UiScale.TextFactor"/>): above 1 the rows, buttons and cameos grow so larger text still fits them.</param>
     public static SidebarLayout Compute(int windowWidth, int windowHeight, float uiScale, int tabCount = SidebarTabs.Count,
-        bool supplyRow = false, bool shipmentRow = false, int mapWidth = 0, int mapHeight = 0, float textFactor = 1f)
+        bool supplyRow = false, bool shipmentRow = false, int mapWidth = 0, int mapHeight = 0, float textFactor = 1f, bool bigCameos = false)
     {
         float tf = Math.Max(1f, textFactor);
         int pad = Math.Max(2, Px(4, uiScale)), gap = Math.Max(1, Px(3, uiScale));
@@ -178,7 +177,7 @@ public sealed class SidebarLayout
         }
         y += rowH + gap;
 
-        int columns = Math.Clamp((contentW + gap) / (Px(MinCameoWidthUnits, uiScale) + gap), 1, MaxColumns);
+        int columns = Math.Clamp((contentW + gap) / (Px(CameoZoom.MinWidthUnits(bigCameos), uiScale) + gap), 1, MaxColumns);   // S59: Big sidebar cameos
         int cameoW = Math.Max(1, (contentW - gap * (columns - 1)) / columns), cameoH = Math.Max(Math.Min(Math.Max(1, cameoW * 3 / 4), Px(50 * tf, uiScale)), tf > 1f ? Px(38 * tf, uiScale) : 1);   // wide cameos are capped in height so more tiers fit above the minimap
         int gridH = Math.Max(0, belowTop - y);
         int rows = Math.Max(0, (gridH + gap) / (cameoH + gap));

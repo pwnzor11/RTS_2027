@@ -11,8 +11,11 @@ public static class Hud
 {
     private const int Pad = 8;
     private const int LineGapPx = 4;
-    private static readonly Color PanelColour = new(0, 0, 0, 170);
-    private static readonly Color TextColour = new(0xD8, 0xC8, 0x8A);
+    /// <summary>S59 U-13: the High-contrast HUD setting, pushed from the game screen each frame.</summary>
+    public static bool HighContrast { get; set; }
+
+    private static Color PanelColour => HudContrast.PanelFor(HighContrast);
+    private static Color TextColour => HudContrast.TextFor(HighContrast);
 
     /// <summary>Height in screen pixels of a panel with <paramref name="lines"/> lines at <paramref name="scale"/>.</summary>
     public static int HeightOf(int lines, int scale) => BitmapFont.LineHeight(scale, FontWeight.Regular) * lines + LineGapPx * (lines - 1) + Pad;

@@ -109,6 +109,12 @@ public sealed class ControlsScreen : IScreen
     /// <summary>M16 U-06 (Q-91): the settings after choosing "Laptop keys": the factory bindings with the cameos on Alt + digits (other settings are not touched).</summary>
     public static Settings ApplyLaptopKeys(Settings settings) => settings.WithBindings(KeyBindings.Laptop);
 
+    /// <summary>S59 U-13: shown after the Laptop line: the left arrow on that line chooses the left-hand keys preset instead.</summary>
+    public const string LeftHandHint = "   (left arrow: left-hand keys)";
+
+    /// <summary>S59 U-13: the settings after choosing "Left-hand keys" (other settings are not touched).</summary>
+    public static Settings ApplyLeftHandKeys(Settings settings) => settings.WithBindings(KeyBindings.LeftHand);
+
     /// <summary>All lines of the page in order: the settings, Reset, then a heading and the rows of each group.</summary>
     public static IReadOnlyList<Item> Items() => AllItems;
 
@@ -240,7 +246,7 @@ public sealed class ControlsScreen : IScreen
                 MenuSounds.Play(_s.Audio, MenuSounds.Move);
                 break;
             case ItemKind.Laptop:
-                _s.Settings = ApplyLaptopKeys(_s.Settings);
+                _s.Settings = direction < 0 ? ApplyLeftHandKeys(_s.Settings) : ApplyLaptopKeys(_s.Settings);   // S59: left arrow = left-hand keys
                 MenuSounds.Play(_s.Audio, MenuSounds.Move);
                 break;
             case ItemKind.Binding when direction > 0 && item.Row?.Action is { } action:
@@ -287,6 +293,7 @@ public sealed class ControlsScreen : IScreen
                     break;
                 case ItemKind.Laptop:
                     BitmapFont.Draw(sb, _s.Pixel, LaptopText, at + new Vector2(2 * scale, 0), bindings.Equals(KeyBindings.Laptop) ? HintColour : KeyColour, scale);
+                    BitmapFont.Draw(sb, _s.Pixel, LeftHandHint, at + new Vector2(2 * scale + BitmapFont.Measure(LaptopText, scale), 0), KeyColour, scale);   // S59
                     break;
                 case ItemKind.Heading:
                     BitmapFont.Draw(sb, _s.Pixel, item.Heading, at, TitleColour, scale, FontWeight.Bold);
