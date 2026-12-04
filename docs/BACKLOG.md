@@ -53,6 +53,13 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after sessions 59-60 (2026-12-04)
+Done on integ-s59 (PR #145): A-09 complete, 22 openers, none parked (D-383); commander follow-ups (D-386); U-13 wave 5, the front-end list is done (D-387);
+B-01 baselines on both layouts and two layout-1 tables (D-384, confirmed s60 D-389); B-03 draws measured (D-385). Done on integ-s60: B-03 reseed on every
+24 000 ticks (D-391); the easier-tier tip is a setting, off (D-390); O-01 network half: headless LAN test across real machines (M9-16, D-392).
+Open: B-01 Left Behind v Expedition, layout 2 Glass Coast and layout 1 Mountains (~62-63, check on 256 games first); O-01 game-window half (owner);
+B-02, B-04/O-02, B-05, B-07/O-06, O-03, O-08, O-09, O-10, O-11 as listed below.
+
 ## Status after session 58 (2026-12-03)
 Done on integ-s58: Sonnet habit arms (`ai commander --habits`); the strong anti-infantry habit cost 30 points, so counter mixes now follow the seen
 enemy armour (D-379); the plan's value settled at +18.0 over 64 paired games (D-380); three parked openers ship, 21 in the menu (D-381); U-13 wave 4,
