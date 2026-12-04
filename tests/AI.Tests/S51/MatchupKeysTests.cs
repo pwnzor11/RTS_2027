@@ -122,11 +122,13 @@ public class MatchupKeysTests
         // S51 (D-354) and S53 (D-357): the shipped overrides; docs/balance/s51_layout2.md and s53_layout2.md hold the screens that chose the values.
         var keys = TestWorld.LoadedTiers[2].FactionKeys;
         // S55 (D-367): plus two biome-scoped retreat floors.
-        Assert.Equal(4, keys.Matchups.Count);
+        // S59 (D-384): plus layout-1 biome cells.
+        Assert.Equal(5, keys.Matchups.Count);
         Assert.Contains(new MatchupOverride(2, Exp, Dir, AaNeedsAir: 1), keys.Matchups);
         Assert.Contains(new MatchupOverride(2, Exp, Auth, AaCapBeforeAir: 7), keys.Matchups);
         Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Lb && m.Enemy == Dir && m.Biome == Rts.Data.Biome.AshPlains && m.RetreatFloor == 15);
         Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Dir && m.Enemy == Auth && m.Biome == Rts.Data.Biome.Mountains && m.RetreatFloor == 40);
+        Assert.Contains(keys.Matchups, m => m.Layout == 1 && m.Faction == Dir && m.Enemy == Auth && m.Biome == Rts.Data.Biome.AshPlains && m.RetreatFloor == 40);
         Assert.False(keys.AaNeedsAir(Exp));   // everywhere else the Expedition keeps its capped Sparkers
     }
 }

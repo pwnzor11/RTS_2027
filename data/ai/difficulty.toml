@@ -308,3 +308,8 @@ retreat_floor_pct = 15
 # Mountains Authority v Directorate 39.1 -> 54.3: the Directorate calls its waves home below 40 % health against the Authority there.
 [matchup.layout2.mountains.directorate.authority]
 retreat_floor_pct = 40
+
+# S59 (D-384): per-biome cell on layout 1 (Classic), docs/balance/s59_session.md. Ash Plains Authority v Directorate 35.2 -> 45.3 (seeds 65-128
+# +10.9, seeds 1-64 +9.4, 256 games): the Directorate calls its waves home below 40 % health against the Authority there.
+[matchup.layout1.ash_plains.directorate.authority]
+retreat_floor_pct = 40
