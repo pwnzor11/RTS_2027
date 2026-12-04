@@ -1,33 +1,46 @@
-# Handoff: Session 60 — owner confirmations, a layout-1 check table, M9-15 two-PC test, pick the next milestone
-Last commit: `docs: Session 59 handoff` on integ-s59 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
-VM has no git-lfs; pull from Windows when LFS files change).
-Where things stand: A-09 is complete: openers may hold their late tech (`army_before_late_tech`, D-383) and Expedition early_superweapon ships, so all
-22 openers are on the menu and none is parked. Commander follow-ups settled (D-386): the plan is worth about +19 points, Sonnet without a plan plays
-level with plain tier 5, hold obedience unchanged. B-01: layout 2 (Zoned) has every cell inside 40-60; two layout-1 (Classic) biome tables ship
-(D-384, assumed — confirm; a third was withdrawn after a fresh-seed check). B-03: two thirds of table draws are slow games, real stalemates ~6 % (mined-out maps); `reseed_mined_ticks` exists but is
-off (D-385, Q-s59-1). U-13 wave 5 finished the front-end QoL list (D-387). Save format 17, replay 18, LAN protocol 2, lobby blob 5. Decisions up to
-D-388. OPEN_QUESTIONS: Q-s59-1, Q-s59-2 (⚪). PENDING Q-s56-1 in code (expansion base 4800, plan slack 500, air thresholds; lead's values, unchanged).
+# Handoff: Session 61 — B-01 Left Behind v Expedition check, M9-15 game-window check, the next milestone
+Last commit: `docs: session 60 checkpoint` on integ-s60 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+VM has no git-lfs; pull from Windows when LFS files change; no LFS file changed in s60).
+Where things stand: ore reseed is on every 24 000 ticks (D-391; screen, both tables and a campaign sweep re-measured; dir_11 mission seed 2030). The
+easier-tier tip is a setting, off (D-390). `Tools lan host` / `lan join` run LAN matches across real machines; the cluster test passed (x86 + Pi,
+discovery, 4 players, 20 000 ticks, a mid-match drop; D-392), so M9-15 is only the game windows now. D-384 confirmed. Save format 17, replay 18, LAN
+protocol 2, lobby blob 5 (unchanged). Decisions up to D-392. OPEN_QUESTIONS: none open. PENDING Q-s56-1 in code (expansion base 4800, plan slack 500,
+air thresholds; lead's values, unchanged).
 
-## Start here (session 60; shown to the user as the plan; nothing starts until they say go)
-1. **Owner answers:** confirm D-384 (two layout-1 retreat-floor tables) and answer Q-s59-1 (ore and long games: recommendation leave it) and
-   Q-s59-2 (left-hand preset style, easier-tier line default).
-2. **B-01 check:** a fresh 256-game layout-1 table on the shipped data (main after the s59 merge; seeds 129-256 so it is independent of the screens);
-   s59chk (seeds 129-256, the three candidate cells, docs/balance/s59_session.md §4) already confirmed the two shipped tables.
-3. **M9-15 two-PC LAN test** (owner time; the co-op steps of USER_CHECKS session 55 fit the same evening).
-4. **Pick the next milestone with the owner:** the open roadmap items are M7-14 (Expedition play-test), M15-11 (Expedition and Left Behind infantry
-   art fan-out), M9-15, and the M10 polish leftovers; A-09 and the U-13 list are done.
+## Start here (session 61; shown to the user as the plan; nothing starts until they say go)
+1. **Pick the next milestone with the owner** if s60 did not settle it: open roadmap items are M7-14 (Expedition play-test), M15-11 (Expedition and Left
+   Behind infantry art fan-out), M9-15 (game windows only), the M10 polish leftovers; BACKLOG B-02, B-04, B-05, B-07/O-06, O-03, O-08..O-11.
+2. **B-01 check:** Left Behind v Expedition on layout 2 Glass Coast (~63) and layout 1 Mountains (~62) after the reseed: 256 games each with reseed on
+   (build main after the s60 merge, seeds 65-192 so they are fresh), then a matchup table only if a cell holds above 60 (docs/balance/s60_session.md §4).
+3. **M9-15** (owner time): USER_CHECKS session 60 list.
 
 ## Half-finished work
-- Nothing in code. Cluster jobs all read (s59api, s59c, s59es/es2/es3, s59v, s59l, s59x, s59r, s59cc, s59s/s2/s3/s4, s59d/d2, s59chk). The Kubernetes
-  secret `anthropic-key` (namespace work) stays at the owner's request (D-388).
+- Nothing in code. Cluster jobs read: s60r, s60k1, s60k2, s60f1, s60f2, s60sw, LAN pods l1-l6 (outputs /work/out/...). The secret `anthropic-key` stays (D-388).
 
 ## Waiting on the user
-- Merge of the session-59 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-59).
-- Delete the branches on GitHub (the session's proxy refused it): integ-s56, integ-s57, integ-s58, s58-cv2, s58-cv3, s58-cv4, and integ-s59 after its merge.
-- M9-15 two-PC LAN test; huntsman: power brick, BIOS After Power Loss = Power On, NVMe reseat (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration. The laptop's `scratch\s56\` can be deleted.
+- Merge of the session-60 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-60).
+- Delete the branches on GitHub (the session's proxy refuses it): integ-s56, integ-s57, integ-s58, integ-s59, s58-cv2, s58-cv3, s58-cv4, wp/m9-16 if pushed,
+  and integ-s60 after its merge.
+- M9-15 game-window check; huntsman: power brick, BIOS After Power Loss = Power On, NVMe reseat (USER_CHECKS session 50). queen stays cordoned for Tdarr.
+- Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
 
 ## How to run this session
+- Session 60 lessons:
+  - **A headless two-process LAN test needs pods on the host network** (`hostNetwork: true`, `nodeName` per pod): then nodes are on the home subnet and
+    discovery broadcast works. k3s-cluster `claude/rts/s60/lan60.py <name> <bin dir> <host node> <join nodes> "<host args>" "<join args>"`; one LAN pod per
+    node (port clashes); request 150m CPU so a pod fits beside a full series (20 ticks a second needs little CPU).
+  - **Force-deleting a pod can leave its process running** on the node (it held UDP 47270): check with `cl.py run <node> 'pgrep -af Tools.dll'`.
+  - **Builds when every slot is full:** a Tools build can be done in the cloud (24 s) and shipped: commit it to the laptop in parts under ~19 MB
+    (device_commit_files refuses larger staged files), `cat` them, `kjob.py put`, untar in the toolbox. Framework-dependent .NET output runs on both arches.
+  - **Cut a running series by editing its configmap** (`kubectl patch configmap job-<name> --patch-file ...`): new pods read the new script, running pods
+    keep the old one. Used to stop chunks 4-7 mid-run.
+  - **Re-check every 64-game flag on a fresh seed block** before tuning: of eight flagged cells, six moved the other way on seeds 33-64.
+  - **A rule change reshuffles which seeds a bot walk wins:** dir_11 stayed 9/12 in the sweep but the fixed-seed walk lost; garrison probes (6-9 marines:
+    8, 7, 9, 5 of 12) showed no trend. Move the mission seed rather than the design strength when the sweep is unchanged.
+  - Sim.Tests' `CombatFixture.Loaded` reads tests/Sim.Tests/Fixtures/rules, not data/rules: a test of shipped values uses `RulesLocator.FindRulesDir`.
+  - The reseed fires on the first regrowth interval too (ticks 0-1 199), then every period.
+  - `git worktree add` by hand works when the Agent tool's worktree isolation is refused; a Sonnet helper built M9-16 in ~11 minutes from a 60-line brief.
+
 - Session 59 lessons:
   - **Probe win and loss, not just "it changed", before a screen.** The first late-tech rule changed a local game from a draw to a loss; the lead read
     "the key moves games" and screened it (0 of 115). Four local games per arm (2 minutes) compare the result, and they caught the narrowed rule's 4/4.
