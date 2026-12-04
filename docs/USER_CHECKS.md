@@ -978,3 +978,20 @@ Numbers: docs/balance/s58_commander.md. Nothing here changes a game without a co
   anti-infantry mix, but the AI now builds those units only in proportion to the infantry it has seen, so the army stays mostly tanks.
 - Opener menu: an Authority commander can now open with "a defended economy" (turtle_economy), a Directorate one with "a two-bore rush" and "a radiation
   siege"; the commander's plan chat line names the opener's title.
+
+## Session 59 — Expedition superweapon opener, layout-1 Ash Plains table, QoL wave 5
+Numbers: docs/balance/s59_session.md. Plain skirmish games are unchanged except on layout 1 (Classic): Ash Plains Directorate v Authority and Glass Coast Expedition v Directorate.
+- Opener menu: an Expedition LLM commander can now open with "an early superweapon" (turtle, then the Salvo Array line once 20 units stand guard).
+  Check from the tools folder: `dotnet Tools.dll ai commander --random-openers --faction-a expedition --faction-b expedition --a tiered:5 --b tiered:5 --seed 1 --size 64 --ticks 30000 --out s59check`
+  runs; the opener the random control picked is named in `s59check\directives.log`.
+- Skirmish, Map style: Classic, Ash Plains, you or an AI as the Authority against a tier-3 Directorate: the Directorate's attack waves now turn home
+  when they are down to 40 % health (they used to fight to the end), so the Authority holds on longer.
+- Same map style, Glass Coast, a tier-3 Expedition against the Directorate: Expedition waves turn home at 85 % health (40 % before), so they
+  press less and the Directorate wins about half the games instead of a third.
+- Settings > Controls: the "Laptop keys" line shows the hint "(left arrow: left-hand keys)"; press the left arrow there: the default keys with every
+  letter mirrored (number-row cameos unchanged): Stop moves from S to L, Alt+C becomes Alt+, (comma).
+  Enter or the right arrow on the same line goes back to Laptop keys; "Reset all keys to defaults" restores the defaults.
+- Lose a skirmish against an AI at tier 2 or higher: the game-over table ends with "Tip: a lower AI tier is easier. Try one in Skirmish setup."
+  (also in "Copy result"). Win, or lose at tier 1: no tip.
+- Settings > More play options... > "Big sidebar cameos" (off): On makes the cameos larger, fewer per row.
+- Settings > More play options... > "High-contrast HUD" (off): On darkens the HUD panels and makes their text white (menu panels too while it is on).

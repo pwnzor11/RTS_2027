@@ -314,11 +314,6 @@ retreat_floor_pct = 40
 [matchup.layout1.ash_plains.directorate.authority]
 retreat_floor_pct = 40
 
-# Ash Plains Directorate v Left Behind 61.3 -> 47.5 (seeds 65-128 -17.2, seeds 1-64 -10.5): the Directorate calls its waves home below 20 % health
-# against the Left Behind there.
-[matchup.layout1.ash_plains.directorate.left_behind]
-retreat_floor_pct = 20
-
 # Glass Coast Directorate v Expedition 34.0 -> 47.5 (seeds 65-128 +14.1, seeds 1-64 +12.9): the Expedition calls its waves home below 85 % health
 # (its built-in floor is 40) against the Directorate there.
 [matchup.layout1.glass_coast.expedition.directorate]

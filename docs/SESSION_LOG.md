@@ -1008,3 +1008,17 @@ arm on the fix (no measurable change).
 **Problems / notes:** lowering a running job's parallelism killed pods whose retries then collided with the still-running process on the same replay
 file (5 errored games in one arm, not used); Game.Tests asset tests fail in the cloud clone because LFS files are pointer stubs (CI has them).
 **Next session should:** HANDOFF "Start here".
+
+## Session 59 · 2026-12-04 (overnight: Expedition superweapon opener, commander follow-ups, U-13 wave 5, B-01 tables, B-03 draws)
+**Outcome:** resumed from the laptop folder (29 commits behind; the lead read HANDOFF from origin/main = s58 merged). Owner said do every candidate
+item overnight on the cluster, merge when green, pull the laptop folder, delete the merged branches, keep the API secret. Built: opener key
+`army_before_late_tech` (first version held research and the tier-2 gate and lost 0/115; narrowed) and Expedition early_superweapon ships (60.2 %
+over 64; 22 openers, none parked); U-13 wave 5 (Haiku helper, 4 items; the front-end list is done); `reseed_mined_ticks` (off). Cluster: Sonnet
+no-plan 64 + plan 32 games (seeds 33-64), habit arms, two 6 144-game baselines (layouts 1 and 2), a 3 072-game 60 000-tick run, opener screens
+(~1 000 games), reseed screen, layout-1 matchup screens and decides; two layout-1 biome tables ship (a third withdrawn after a fresh-seed check, s59chk).
+**Decisions:** D-383..D-388 (D-384 assumed — confirm). **Questions:** Q-s59-1 (ore and long games), Q-s59-2 (QoL wave 5 defaults).
+**Helpers:** 1 Haiku (U-13 wave 5). Lead: AI rule, sim key, cluster runs, matchup tables, docs.
+**Problems / notes:** branch deletes on GitHub were refused by the session proxy (403, REST and git push --delete): owner deletes them. The laptop
+bridge VM has no git-lfs (pull done with the LFS filters off; no LFS file changed). Windows CI failed once on the Setup.Rules allow-list guard
+(fixed). An x86-only build sat Pending 44 min behind series pods; a `--arch any --cpu 800m` build ran at once on a Pi.
+**Next session should:** HANDOFF "Start here".
