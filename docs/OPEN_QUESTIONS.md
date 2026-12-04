@@ -4,16 +4,16 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- ⚪ Q-s59-1 · B-03: should ore outlast long games? About 6 % of tier-3 games (layout 2, 60 000 ticks) end in a real stalemate because the whole
+
+## Answered
+- ✅ Q-s59-1 · B-03: should ore outlast long games? About 6 % of tier-3 games (layout 2, 60 000 ticks) end in a real stalemate because the whole
   map is mined out (ashfall regrows only on cells that still hold some). Options: (a) **leave it: stalemates are rare and only in very long games;
   the key `reseed_mined_ticks` stays off**; (b) turn the key on with a long period (12 000+ ticks) and re-measure the whole table first (6 000 moved
   Ash Plains Authority v Directorate by -31 points); (c) an AI-only endgame change instead (the broke side's last army attacks). Recommendation: (a).
-  docs/balance/s59_session.md §3, D-385.
-- ⚪ Q-s59-2 · U-13 wave 5 defaults. (1) The Left-hand keys preset mirrors every letter key of the default keys (Q<->P, S<->L ...): (a) keep it, or (b) a WASD-style
+  docs/balance/s59_session.md §3, D-385. **Answer (s60): (b)** (D-389, D-391).
+- ✅ Q-s59-2 · U-13 wave 5 defaults. (1) The Left-hand keys preset mirrors every letter key of the default keys (Q<->P, S<->L ...): (a) keep it, or (b) a WASD-style
   preset instead? (2) "Try an easier tier" after a skirmish defeat is on and also goes into "Copy result": keep on / off by default?
-  Recommendations: (1) keep the mirror, (2) keep it on. docs/reviews/2026-12-04_s59_qol_pick.md, D-387.
-
-## Answered
+  Recommendations: (1) keep the mirror, (2) keep it on. docs/reviews/2026-12-04_s59_qol_pick.md, D-387. **Answer (s60): (1) keep the mirror, (2) off by default** (D-390).
 - ✅ Q-107 · C-04 control model. Options: (a) **shared control: both humans command the one human slot of every mission (one base, one
   money pool); no mission changes**; (b) two slots on one team with two bases, which needs every one of the 56 missions edited and
   retuned; (c) shared control now, two slots only for new co-op-only missions later. Recommendation: (c) (it starts as (a)).

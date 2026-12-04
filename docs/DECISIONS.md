@@ -2872,3 +2872,15 @@ a palette choice or a missing MonoGame API (reasons in the review doc). **Status
 **Decision:** owner: do every candidate item (Expedition superweapon, commander follow-ups, U-13 wave 5, B-01..B-03), as much on the cluster as
 possible, as one overnight run; the lead merges PRs when Windows CI is green; pull main into the laptop folder and delete the merged branches; the
 Kubernetes secret `anthropic-key` stays for future commander work. **Status:** done (the branch deletes were refused by the session's proxy: owner).
+
+### D-389 · 2026-12-04 · Session 60: owner answers at the session start
+**Decision:** owner: (1) D-384 confirmed (layout-1 tables: Ash Plains Directorate retreat floor 40 v the Authority, Glass Coast Expedition floor 85 v
+the Directorate). (2) Q-s59-1 option (b): turn `reseed_mined_ticks` on with a long period after re-measuring the tables (D-391). (3) Q-s59-2: keep
+the mirrored left-hand preset; the "try an easier tier" line is off by default (D-390). (4) The lead has push and merge access to the repo for this
+session. (5) Run the two-PC LAN test headless on the cluster where possible (M9-16); the owner keeps a short window-and-Wi-Fi check (M9-15).
+**Status:** recorded; (2), (3) and (5) below.
+
+### D-390 · 2026-12-04 · Session 60: the easier-tier tip is a setting, off by default (Q-s59-2)
+**Decision:** Settings > More play options > "Easier-tier tip after a defeat" (settings file `easier_tier_tip`, default false). With it off the
+game-over table (and so "Copy result") has no tip line; on, D-387's behaviour. The left-hand keys preset stays the mirror of the default keys.
+**Status:** done (tests/Game.Tests/S60/S60EasierTierTipTests.cs).
