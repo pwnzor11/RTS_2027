@@ -2832,3 +2832,43 @@ hold Alt+H for every health bar, Shift scroll speed, edge scroll delay, Alt+E ed
 on cameos, Alt+A recent alerts list, jump to attacks, alert line count, Alt+] / Alt+[ next / previous sidebar tab, kills line in the HUD, "Copy
 result" on the game-over screen, Alt+O order lines. Behaviour changes default off; "Time left on cameos" (information only) defaults on.
 **Status:** done; owner play-check in USER_CHECKS.
+
+### D-383 · 2026-12-04 · Session 59: opener key army_before_late_tech; Expedition early_superweapon ships
+**Decision:** openers may set `army_before_late_tech` (data/ai/openers.toml, optional, 0..200, absent = 0 = no hold): the plan's late tech (tier-3
+gate, superweapon) waits until the AI has that many army units (field, home and detached; RecruitAi HoldStep, TierPlanner.IsLateTech). A first
+version that also held research and the tier-2 gate lost every Expedition screen game (0 of 115). Expedition early_superweapon (s58 es6 order:
+turtle base, then the tech line) with a hold of 20 ships: 57.8 / 62.5, pooled 60.2 % over 64 games (plain Expedition mirror 50.0; the same order
+without the hold 28.1). The menu has 22 openers; openers_unscreened.toml holds none. docs/balance/s59_session.md §2. **Status:** done.
+
+### D-384 · 2026-12-04 · Session 59: B-01 baselines on both map styles; layout-1 biome tables (assumed — confirm)
+**Decision:** fresh baselines on main b2cebc6 (tier 3 v 3, size 96, seeds 1-128, 256 games per cell): layout 2 (Zoned) has all 24 cells inside
+40-60 % (pairings pool 49.1-54.7); layout 1 (Classic) had three cells outside: Ash Plains Authority v Directorate 35.2, Ash Plains Directorate v
+Left Behind 61.3, Glass Coast Directorate v Expedition 34.0. Shipped (s55 method: screen seeds 65-128, decide seeds 1-64, each paired with the
+baseline piece for piece): `[matchup.layout1.ash_plains.directorate.authority] retreat_floor_pct = 40` (+10.9 / +9.4, cell 35.2 -> 45.3).
+`[matchup.layout1.glass_coast.expedition.directorate] retreat_floor_pct = 85` (+14.1 / +12.9; fresh seeds 129-256: 30.2 -> 51.6). Ash A v D on
+fresh seeds: 35.2 -> 42.6. A Directorate floor of 20 v the Left Behind (-17.2 / -10.5) was withdrawn: on fresh seeds the cell was 51.0 untouched and
+the table moved it +2.7 (pooled over seeds 1-256 the cell is about 56, inside the band). docs/balance/s59_session.md §4. D-310's freeze is lifted for B-01..B-03 by the owner's
+"do it all" (s59 start). **Status:** assumed — confirm (balance numbers).
+
+### D-385 · 2026-12-04 · Session 59: B-03 late-game draws; the reseed key exists but ships off
+**Decision (finding + rule):** most table draws at 30 000 ticks are slow games: at 60 000 ticks the layout-2 rows (seeds 1-64, 3 072 games) drew 5.9 % against
+15.8 % at 30 000 on the same games, win shares within 4.3 points; traced draws ended by 31 000-38 000 ticks. True stalemates are games whose whole map is mined out (ashfall only regrows on cells that still hold some). New
+optional rule `reseed_mined_ticks` (game.toml [economy], 0 = off, the default; hashed only when set): mined-out ashfall cells of the starting map
+come back at density 1 once per period. Screened at 6 000: Ash Plains Authority v Directorate -30.7 points (96 games), draws 3.1 -> 3.4 % (384
+games); stopped. The key stays off; whether ore should outlast long games is the owner's design call (Q-s59-1). **Status:** finding recorded; key off.
+
+### D-386 · 2026-12-04 · Session 59: commander follow-ups (finding)
+**Decision (finding):** on main b2cebc6, seeds 33-64 (fresh v s58): the hold habit at Sonnet's rate -3.1 (se 6.1) v the neutral directive (64 games);
+Sonnet without a plan 49.2 % (64 games) = the plain tier-5 mirror 49.2 %; Sonnet with the plan on seeds 33-48 68.8 % v 48.4 % without, paired +20.3
+(se 10.3). No obedience change; the plan stays on. Spend: about 5.4M input tokens. docs/balance/s59_session.md §1. **Status:** result recorded.
+
+### D-387 · 2026-12-04 · Session 59: U-13 QoL wave 5 (4 items)
+**Decision:** the last front-end-only candidates (docs/reviews/2026-12-04_s59_qol_pick.md): a left-hand keys preset (the default keys with every letter
+mirrored across the keyboard; chosen with the left arrow on the Controls page's Laptop keys line), a "Try an easier tier" line on the game-over table after a skirmish defeat
+against AI tier 2+ (on: information only), "Big sidebar cameos" (off), "High-contrast HUD" (off). The rest of the list needs the sim, mission data,
+a palette choice or a missing MonoGame API (reasons in the review doc). **Status:** done; owner play-check; Q-s59-2 on the preset's style.
+
+### D-388 · 2026-12-04 · Session 59: owner answers at the session start
+**Decision:** owner: do every candidate item (Expedition superweapon, commander follow-ups, U-13 wave 5, B-01..B-03), as much on the cluster as
+possible, as one overnight run; the lead merges PRs when Windows CI is green; pull main into the laptop folder and delete the merged branches; the
+Kubernetes secret `anthropic-key` stays for future commander work. **Status:** done (the branch deletes were refused by the session's proxy: owner).

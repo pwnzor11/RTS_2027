@@ -299,6 +299,12 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
             int holdArmy = TierPlanner.DirectorateTechArmyFor(bp.Tier);
             _build.HoldStep = id => prev(id) || TierPlanner.IsDirectorateEarlyTech(id) && _k.Army.Count + _k.Home.Count + _k.Detached.Count < holdArmy;
         }
+        {
+            // S59 (D-383): an opener with army_before_late_tech holds its late tech (tier-3 gate, superweapon) until the army stands; research and the tier-2 gate never wait (s59: holding them lost every game)
+            Func<string, bool> prev = _build.HoldStep;
+            _build.HoldStep = id => prev(id) || _planner.Plan.ArmyBeforeLateTech > 0 && _planner.IsLateTech(id)
+                && _k.Army.Count + _k.Home.Count + _k.Detached.Count < _planner.Plan.ArmyBeforeLateTech;
+        }
         _production = new ProductionManager(_faction, _tactics, _planner);
         if (_ctx is not null) _production.StartAt(_ctx.StartCell);   // s32 start-corner bias: never rally to the unset (0,0)
         _production.Start(_ctx!.Rng);

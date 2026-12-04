@@ -179,6 +179,9 @@ internal sealed class TierPlanner
         id == _faction.ResearchId || id == _faction.Tier2GateId || id == _faction.Tier3GateId || id == _faction.AirProducerId
         || id == _faction.SuperweaponBuildingId;
 
+    /// <summary>S59 (D-383): the late tech an opener's <c>army_before_late_tech</c> holds: the tier-3 gate and the superweapon.</summary>
+    public bool IsLateTech(string id) => id == _faction.Tier3GateId || id == _faction.SuperweaponBuildingId;
+
     /// <summary>M7-10: an unarmed Expedition vehicle (Command Ship, Landing Craft, Supply Tender ...) is not army value.</summary>
     private static bool IsUtility(SimRules rules, ViewActor a) =>
         a.Kind == ActorKind.Vehicle && rules.Vehicles[a.TypeIndex] is { Faction: Faction.Expedition, PrimaryWeapon: < 0 };

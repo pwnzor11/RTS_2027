@@ -127,7 +127,9 @@ public sealed record Settings(
     bool ShowTimeLeft = true,
     bool JumpToAttack = false,
     int AlertLines = 4,
-    bool ShowKillLine = false)
+    bool ShowKillLine = false,
+    bool BigCameos = false,
+    bool HighContrastHud = false)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -306,7 +308,9 @@ public sealed record Settings(
             root.TryGetValue("show_time_left", out object? v_stl) && v_stl is bool b_stl ? b_stl : d.ShowTimeLeft,
             root.TryGetValue("jump_to_attack", out object? v_jta) && v_jta is bool b_jta ? b_jta : d.JumpToAttack,
             PlayChoices.SnapAlertLines(Int(root, "alert_lines", d.AlertLines, 1, 20)),
-            root.TryGetValue("show_kill_line", out object? v_skl) && v_skl is bool b_skl ? b_skl : d.ShowKillLine);
+            root.TryGetValue("show_kill_line", out object? v_skl) && v_skl is bool b_skl ? b_skl : d.ShowKillLine,
+            root.TryGetValue("big_cameos", out object? v_bc) && v_bc is bool b_bc ? b_bc : d.BigCameos,
+            root.TryGetValue("high_contrast_hud", out object? v_hc) && v_hc is bool b_hc ? b_hc : d.HighContrastHud);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -437,6 +441,10 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"alert_lines = {PlayChoices.SnapAlertLines(AlertLines)}"));
         sb.AppendLine("# Show your kills and losses as a line in the HUD");
         sb.AppendLine(FormattableString.Invariant($"show_kill_line = {(ShowKillLine ? "true" : "false")}"));
+        sb.AppendLine("# Bigger sidebar cameos (fewer per row)");
+        sb.AppendLine(FormattableString.Invariant($"big_cameos = {(BigCameos ? "true" : "false")}"));
+        sb.AppendLine("# High-contrast HUD panels: darker background, brighter text");
+        sb.AppendLine(FormattableString.Invariant($"high_contrast_hud = {(HighContrastHud ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

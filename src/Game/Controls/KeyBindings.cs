@@ -23,11 +23,55 @@ public sealed class KeyBindings : IEquatable<KeyBindings>
     /// </summary>
     public static KeyBindings Laptop { get; } = BuildLaptop();
 
+    /// <summary>
+    /// S59 U-13: the "Left-hand keys" preset: the factory bindings with every letter key mirrored across the middle of the keyboard
+    /// (Q becomes P, S becomes L, and so on), so the command and tab keys sit under the right hand. The arrows, the number row and
+    /// the other keys are unchanged. Mirroring is a one-to-one swap of keys, so the preset has no clash wherever the defaults have none.
+    /// </summary>
+    public static KeyBindings LeftHand { get; } = BuildLeftHand();
+
     private KeyBindings(KeyChord[] keys, KeyChord[]? alt = null)
     {
         _keys = keys;
         _alt = alt ?? new KeyChord[keys.Length];
     }
+
+    /// <summary>S59 U-13: the key on the other side of the keyboard's middle line (Q-P, W-O, E-I, R-U, T-Y, A-;, S-L, D-K, F-J, G-H, Z-/, X-., C-,, V-M, B-N); any other key maps to itself.</summary>
+    public static Keys MirrorKey(Keys key) => key switch
+    {
+        Keys.Q => Keys.P, Keys.P => Keys.Q,
+        Keys.W => Keys.O, Keys.O => Keys.W,
+        Keys.E => Keys.I, Keys.I => Keys.E,
+        Keys.R => Keys.U, Keys.U => Keys.R,
+        Keys.T => Keys.Y, Keys.Y => Keys.T,
+        Keys.A => Keys.OemSemicolon, Keys.OemSemicolon => Keys.A,
+        Keys.S => Keys.L, Keys.L => Keys.S,
+        Keys.D => Keys.K, Keys.K => Keys.D,
+        Keys.F => Keys.J, Keys.J => Keys.F,
+        Keys.G => Keys.H, Keys.H => Keys.G,
+        Keys.Z => Keys.OemQuestion, Keys.OemQuestion => Keys.Z,
+        Keys.X => Keys.OemPeriod, Keys.OemPeriod => Keys.X,
+        Keys.C => Keys.OemComma, Keys.OemComma => Keys.C,
+        Keys.V => Keys.M, Keys.M => Keys.V,
+        Keys.B => Keys.N, Keys.N => Keys.B,
+        _ => key,
+    };
+
+    private static KeyBindings BuildLeftHand()
+    {
+        KeyBindings d = Default;
+        var keys = new KeyChord[Enum.GetValues<GameAction>().Length];
+        var alts = new KeyChord[keys.Length];
+        for (int i = 0; i < keys.Length; i++)
+        {
+            keys[i] = Mirror(d._keys[i]);
+            alts[i] = Mirror(d._alt[i]);
+        }
+
+        return new KeyBindings(keys, alts);
+    }
+
+    private static KeyChord Mirror(KeyChord chord) => chord.IsNone ? chord : new KeyChord(MirrorKey(chord.Key), chord.Alt);
 
     private static KeyBindings BuildLaptop()
     {

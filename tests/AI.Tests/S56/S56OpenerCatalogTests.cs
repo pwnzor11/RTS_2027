@@ -112,7 +112,7 @@ public class S56OpenerCatalogTests
         Assert.Equal(new[] { "fast_expand", "two_factory_rush", "tech_to_air", "early_superweapon", "turtle_economy" }, c.For(Faction.Authority).Select(o => o.Id));
         Assert.Equal(new[] { "turtle_economy", "early_superweapon", "fast_expand", "tech_to_air", "two_factory_rush", "radiation_siege" }, c.For(Faction.Directorate).Select(o => o.Id));
         Assert.Equal(new[] { "fast_expand", "two_factory_rush", "tech_to_air", "turtle_economy", "early_superweapon" }, c.For(Faction.LeftBehind).Select(o => o.Id));
-        Assert.Equal(new[] { "fast_expand", "two_factory_rush", "tech_to_air", "turtle_economy", "naval_push" }, c.For(Faction.Expedition).Select(o => o.Id));
+        Assert.Equal(new[] { "fast_expand", "two_factory_rush", "tech_to_air", "turtle_economy", "naval_push", "early_superweapon" }, c.For(Faction.Expedition).Select(o => o.Id));
         Assert.Equal((1250, 800), (c.SlowPermille, c.FastPermille));
     }
 
@@ -171,7 +171,7 @@ public class S56OpenerCatalogTests
         try
         {
             OpenerCatalog c = OpenerCatalog.Load(dir);
-            Assert.Single(c.All);   // s58: only Expedition early_superweapon is still parked
+            Assert.Empty(c.All);   // s59 (D-383): the last parked opener (Expedition early_superweapon) ships
             foreach (OpenerDef o in c.All) Assert.Equal(1000, o.InfantrySharePermille + o.VehicleSharePermille + o.AirSharePermille);
         }
         finally { Directory.Delete(dir, true); }

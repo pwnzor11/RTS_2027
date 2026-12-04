@@ -85,7 +85,8 @@ internal static class GameRulesLoader
             "repair_hp_per_tick", "build_radius", "max_queue", "build_ticks_per_100_credits",
             "low_power_slowdown_permille",
             // schema v5 (M6-02)
-            "wreck_ticks", "salvage_percent", "wreck_min_value", "wreck_max_value", "plunder_percent", "plunder_cap", "spoils_permille");
+            "wreck_ticks", "salvage_percent", "wreck_min_value", "wreck_max_value", "plunder_percent", "plunder_cap", "spoils_permille",
+            "reseed_mined_ticks");   // S59 (B-03)
         EconomyRules d = EconomyRules.Default;
         int? wreckTicks = f.OptInt("wreck_ticks", 0, 1_000_000, d.WreckTicks);
         int? salvagePercent = f.OptInt("salvage_percent", 0, 1000, d.SalvagePercent);
@@ -94,6 +95,7 @@ internal static class GameRulesLoader
         int? plunderPercent = f.OptInt("plunder_percent", 0, 100, d.PlunderPercent);
         int? plunderCap = f.OptInt("plunder_cap", 0, 10_000_000, d.PlunderCap);
         int? spoils = f.OptInt("spoils_permille", 0, 1000, d.SpoilsPermille);
+        int? reseed = f.OptInt("reseed_mined_ticks", 0, 1_000_000, d.ReseedMinedTicks);
         int? startingCash = f.Int("starting_cash", 0, 10_000_000);
         int? ashfall = f.Int("credits_ashfall", 0, 100_000);
         int? pitchblende = f.Int("credits_pitchblende", 0, 100_000);
@@ -111,7 +113,7 @@ internal static class GameRulesLoader
             || unloadTicks is null || regrowth is null || sell is null || repairCost is null || repairHp is null
             || radius is null || maxQueue is null || ticksPer100 is null || slowdown is null
             || wreckTicks is null || salvagePercent is null || wreckMin is null || wreckMax is null || plunderPercent is null
-            || plunderCap is null || spoils is null)
+            || plunderCap is null || spoils is null || reseed is null)
         {
             return null;
         }
@@ -126,7 +128,7 @@ internal static class GameRulesLoader
         {
             WreckTicks = wreckTicks.Value, SalvagePercent = salvagePercent.Value, WreckMinValue = wreckMin.Value,
             WreckMaxValue = wreckMax.Value, PlunderPercent = plunderPercent.Value, PlunderCap = plunderCap.Value,
-            SpoilsPermille = spoils.Value,
+            SpoilsPermille = spoils.Value, ReseedMinedTicks = reseed.Value,
         };
     }
 

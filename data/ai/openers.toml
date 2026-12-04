@@ -11,6 +11,8 @@
 #   expansion_tick_permille  multiplies the tier's expansion_tick (500 = twice as early); a tier with no expansion uses a base of 4800.
 #                            s57: inert when the repertoire already lists two refineries (the expansion only adds a missing one)
 #   infantry_share, vehicle_share, air_share   unit spending targets, permille, sum 1000
+#   army_before_late_tech         optional (S59, D-383): late tech steps (the tier-3 gate and the superweapon) wait until the AI has this many
+#                            army units (research and the tier-2 gate are never held); 0 or absent = no hold
 
 
 [tempo]
@@ -280,3 +282,17 @@ expansion_tick_permille = 1000
 infantry_share = 250
 vehicle_share = 750
 air_share = 0
+
+# s59 (D-383): turtle base then the tech line, late tech held until 20 army units (army_before_late_tech): 57.8 / 62.5, pooled 60.2 % (64).
+# Without the hold the same order scored 28.1 (s59) / 29.0 (s58).
+[[opener]]
+id = "early_superweapon"
+faction = "expedition"
+title = "an early superweapon"
+summary = "Turtle, then climb the tech line to the Salvo Array once 20 units stand guard."
+repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_tank_farm", "exp_dredge_works", "exp_pillbox", "exp_picket", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_core_hall", "exp_salvo_array"]
+expansion_tick_permille = 700
+infantry_share = 500
+vehicle_share = 500
+air_share = 0
+army_before_late_tech = 20

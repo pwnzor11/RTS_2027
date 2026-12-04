@@ -2,15 +2,4 @@
 # plain tier 5 in the s57 and s58 screens (docs/balance/s57_openers.md, s58_commander.md). Same format as openers.toml; ids must not repeat a shipped opener's id for
 # its faction (the AI tests load both files together).
 
-# s57: 6.2 % (32); turtle-first rework e_sw2 21.9 % (32). s58 (seeds 1-16, 32 each): turtle base then the tech line 26.6 (es3), the same
-# without the Gun Battery 29.0 (es6), fast-expand base then the tech line 12.5 (es7) / 11.3 (es8), extra Pile Houses 24.2 (es9): still parked.
-[[opener]]
-id = "early_superweapon"
-faction = "expedition"
-title = "an early superweapon"
-summary = "Climb the tech line to the Salvo Array. Light army until it fires."
-repertoire = ["exp_pile_house", "exp_dredge_works", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_core_hall", "exp_salvo_array"]
-expansion_tick_permille = 800
-infantry_share = 400
-vehicle_share = 600
-air_share = 0
+# s59: the last parked opener (Expedition early_superweapon) ships with army_before_late_tech = 20 (D-383); none is parked now.

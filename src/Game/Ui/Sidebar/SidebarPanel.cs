@@ -143,6 +143,9 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     /// <summary>S58 U-13: draw the time left on the cameo being built (Settings > More play options > Time left on cameos).</summary>
     public bool ShowTimeLeft { get; set; } = true;
 
+    /// <summary>S59 U-13: Settings > More play options > Big sidebar cameos (the layout is worked out each frame, so a change shows at once).</summary>
+    public bool BigCameos { get; set; }
+
     /// <summary>S57 QOL-06 (follow-up): the sidebar tooltip delay in milliseconds (0 = instant, -1 = never; Settings > Play options > Sidebar tooltip delay).</summary>
     public int TooltipDelayMs { get; set; }
 
@@ -198,7 +201,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
         Rts.Sim.View.PlayerView pv = _source.Sim.ViewFor(_player);   // M7-14: shipment timer, own state only
         _shipmentEta = pv.ShipmentEtaTicks; _shipmentPayload = pv.NextShipmentPayload; _shipmentDecay = pv.ShipmentDecayStep;
         _shipmentShown = ShipmentReadout.Shown(_shipmentEta, _shipmentPayload);
-        _layout = SidebarLayout.Compute(windowWidth, windowHeight, _ui, SidebarTabs.CountFor(_hasAircraft), _supplyShown, _shipmentShown, _source.Map.Width, _source.Map.Height, UiScale.TextFactor);
+        _layout = SidebarLayout.Compute(windowWidth, windowHeight, _ui, SidebarTabs.CountFor(_hasAircraft), _supplyShown, _shipmentShown, _source.Map.Width, _source.Map.Height, UiScale.TextFactor, BigCameos);
         _mouse = input.MousePosition;
         _tooltip = null;
         HoveredArchiveId = null;   // QOL-19

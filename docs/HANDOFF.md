@@ -1,33 +1,49 @@
-# Handoff: Session 59 — open choices after A-09 (Expedition superweapon, next milestone), M9-15 two-PC test
-Last commit: `docs: Session 58 handoff` on integ-s58 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
-Where things stand: the plan's value is settled: Sonnet with the opener plan 60.2 % v without 42.2 % over 64 paired games, +18.0 (se 7.2) (D-380).
-Sonnet-habit arms (`ai commander --habits`) found the strong anti-infantry mix cost 30 points; counter mixes now follow the seen enemy armour in
-proportion (D-379), +5 to +11 on the habit arms, no measurable change on Sonnet's own no-plan games. Three parked openers ship (21 in the menu, D-381);
-Expedition early_superweapon stays parked. U-13 wave 4 adds 15 QoL items (D-382). Save format 17, replay 18, LAN protocol 2, lobby blob 5. Decisions up
-to D-382. OPEN_QUESTIONS: none open (PENDING Q-s56-1 in code: expansion base 4800, plan slack 500, air thresholds; lead's values, unchanged).
+# Handoff: Session 60 — owner confirmations, a layout-1 check table, M9-15 two-PC test, pick the next milestone
+Last commit: `docs: Session 59 handoff` on integ-s59 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+VM has no git-lfs; pull from Windows when LFS files change).
+Where things stand: A-09 is complete: openers may hold their late tech (`army_before_late_tech`, D-383) and Expedition early_superweapon ships, so all
+22 openers are on the menu and none is parked. Commander follow-ups settled (D-386): the plan is worth about +19 points, Sonnet without a plan plays
+level with plain tier 5, hold obedience unchanged. B-01: layout 2 (Zoned) has every cell inside 40-60; two layout-1 (Classic) biome tables ship
+(D-384, assumed — confirm; a third was withdrawn after a fresh-seed check). B-03: two thirds of table draws are slow games, real stalemates ~6 % (mined-out maps); `reseed_mined_ticks` exists but is
+off (D-385, Q-s59-1). U-13 wave 5 finished the front-end QoL list (D-387). Save format 17, replay 18, LAN protocol 2, lobby blob 5. Decisions up to
+D-388. OPEN_QUESTIONS: Q-s59-1, Q-s59-2 (⚪). PENDING Q-s56-1 in code (expansion base 4800, plan slack 500, air thresholds; lead's values, unchanged).
 
-## Start here (session 59; shown to the user as the plan; nothing starts until they say go)
-1. **Ask the owner what comes next.** A-09 has done what the plan asked (plan value shown, 21 openers). Candidates: M9-15 two-PC LAN test (owner time),
-   the next roadmap milestone, B-01..B-03 deeper balance, or more A-09 work.
-2. **Expedition early_superweapon (if wanted):** seven order reworks scored 11-29 %. Options: an AI rule "army before tech" for superweapon plans,
-   or a cheaper Expedition tech line (a balance change: owner's call).
-3. **Commander follow-ups (optional, small):** the hold habit's residual -5.5 (se 6.9) and Sonnet's no-plan deficit; a 64-game repeat would say
-   whether either is real. Sonnet with a plan on the fixed build has not been run (about 1.9M input tokens for 32 games).
-4. Smaller: U-13 wave 5 if wanted (about 10 candidates remain; most need an owner choice: colours, left-hand preset).
+## Start here (session 60; shown to the user as the plan; nothing starts until they say go)
+1. **Owner answers:** confirm D-384 (two layout-1 retreat-floor tables) and answer Q-s59-1 (ore and long games: recommendation leave it) and
+   Q-s59-2 (left-hand preset style, easier-tier line default).
+2. **B-01 check:** a fresh 256-game layout-1 table on the shipped data (main after the s59 merge; seeds 129-256 so it is independent of the screens);
+   s59chk (seeds 129-256, the three candidate cells, docs/balance/s59_session.md §4) already confirmed the two shipped tables.
+3. **M9-15 two-PC LAN test** (owner time; the co-op steps of USER_CHECKS session 55 fit the same evening).
+4. **Pick the next milestone with the owner:** the open roadmap items are M7-14 (Expedition play-test), M15-11 (Expedition and Left Behind infantry
+   art fan-out), M9-15, and the M10 polish leftovers; A-09 and the U-13 list are done.
 
 ## Half-finished work
-- Nothing in code. Cluster jobs all read (s58cs, s58cn, s58hab, s58hab2, s58hab3, s58hab4, s58scr, s58scr2, s58fix). The Kubernetes secret
-  `anthropic-key` (namespace work) stays for later A-09 work at the owner's request (s57); delete it when A-09 is finished
-  (`kubectl -n work delete secret anthropic-key`).
+- Nothing in code. Cluster jobs all read (s59api, s59c, s59es/es2/es3, s59v, s59l, s59x, s59r, s59cc, s59s/s2/s3/s4, s59d/d2, s59chk). The Kubernetes
+  secret `anthropic-key` (namespace work) stays at the owner's request (D-388).
 
 ## Waiting on the user
-- Merge of the session-58 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-58; s58 QoL list and commander checks).
+- Merge of the session-59 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-59).
+- Delete the branches on GitHub (the session's proxy refused it): integ-s56, integ-s57, integ-s58, s58-cv2, s58-cv3, s58-cv4, and integ-s59 after its merge.
 - M9-15 two-PC LAN test; huntsman: power brick, BIOS After Power Loss = Power On, NVMe reseat (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
-- The laptop's `scratch\s56\` can be deleted; the laptop's RTS_2027 folder was behind main at the start of s58 (pull it). Branches to delete
-  (origin): integ-s56, integ-s57, integ-s58 after its merge, and the measurement branches s58-cv2, s58-cv3, s58-cv4 (the session could not delete them).
+- Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration. The laptop's `scratch\s56\` can be deleted.
 
 ## How to run this session
+- Session 59 lessons:
+  - **Probe win and loss, not just "it changed", before a screen.** The first late-tech rule changed a local game from a draw to a loss; the lead read
+    "the key moves games" and screened it (0 of 115). Four local games per arm (2 minutes) compare the result, and they caught the narrowed rule's 4/4.
+  - **Retreat floors cut differently per faction:** a floor on the Directorate weakens it; the Expedition has a built-in floor of 40, so a lower floor
+    strengthens it and a higher one weakens it. Probe the direction with one CLI game per faction (s59 §4 table).
+  - **Split slow games from stalemates with a 60 000-tick copy of the rows** (v59X.sh): paired with the 30 000-tick table it showed 15.8 % -> 5.9 % draws.
+  - **New `Setup.Rules.` reads in src/Sim** need a line in tests/Sim.Tests/M4/RulesOfSweepGrepTests.cs (Windows CI caught a missing one).
+  - **Builds when the x86 slots are full:** an `--arch amd64` build sat Pending 44 min; `--arch any --cpu 800m --mem 2Gi` started at once on a Pi (~2 min
+    for Tools with -m:1 here). Delete and resubmit rather than waiting.
+  - kjob job names must be lowercase (Kubernetes); `kjob.py put` takes single files (put a .tar and untar it in the toolbox).
+  - **Laptop folder pull without git-lfs:** `git -c filter.lfs.process= -c filter.lfs.smudge=cat -c filter.lfs.clean=cat -c filter.lfs.required=false merge --ff-only origin/main`
+    is safe only when no LFS file changed (`git diff --name-only HEAD origin/main | xargs git check-attr filter`). A failed pull leaves new files untracked:
+    remove only those whose blob equals origin/main's before retrying.
+  - Branch deletes on GitHub are refused by the session proxy (REST and git push --delete): list them for the owner.
+  - A Haiku helper built the 4-item QoL wave in ~12 minutes with a 60-line brief (pattern files named, Alt chords listed); no fix round needed.
+
 - Session 58 lessons:
   - **Check main before briefing.** The laptop folder lagged one session behind GitHub; the first briefing listed work already done. Attach the repo
     (or `git fetch`) and compare HANDOFF's `Last commit:` with origin/main, not only with the laptop's log.

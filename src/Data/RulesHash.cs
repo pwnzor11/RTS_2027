@@ -362,6 +362,7 @@ public static class RulesHash
         EconomyRules e = sim.Economy;
         w.Write(e.WreckTicks); w.Write(e.SalvagePercent); w.Write(e.WreckMinValue); w.Write(e.WreckMaxValue);
         w.Write(e.PlunderPercent); w.Write(e.PlunderCap); w.Write(e.SpoilsPermille);
+        if (e.ReseedMinedTicks != 0) { w.Write((byte)0xB1); w.Write(e.ReseedMinedTicks); }   // S59 B-03: only when on, so every other rule set keeps its hash
         foreach (WarheadType x in sim.Warheads)
         {
             w.Write(x.StormRadius); w.Write(x.StormTicks); w.Write(x.StormContaminateStep); w.Write(x.StormContaminateCap);
