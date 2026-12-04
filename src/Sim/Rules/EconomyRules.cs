@@ -49,4 +49,9 @@ public sealed record EconomyRules(
 
     /// <summary>Spoils paid to a raider's owner for killing a harvester, permille of its cost (TOML <c>spoils_permille</c>, 0 = none).</summary>
     public int SpoilsPermille { get; init; }
+
+    /// <summary>S59 (B-03, D-385): ticks between reseeds of mined-out ashfall cells (TOML <c>reseed_mined_ticks</c>, 0 = off, the default). A cell that
+    /// held ashfall on the starting map and has been mined to nothing (no overlay, no building on it) gets density 1 back on the regrowth visit of
+    /// every reseed period, so a mined-out map keeps a trickle of income and late games can end. Rounded down to whole regrowth intervals.</summary>
+    public int ReseedMinedTicks { get; init; }
 }

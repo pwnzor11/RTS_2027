@@ -188,10 +188,17 @@ public sealed partial class Simulation
         int w = Setup.Map.Width, phase = Tick % interval;
         // M4-16: symmetric order (a cell and its mirror images regrow on the same tick); a row-major sweep favoured start 0
         _regrowth ??= new RegrowthSchedule(w, Setup.Map.Height);
+        int reseed = Setup.Rules.Economy.ReseedMinedTicks;   // S59 (B-03, D-385): mined-out cells come back at density 1 once per reseed period
+        bool reseedNow = reseed > 0 && Tick / interval % Math.Max(1, reseed / interval) == 0;
         foreach (int k in _regrowth.Slice(phase, interval))
         {
             var c = new CellCoord(k % w, k / w);
-            if (_map.OverlayAt(c) != OverlayKind.Ashfall) continue;
+            if (_map.OverlayAt(c) != OverlayKind.Ashfall)
+            {
+                if (reseedNow && _map.OverlayAt(c) == OverlayKind.None && _map.Data.Overlay[k] == OverlayKind.Ashfall && _map.BuildingAt(c).IsNone)
+                    _map.SetOverlay(c, OverlayKind.Ashfall, 1);
+                continue;
+            }
             int d = _map.DensityAt(c);
             if (d > 0 && d < EconomyState.MaxDensity) _map.SetOverlay(c, OverlayKind.Ashfall, (byte)(d + 1));
         }
