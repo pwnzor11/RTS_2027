@@ -337,7 +337,7 @@ internal static class LanSoak
         return (host, peers);
     }
 
-    private static MapData BuildMap(int players, ulong seed)
+    internal static MapData BuildMap(int players, ulong seed)
     {
         if (players == 2) return AiCommands.BuildMatchMap(null, Faction.Authority, Faction.Authority, 64, (int)seed).Map;   // the `ai match` map
         MapData map = MapGenerator.Generate(new MapGenParams(Biome.RustBelt, MapSize.Small, players, seed));
@@ -346,14 +346,14 @@ internal static class LanSoak
         return map;
     }
 
-    private static Simulation BuildSim(MapData map, SimRules rules, ulong rulesHash, LanSoakOptions o)
+    internal static Simulation BuildSim(MapData map, SimRules rules, ulong rulesHash, LanSoakOptions o)
     {
         var sim = new Simulation(new SimSetup(o.Seed, map, o.Players, rules, rulesHash) { NoRebuildDefeat = true });   // as AiMatchRunner
         SkirmishStart.Apply(sim);
         return sim;
     }
 
-    private static ulong Replay(MapData map, SimRules rules, ulong rulesHash, LanSoakOptions o, List<NetMessage.TurnBundle> bundles)
+    internal static ulong Replay(MapData map, SimRules rules, ulong rulesHash, LanSoakOptions o, List<NetMessage.TurnBundle> bundles)
     {
         Simulation sim = BuildSim(map, rules, rulesHash, o);
         var byTick = new Dictionary<int, Command[]>();
