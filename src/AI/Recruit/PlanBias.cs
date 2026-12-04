@@ -23,8 +23,8 @@ internal readonly record struct PlanBias
     public int VehicleShare { get; init; }
     /// <summary>Aircraft spending target (permille).</summary>
     public int AirShare { get; init; }
-    /// <summary>S59 (D-383): army units (field, home and detached) before the plan's tech steps are built; 0 = no hold.</summary>
-    public int ArmyBeforeTech { get; init; }
+    /// <summary>S59 (D-383): army units (field, home and detached) before the plan's late tech steps (tier-3 gate, superweapon) are built; 0 = no hold.</summary>
+    public int ArmyBeforeLateTech { get; init; }
 
     /// <summary>The values with no plan.</summary>
     public static PlanBias Plain { get; } = new() { Set = false, ExpansionPermille = 1000, TempoPermille = 1000, InfantryShare = 0, VehicleShare = 0, AirShare = 0 };
@@ -40,7 +40,7 @@ internal readonly record struct PlanBias
     {
         Set = true, ExpansionPermille = o.ExpansionTickPermille, TempoPermille = catalog.TempoPermille(tempo),
         InfantryShare = o.InfantrySharePermille, VehicleShare = o.VehicleSharePermille, AirShare = o.AirSharePermille,
-        ArmyBeforeTech = o.ArmyBeforeTech,
+        ArmyBeforeLateTech = o.ArmyBeforeLateTech,
     };
 
     /// <summary>The expansion tick in force for a tier's own <paramref name="tierTick"/> (0 = never stays 0 without a plan).</summary>
