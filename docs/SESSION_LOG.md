@@ -1022,3 +1022,16 @@ no-plan 64 + plan 32 games (seeds 33-64), habit arms, two 6 144-game baselines (
 bridge VM has no git-lfs (pull done with the LFS filters off; no LFS file changed). Windows CI failed once on the Setup.Rules allow-list guard
 (fixed). An x86-only build sat Pending 44 min behind series pods; a `--arch any --cpu 800m` build ran at once on a Pi.
 **Next session should:** HANDOFF "Start here".
+
+## Session 60 · 2026-12-04 (owner answers; ore reseed on; easier-tier tip setting; LAN tested across real machines)
+**Outcome:** resumed from the laptop folder (level with origin/main, s59 merged). Owner: confirm D-384, Q-s59-1 (b), Q-s59-2 mirror kept and tip off,
+push and merge access, run the LAN test on the cluster. Built: the easier-tier tip setting (off); `Tools lan host` / `lan join` (Sonnet helper, plus a
+lead fix for a dropped joiner); `reseed_mined_ticks = 24000`. Cluster: 60 000-tick reseed screen (C0 matched X0 game for game; R12, R24; R18 dropped for
+time), 30 000-tick tables on both layouts paired with the s59 baselines, a seeds 33-64 confirm of eight flagged cells, a full campaign sweep (168 cases,
+one moved), six LAN pod runs (x86 + Pi, discovery, 4 players, 20 000 ticks tier 5, mid-match drop). dir_11 mission seed 2029 -> 2030.
+**Decisions:** D-389..D-392. **Questions:** none open.
+**Helpers:** 1 Sonnet (M9-16). Lead: settings, reseed data and tests, cluster runs, LAN pods, docs.
+**Problems / notes:** worktree isolation for the helper was refused (manual `git worktree add`); the cluster build queued behind a full series, so the
+LAN binaries were built in the cloud and shipped in parts; a force-deleted LAN pod left its process holding the UDP port; the first headless host never
+finished after a drop (fixed). The 30 000-tick table run was cut to seeds 1-32 mid-run (configmap edit) for time.
+**Next session should:** HANDOFF "Start here".

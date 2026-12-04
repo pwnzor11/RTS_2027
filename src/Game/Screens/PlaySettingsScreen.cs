@@ -78,6 +78,7 @@ public sealed class PlaySettingsScreen : IScreen
         // S59 U-13 wave 5
         Toggle(rows, "Big sidebar cameos", st => st.BigCameos, (st, v) => st with { BigCameos = v });   // S59 cnc#41-style icon zoom
         Toggle(rows, "High-contrast HUD", st => st.HighContrastHud, (st, v) => st with { HighContrastHud = v });   // S59 modern
+        Toggle(rows, "Easier-tier tip after a defeat", st => st.EasierTierTip, (st, v) => st with { EasierTierTip = v });   // S60 Q-s59-2: off by default
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>

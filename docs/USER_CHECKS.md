@@ -995,3 +995,18 @@ Numbers: docs/balance/s59_session.md. Plain skirmish games are unchanged except 
   (also in "Copy result"). Win, or lose at tier 1: no tip.
 - Settings > More play options... > "Big sidebar cameos" (off): On makes the cameos larger, fewer per row.
 - Settings > More play options... > "High-contrast HUD" (off): On darkens the HUD panels and makes their text white (menu panels too while it is on).
+
+## Session 60 — ore reseed on, easier-tier tip setting, LAN tested headless
+Numbers: docs/balance/s60_session.md; LAN: docs/reviews/2026-12-04_s60_lan_cluster_test.md.
+- Ore (every game, campaign too): once every 24 000 ticks (20 minutes of game time), ashfall cells that were mined to nothing come back as a thin
+  patch (density 1), so a long game on a mined-out map keeps a trickle of income. Check: a long skirmish (25+ minutes) on a small map; fields
+  that were bare show a light ashfall patch again after the 20-minute mark. Setting: `reseed_mined_ticks` in data/rules/game.toml (0 turns it off).
+- Lose a skirmish against an AI at tier 2 or higher: **no tip line by default now.** Settings > More play options... > "Easier-tier tip after a defeat: Off";
+  switch it On and lose again: the game-over table (and "Copy result") ends with "Tip: a lower AI tier is easier. Try one in Skirmish setup."
+- **M9-15, what is left for two PCs (about 10 minutes):** the network side ran on the cluster (two to four machines, discovery, a 20-minute match,
+  a dropped player). Still to see with the game windows: the session 19p LAN steps above (LAN Game → Host / the game appears in the list within
+  about 2 s → Join, Ready, Start; Space pauses both; Enter chat; pull PC 2's cable → "Waiting for <name>…", Drop after 10 s), the Windows
+  Firewall prompt on the first Host (allow Private networks), one game over Wi-Fi, and the co-op steps of session 55.
+- Headless LAN test of your own (tools folder, two PCs): PC 1 `dotnet Tools.dll lan host --players 2 --ticks 2000 --advertise`, PC 2
+  `dotnet Tools.dll lan join --discover`; both end with a line "LAN RESULT ... finished=true ... desyncs=0" and the same `final=` value; the host
+  line also says `replay=ok`. The firewall may ask on PC 1 the first time.

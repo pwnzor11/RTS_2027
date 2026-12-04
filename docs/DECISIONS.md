@@ -2872,3 +2872,31 @@ a palette choice or a missing MonoGame API (reasons in the review doc). **Status
 **Decision:** owner: do every candidate item (Expedition superweapon, commander follow-ups, U-13 wave 5, B-01..B-03), as much on the cluster as
 possible, as one overnight run; the lead merges PRs when Windows CI is green; pull main into the laptop folder and delete the merged branches; the
 Kubernetes secret `anthropic-key` stays for future commander work. **Status:** done (the branch deletes were refused by the session's proxy: owner).
+
+### D-389 · 2026-12-04 · Session 60: owner answers at the session start
+**Decision:** owner: (1) D-384 confirmed (layout-1 tables: Ash Plains Directorate retreat floor 40 v the Authority, Glass Coast Expedition floor 85 v
+the Directorate). (2) Q-s59-1 option (b): turn `reseed_mined_ticks` on with a long period after re-measuring the tables (D-391). (3) Q-s59-2: keep
+the mirrored left-hand preset; the "try an easier tier" line is off by default (D-390). (4) The lead has push and merge access to the repo for this
+session. (5) Run the two-PC LAN test headless on the cluster where possible (M9-16); the owner keeps a short window-and-Wi-Fi check (M9-15).
+**Status:** recorded; (2), (3) and (5) below.
+
+### D-390 · 2026-12-04 · Session 60: the easier-tier tip is a setting, off by default (Q-s59-2)
+**Decision:** Settings > More play options > "Easier-tier tip after a defeat" (settings file `easier_tier_tip`, default false). With it off the
+game-over table (and so "Copy result") has no tip line; on, D-387's behaviour. The left-hand keys preset stays the mirror of the default keys.
+**Status:** done (tests/Game.Tests/S60/S60EasierTierTipTests.cs).
+
+### D-391 · 2026-12-04 · Session 60: ore reseed on, every 24 000 ticks (Q-s59-1 b)
+**Decision:** `reseed_mined_ticks = 24000` ships in data/rules/game.toml. Screen at 60 000 ticks (layout 2, seeds 1-32, paired with s59x; the
+main control matched game for game): draws 6.0 -> 3.6 % at 24 000 with pairings moving -7.6..+4.1; 12 000 cut draws the same but moved the
+Authority -6..-14 and the Directorate +6..+12. At the standard 30 000 ticks (both layouts, paired with the s59 baselines, flagged cells
+re-checked on seeds 33-64) no pairing moves more than about 5 points; two Left Behind v Expedition cells end near 62-63 (L2 Glass Coast, L1
+Mountains; both 58-59 before), a B-01 follow-up. Campaign sweep: 168 cases, only dir_11 tier 5 moved (9 -> 10 of 12); dir_11's mission seed
+2029 -> 2030 because its fixed-seed tier-3 walk turned into a loss (sweep unchanged at 9/12). docs/balance/s60_session.md.
+Alternatives: (a) keep the key off (the lead's s59 recommendation); 12 000 (too strong). **Status:** done; supersedes D-385's "key ships off".
+
+### D-392 · 2026-12-04 · Session 60: headless two-machine LAN test (M9-16)
+**Decision:** `Tools lan host` / `Tools lan join` run a LAN match as separate processes on separate machines (real UDP, the game's Hello and
+rules-hash check, optional discovery; each machine's AI commands its own slot; host replays its bundle stream at the end). Cluster runs on the
+home subnet (pods on the host network): x86 host + Pi via discovery, 4 players, a 20 000-tick tier-5 match (Pi host, x86 joiner), and a joiner
+killed mid-match: all in sync, replays ok, arm64 and x86 bit-identical. The owner's M9-15 shrinks to the game windows (lobby screens, firewall
+prompt, Wi-Fi, chat, co-op in two windows). docs/reviews/2026-12-04_s60_lan_cluster_test.md. **Status:** done.

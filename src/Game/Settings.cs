@@ -129,7 +129,8 @@ public sealed record Settings(
     int AlertLines = 4,
     bool ShowKillLine = false,
     bool BigCameos = false,
-    bool HighContrastHud = false)
+    bool HighContrastHud = false,
+    bool EasierTierTip = false)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -310,7 +311,8 @@ public sealed record Settings(
             PlayChoices.SnapAlertLines(Int(root, "alert_lines", d.AlertLines, 1, 20)),
             root.TryGetValue("show_kill_line", out object? v_skl) && v_skl is bool b_skl ? b_skl : d.ShowKillLine,
             root.TryGetValue("big_cameos", out object? v_bc) && v_bc is bool b_bc ? b_bc : d.BigCameos,
-            root.TryGetValue("high_contrast_hud", out object? v_hc) && v_hc is bool b_hc ? b_hc : d.HighContrastHud);
+            root.TryGetValue("high_contrast_hud", out object? v_hc) && v_hc is bool b_hc ? b_hc : d.HighContrastHud,
+            root.TryGetValue("easier_tier_tip", out object? v_ett) && v_ett is bool b_ett ? b_ett : d.EasierTierTip);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -445,6 +447,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"big_cameos = {(BigCameos ? "true" : "false")}"));
         sb.AppendLine("# High-contrast HUD panels: darker background, brighter text");
         sb.AppendLine(FormattableString.Invariant($"high_contrast_hud = {(HighContrastHud ? "true" : "false")}"));
+        sb.AppendLine("# After a skirmish defeat, add a 'try a lower AI tier' tip to the game-over table (S60, Q-s59-2: off by default)");
+        sb.AppendLine(FormattableString.Invariant($"easier_tier_tip = {(EasierTierTip ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();

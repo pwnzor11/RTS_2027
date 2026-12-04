@@ -730,7 +730,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             IReadOnlyList<string>? table = _sim is null ? null
                 : SpectatorTable.Final(SpectatorTable.Collect(_sim.Sim, _income), line => BitmapFont.Measure(line, tableScale));
             // S59 U-13: after a skirmish defeat against a tier above the lowest, the table ends with a "try an easier tier" line
-            table = EasierTierHint.Lines(table, _skirmishMode && !_spectatorMode && _mission is null && _lan is null && Skirmish is not null
+            table = EasierTierHint.Lines(table, _skirmishMode && !_spectatorMode && _mission is null && _lan is null && Skirmish is not null && _s.Settings.EasierTierTip   // S60 Q-s59-2: setting, off by default
                 && EasierTierHint.Shown(GameOverHeadline() == "Defeat", Skirmish.AiTier));
             if (_lan is not null)
             {
