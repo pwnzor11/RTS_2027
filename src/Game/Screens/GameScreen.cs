@@ -589,6 +589,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_sidebar is not null) _sidebar.ShowStalledMarks = _s.Settings.StalledMarkers;   // S57 modern P7
         if (_sidebar is not null) _sidebar.TooltipDelayMs = _s.Settings.SidebarTipDelayMs;   // S57 QOL-06 (follow-up)
         if (_sidebar is not null) _sidebar.ShowTimeLeft = _s.Settings.ShowTimeLeft;   // S58: Settings > More play options > Time left on cameos
+        if (_sidebar is not null) _sidebar.BigCameos = _s.Settings.BigCameos;   // S59: Settings > More play options > Big sidebar cameos
+        Hud.HighContrast = _s.Settings.HighContrastHud;   // S59: Settings > More play options > High-contrast HUD
         if (!(typing || chatTyping) && input.ConsumePressed(GameAction.OrderLinesToggle))   // S58 U-13
         {
             _s.Settings = OrderLineToggle.Flip(_s.Settings);
@@ -727,6 +729,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
             UiUnit tableScale = _s.UiScale;
             IReadOnlyList<string>? table = _sim is null ? null
                 : SpectatorTable.Final(SpectatorTable.Collect(_sim.Sim, _income), line => BitmapFont.Measure(line, tableScale));
+            // S59 U-13: after a skirmish defeat against a tier above the lowest, the table ends with a "try an easier tier" line
+            table = EasierTierHint.Lines(table, _skirmishMode && !_spectatorMode && _mission is null && _lan is null && Skirmish is not null
+                && EasierTierHint.Shown(GameOverHeadline() == "Defeat", Skirmish.AiTier));
             if (_lan is not null)
             {
                 // M9: as in skirmish, but no Restart; the match below keeps running (LanCover) so the other peers are not held up
