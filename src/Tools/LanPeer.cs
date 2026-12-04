@@ -175,6 +175,14 @@ internal static class LanPeer
             int nextReport = 1000;
             long rttSum = 0, rttCount = 0, nextRtt = 0;
             bool finished = false;
+            long? endSeen = null;
+            int droppedDuring = 0;   // S60: drops before the last tick (a joiner closing after the end is not counted)
+            host.PeerDropped += d =>
+            {
+                if (d.Tick >= o.Ticks) return;
+                droppedDuring++;
+                log.WriteLine($"peer dropped: peer {d.Peer} (slot {d.Player}) at tick {d.Tick}, {d.Reason}; the match goes on without it");
+            };
             while (wall.Elapsed.TotalSeconds < capSeconds)
             {
                 long now = Micros(wall);
@@ -191,6 +199,12 @@ internal static class LanPeer
                 }
                 if (host.Desync is not null) break;
                 if (host.Tick == o.Ticks && host.HashesCompared + host.HashesUnchecked >= expected) { finished = true; break; }
+                // S60: a dropped joiner never sends the rest of its hashes; once every live joiner has stepped to the end, wait 5 s more and finish
+                if (host.Tick == o.Ticks && joined.Any(host.IsDropped) && joined.Where(id => !host.IsDropped(id)).All(id => host.ProgressOf(id) >= o.Ticks - 1))   // progress is the last stepped tick
+                {
+                    endSeen ??= now;
+                    if (now - endSeen.Value >= 5_000_000) { finished = true; break; }
+                }
                 Thread.Sleep((int)PollSleepMs);
             }
 
@@ -208,6 +222,7 @@ internal static class LanPeer
                 long flush = Micros(wall) + 500_000;   // let the final chat and acks leave
                 while (Micros(wall) < flush) { host.Update(Micros(wall)); Thread.Sleep((int)PollSleepMs); }
             }
+            log.WriteLine($"dropped joiners: {droppedDuring}");
             log.WriteLine("commands by slot: " + string.Join(", ", Enumerable.Range(0, o.Players).Select(p => $"{p}={bundles.Sum(b => b.Commands.Count(c => c.Player == p))}")) + $", rejected {host.RejectedCommands}");
             bool replay = finished && LanSoak.Replay(map, rules, rulesHash, sopt, bundles) == final;
             double rtt = rttCount == 0 ? 0 : (double)rttSum / rttCount;
