@@ -11,7 +11,7 @@ credits_pitchblende = 300
 harvest_ticks_per_unit = 4
 unload_ticks_per_unit = 2
 regrowth_interval_ticks = 1200
-# reseed_mined_ticks = 0   # S59 (B-03, D-385): >0 = mined-out ashfall cells of the starting map come back at density 1 once per this many ticks; off
+reseed_mined_ticks = 24000   # S60 (Q-s59-1 b, D-391; key from S59 D-385): mined-out ashfall cells of the starting map come back at density 1 once per this many ticks (0 = off)
 sell_refund_permille = 500
 repair_cost_permille = 500
 repair_hp_per_tick = 2
