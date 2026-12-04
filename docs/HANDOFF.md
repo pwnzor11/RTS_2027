@@ -1,5 +1,5 @@
 # Handoff: Session 61 — B-01 Left Behind v Expedition check, M9-15 game-window check, the next milestone
-Last commit: `docs: session 60 checkpoint` on integ-s60 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+Last commit: `docs: Session 60 handoff` (and its last-commit fix) on integ-s60 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
 VM has no git-lfs; pull from Windows when LFS files change; no LFS file changed in s60).
 Where things stand: ore reseed is on every 24 000 ticks (D-391; screen, both tables and a campaign sweep re-measured; dir_11 mission seed 2030). The
 easier-tier tip is a setting, off (D-390). `Tools lan host` / `lan join` run LAN matches across real machines; the cluster test passed (x86 + Pi,
