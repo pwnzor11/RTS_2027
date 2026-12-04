@@ -11,6 +11,8 @@
 #   expansion_tick_permille  multiplies the tier's expansion_tick (500 = twice as early); a tier with no expansion uses a base of 4800.
 #                            s57: inert when the repertoire already lists two refineries (the expansion only adds a missing one)
 #   infantry_share, vehicle_share, air_share   unit spending targets, permille, sum 1000
+#   army_before_tech         optional (S59, D-383): tech steps (research, tier gates, air, superweapon) wait until the AI has this many army
+#                            units; 0 or absent = no hold
 
 
 [tempo]

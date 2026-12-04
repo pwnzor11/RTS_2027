@@ -18,7 +18,8 @@ public sealed record OpenerDef(
     int ExpansionTickPermille,       // multiplies the tier's expansion_tick (500 = twice as early)
     int InfantrySharePermille,       // composition target shares (sum 1000 across the three)
     int VehicleSharePermille,
-    int AirSharePermille);
+    int AirSharePermille,
+    int ArmyBeforeTech = 0);         // S59 (D-383): tech steps (research, gates, air, superweapon) wait for this many army units; 0 = no hold
 
 /// <summary>S56 A-09: the openers per faction, in file order (a <see cref="Rts.Sim.Core.BuildPlan.Opener"/> is an index into
 /// <see cref="For"/>). A missing file gives an empty catalog (no plans; every tier plays as today).</summary>
@@ -65,7 +66,7 @@ public sealed class OpenerCatalog
     public IReadOnlyList<OpenerDef> For(Faction faction) => _byFaction.TryGetValue(faction, out var list) ? list : [];
 
     private static readonly string[] OpenerKeys =
-        ["id", "faction", "title", "summary", "repertoire", "expansion_tick_permille", "infantry_share", "vehicle_share", "air_share"];
+        ["id", "faction", "title", "summary", "repertoire", "expansion_tick_permille", "infantry_share", "vehicle_share", "air_share", "army_before_tech"];
 
     /// <summary>Loads data/ai/openers.toml from <paramref name="aiDir"/>. Problems are collected and thrown as one <see cref="RulesException"/>;
     /// a missing file returns <see cref="Empty"/>.</summary>
@@ -144,8 +145,9 @@ public sealed class OpenerCatalog
         int inf = Int(t, where, "infantry_share", 0, 1000, -1, problems), veh = Int(t, where, "vehicle_share", 0, 1000, -1, problems), air = Int(t, where, "air_share", 0, 1000, -1, problems);
         if (inf >= 0 && veh >= 0 && air >= 0 && inf + veh + air != 1000)
             problems.Add(new RulesProblem(FileName, where, $"infantry_share + vehicle_share + air_share must be 1000, got {inf + veh + air}"));
+        int abt = Int(t, where, "army_before_tech", 0, 200, 0, problems);   // S59 (D-383): optional, 0 = off
         if (problems.Count > before || id is null || title is null || summary is null || faction is null) return null;
-        return new OpenerDef(id, faction.Value, title, summary, rep, exp, inf, veh, air);
+        return new OpenerDef(id, faction.Value, title, summary, rep, exp, inf, veh, air, abt);
     }
 
     private static string? Str(TomlTable t, string where, string key, List<RulesProblem> problems)
