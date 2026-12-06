@@ -45,6 +45,7 @@ public static class DifficultyLoader
         "respond_to_attacks",   // M4-16 s38: Authority tiers 2+ do better without the defence-response code path
         "grow_bags",   // s40: tier-2/3 unit types without respond_to_attacks
         "wave_reinforce_ticks", "wave_search",   // s41 (M13-45)
+        "build_repertoire",   // s62 (B-04): a faction's own fixed build order at one tier (ids of that faction; the shared tier's list is another faction's)
     ];
 
     /// <summary>The data/ai/difficulty.toml beside the nearest data/rules above <paramref name="startDirectory"/>, or null.</summary>
@@ -248,6 +249,9 @@ public static class DifficultyLoader
     /// <summary>The faction index (0 authority, 1 directorate, 2 left_behind, 3 expedition: the order of <see cref="FactionIds"/>) to <c>Faction</c> enum value.</summary>
     private static readonly int[] FactionEnum = [0, 1, 3, 4];
 
+    /// <summary>s62 (B-04): the structure id prefix of each faction in <see cref="FactionIds"/> order.</summary>
+    private static readonly string[] FactionPrefix = ["auth_", "dir_", "lb_", "exp_"];
+
     /// <summary>S15 lbknob: applies the <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> tables to the loaded tiers.</summary>
     private static List<DifficultyProfile> ApplyOverrides(List<DifficultyProfile> tiers, List<(int Faction, int Tier, TomlTable Table, string Id)> overrides, string file, List<RulesProblem> problems)
     {
@@ -272,6 +276,11 @@ public static class DifficultyLoader
             int? grow = Opt(table, id, "grow_bags", -1, 1, b.GrowBags, file, problems);
             int? reinforce = Opt(table, id, "wave_reinforce_ticks", 0, 100000, b.WaveReinforceTicks, file, problems);   // s41
             int? search = Opt(table, id, "wave_search", 0, 1, b.WaveSearch ? 1 : 0, file, problems);   // s41
+            IReadOnlyList<string>? order = Ids(table, id, "build_repertoire", file, problems);   // s62 (B-04)
+            if (order is not null)
+                foreach (string s in order)
+                    if (!s.StartsWith(FactionPrefix[f], StringComparison.Ordinal))
+                        problems.Add(new RulesProblem(file, id + ".build_repertoire", $"'{s}' is not a {FactionIds[f]} structure (ids start with '{FactionPrefix[f]}')"));
             if (problems.Count > before) continue;
             DifficultyProfile o = b with
             {
@@ -279,6 +288,7 @@ public static class DifficultyLoader
                 RetreatHealthPct = ret!.Value, RetreatRatioPct = rr!.Value, UnitReserve = res!.Value, ArmyCap = cap!.Value, ArmyCapUntilTick = capUntil!.Value,
                 RespondToAttacks = respond!.Value == 1, GrowBags = grow!.Value,
                 WaveReinforceTicks = reinforce!.Value, WaveSearch = search!.Value == 1,
+                BuildRepertoire = order ?? b.BuildRepertoire,
             };
             result[idx] = b.WithFactionOverride(FactionEnum[f], o);
         }

@@ -1047,3 +1047,14 @@ three more owner questions (O-09, O-10, B-02).
 **Problems / notes:** `git reset --hard` in the cloud clone was refused (read the docs with `git show origin/main:...` instead); s61c/s61d were stopped
 early once the levers had clearly failed.
 **Next session should:** HANDOFF "Start here".
+
+## Session 62 · 2026-12-06 (B-04 fix: the Expedition's tier-1/2 build order)
+**Outcome:** owner: "do the B-04 code fix now". A one-game trace found the cause: the tier-1 Expedition buys its navy early (18 structures v 10
+by tick 6 000) because the shared tier-1 order holds Authority ids. Code: `build_repertoire` allowed in `[faction.<id>.tierN]` tables (with a
+prefix check and tests). Five cluster screens (build order x army caps at tiers 1 and 2, with both ladder rows); the navy-free order helps v the
+Authority, not v the Directorate, and strains the ladder. Owner chose the global compromise: tiers 1-2 navy-free, caps 12/16 (D-396). Decide:
+v the Authority T1 13 -> 27 %, T2 29 -> 60 %; Left Behind rows and 3 v 2 (41 %) worse; campaign sweep unchanged (168 cases).
+**Decisions:** D-396. **Questions:** one in chat (answered: global compromise).
+**Helpers:** none. Lead: trace, loader change, screens, decide, sweep, docs.
+**Problems / notes:** one screen was submitted with too few indices (fixed by an offset job); three screens stopped once the decide replaced them.
+**Next session should:** HANDOFF "Start here".

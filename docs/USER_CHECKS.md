@@ -1010,3 +1010,8 @@ Numbers: docs/balance/s60_session.md; LAN: docs/reviews/2026-12-04_s60_lan_clust
 - Headless LAN test of your own (tools folder, two PCs): PC 1 `dotnet Tools.dll lan host --players 2 --ticks 2000 --advertise`, PC 2
   `dotnet Tools.dll lan join --discover`; both end with a line "LAN RESULT ... finished=true ... desyncs=0" and the same `final=` value; the host
   line also says `replay=ok`. The firewall may ask on PC 1 the first time.
+
+## Session 62 — the Expedition AI at tiers 1-2 (D-396)
+- Skirmish v an Expedition AI at Recruit or Regular: it no longer builds a Quay, Shipyard or Flight Deck early; it builds a second Hover Yard and
+  Billet and attacks with larger groups (up to 12 units at Recruit, 16 at Regular). At Veteran and above it plays as before (navy included).
+  It should feel tougher at the two low tiers, especially for an Authority player. Numbers: docs/balance/s62_session.md.

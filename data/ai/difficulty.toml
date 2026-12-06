@@ -167,10 +167,15 @@ naval_return_pct = 50   # an idle ship below 50 % health sails to the Drydock, b
 # M4-16 s39 (D-291): the Expedition ladder was flat and draw-heavy at tiers 4-5 (5 v 1 60 %, 43 % draws; 4 v 3 41 %, 128 games, rust_belt) for the same
 # reason as the Authority's (D-287): respond_to_attacks. Off at tiers 4-5: 5 v 1 96 %, 5 v 3 94 %, 4 v 3 95 %, draws 3-9 % (docs/balance/s39_balance.md).
 [faction.expedition.tier1]
-army_cap = 10  # (tune) s42: Expedition tiers 1-3 played alike (2 v 1 51 %, 3 v 2 46 %); caps on tiers 1 and 2 only, no tier-3 row moves
+# s62 (B-04, D-396): owner chose the global compromise. The default order spends early money on the navy (Quay, Shipyard, Destroyer, Flight Deck);
+# at tiers 1-2 the Expedition builds a second Hover Yard and Billet instead. v the Authority up, v the Directorate about level, v the Left Behind
+# and the tier ladder worse (docs/balance/s62_session.md).
+army_cap = 12  # (tune) s42 10; s62 12 with the navy-free order
+build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
 
 [faction.expedition.tier2]
-army_cap = 14  # (tune) s42 (with tier 1 cap 10)
+army_cap = 16  # (tune) s42 14; s62 16 with the navy-free order (14: tier 1 beats tier 2; 18: tier 2 beats tier 3)
+build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
 
 [faction.expedition.tier4]
 respond_to_attacks = 0  # (tune) s39, owner-confirmed s40
