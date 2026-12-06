@@ -1035,3 +1035,15 @@ one moved), six LAN pod runs (x86 + Pi, discovery, 4 players, 20 000 ticks tier 
 LAN binaries were built in the cloud and shipped in parts; a force-deleted LAN pod left its process holding the UDP port; the first headless host never
 finished after a drop (fixed). The 30 000-tick table run was cut to seeds 1-32 mid-run (configmap edit) for time.
 **Next session should:** HANDOFF "Start here".
+
+## Session 61 · 2026-12-06 (B-01 check; B-04 measured; stale rows closed; art sheets for O-08)
+**Outcome:** resumed level with main (s60 merged). Owner: "do it all, give what you can to the cluster". M15-11 turned out done since s45; the M10
+leftovers hold nothing buildable (M10-27 waits on the owner's log). Cluster: B-01 Left Behind v Expedition on fresh seeds (in band, no table, D-393);
+the Expedition tier ladder v every faction (tiers 1-3, four maps) and two tier-1 lever screens (army cap, respond_to_attacks, attack threshold): no
+data lever helps, the gap is AI code (D-394). Eleven stale BACKLOG/ROADMAP rows closed. Contact sheets of the shipped art made for O-08 and sent with
+three more owner questions (O-09, O-10, B-02).
+**Decisions:** D-393, D-394. **Questions:** four sent in chat (HANDOFF "Start here" 1).
+**Helpers:** none. Lead: cluster runs, a one-game trace, contact sheets, docs.
+**Problems / notes:** `git reset --hard` in the cloud clone was refused (read the docs with `git show origin/main:...` instead); s61c/s61d were stopped
+early once the levers had clearly failed.
+**Next session should:** HANDOFF "Start here".

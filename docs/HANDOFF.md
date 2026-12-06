@@ -1,30 +1,38 @@
-# Handoff: Session 61 — B-01 Left Behind v Expedition check, M9-15 game-window check, the next milestone
-Last commit: `docs: Session 60 handoff` (and its last-commit fix) on integ-s60 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
-VM has no git-lfs; pull from Windows when LFS files change; no LFS file changed in s60).
-Where things stand: ore reseed is on every 24 000 ticks (D-391; screen, both tables and a campaign sweep re-measured; dir_11 mission seed 2030). The
-easier-tier tip is a setting, off (D-390). `Tools lan host` / `lan join` run LAN matches across real machines; the cluster test passed (x86 + Pi,
-discovery, 4 players, 20 000 ticks, a mid-match drop; D-392), so M9-15 is only the game windows now. D-384 confirmed. Save format 17, replay 18, LAN
-protocol 2, lobby blob 5 (unchanged). Decisions up to D-392. OPEN_QUESTIONS: none open. PENDING Q-s56-1 in code (expansion base 4800, plan slack 500,
-air thresholds; lead's values, unchanged).
+# Handoff: Session 62 — owner answers (O-08 art, O-09, O-10, B-02), then a build milestone
+Last commit: `docs: Session 61 handoff` on integ-s61 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+VM has no git-lfs; pulling there needs delete permission for git's lock files; no LFS file changed in s61).
+Where things stand: s61 was measurement and clean-up, no code change. B-01 Left Behind v Expedition is in band on fresh seeds (D-393). B-04: the
+Expedition AI wins some games v every faction at tier 1; no data lever closes the tier-1 gap v the Authority and Directorate; a fix is AI code
+(D-394). M15-11 was already done in s45 (6ee64d1); eleven stale BACKLOG/ROADMAP rows closed. Decisions up to D-394. OPEN_QUESTIONS: none filed; four
+owner questions were sent in chat (below). PENDING Q-s56-1 in code (unchanged).
 
-## Start here (session 61; shown to the user as the plan; nothing starts until they say go)
-1. **Pick the next milestone with the owner** if s60 did not settle it: open roadmap items are M7-14 (Expedition play-test), M15-11 (Expedition and Left
-   Behind infantry art fan-out), M9-15 (game windows only), the M10 polish leftovers; BACKLOG B-02, B-04, B-05, B-07/O-06, O-03, O-08..O-11.
-2. **B-01 check:** Left Behind v Expedition on layout 2 Glass Coast (~63) and layout 1 Mountains (~62) after the reseed: 256 games each with reseed on
-   (build main after the s60 merge, seeds 65-192 so they are fresh), then a matchup table only if a cell holds above 60 (docs/balance/s60_session.md §4).
-3. **M9-15** (owner time): USER_CHECKS session 60 list.
+## Start here (session 62; shown to the user as the plan; nothing starts until they say go)
+1. **Owner answers sent in s61 chat** (log them as decisions): O-08 approve the art pass (contact sheets in the laptop folder `scratch/s61/O-08_*.png`,
+   rebuilt by `scratch/s61/contact61.py data/sprites <out>`); O-09 keep tut_01 plain; O-10 keep computed pars and close; B-02 fold into B-01 and close.
+   Recommendations: approve / keep plain / keep computed / fold.
+2. **Pick a build milestone** (the owner wanted all of s61's list done; the only build items left are code jobs):
+   - B-04 code fix: Expedition production at tiers 1-2 (spend piled cash, a second hover yard or adapt_build at tier 1), screened against the
+     Authority and Directorate tier-1/2 rows and the Expedition ladder (docs/balance/s61_session.md §2 has the baseline and job scripts).
+   - Low-tier ladder parity across factions (the Left Behind tier 1 loses ~80 % to the Expedition).
+   - Owner-time items: M7-14 Expedition play-test, M9-15 game windows, M10-27 voice log.
 
 ## Half-finished work
-- Nothing in code. Cluster jobs read: s60r, s60k1, s60k2, s60f1, s60f2, s60sw, LAN pods l1-l6 (outputs /work/out/...). The secret `anthropic-key` stays (D-388).
+- Nothing in code. Cluster jobs read: s61b, s61t; s61c and s61d stopped on purpose (enough data). No LAN pods.
 
 ## Waiting on the user
-- Merge of the session-60 PR if CI was still running at the end; play-checks (USER_CHECKS sessions 44-60).
-- Delete the branches on GitHub (the session's proxy refuses it): integ-s56, integ-s57, integ-s58, integ-s59, s58-cv2, s58-cv3, s58-cv4, wp/m9-16 if pushed,
-  and integ-s60 after its merge.
-- M9-15 game-window check; huntsman: power brick, BIOS After Power Loss = Power On, NVMe reseat (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Earlier: M7-14 Expedition play-test; M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
+- The four answers above; the session-61 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-60).
+- Delete the branches on GitHub (the session refuses it): integ-s56, integ-s57, integ-s58, integ-s59, integ-s60, s58-cv2, s58-cv3, s58-cv4, and integ-s61
+  after its merge.
+- M9-15 game-window check; M7-14 Expedition play-test; huntsman power brick / BIOS / NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
+- Earlier: M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
 
 ## How to run this session
+- Session 61 lessons:
+  - **Check a ROADMAP item against git before planning it:** M15-11 had been done for 11 sessions (`git log --grep` on its BACKLOG id found it).
+  - **Fresh-seed checks beat delta estimates:** s60's "~62-63" cells were 57-59 on 256 fresh games.
+  - A per-faction tier key can look like the cause (cap 10 < wave 12) and still not be it: screen before concluding; watch the ladder row too.
+  - Contact sheets from the shipped sheets: `scratch/s61/contact61.py` (reads the sprite manifests, recolours house paint, 8 facings + walk).
+
 - Session 60 lessons:
   - **A headless two-process LAN test needs pods on the host network** (`hostNetwork: true`, `nodeName` per pod): then nodes are on the home subnet and
     discovery broadcast works. k3s-cluster `claude/rts/s60/lan60.py <name> <bin dir> <host node> <join nodes> "<host args>" "<join args>"`; one LAN pod per
