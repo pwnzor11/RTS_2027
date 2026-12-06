@@ -1,18 +1,17 @@
-# Basic Training
+CRA FIELD COMMAND  //  NORTHERN RANGE  //  TRAINING
+TO: NEW COMMANDER
+RE: BASIC TRAINING
 
-**Authority. Training ground, northern range.**
+1. EVERY COMMANDER STARTS HERE. SHORT, SAFE DRILL. NOTHING ON THIS RANGE CAN END YOUR CAREER. THERE IS NO CLOCK.
 
-Every Commander starts here. This is a short, safe drill: nothing on this range can end your career, and there is no clock.
-An Instructor will talk you through each lesson over the radio and mark your current objective.
+2. AN INSTRUCTOR WILL TALK YOU THROUGH EACH LESSON OVER THE RADIO AND MARK YOUR CURRENT OBJECTIVE.
 
-You will learn to:
+3. LESSONS: SELECT SOLDIERS AND MOVE THEM. ATTACK A TARGET. BUILD A POWER PLANT, THEN A BARRACKS. TRAIN INFANTRY. COLLECT PITCHBLENDE WITH AN ASHFALL REFINERY AND A SCRAPER. DEFEAT A SMALL ENEMY CAMP.
 
-1. Select soldiers and move them.
-2. Attack a target.
-3. Build a Power Plant, then a Barracks.
-4. Train infantry.
-5. Collect pitchblende with an Ashfall Refinery and a Scraper.
-6. Defeat a small enemy camp.
+4. YOU HAVE: ONE CONSTRUCTION YARD, FOUR RIFLEMEN.
 
-You begin with a Construction Yard and four riflemen. The range is small: your base sits in the north-west corner, the practice
-target is due east, and the enemy camp is in the far north-east. Take your time, and watch the objective list on the right.
+5. GROUND: SMALL RANGE. YOUR BASE IN THE NORTH-WEST CORNER. PRACTICE TARGET DUE EAST. ENEMY CAMP IN THE FAR NORTH-EAST.
+
+6. TAKE YOUR TIME. WATCH THE OBJECTIVE LIST ON THE RIGHT.
+
+-- END OF MESSAGE --

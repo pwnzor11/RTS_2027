@@ -1042,7 +1042,7 @@ leftovers hold nothing buildable (M10-27 waits on the owner's log). Cluster: B-0
 the Expedition tier ladder v every faction (tiers 1-3, four maps) and two tier-1 lever screens (army cap, respond_to_attacks, attack threshold): no
 data lever helps, the gap is AI code (D-394). Eleven stale BACKLOG/ROADMAP rows closed. Contact sheets of the shipped art made for O-08 and sent with
 three more owner questions (O-09, O-10, B-02).
-**Decisions:** D-393, D-394. **Questions:** four sent in chat (HANDOFF "Start here" 1).
+**Decisions:** D-393..D-395. **Questions:** four sent in chat and answered the same session (D-395: art approved, tut_01 telegram, pars kept, B-02 folded).
 **Helpers:** none. Lead: cluster runs, a one-game trace, contact sheets, docs.
 **Problems / notes:** `git reset --hard` in the cloud clone was refused (read the docs with `git show origin/main:...` instead); s61c/s61d were stopped
 early once the levers had clearly failed.
