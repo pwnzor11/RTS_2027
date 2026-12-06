@@ -53,6 +53,10 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after session 62 (2026-12-06)
+B-04 done as the owner's global compromise (D-396): `build_repertoire` in faction tier tables; Expedition tiers 1-2 build no early navy, caps 12/16.
+New follow-ups: the Expedition tier ladder (3 v 2 41 %), the Left Behind at tiers 1-2 (loses 83-93 % to the Expedition).
+
 ## Status after session 61 (2026-12-06)
 B-01 Left Behind v Expedition: in band on fresh seeds, no table (D-393). B-04 measured: the Expedition AI wins some games v every faction at tier 1
 (13 % v the Authority pooled), no data lever closes the gap, a code fix is open (D-394). Stale rows closed (M15-04, V-03, O-04..O-07, O-11/T-10, B-03, B-05..B-07).
@@ -255,7 +259,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | B-01 | 24-row 35-65 % goal "stays as later work" | D-310 | Ash Auth v Dir 23.6 %, Rust Auth v LB 75.1 % (docs/balance/s42_balance.md) | L | yes (new decision to unfreeze) |
 | B-02 | Per-map causes: Auth v Dir Ash 13 %, Dir v LB Rust 20 %, Dir v Exp Glass 18 % (s39 numbers) | M13-37, Q-87 (c) "24 per-map rows later" | ROADMAP M13-37 "Still open" | L | yes |
 | B-03 | ~~Late-game draws 15.4 % (Glass Coast ore exhaustion), income freezes~~ done s60: reseed on every 24 000 ticks (D-391) | M13-23, M13-40 | s38 "no change" | M | yes |
-| B-04 | M7-14 acceptance: Expedition AI never wins at tier 1 v Authority; §6 bullet 1 — s61: AI wins 6-27 % per map at tier 1 v the Authority; no data lever helps; code work (D-394) | ROADMAP M7-14 `[ ]` | s38 note | M | yes |
+| B-04 | ~~M7-14 acceptance: Expedition AI never wins at tier 1 v Authority; §6 bullet 1 — s61: AI wins 6-27 % per map at tier 1 v the Authority; no data lever helps; code work (D-394)~~ done s62 (D-396): navy-free order at tiers 1-2, v the Authority T1 27 %, T2 60 %; costs: Left Behind rows, Expedition 3 v 2 41 % | ROADMAP M7-14 `[ ]` | s38 note | M | yes |
 | B-05 | ~~Authority tier 5 v 1 at 72-76 % (90 % target dropped D-298)~~ closed by D-298 (90 % target dropped) | M4-16 `[~]` | closed by decision, row still open | S | no |
 | B-06 | ~~Glass Coast field density decision (Q-70)~~ done s44 | D-208 | superseded by D-294? not stated | S | yes |
 | B-07 | ~~"assumed, confirm" balance numbers: D-290..D-294, D-304, D-306..D-309, D-311 (Second Drift 24)~~ done s44 | USER_CHECKS s39-s43 | D-310 froze without per-item confirm | S | yes |

@@ -14,6 +14,25 @@ public sealed class ExpeditionAiTests(ITestOutputHelper log)
 {
     private static DifficultyProfile Tier(int tier) => TestWorld.Tiers[tier - 1];
 
+    /// <summary>s62 (D-396): the shipped Expedition tiers 1-2 build no early navy; the naval tests below keep the old default order (navy first)
+    /// at the tier's numbers, so the naval code paths stay covered.</summary>
+    private static DifficultyProfile NavalTier(int tier) =>
+        TestWorld.Tiers[tier - 1].ForFaction((int)Faction.Expedition) with { BuildRepertoire = Array.Empty<string>(), ArmyCap = tier == 1 ? 10 : 14 };
+
+    [Fact]
+    public void ShippedTiers1And2BuildNoEarlyNavy()   // s62 (D-396, B-04)
+    {
+        foreach (int tier in new[] { 1, 2 })
+        {
+            var order = Tier(tier).ForFaction((int)Faction.Expedition).BuildRepertoire;
+            Assert.NotEmpty(order);
+            Assert.DoesNotContain("exp_quay", order);
+            Assert.DoesNotContain("exp_shipyard", order);
+            Assert.DoesNotContain("exp_flight_deck", order);
+        }
+        Assert.Empty(Tier(3).ForFaction((int)Faction.Expedition).BuildRepertoire);   // tier 3 up: the default order, navy included
+    }
+
     [Fact]
     public void ItDeploysADepotAndBuildsMoreWithinFiveMinutes()
     {
@@ -54,7 +73,7 @@ public sealed class ExpeditionAiTests(ITestOutputHelper log)
     public void ItBuildsAShipyardAndTwoWarshipsByMinuteFifteenAndOrdersNavalAction()
     {
         // no enemy AI: the fleet's own economy and orders are measured (peaks, so a later loss does not hide them)
-        var rig = new ExpeditionRig(Tier(2), enemyAi: false);
+        var rig = new ExpeditionRig(NavalTier(2), enemyAi: false);
         int peakShips = 0, peakYards = 0;
         rig.Run(18000, () =>
         {
@@ -95,7 +114,7 @@ public sealed class ExpeditionAiTests(ITestOutputHelper log)
     {
         // M7-10 (S11): the fleet is not only an escort. A group of warships (escort and reserve left out) sails to a firing position at a visible
         // coastal enemy building and fires (an AttackMove to the firing cell, then Attack on the building).
-        var rig = new ExpeditionRig(Tier(2), Faction.Authority, enemyProfile: Tier(1));   // a Recruit-tier Authority
+        var rig = new ExpeditionRig(NavalTier(2), Faction.Authority, enemyProfile: Tier(1));   // a Recruit-tier Authority
         int peakShips = 0, firstYard = -1, firstShip = -1;
         rig.Run(18000, () =>
         {
@@ -123,7 +142,7 @@ public sealed class ExpeditionAiTests(ITestOutputHelper log)
         // other ships go out on a strike, all gated by the Expedition plan flags rather than the tier number.
         ExpeditionPlan plan = ExpeditionPlan.For(1);
         Assert.True(plan.Escorts >= 1 && plan.Fleet >= 3);
-        var rig = new ExpeditionRig(Tier(1), Faction.Directorate);
+        var rig = new ExpeditionRig(NavalTier(1), Faction.Directorate);
         rig.Run(12000, () => rig.Ai.EscortOrders >= 1 && rig.Ai.FleetStrikes >= 1);
         log.WriteLine($"tick {rig.Sim.Tick}: escorts {rig.Ai.EscortOrders}, strikes {rig.Ai.FleetStrikes}, attack-moves {rig.ShipAttackMoves} :: {rig.Ai.ExpeditionDebug}");
         Assert.True(rig.Ai.EscortOrders >= 1, "an escort was sent to the dock or a tender");

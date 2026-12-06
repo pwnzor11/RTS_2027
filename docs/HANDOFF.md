@@ -1,32 +1,35 @@
-# Handoff: Session 62 — owner answers (O-08 art, O-09, O-10, B-02), then a build milestone
-Last commit: `docs: Session 61 handoff` on integ-s61 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
-VM has no git-lfs; pulling there needs delete permission for git's lock files; no LFS file changed in s61).
-Where things stand: s61 was measurement and clean-up, no code change. B-01 Left Behind v Expedition is in band on fresh seeds (D-393). B-04: the
-Expedition AI wins some games v every faction at tier 1; no data lever closes the tier-1 gap v the Authority and Directorate; a fix is AI code
-(D-394). M15-11 was already done in s45 (6ee64d1); eleven stale BACKLOG/ROADMAP rows closed. Decisions up to D-394. OPEN_QUESTIONS: none filed; four
-owner questions were sent in chat (below). PENDING Q-s56-1 in code (unchanged).
+# Handoff: Session 63 — the Expedition tier ladder after B-04, or the next milestone
+Last commit: `docs: Session 62 handoff` on integ-s62 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+VM has no git-lfs; pulling there needs delete permission for git's lock files; no LFS file changed in s62).
+Where things stand: B-04 shipped as the owner's global compromise (D-396): `build_repertoire` is allowed in `[faction.<id>.tierN]` tables; the
+Expedition's tiers 1-2 build a navy-free order with army caps 12/16. v the Authority tier 1 13 -> 27 %, tier 2 29 -> 60 %; the Left Behind rows
+and the Expedition's own 3 v 2 (69 -> 41 %) got worse; campaign sweep unchanged. Decisions up to D-396. OPEN_QUESTIONS: none.
+PENDING Q-s56-1 in code (unchanged).
 
-## Start here (session 62; shown to the user as the plan; nothing starts until they say go)
-1. **Owner answers sent in s61 chat** (log them as decisions): O-08 approve the art pass (contact sheets in the laptop folder `scratch/s61/O-08_*.png`,
-   rebuilt by `scratch/s61/contact61.py data/sprites <out>`); O-09 keep tut_01 plain; O-10 keep computed pars and close; B-02 fold into B-01 and close.
-   Recommendations: approve / keep plain / keep computed / fold.
-2. **Pick a build milestone** (the owner wanted all of s61's list done; the only build items left are code jobs):
-   - B-04 code fix: Expedition production at tiers 1-2 (spend piled cash, a second hover yard or adapt_build at tier 1), screened against the
-     Authority and Directorate tier-1/2 rows and the Expedition ladder (docs/balance/s61_session.md §2 has the baseline and job scripts).
-   - Low-tier ladder parity across factions (the Left Behind tier 1 loses ~80 % to the Expedition).
-   - Owner-time items: M7-14 Expedition play-test, M9-15 game windows, M10-27 voice log.
+## Start here (session 63; shown to the user as the plan; nothing starts until they say go)
+1. **Ask the owner** whether the Expedition ladder (tier 3 now loses to tier 2, 41 %) needs work: options in docs/balance/s62_session.md §4
+   (tier-2 cap 14-15, or a navy-free start at tier 3 with a full tier-3 re-measure).
+2. **Low-tier Left Behind** (loses 83-93 % to the Expedition at tiers 1-2; its own tier-1/2 AI was already the weakest): a screen like s62's.
+3. Owner-time items: M7-14 Expedition play-test (now with the new tier-1/2 Expedition), M9-15 game windows, M10-27 voice log.
 
 ## Half-finished work
-- Nothing in code. Cluster jobs read: s61b, s61t; s61c and s61d stopped on purpose (enough data). No LAN pods.
+- Nothing in code. Cluster jobs read: s62e..s62k, s62sw; s62h/i/j stopped early on purpose (the decide replaced them).
 
 ## Waiting on the user
-- The four answers above; the session-61 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-60).
-- Delete the branches on GitHub (the session refuses it): integ-s56, integ-s57, integ-s58, integ-s59, integ-s60, s58-cv2, s58-cv3, s58-cv4, and integ-s61
-  after its merge.
+- The session-62 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-62).
+- Laptop folder: `art/booklet/authority/auth_airfield.png` (an LFS file) is missing from the working tree there; restore it from Windows with
+  `git checkout -- art/booklet/authority/auth_airfield.png`.
+- Delete the branches on GitHub (the session refuses it): integ-s56..integ-s62, integ-s61b, s58-cv2, s58-cv3, s58-cv4.
 - M9-15 game-window check; M7-14 Expedition play-test; huntsman power brick / BIOS / NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
-- Earlier: M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
 
 ## How to run this session
+- Session 62 lessons:
+  - **Trace one game before screening levers:** the building count (18 v 10) pointed at the build order in one run; four blind lever screens in s61 had not.
+  - **Every strength change at one tier needs the ladder rows beside it** (n v n-1 and n+1 v n): a stronger tier 1 or 2 breaks the order quickly.
+  - **Count list lines times chunks before submitting** (s62f was submitted with --n 208 of 256; s62g ran the rest with an index offset).
+  - The Expedition's navy helps against the Directorate and costs against the Authority and the Left Behind: matchup-scoped build orders would
+    need per-tier matchup keys (not built).
+
 - Session 61 lessons:
   - **Check a ROADMAP item against git before planning it:** M15-11 had been done for 11 sessions (`git log --grep` on its BACKLOG id found it).
   - **Fresh-seed checks beat delta estimates:** s60's "~62-63" cells were 57-59 on 256 fresh games.

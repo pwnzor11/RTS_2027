@@ -2913,3 +2913,12 @@ No shipped lever closes the tier-1 gap: `[faction.expedition.tier1]` army_cap 14
 each left the Authority and Directorate rows equal or lower, and cap 14 / T16 broke the Expedition ladder (2 v 1 60.9 -> 38.3 / 26.2 %). The gap is
 AI code (tier-1 Expedition production: cash piles up, one hover yard, no adapt_build at tier 1). docs/balance/s61_session.md §2.
 **Alternatives:** ship army_cap 14 (no gain, ladder lost). **Status:** recorded; a code fix is a later choice for the owner.
+
+### D-396 · 2026-12-06 · Session 62: B-04, the Expedition builds no early navy at tiers 1-2 (global compromise)
+**Decision:** `build_repertoire` is now allowed in `[faction.<id>.tierN]` tables (the faction's own fixed order at one tier; ids must carry its
+prefix). The Expedition's tiers 1 and 2 use a navy-free order (a second Hover Yard and Billet instead of the Quay, Shipyard and Flight Deck) with
+army caps 12 and 16 (were 10 and 14). Decide, 256 games a row: Expedition v the Authority tier 1 13.1 -> 27.3 %, tier 2 28.7 -> 60.2 %; v the
+Directorate 15.2 -> 18.3 % and 53.4 -> 53.9 %; v the Left Behind 81.2 -> 93.4 % and 55.5 -> 82.8 %; ladder 2 v 1 60.9 -> 59.8 %, 3 v 2 68.6 -> 41.4 %.
+Campaign sweep: none of 168 cases moved. Tiers 3-5 unchanged. **Why:** owner, after the first screens showed the navy helps against the
+Directorate and costs against the Authority: "ship a global compromise". **Alternatives:** Authority-only matchup tables (needs per-tier matchup
+keys, recommended by the lead); park it. **Status:** owner decision. docs/balance/s62_session.md.
