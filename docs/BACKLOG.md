@@ -212,7 +212,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 |---|---|---|---|---|---|
 | V-01 | Unit voice barks (select/move acknowledgements) | D-214 "Piper barks later with M8-18"; D-234 Q-83 "unit barks after the SFX picks" | sounds.toml `unit_select`/`move_ack` are click samples; no unit voice folder (data/audio/voice has 12 leader/instructor dirs) | M | no (approved order) |
 | V-02 | Radio voice silent on the owner's PC | M10-27 `[~]`, D-285 | diagnostics only; root cause waits for the owner's log | S | yes (owner log) |
-| V-03 | Expedition + Left Behind infantry art pass (11 units) | M15-11 `[ ]` | helper stopped by a safeguard; work uncommitted in cloud `/home/claude/wt/infB` only | M | no |
+| V-03 | ~~Expedition + Left Behind infantry art pass (11 units)~~ done s45: 11 sheets rendered on the cluster and landed (6ee64d1); the stopped helper was an earlier attempt | M15-11 `[ ]` | helper stopped by a safeguard; work uncommitted in cloud `/home/claude/wt/infB` only | M | no |
 | V-04 | Art gaps from design 18 that were never built: tread-mark decals, debris chunks, effect budget/priority cap, cloud shadows, road junction/end-cap pieces, water shimmer, additive glow | design 18 §3 (most marked "no pick") | no hits for tread/junction/shimmer/cloud shadow in src; Debris only as props | M | yes (taste) |
 | V-05 | Per-vehicle FX anchors (muzzle, dust) wait for "the next art pass that opens the vehicle scripts" | M10-06b, D-274 | not done | M | no |
 | V-06 | `PlayVoice` decodes an OGG on the game thread every call, no voice limiter; `Song` never disposed (GAMESYS-06) | s43 not changed | | S | no |
@@ -240,7 +240,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | T-07 | Booklet builder keeps "This part is not built yet" fallback pages | tools/booklet/full/book.py:26, part3_factions.py:22 | harmless guards | S | no |
 | T-08 | Fourteen ROADMAP `[~]` rows (M4-16, M7-14, M13-13/16/19/22/23/26/28/29/37, M15-04 ...) never closed after D-310 freeze | ROADMAP | text says "laptop series pending" | S | yes (close by decision) |
 | T-09 | (done s43) README §5 accounting corrected | s43 README | fixed at wrap-up | S | no |
-| T-10 | Branches `integ-s40/41/42` still to delete | HANDOFF | | S | yes |
+| T-10 | ~~Branches `integ-s40/41/42` still to delete~~ done: same as O-11 | HANDOFF | | S | yes |
 | T-11 | Booklet `resolve_rules.py` has a stale key list: the s47 Field Manual rebuild reports 34 unknown keys | s47 booklet rebuild (abf9b4e) | tools/booklet resolve_rules.py own key list | S | no |
 | T-12 | ~~Flaky `Net.Tests` UDP and discovery tests on the Windows runner~~ done s51: wall-clock deadlines in tests stalled on the loaded runner; virtual clock + iteration caps | s47 CI | Windows CI only; no repro on Linux | S | no |
 
@@ -249,11 +249,11 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 |---|---|---|---|---|---|
 | B-01 | 24-row 35-65 % goal "stays as later work" | D-310 | Ash Auth v Dir 23.6 %, Rust Auth v LB 75.1 % (docs/balance/s42_balance.md) | L | yes (new decision to unfreeze) |
 | B-02 | Per-map causes: Auth v Dir Ash 13 %, Dir v LB Rust 20 %, Dir v Exp Glass 18 % (s39 numbers) | M13-37, Q-87 (c) "24 per-map rows later" | ROADMAP M13-37 "Still open" | L | yes |
-| B-03 | Late-game draws 15.4 % (Glass Coast ore exhaustion), income freezes | M13-23, M13-40 | s38 "no change" | M | yes |
+| B-03 | ~~Late-game draws 15.4 % (Glass Coast ore exhaustion), income freezes~~ done s60: reseed on every 24 000 ticks (D-391) | M13-23, M13-40 | s38 "no change" | M | yes |
 | B-04 | M7-14 acceptance: Expedition AI never wins at tier 1 v Authority; §6 bullet 1 | ROADMAP M7-14 `[ ]` | s38 note | M | yes |
-| B-05 | Authority tier 5 v 1 at 72-76 % (90 % target dropped D-298) | M4-16 `[~]` | closed by decision, row still open | S | no |
-| B-06 | Glass Coast field density decision (Q-70) | D-208 | superseded by D-294? not stated | S | yes |
-| B-07 | "assumed, confirm" balance numbers: D-290..D-294, D-304, D-306..D-309, D-311 (Second Drift 24) | USER_CHECKS s39-s43 | D-310 froze without per-item confirm | S | yes |
+| B-05 | ~~Authority tier 5 v 1 at 72-76 % (90 % target dropped D-298)~~ closed by D-298 (90 % target dropped) | M4-16 `[~]` | closed by decision, row still open | S | no |
+| B-06 | ~~Glass Coast field density decision (Q-70)~~ done s44 | D-208 | superseded by D-294? not stated | S | yes |
+| B-07 | ~~"assumed, confirm" balance numbers: D-290..D-294, D-304, D-306..D-309, D-311 (Second Drift 24)~~ done s44 | USER_CHECKS s39-s43 | D-310 froze without per-item confirm | S | yes |
 | B-08 | s18 §2.3 residue: tier-1 defences outranged; Salvo Array and Recruit-AI hand check | s18 README | verify only | S | yes |
 
 ## 9. Owner-only tests / decisions (11 rows)
@@ -262,11 +262,11 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | O-01 | Two-PC LAN test and a Wi-Fi test | M9-15 `[ ]` | never run | S | yes |
 | O-02 | Expedition play-test (M7-14 acceptance) | M7-14 | never run | S | yes |
 | O-03 | Radio voice log for M10-27 | HANDOFF | waiting | S | yes |
-| O-04 | Reconcile D-033 (no CC BY-SA 3.0) with D-188 (0 A.D. props ship) | LICENSING.md:55 OPEN | undecided | S | yes |
-| O-05 | Confirm SFX CC0 assumption | CREDITS.md:34 | assumed | S | yes |
-| O-06 | Confirm s43 assumptions: Second Drift 24, edge reinforcements keep block depth, QoL key defaults (Z, F, PageDown, comma, Insert, F11 ...), QOL-16 drag move, QOL-03 Alt+drag | HANDOFF checkpoint | assumed | S | yes |
-| O-07 | Land or switch off D-311 items 5-11 after bal43 | HANDOFF | waiting on cluster result | S | yes |
+| O-04 | ~~Reconcile D-033 (no CC BY-SA 3.0) with D-188 (0 A.D. props ship)~~ done s44 (see status after session 44) | LICENSING.md:55 OPEN | undecided | S | yes |
+| O-05 | ~~Confirm SFX CC0 assumption~~ done s44 | CREDITS.md:34 | assumed | S | yes |
+| O-06 | ~~Confirm s43 assumptions: Second Drift 24, edge reinforcements keep block depth, QoL key defaults (Z, F, PageDown, comma, Insert, F11 ...), QOL-16 drag move, QOL-03 Alt+drag~~ done s44 (status after session 44) | HANDOFF checkpoint | assumed | S | yes |
+| O-07 | ~~Land or switch off D-311 items 5-11 after bal43~~ done s44: D-318 landed D-311 items 5-11 (B-00) | HANDOFF | waiting on cluster result | S | yes |
 | O-08 | Approve art pass contact sheets (67 buildings, 24 vehicles, 11 infantry, terrain) | D-315 | merged, not reviewed | S | yes |
 | O-09 | Pick briefing style (telegram vs plain) | D-284 | open | S | yes |
 | O-10 | Hand-set par times per mission (D-289 alternative) | D-240 | deferred to play | S | yes |
-| O-11 | Delete branches integ-s40/41/42 | HANDOFF | open | S | yes |
+| O-11 | ~~Delete branches integ-s40/41/42~~ done: integ-s40/41/42 no longer on GitHub (checked s61) | HANDOFF | open | S | yes |

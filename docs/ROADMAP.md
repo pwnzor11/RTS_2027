@@ -321,13 +321,13 @@ Source: docs/reviews/2026-11-07_owner_campaign_feedback.md. Audit: docs/reviews/
 - [x] M15-01 Adversarial audit, 15 reviewers, 135 findings, accounted by script (README §5)
 - [x] M15-02 Safe fixes: LAN hardening, placement bounds, save/replay v14, AI fault isolation, music reset, replays in AppData, release version + tests, card/corner clicks, deny cue, licence docs
 - [x] M15-03 Approved sim fixes (D-311): tunnel surfacing, stuck-underground reroute, garrison/dived spared, capture resets charge
-- [~] M15-04 Approved economy + AI fixes (D-311 items 5-11): production pause, non-lethal storm + no-build, Bore not a base, refused order keeps queue, AI rebuild / mop-up / Directorate anti-air — on `bal-s43`, held: 512-game gate failed on Authority v Directorate (36.5 % pooled); see BACKLOG B-00
+- [x] M15-04 Approved economy + AI fixes (D-311 items 5-11; landed s44, D-318): production pause, non-lethal storm + no-build, Bore not a base, refused order keeps queue, AI rebuild / mop-up / Directorate anti-air — on `bal-s43`, held: 512-game gate failed on Authority v Directorate (36.5 % pooled); see BACKLOG B-00
 - [x] M15-05 Data and campaign (D-311): Sonar Nets sonar range, edge reinforcements on free cells, auth_04 aircraft, Cistern and Tank Farm, commander stale window
 - [x] M15-06 Text matches data; Field Manual and quick reference rebuilt (D-311)
 - [x] M15-07 20 QoL items (D-313) + superweapon button/range + Repairing line + update check off by default (D-312)
 - [x] M15-08 Render allocations and culling (D-314); [ ] M15-09 sim spatial index (later, own session)
 - [x] M15-10 Art pass (D-315): 67 buildings (63 with detail + 8-frame idle, 2 turret-facing sheets and 2 ruins detail only), 24 vehicles move state, 11 Authority/Directorate infantry variant C, terrain detail on four biomes
-- [ ] M15-11 Expedition + Left Behind infantry fan-out (11 units; helper stopped by a safeguard; pilot method in tools/art/infantry/boost.py)
+- [x] M15-11 Expedition + Left Behind infantry fan-out (11 units; done s45, 6ee64d1, rendered on the cluster; the line was stale until s61)
 - [x] M15-12 Smoke without bubbles (D-316): volumetric plume and puffs, no baked sphere smoke, noise-broken decals, half the Mountains snow
 
 ## M16 · The backlog (s43 sweep, docs/BACKLOG.md; owner: "fundamental parts of gameplay and unit mechanics")
