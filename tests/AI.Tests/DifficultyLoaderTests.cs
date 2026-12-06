@@ -230,6 +230,27 @@ public class DifficultyLoaderTests
     }
 
     [Fact]
+    public void TierOverride_BuildRepertoire_IsTheFactionsOwnOrder()   // s62 (B-04)
+    {
+        string text = File.ReadAllText(DifficultyLoader.PathBesideRules(TestWorld.RulesDir)).Replace("\r\n", "\n");
+        string path = Write(text.Replace("[faction.left_behind.tier3]\narmy_cap", "[faction.left_behind.tier3]\nbuild_repertoire = [\"lb_yard_a\", \"lb_yard_b\"]\narmy_cap"));
+        try
+        {
+            var set = DifficultyLoader.Load(path);
+            Assert.Equal(new[] { "lb_yard_a", "lb_yard_b" }, set[2].ForFaction(LeftBehind).BuildRepertoire);
+            Assert.Equal(set[2].BuildRepertoire, set[2].ForFaction(Authority).BuildRepertoire);   // the shared tier list is untouched
+        }
+        finally { File.Delete(path); }
+        string bad = Write(text.Replace("[faction.left_behind.tier3]\narmy_cap", "[faction.left_behind.tier3]\nbuild_repertoire = [\"auth_power\"]\narmy_cap"));
+        try
+        {
+            var ex = Assert.Throws<RulesException>(() => DifficultyLoader.Load(bad));
+            Assert.Contains(ex.Problems, p => p.Key == "faction.left_behind.tier3.build_repertoire");   // another faction's structure
+        }
+        finally { File.Delete(bad); }
+    }
+
+    [Fact]
     public void TierOverrideTableIsValidated()
     {
         string text = File.ReadAllText(DifficultyLoader.PathBesideRules(TestWorld.RulesDir)).Replace("\r\n", "\n");
