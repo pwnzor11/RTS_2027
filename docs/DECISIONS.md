@@ -2913,3 +2913,9 @@ No shipped lever closes the tier-1 gap: `[faction.expedition.tier1]` army_cap 14
 each left the Authority and Directorate rows equal or lower, and cap 14 / T16 broke the Expedition ladder (2 v 1 60.9 -> 38.3 / 26.2 %). The gap is
 AI code (tier-1 Expedition production: cash piles up, one hover yard, no adapt_build at tier 1). docs/balance/s61_session.md §2.
 **Alternatives:** ship army_cap 14 (no gain, ladder lost). **Status:** recorded; a code fix is a later choice for the owner.
+
+### D-395 · 2026-12-06 · Session 61: owner answers on the backlog clean-up
+**Decision:** owner: (1) O-08 the art pass is approved (contact sheets of the shipped infantry, vehicles and buildings, laptop folder `scratch/s61/`).
+(2) O-09 tut_01's briefing becomes a CRA telegram like the other 16 (same facts and lesson list; done). (3) O-10 keep the computed par times, row
+closed. (4) B-02 per-map causes folded into B-01 (the per-map tables of s51-s61 measure them), row closed.
+**Status:** done.

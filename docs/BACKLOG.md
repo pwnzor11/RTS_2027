@@ -56,7 +56,7 @@ auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the origin
 ## Status after session 61 (2026-12-06)
 B-01 Left Behind v Expedition: in band on fresh seeds, no table (D-393). B-04 measured: the Expedition AI wins some games v every faction at tier 1
 (13 % v the Authority pooled), no data lever closes the gap, a code fix is open (D-394). Stale rows closed (M15-04, V-03, O-04..O-07, O-11/T-10, B-03, B-05..B-07).
-Owner questions sent (s61): O-08 art approval (contact sheets in the laptop folder scratch/s61/), O-09 tut_01 style, O-10 pars, B-02 fold into B-01.
+Owner answers (s61, D-395): O-08 approved, O-09 tut_01 telegram (done), O-10 computed pars kept, B-02 folded into B-01.
 
 ## Status after sessions 59-60 (2026-12-04)
 Done on integ-s59 (PR #145): A-09 complete, 22 openers, none parked (D-383); commander follow-ups (D-386); U-13 wave 5, the front-end list is done (D-387);
@@ -253,7 +253,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | id | what | where parked | evidence still not done | size | owner? |
 |---|---|---|---|---|---|
 | B-01 | 24-row 35-65 % goal "stays as later work" | D-310 | Ash Auth v Dir 23.6 %, Rust Auth v LB 75.1 % (docs/balance/s42_balance.md) | L | yes (new decision to unfreeze) |
-| B-02 | Per-map causes: Auth v Dir Ash 13 %, Dir v LB Rust 20 %, Dir v Exp Glass 18 % (s39 numbers) | M13-37, Q-87 (c) "24 per-map rows later" | ROADMAP M13-37 "Still open" | L | yes |
+| B-02 | ~~Per-map causes: Auth v Dir Ash 13 %, Dir v LB Rust 20 %, Dir v Exp Glass 18 % (s39 numbers)~~ folded into B-01 s61 (D-395) | M13-37, Q-87 (c) "24 per-map rows later" | ROADMAP M13-37 "Still open" | L | yes |
 | B-03 | ~~Late-game draws 15.4 % (Glass Coast ore exhaustion), income freezes~~ done s60: reseed on every 24 000 ticks (D-391) | M13-23, M13-40 | s38 "no change" | M | yes |
 | B-04 | M7-14 acceptance: Expedition AI never wins at tier 1 v Authority; §6 bullet 1 — s61: AI wins 6-27 % per map at tier 1 v the Authority; no data lever helps; code work (D-394) | ROADMAP M7-14 `[ ]` | s38 note | M | yes |
 | B-05 | ~~Authority tier 5 v 1 at 72-76 % (90 % target dropped D-298)~~ closed by D-298 (90 % target dropped) | M4-16 `[~]` | closed by decision, row still open | S | no |
@@ -271,7 +271,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | O-05 | ~~Confirm SFX CC0 assumption~~ done s44 | CREDITS.md:34 | assumed | S | yes |
 | O-06 | ~~Confirm s43 assumptions: Second Drift 24, edge reinforcements keep block depth, QoL key defaults (Z, F, PageDown, comma, Insert, F11 ...), QOL-16 drag move, QOL-03 Alt+drag~~ done s44 (status after session 44) | HANDOFF checkpoint | assumed | S | yes |
 | O-07 | ~~Land or switch off D-311 items 5-11 after bal43~~ done s44: D-318 landed D-311 items 5-11 (B-00) | HANDOFF | waiting on cluster result | S | yes |
-| O-08 | Approve art pass contact sheets (67 buildings, 24 vehicles, 11 infantry, terrain) | D-315 | merged, not reviewed | S | yes |
-| O-09 | Pick briefing style (telegram vs plain) | D-284 | open | S | yes |
-| O-10 | Hand-set par times per mission (D-289 alternative) | D-240 | deferred to play | S | yes |
+| O-08 | ~~Approve art pass contact sheets (67 buildings, 24 vehicles, 11 infantry, terrain)~~ done s61: approved by the owner (D-395) | D-315 | merged, not reviewed | S | yes |
+| O-09 | ~~Pick briefing style (telegram vs plain)~~ done s61: tut_01 is a telegram too (D-395) | D-284 | open | S | yes |
+| O-10 | ~~Hand-set par times per mission (D-289 alternative)~~ closed s61: computed pars kept (D-395) | D-240 | deferred to play | S | yes |
 | O-11 | ~~Delete branches integ-s40/41/42~~ done: integ-s40/41/42 no longer on GitHub (checked s61) | HANDOFF | open | S | yes |

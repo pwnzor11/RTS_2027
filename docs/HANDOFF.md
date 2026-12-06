@@ -1,15 +1,13 @@
-# Handoff: Session 62 — owner answers (O-08 art, O-09, O-10, B-02), then a build milestone
-Last commit: `docs: Session 61 handoff` on integ-s61 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+# Handoff: Session 62 — pick a build milestone (B-04 code fix is the main candidate)
+Last commit: `docs: s61 owner answers (D-395)` on integ-s61b (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
 VM has no git-lfs; pulling there needs delete permission for git's lock files; no LFS file changed in s61).
-Where things stand: s61 was measurement and clean-up, no code change. B-01 Left Behind v Expedition is in band on fresh seeds (D-393). B-04: the
+Where things stand: s61 was measurement and clean-up; the only data change is tut_01's telegram briefing (D-395). B-01 Left Behind v Expedition is in band on fresh seeds (D-393). B-04: the
 Expedition AI wins some games v every faction at tier 1; no data lever closes the tier-1 gap v the Authority and Directorate; a fix is AI code
-(D-394). M15-11 was already done in s45 (6ee64d1); eleven stale BACKLOG/ROADMAP rows closed. Decisions up to D-394. OPEN_QUESTIONS: none filed; four
-owner questions were sent in chat (below). PENDING Q-s56-1 in code (unchanged).
+(D-394). M15-11 was already done in s45 (6ee64d1); eleven stale BACKLOG/ROADMAP rows closed. Decisions up to D-395. OPEN_QUESTIONS: none; the four
+s61 chat questions are answered (D-395). PENDING Q-s56-1 in code (unchanged).
 
 ## Start here (session 62; shown to the user as the plan; nothing starts until they say go)
-1. **Owner answers sent in s61 chat** (log them as decisions): O-08 approve the art pass (contact sheets in the laptop folder `scratch/s61/O-08_*.png`,
-   rebuilt by `scratch/s61/contact61.py data/sprites <out>`); O-09 keep tut_01 plain; O-10 keep computed pars and close; B-02 fold into B-01 and close.
-   Recommendations: approve / keep plain / keep computed / fold.
+1. Done in s61 (D-395): O-08 approved, tut_01 telegram, O-10 closed, B-02 folded into B-01.
 2. **Pick a build milestone** (the owner wanted all of s61's list done; the only build items left are code jobs):
    - B-04 code fix: Expedition production at tiers 1-2 (spend piled cash, a second hover yard or adapt_build at tier 1), screened against the
      Authority and Directorate tier-1/2 rows and the Expedition ladder (docs/balance/s61_session.md §2 has the baseline and job scripts).
@@ -20,9 +18,11 @@ owner questions were sent in chat (below). PENDING Q-s56-1 in code (unchanged).
 - Nothing in code. Cluster jobs read: s61b, s61t; s61c and s61d stopped on purpose (enough data). No LAN pods.
 
 ## Waiting on the user
-- The four answers above; the session-61 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-60).
+- The session-61 PRs merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-60).
 - Delete the branches on GitHub (the session refuses it): integ-s56, integ-s57, integ-s58, integ-s59, integ-s60, s58-cv2, s58-cv3, s58-cv4, and integ-s61
   after its merge.
+- Laptop folder: `art/booklet/authority/auth_airfield.png` (an LFS file) is missing from the working tree there; restore it from Windows with
+  `git checkout -- art/booklet/authority/auth_airfield.png` (the bridge VM has no git-lfs, so it cannot).
 - M9-15 game-window check; M7-14 Expedition play-test; huntsman power brick / BIOS / NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
 - Earlier: M10-27 voice log; auth_01 voice line says "Refinery"; D-321 LFS migration.
 
