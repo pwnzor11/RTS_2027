@@ -2900,3 +2900,16 @@ rules-hash check, optional discovery; each machine's AI commands its own slot; h
 home subnet (pods on the host network): x86 host + Pi via discovery, 4 players, a 20 000-tick tier-5 match (Pi host, x86 joiner), and a joiner
 killed mid-match: all in sync, replays ok, arm64 and x86 bit-identical. The owner's M9-15 shrinks to the game windows (lobby screens, firewall
 prompt, Wi-Fi, chat, co-op in two windows). docs/reviews/2026-12-04_s60_lan_cluster_test.md. **Status:** done.
+
+### D-393 · 2026-12-06 · Session 61: B-01 Left Behind v Expedition needs no table after the reseed
+**Decision:** on fresh seeds 65-192 (256 games per cell) Left Behind v Expedition is 57.4 % on layout 2 Glass Coast and 58.6 % on layout 1 Mountains
+with the reseed on (60.5 % and 58.8 % with it off). Both are inside 40-60; the s60 "~62-63" was a 128-game delta on an older baseline. No table.
+docs/balance/s61_session.md §1. **Status:** done.
+
+### D-394 · 2026-12-06 · Session 61: B-04 Expedition at tier 1, measured, no data change
+**Decision:** the Expedition AI now wins some games against every faction at tier 1 on every map (v the Authority 6-27 % per map, 13.1 % pooled;
+v the Directorate 15.2 %; v the Left Behind 81.3 %), so the AI half of M7-14's bullet is met; the human win stays with the owner's play-test (O-02).
+No shipped lever closes the tier-1 gap: `[faction.expedition.tier1]` army_cap 14, respond_to_attacks 1, attack_threshold 6 and threshold 16 + cap 18
+each left the Authority and Directorate rows equal or lower, and cap 14 / T16 broke the Expedition ladder (2 v 1 60.9 -> 38.3 / 26.2 %). The gap is
+AI code (tier-1 Expedition production: cash piles up, one hover yard, no adapt_build at tier 1). docs/balance/s61_session.md §2.
+**Alternatives:** ship army_cap 14 (no gain, ladder lost). **Status:** recorded; a code fix is a later choice for the owner.

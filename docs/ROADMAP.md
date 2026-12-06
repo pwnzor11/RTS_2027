@@ -207,7 +207,7 @@ systems (water locomotion, ships, landings). Lore, roster, art, AI.
 - [x] M7-09 Carrier and air (session 10, D-147; no ammo system, no hangar UI)
 - [x] M7-10 AI Expedition (session 11, PR #26: establish, convoy escorts, strikes, withdraw; naval deploy + tender lane fixes D-150/D-151; Archive entries; LLM naval fields) — naval strikes and income tuning continue in M7-14
 - [x] M7-11 Art (owner PC, D-084): all 46 Expedition sprites (PR #28, variant A, D-149) and the four floating docks (PR #34, variant C, D-158)
-- [ ] M7-14 Game layer + acceptance — game layer done (PR #26); income tuned (D-152, docs/balance/m7_income.md: medium/large pass, small +12..22 %); golden replay + 210-game soak 0 desyncs (docs/balance/m7_14_acceptance.md); open: §6 bullet 1 (win vs every tier), Q-55 docks, owner play-test s38: Expedition AI per tier v each faction on 4 maps (32 games, docs/balance/s38_balance.md): wins at least some games at every tier except tier 1 v Authority.
+- [ ] M7-14 Game layer + acceptance — game layer done (PR #26); income tuned (D-152, docs/balance/m7_income.md: medium/large pass, small +12..22 %); golden replay + 210-game soak 0 desyncs (docs/balance/m7_14_acceptance.md); open: §6 bullet 1 (win vs every tier; s61 D-394: the AI wins some games v every faction on every map at tiers 1-3 (s61) and 4-5 (s38); the human win is the owner play-test), Q-55 docks, owner play-test s38: Expedition AI per tier v each faction on 4 maps (32 games, docs/balance/s38_balance.md): wins at least some games at every tier except tier 1 v Authority.
 
 - [x] M7-15 Floating docks (Q-55 (a), D-153, D-156): wholly-on-water docks touching the shore, AI siting, drop the South stop-gap; redraw the four dock sprites (pilot first)
 - [x] M7-16 Aircraft ammo (D-156): 4-5 rounds, rearm at the carrier, carrier balance table
@@ -321,13 +321,13 @@ Source: docs/reviews/2026-11-07_owner_campaign_feedback.md. Audit: docs/reviews/
 - [x] M15-01 Adversarial audit, 15 reviewers, 135 findings, accounted by script (README §5)
 - [x] M15-02 Safe fixes: LAN hardening, placement bounds, save/replay v14, AI fault isolation, music reset, replays in AppData, release version + tests, card/corner clicks, deny cue, licence docs
 - [x] M15-03 Approved sim fixes (D-311): tunnel surfacing, stuck-underground reroute, garrison/dived spared, capture resets charge
-- [~] M15-04 Approved economy + AI fixes (D-311 items 5-11): production pause, non-lethal storm + no-build, Bore not a base, refused order keeps queue, AI rebuild / mop-up / Directorate anti-air — on `bal-s43`, held: 512-game gate failed on Authority v Directorate (36.5 % pooled); see BACKLOG B-00
+- [x] M15-04 Approved economy + AI fixes (D-311 items 5-11; landed s44, D-318): production pause, non-lethal storm + no-build, Bore not a base, refused order keeps queue, AI rebuild / mop-up / Directorate anti-air — on `bal-s43`, held: 512-game gate failed on Authority v Directorate (36.5 % pooled); see BACKLOG B-00
 - [x] M15-05 Data and campaign (D-311): Sonar Nets sonar range, edge reinforcements on free cells, auth_04 aircraft, Cistern and Tank Farm, commander stale window
 - [x] M15-06 Text matches data; Field Manual and quick reference rebuilt (D-311)
 - [x] M15-07 20 QoL items (D-313) + superweapon button/range + Repairing line + update check off by default (D-312)
 - [x] M15-08 Render allocations and culling (D-314); [ ] M15-09 sim spatial index (later, own session)
 - [x] M15-10 Art pass (D-315): 67 buildings (63 with detail + 8-frame idle, 2 turret-facing sheets and 2 ruins detail only), 24 vehicles move state, 11 Authority/Directorate infantry variant C, terrain detail on four biomes
-- [ ] M15-11 Expedition + Left Behind infantry fan-out (11 units; helper stopped by a safeguard; pilot method in tools/art/infantry/boost.py)
+- [x] M15-11 Expedition + Left Behind infantry fan-out (11 units; done s45, 6ee64d1, rendered on the cluster; the line was stale until s61)
 - [x] M15-12 Smoke without bubbles (D-316): volumetric plume and puffs, no baked sphere smoke, noise-broken decals, half the Mountains snow
 
 ## M16 · The backlog (s43 sweep, docs/BACKLOG.md; owner: "fundamental parts of gameplay and unit mechanics")
