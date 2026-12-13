@@ -66,6 +66,9 @@
 #   [faction.<id>] table accepts (army_before_tech, army_before_adapt, adapt_cash, adapt_max_production, tier2_gate_tick, adapt_build, bore_*, ...),
 #   same names, ranges and errors. Since s55 the keys also reach a faction's own tier tables ([faction.<id>.tier3]); before that, matchup keys
 #   never reached the Authority, Directorate or Left Behind at a tier with its own faction table.
+# S64 (Q-s63-1 a): a matchup enemy table (either form) may hold [....<enemy>.tier1] .. [....<enemy>.tier5] subtables with the keys a
+#   [faction.<id>.tier<N>] table may set (attack_threshold ... wave_search, build_repertoire); the AI of <faction> at that tier then plays its faction-tier
+#   version with those keys set on top (unset keys keep the faction-tier value; biome rows beat layout rows). No matching row = the tier exactly as before.
 # D-167 (per faction, optional): tables [faction.authority], [faction.directorate], [faction.left_behind], [faction.expedition]
 #   harass_min_army         1..1000: army size before the raiding party (flag harass) is formed; missing key or table = 30.
 #                           Directorate 14, the others 30 (s13 ladder: Authority raiders pulled out of a small army cost it the wave)

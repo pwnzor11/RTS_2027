@@ -149,8 +149,18 @@ public static class DifficultyLoader
             int e = Array.IndexOf(FactionIds.ToArray(), ek.Key);
             if (e < 0) { problems.Add(new RulesProblem(file, id, "unknown enemy faction id (expected authority, directorate, left_behind or expedition)")); continue; }
             if (ek.Value is not TomlTable t) { problems.Add(new RulesProblem(file, id, "expected a [table]")); continue; }
+            var tiers = new List<TierPatch>();
             foreach (var key in t)
-                if (Array.IndexOf(MatchupKeys.ToArray(), key.Key) < 0 && Array.IndexOf(TuningKeys, key.Key) < 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key (a matchup table may set: " + string.Join(", ", MatchupKeys) + ", " + string.Join(", ", TuningKeys) + ")"));
+            {
+                if (key.Value is TomlTable sub && key.Key.StartsWith("tier", StringComparison.Ordinal))   // S64: [matchup....<enemy>.tier<N>]
+                {
+                    int tier = TierOf(key.Key);
+                    if (tier == 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown tier id (expected tier1, tier2, tier3, tier4 or tier5)"));
+                    else if (ParseTierPatch(sub, tier, f, id + "." + key.Key, file, problems) is { } patch) tiers.Add(patch);
+                    continue;
+                }
+                if (Array.IndexOf(MatchupKeys.ToArray(), key.Key) < 0 && Array.IndexOf(TuningKeys, key.Key) < 0) problems.Add(new RulesProblem(file, id + "." + key.Key, "unknown key (a matchup table may set: " + string.Join(", ", MatchupKeys) + ", " + string.Join(", ", TuningKeys) + ", or a tier1..tier5 subtable)"));
+            }
             list.Add(new MatchupOverride(layout, FactionEnum[f], FactionEnum[e],
                 HarassMinArmy: OptN(t, id, "harass_min_army", 1, 1000, file, problems),
                 SiegeCommit: OptN(t, id, "siege_commit_ratio", 0, 10000, file, problems),
@@ -158,8 +168,40 @@ public static class DifficultyLoader
                 RetreatFloor: OptN(t, id, "retreat_floor_pct", 0, 100, file, problems),
                 AaCapBeforeAir: OptN(t, id, "aa_cap_before_air", 0, 100, file, problems),
                 MopupHunt: OptN(t, id, "mopup_hunt", 0, 1, file, problems),
-                Biome: biome, Tuning: ParseTuningPatch(t, id, file, problems) is { IsEmpty: false } tp ? tp : null));
+                Biome: biome, Tuning: ParseTuningPatch(t, id, file, problems) is { IsEmpty: false } tp ? tp : null, Tiers: tiers.Count > 0 ? tiers : null));
         }
+    }
+
+    /// <summary>S64 (Q-s63-1 a): one <c>[matchup....&lt;enemy&gt;.tier&lt;N&gt;]</c> subtable: the <see cref="OverrideKeys"/> it names, with the
+    /// same ranges and errors as a <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> table; keys it does not name stay null. <paramref name="f"/> indexes <see cref="FactionIds"/>.</summary>
+    private static TierPatch? ParseTierPatch(TomlTable table, int tier, int f, string id, string file, List<RulesProblem> problems)
+    {
+        int before = problems.Count;
+        foreach (var ok in table)
+            if (Array.IndexOf(OverrideKeys.ToArray(), ok.Key) < 0) problems.Add(new RulesProblem(file, id + "." + ok.Key, "unknown key (a tier subtable may set: " + string.Join(", ", OverrideKeys) + ")"));
+        IReadOnlyList<string>? order = Ids(table, id, "build_repertoire", file, problems);
+        if (order is not null)
+            foreach (string s in order)
+                if (!s.StartsWith(FactionPrefix[f], StringComparison.Ordinal))
+                    problems.Add(new RulesProblem(file, id + ".build_repertoire", $"'{s}' is not a {FactionIds[f]} structure (ids start with '{FactionPrefix[f]}')"));
+        var patch = new TierPatch(tier)
+        {
+            AttackThreshold = OptN(table, id, "attack_threshold", 0, 10000, file, problems),
+            AttackRatioPct = OptN(table, id, "attack_ratio_pct", 0, 1000, file, problems),
+            ExpansionTick = OptN(table, id, "expansion_tick", 0, 10000000, file, problems),
+            HarvesterTarget = OptN(table, id, "harvester_target", 1, 6, file, problems),
+            RetreatHealthPct = OptN(table, id, "retreat_health_pct", 0, 100, file, problems),
+            RetreatRatioPct = OptN(table, id, "retreat_ratio_pct", 0, 1000, file, problems),
+            UnitReserve = OptN(table, id, "unit_reserve", 0, 100000, file, problems),
+            ArmyCap = OptN(table, id, "army_cap", 0, 1000, file, problems),
+            ArmyCapUntilTick = OptN(table, id, "army_cap_until_tick", 0, 10000000, file, problems),
+            RespondToAttacks = OptN(table, id, "respond_to_attacks", 0, 1, file, problems),
+            GrowBags = OptN(table, id, "grow_bags", -1, 1, file, problems),
+            WaveReinforceTicks = OptN(table, id, "wave_reinforce_ticks", 0, 100000, file, problems),
+            WaveSearch = OptN(table, id, "wave_search", 0, 1, file, problems),
+            BuildRepertoire = order,
+        };
+        return problems.Count > before ? null : patch;
     }
 
     /// <summary>Faction ids allowed under <c>[faction.*]</c>.</summary>

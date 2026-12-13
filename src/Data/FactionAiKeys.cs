@@ -56,6 +56,7 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
     public FactionAiKeys ForMatch(int layout, int faction, IReadOnlyCollection<int> enemies, Biome? biome = null)
     {
         FactionAiKeys k = this;
+        List<MatchupTierPatch>? tierPatches = null;   // S64: [matchup....<enemy>.tier<N>] subtables, in application order
         // S55 (M16-A-06): layout-only rows first, then the rows scoped to this map's biome, so a biome table wins over the layout table; keys a table
         // does not set fall through. Rows scoped to another biome (or any biome row when the biome is unknown) never apply.
         for (int pass = 0; pass < 2; pass++)
@@ -69,6 +70,7 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
             if (m.RetreatFloor is int r) k = faction switch { 0 => k with { RetreatFloorAuthority = r }, 1 => k with { RetreatFloorDirectorate = r }, 3 => k with { RetreatFloorLeftBehind = r }, 4 => k with { RetreatFloorExpedition = r }, _ => k };
             if (m.AaCapBeforeAir is int ac) k = faction switch { 0 => k with { AaCapAuthority = ac }, 1 => k with { AaCapDirectorate = ac }, 3 => k with { AaCapLeftBehind = ac }, 4 => k with { AaCapExpedition = ac }, _ => k };
             if (m.MopupHunt is int mh) k = faction switch { 0 => k with { HuntAuthority = mh }, 1 => k with { HuntDirectorate = mh }, 3 => k with { HuntLeftBehind = mh }, 4 => k with { HuntExpedition = mh }, _ => k };
+            if (m.Tiers is { Count: > 0 } tiers) { tierPatches ??= []; foreach (TierPatch tpatch in tiers) tierPatches.Add(new MatchupTierPatch(faction, tpatch)); }
             if (m.Tuning is { IsEmpty: false } tp && FactionIndex(faction) is int ti and >= 0)   // S55: the faction build levers (army_before_*, adapt_*, bore_*, ...)
             {
                 var all = new FactionTuning[4];
@@ -77,8 +79,17 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
                 k = k with { Tuning = all };
             }
         }
+        if (tierPatches is not null)
+        {
+            if (k.TierPatches is { Count: > 0 } prior) tierPatches.InsertRange(0, prior);
+            k = k with { TierPatches = tierPatches };
+        }
         return k;
     }
+
+    /// <summary>S64 (Q-s63-1 a): the per-tier patches the matching <c>[matchup....&lt;enemy&gt;.tier&lt;N&gt;]</c> subtables left in <see cref="ForMatch"/>'s result, layout rows
+    /// first, then biome rows, later ones win; null = none. <see cref="DifficultyProfile.WithFactionKeys"/> applies those of its own tier on top of the faction's version of that tier.</summary>
+    public IReadOnlyList<MatchupTierPatch>? TierPatches { get; init; }
 
     private static int FactionIndex(int faction) => faction switch { 0 => 0, 1 => 1, 3 => 2, 4 => 3, _ => -1 };
 
@@ -133,6 +144,44 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
 /// generator layout <paramref name="Layout"/> when <paramref name="Faction"/> plays against <paramref name="Enemy"/> (Faction enum values:
 /// 0 Authority, 1 Directorate, 3 Left Behind, 4 Expedition). A null key leaves the faction's own value. S55 (M16-A-06): a non-null
 /// <paramref name="Biome"/> (<c>[matchup.layout&lt;n&gt;.&lt;biome&gt;.&lt;faction&gt;.&lt;enemy&gt;]</c>) limits the table to maps of that biome and beats the layout-only table.
+/// S64: <paramref name="Tiers"/> holds the <c>.tier&lt;N&gt;</c> subtables (per-tier profile keys); null = none.
 /// S55: <paramref name="Tuning"/> names the faction build levers (<c>army_before_tech</c> ... <c>naval_return_pct</c>) the table sets; null = none.</summary>
 public sealed record MatchupOverride(int Layout, int Faction, int Enemy, int? HarassMinArmy = null, int? SiegeCommit = null, int? AaNeedsAir = null,
-    int? RetreatFloor = null, int? AaCapBeforeAir = null, int? MopupHunt = null, Biome? Biome = null, TuningPatch? Tuning = null);
+    int? RetreatFloor = null, int? AaCapBeforeAir = null, int? MopupHunt = null, Biome? Biome = null, TuningPatch? Tuning = null,
+    IReadOnlyList<TierPatch>? Tiers = null);
+
+/// <summary>S64: a <see cref="TierPatch"/> for one faction (the <c>Faction</c> enum value) that a game's matchup rows selected.</summary>
+public sealed record MatchupTierPatch(int Faction, TierPatch Patch);
+
+/// <summary>S64 (Q-s63-1 a): the <see cref="DifficultyLoader.OverrideKeys"/> one <c>[matchup....&lt;enemy&gt;.tier&lt;N&gt;]</c> subtable names for tier <paramref name="Tier"/>;
+/// a null key keeps the value of the faction's version of that tier.</summary>
+public sealed record TierPatch(int Tier)
+{
+    public int? AttackThreshold { get; init; }
+    public int? AttackRatioPct { get; init; }
+    public int? ExpansionTick { get; init; }
+    public int? HarvesterTarget { get; init; }
+    public int? RetreatHealthPct { get; init; }
+    public int? RetreatRatioPct { get; init; }
+    public int? UnitReserve { get; init; }
+    public int? ArmyCap { get; init; }
+    public int? ArmyCapUntilTick { get; init; }
+    /// <summary>0/1.</summary>
+    public int? RespondToAttacks { get; init; }
+    public int? GrowBags { get; init; }
+    public int? WaveReinforceTicks { get; init; }
+    /// <summary>0/1.</summary>
+    public int? WaveSearch { get; init; }
+    public IReadOnlyList<string>? BuildRepertoire { get; init; }
+
+    /// <summary><paramref name="b"/> with every named key replaced.</summary>
+    public DifficultyProfile Apply(DifficultyProfile b) => b with
+    {
+        AttackThreshold = AttackThreshold ?? b.AttackThreshold, AttackRatioPct = AttackRatioPct ?? b.AttackRatioPct, ExpansionTick = ExpansionTick ?? b.ExpansionTick,
+        HarvesterTarget = HarvesterTarget ?? b.HarvesterTarget, RetreatHealthPct = RetreatHealthPct ?? b.RetreatHealthPct, RetreatRatioPct = RetreatRatioPct ?? b.RetreatRatioPct,
+        UnitReserve = UnitReserve ?? b.UnitReserve, ArmyCap = ArmyCap ?? b.ArmyCap, ArmyCapUntilTick = ArmyCapUntilTick ?? b.ArmyCapUntilTick,
+        RespondToAttacks = RespondToAttacks is int r ? r == 1 : b.RespondToAttacks, GrowBags = GrowBags ?? b.GrowBags,
+        WaveReinforceTicks = WaveReinforceTicks ?? b.WaveReinforceTicks, WaveSearch = WaveSearch is int w ? w == 1 : b.WaveSearch,
+        BuildRepertoire = BuildRepertoire ?? b.BuildRepertoire,
+    };
+}
