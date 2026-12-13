@@ -1080,4 +1080,5 @@ the faction rows back to s42. Cluster: 16 of 16 identity rows game-for-game equa
 Owner asked what is left before a 1.0: listed in HANDOFF "Start here" (release plan).
 **Decisions:** D-399. **Questions:** none open (Q-s63-1/2 answered as assumed).
 **Helpers:** one Sonnet (S64-MTIER, ~22 min, 14 tests, no fix round). Worktree by hand again.
+**Problems / notes:** Windows CI failed three AI tests that pinned the old shipped data (D-396 rows, matchup count); fixed by the lead.
 **Next session should:** HANDOFF "Start here" (1.0 release candidate).

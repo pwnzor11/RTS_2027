@@ -40,6 +40,8 @@ exp_07/09/12 at tier 5, the game log for the silent radio (M10-27).
   - **Prove a data move with identity, not a new table:** when a change only re-routes existing settings, run the new build against the old
     build with each old data set on one 8-seed chunk per row and compare every game line (`claude/rts/s64/p64.py`); 16 rows took ~20 min and
     made a 256-game re-measure unnecessary.
+  - **Moving shipped data breaks tests that pin it:** three AI tests pinned the D-396 rows and the matchup-table count (Windows CI caught them);
+    `grep -rn` the moved keys and table names in tests/ before pushing a data move.
   - Matchup tables only apply with a generator layout (AiDriver.MapLayout > 0): campaign missions and maps without generator data keep the
     faction tier rows.
 
