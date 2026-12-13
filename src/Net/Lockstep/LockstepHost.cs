@@ -31,6 +31,8 @@ public sealed class LockstepHost
     private readonly List<Command> _aiScratch = new();
     private readonly SortedDictionary<int, int> _progress = new();   // active-or-dropped clients: last stepped tick
     private readonly HashSet<int> _dropped = new();
+    private readonly Dictionary<int, NetMessage.PeerDropped> _dropNotice = new();   // S63-LAN: what a dropped peer is told again if it speaks later
+    private readonly Dictionary<int, long> _dropNoticeSentUs = new();
     private readonly HashSet<int> _spectators = new();
     private readonly Dictionary<int, long> _lagSince = new();
     private readonly List<(int Peer, int Tick, ulong Value, ulong[] Sub)> _pendingHashes = new();
@@ -192,7 +194,10 @@ public sealed class LockstepHost
         _blockers.Remove(peer);
         _pendingHashes.RemoveAll(h => h.Peer == peer);
         int tick = Tick;
-        _transport.Broadcast(new NetMessage.PeerDropped(peer, tick, reason));
+        var notice = new NetMessage.PeerDropped(peer, tick, reason);
+        _dropNotice[peer] = notice;
+        _dropNoticeSentUs[peer] = _now;
+        _transport.Broadcast(notice);   // reaches the dropped peer too while the transport still lists it (the Drop button, a lag drop)
         PeerDropped?.Invoke(new LockstepDrop(peer, player, tick, reason));
         return true;
     }
@@ -285,6 +290,21 @@ public sealed class LockstepHost
     /// <summary>The Reject reason sent to a Hello that arrives after the match started (same wording as the lobby's).</summary>
     public const string MatchInProgressText = "The game has already started.";
 
+    /// <summary>Longest wait between two repeats of the drop notice to a dropped peer that keeps talking (S63-LAN).</summary>
+    private const long DropReminderMicroseconds = 1_000_000;
+
+    /// <summary>A dropped peer that still sends (it missed the notice, or was frozen when it came) is answered with its PeerDropped, at most
+    /// once a second. Only possible while the transport still addresses it; after a transport disconnect the peer has been told by the
+    /// transport itself (UDP: a Bye) or is gone.</summary>
+    private void RemindDropped(int peer, NetMessage message)
+    {
+        if (message is NetMessage.Bye or NetMessage.Ping or NetMessage.Pong or NetMessage.Hello) return;
+        if (!_dropNotice.TryGetValue(peer, out NetMessage.PeerDropped? notice) || !_transport.Peers.Contains(peer)) return;
+        if (_dropNoticeSentUs.TryGetValue(peer, out long last) && _now - last < DropReminderMicroseconds) return;
+        _dropNoticeSentUs[peer] = _now;
+        _transport.Send(peer, notice);
+    }
+
     private void Handle(int from, NetMessage message)
     {
         if (from < 0 && message is NetMessage.Hello)
@@ -295,7 +315,12 @@ public sealed class LockstepHost
             else _transport.Send(from, new NetMessage.Reject(MatchInProgressText));
             return;
         }
-        if (from == HostPeer || _dropped.Contains(from)) return;   // a dropped peer stays dropped (Q-M9-m)
+        if (from == HostPeer) return;
+        if (_dropped.Contains(from))
+        {
+            RemindDropped(from, message);   // a dropped peer stays dropped (Q-M9-m), but it is told so (S63-LAN)
+            return;
+        }
         switch (message)
         {
             case NetMessage.Input input:

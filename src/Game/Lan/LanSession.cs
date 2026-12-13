@@ -254,6 +254,9 @@ public sealed class LanSession : IDisposable
     /// <summary>True on a client once the host left or was lost (Q-M9-j).</summary>
     public bool HostGone => _client?.HostLost ?? false;
 
+    /// <summary>True on a client the host dropped (S63-LAN): it keeps watching, its input is ignored.</summary>
+    public bool WasDropped => _client?.DroppedSelf ?? false;
+
     /// <summary>Tests only: replaces the host's capture of the resync save (null in the game).</summary>
     public Func<byte[]>? ResyncSaveOverride { get; set; }
 

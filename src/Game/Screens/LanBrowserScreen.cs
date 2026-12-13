@@ -173,7 +173,7 @@ public sealed class LanBrowserScreen : IScreen
         try { responder = new DiscoveryResponder(new DiscoveryInfo(DiscoveryInfo.GameName, NetProtocol.Version, PlayerName, 1, 6, _s.Settings.LanGamePort, true, false), _s.Settings.LanDiscoveryPort); }
         catch (SocketException) { /* the game can still be joined by IP */ }
         var host = new LobbyHost(transport, PlayerName, ContentHash.ForRulesDir(_s.RulesDir), BuildInfo.Version, LobbyMap.Curated,
-            MapPicker.UserMapsDir, DownloadedMapsDir);
+            MapPicker.UserMapsDir, DownloadedMapsDir, rulesDir: _s.RulesDir);
         _s.Screens.Push(new LobbyScreen(_s, host, responder, _s.Settings.LanGamePort));
     }
 

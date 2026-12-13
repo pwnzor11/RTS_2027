@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.Data;
 using Rts.Game.Campaign;
 using Rts.Game.Screens;
 using Rts.Game.Sprites;
@@ -28,6 +29,7 @@ public sealed class LobbyHost
     private readonly string _userMapsDir;
     private readonly string _downloadedDir;
     private readonly Func<ulong> _seedSource;
+    private readonly string? _rulesDir;
     private readonly List<string> _lines = new();
     private LobbyData _data;
     private int _nextTransfer;
@@ -42,9 +44,11 @@ public sealed class LobbyHost
     /// <param name="userMapsDir">The player's own maps folder.</param>
     /// <param name="downloadedDir">Where downloaded maps are kept.</param>
     /// <param name="seedSource">The simulation seed for a map file (a generated map uses its own seed); null = a random one.</param>
+    /// <param name="rulesDir">The rules folder, to find a curated map's file for the Expedition landing check (S63-LAN); null skips that check for curated maps.</param>
     public LobbyHost(INetTransport transport, string hostName, ulong contentHash, string buildVersion, LobbyMap map,
-        string userMapsDir, string downloadedDir, Func<ulong>? seedSource = null)
+        string userMapsDir, string downloadedDir, Func<ulong>? seedSource = null, string? rulesDir = null)
     {
+        _rulesDir = rulesDir;
         _transport = transport ?? throw new ArgumentNullException(nameof(transport));
         _udp = transport as UdpTransport;
         _contentHash = contentHash;
@@ -499,12 +503,26 @@ public sealed class LobbyHost
         var slots = _data.Slots.Select(s => s.IsOpen ? s.Slot with { Kind = SlotKind.Closed } : s.Slot).ToList();
         int open = slots.Count(s => s.Kind != SlotKind.Closed);
         LobbyMap map = _data.Map;
-        if (map.Generated is { } g) map = LobbyMap.FromGenerated(g with { Players = Math.Clamp(open, SkirmishSettings.MinPlayers, SkirmishSettings.MaxSlots) });
+        if (map.Generated is { } g)
+        {
+            // S63-LAN: an Expedition slot on a generated map gets an ocean edge, as in the skirmish setup (every peer gets it with the map)
+            OceanEdges ocean = ExpeditionSetup.ResolveOcean(g.OceanEdges, ExpeditionSetup.HasExpedition(slots), out _);
+            map = LobbyMap.FromGenerated(g with { Players = Math.Clamp(open, SkirmishSettings.MinPlayers, SkirmishSettings.MaxSlots), OceanEdges = ocean });
+        }
+
         MapChoice? choice = map.Resolve(_userMapsDir, _downloadedDir);
         if (choice is null) { why = "The chosen map file is missing."; return null; }
         ulong seed = map.Generated?.Seed ?? _seedSource();
         var check = new SkirmishSettings(choice, slots, seed) { Rules = _data.Rules };
         IReadOnlyList<string> problems = check.Validate(SkirmishSettings.MaxSlots);
+        if (problems.Count == 0 && choice.File is { } mapFile && ExpeditionSetup.HasExpedition(slots))
+        {
+            // S63-LAN: a hand-made map without a landing coast cannot take an Expedition slot (same rule and words as the skirmish setup)
+            string? dir = _rulesDir;
+            MapMeta? meta = dir is not null || Path.IsPathRooted(mapFile) ? ExpeditionSetup.ReadMeta(dir ?? "", mapFile) : null;
+            if (ExpeditionSetup.LandingProblem(check, meta) is { } landing) problems = new[] { landing };
+        }
+
         if (problems.Count > 0) { why = problems[0]; return null; }
 
         var peerSlots = new Dictionary<int, int>();
