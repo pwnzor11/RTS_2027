@@ -20,16 +20,26 @@ public sealed class ExpeditionAiTests(ITestOutputHelper log)
         TestWorld.Tiers[tier - 1].ForFaction((int)Faction.Expedition) with { BuildRepertoire = Array.Empty<string>(), ArmyCap = tier == 1 ? 10 : 14 };
 
     [Fact]
-    public void ShippedTiers1And2BuildNoEarlyNavy()   // s62 (D-396, B-04)
+    public void ShippedTiers1And2BuildNoEarlyNavyOnlyAgainstTheAuthority()   // s62 (D-396, B-04); s64 (D-399): only against the Authority
     {
-        foreach (int tier in new[] { 1, 2 })
-        {
-            var order = Tier(tier).ForFaction((int)Faction.Expedition).BuildRepertoire;
-            Assert.NotEmpty(order);
-            Assert.DoesNotContain("exp_quay", order);
-            Assert.DoesNotContain("exp_shipyard", order);
-            Assert.DoesNotContain("exp_flight_deck", order);
-        }
+        var keys = Tier(1).FactionKeys;
+        foreach (int layout in new[] { 1, 2 })
+            foreach (int tier in new[] { 1, 2 })
+            {
+                // against the Authority: the matchup tier rows carry the navy-free order
+                var vAuth = Tier(tier).WithFactionKeys(Tier(tier).FactionKeys.ForMatch(layout, (int)Faction.Expedition, [(int)Faction.Authority]));
+                var order = vAuth.ForFaction((int)Faction.Expedition).BuildRepertoire;
+                Assert.NotEmpty(order);
+                Assert.DoesNotContain("exp_quay", order);
+                Assert.DoesNotContain("exp_shipyard", order);
+                Assert.DoesNotContain("exp_flight_deck", order);
+                Assert.Equal(tier == 1 ? 12 : 16, vAuth.ForFaction((int)Faction.Expedition).ArmyCap);
+                // against the Directorate: the faction's default (navy) order and the s42 caps
+                var vDir = Tier(tier).WithFactionKeys(Tier(tier).FactionKeys.ForMatch(layout, (int)Faction.Expedition, [(int)Faction.Directorate]));
+                Assert.DoesNotContain(vDir.ForFaction((int)Faction.Expedition).BuildRepertoire, id => id.StartsWith("exp_", StringComparison.Ordinal));   // the shared list (another faction's ids): the Expedition plays its default order
+                Assert.Equal(tier == 1 ? 10 : 14, vDir.ForFaction((int)Faction.Expedition).ArmyCap);
+            }
+        Assert.DoesNotContain(Tier(1).ForFaction((int)Faction.Expedition).BuildRepertoire, id => id.StartsWith("exp_", StringComparison.Ordinal));   // no layout (campaign, maps without generator data): the default order
         Assert.Empty(Tier(3).ForFaction((int)Faction.Expedition).BuildRepertoire);   // tier 3 up: the default order, navy included
     }
 

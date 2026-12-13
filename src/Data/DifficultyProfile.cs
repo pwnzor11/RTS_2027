@@ -94,6 +94,10 @@ public sealed record DifficultyProfile(
         copy._byFaction = (DifficultyProfile?[])_byFaction.Clone();
         for (int i = 0; i < copy._byFaction.Length; i++)
             if (copy._byFaction[i] is { } f) copy._byFaction[i] = f with { FactionKeys = keys };
+        if (keys.TierPatches is { Count: > 0 } patches)   // S64: [matchup....<enemy>.tier<N>] on top of the faction's version of this tier (later rows win)
+            foreach (MatchupTierPatch mp in patches)
+                if (mp.Patch.Tier == Tier && mp.Faction >= 0 && mp.Faction < copy._byFaction.Length)
+                    copy._byFaction[mp.Faction] = mp.Patch.Apply(copy._byFaction[mp.Faction] ?? copy);
         return copy;
     }
 

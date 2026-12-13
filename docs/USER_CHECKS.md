@@ -1028,3 +1028,10 @@ Firewall prompt on the first Host, one game over Wi-Fi, the co-op steps of sessi
   "You were dropped from the match. You can keep watching." (before the fix it showed "Waiting for <its own name>..." forever).
 - M10-27 (silent radio voice): the same voice lines play in the Linux game window, so please send the game log from the PC where the radio is
   silent (%APPDATA%\RTS_2027\logs\rts_2027.log after a mission with radio lines): look for lines starting with "audio: voice".
+
+## Session 64 — the Expedition AI's early navy depends on its opponent (D-399, assumed — confirm)
+- Skirmish (generated map) against an Expedition AI at Recruit or Regular, playing the **Authority**: as in session 62, it builds no Quay,
+  Shipyard or Flight Deck early, builds a second Hover Yard and Billet and attacks with up to 12 / 16 units.
+- The same, playing the **Directorate** or the **Left Behind**: it builds its Quay and Shipyard early again (the play before session 62).
+- On a map without generator data (a hand-drawn map) or in a campaign mission no matchup table applies: the Expedition plays its default tiers
+  (the navy order), as before session 62.

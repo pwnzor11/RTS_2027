@@ -2945,3 +2945,15 @@ factions. Left Behind: retreats at tiers 1-2 do nothing at tier 1; growing the t
 Directorate but not the Expedition and pulls tier 1 level with tier 2 (2 v 1 96.9 -> 52.3 %). **Why:** each lever fixes one row by breaking
 the ladder or another faction (docs/balance/s63_session.md). **Alternatives:** ship L1t1 and accept tier 1 ≈ tier 2; the next steps are owner
 questions Q-s63-1 and Q-s63-2. **Status:** lead, from the numbers; owner to choose the next step.
+
+### D-399 · 2026-12-13 · Session 64: the Expedition's navy-free tiers 1-2 only against the Authority (Q-s63-1 a); Left Behind tiers 1-2 unchanged (Q-s63-2 a)
+**Decision:** matchup tables may hold per-tier subtables, `[matchup.layout<n>.[<biome>.]<faction>.<enemy>.tier<N>]`, with the keys a
+`[faction.<id>.tierN]` table may set (army_cap, build_repertoire, ...); they apply on top of the faction's version of that tier when the AI
+plays against that enemy on that layout. The Expedition's tiers 1-2 go back to the s42 rows (caps 10/14, the faction's navy order) and the D-396
+navy-free order with caps 12/16 moves into `[matchup.layout1|2.expedition.authority.tier1|2]`. Against the Authority nothing changes from D-396;
+against the Directorate, the Left Behind and in the mirror the Expedition plays as before D-396 (s62 numbers: v the Directorate tier 1 15.2 %,
+tier 2 53.4 %; v the Left Behind 81.2 % and 55.5 %; ladder 2 v 1 60.9 %, 3 v 2 68.6 %; v the Authority stays 27.3 % / 60.2 %). Matchup tables need a generator layout, so on maps without generator data and in
+campaign missions the Expedition now plays the navy order at every opponent (D-396 had the navy-free order there too). Checked game
+for game on the cluster (docs/balance/s64_session.md). The low-tier Left Behind stays as it is (an easy tier 1 is what a human picks it for;
+Left Behind v Expedition is a unit-numbers question for a later balance pass). **Why:** the owner said "just go ahead" with s63's questions open,
+so the lead took both recommendations. **Alternatives:** Q-s63-1 (b) and (c), Q-s63-2 (b) and (c). **Status:** assumed — confirm.

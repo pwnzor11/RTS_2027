@@ -66,6 +66,9 @@
 #   [faction.<id>] table accepts (army_before_tech, army_before_adapt, adapt_cash, adapt_max_production, tier2_gate_tick, adapt_build, bore_*, ...),
 #   same names, ranges and errors. Since s55 the keys also reach a faction's own tier tables ([faction.<id>.tier3]); before that, matchup keys
 #   never reached the Authority, Directorate or Left Behind at a tier with its own faction table.
+# S64 (Q-s63-1 a): a matchup enemy table (either form) may hold [....<enemy>.tier1] .. [....<enemy>.tier5] subtables with the keys a
+#   [faction.<id>.tier<N>] table may set (attack_threshold ... wave_search, build_repertoire); the AI of <faction> at that tier then plays its faction-tier
+#   version with those keys set on top (unset keys keep the faction-tier value; biome rows beat layout rows). No matching row = the tier exactly as before.
 # D-167 (per faction, optional): tables [faction.authority], [faction.directorate], [faction.left_behind], [faction.expedition]
 #   harass_min_army         1..1000: army size before the raiding party (flag harass) is formed; missing key or table = 30.
 #                           Directorate 14, the others 30 (s13 ladder: Authority raiders pulled out of a small army cost it the wave)
@@ -167,15 +170,12 @@ naval_return_pct = 50   # an idle ship below 50 % health sails to the Drydock, b
 # M4-16 s39 (D-291): the Expedition ladder was flat and draw-heavy at tiers 4-5 (5 v 1 60 %, 43 % draws; 4 v 3 41 %, 128 games, rust_belt) for the same
 # reason as the Authority's (D-287): respond_to_attacks. Off at tiers 4-5: 5 v 1 96 %, 5 v 3 94 %, 4 v 3 95 %, draws 3-9 % (docs/balance/s39_balance.md).
 [faction.expedition.tier1]
-# s62 (B-04, D-396): owner chose the global compromise. The default order spends early money on the navy (Quay, Shipyard, Destroyer, Flight Deck);
-# at tiers 1-2 the Expedition builds a second Hover Yard and Billet instead. v the Authority up, v the Directorate about level, v the Left Behind
-# and the tier ladder worse (docs/balance/s62_session.md).
-army_cap = 12  # (tune) s42 10; s62 12 with the navy-free order
-build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
+# s64 (Q-s63-1 a, D-399, assumed — confirm): the s62 navy-free order (D-396) now applies only against the Authority (the matchup tables below);
+# against the other factions and in the mirror tiers 1-2 play the s42 version again (navy order, caps 10/14).
+army_cap = 10  # (tune) s42: Expedition tiers 1-3 played alike (2 v 1 51 %, 3 v 2 46 %); caps on tiers 1 and 2 only, no tier-3 row moves
 
 [faction.expedition.tier2]
-army_cap = 16  # (tune) s42 14; s62 16 with the navy-free order (14: tier 1 beats tier 2; 18: tier 2 beats tier 3)
-build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
+army_cap = 14  # (tune) s42 (with tier 1 cap 10)
 
 [faction.expedition.tier4]
 respond_to_attacks = 0  # (tune) s39, owner-confirmed s40
@@ -323,3 +323,21 @@ retreat_floor_pct = 40
 # (its built-in floor is 40) against the Directorate there.
 [matchup.layout1.glass_coast.expedition.directorate]
 retreat_floor_pct = 85
+
+# S64 (D-399, Q-s63-1 a, assumed — confirm): D-396's navy-free order at tiers 1-2 only against the Authority, on both layouts. The early navy costs
+# the Expedition against the Authority (s62: tier 1 13 -> 27 %, tier 2 29 -> 60 %) and helps it against the Directorate and in the mirror.
+[matchup.layout1.expedition.authority.tier1]
+army_cap = 12  # (tune) s62 with the navy-free order
+build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
+
+[matchup.layout1.expedition.authority.tier2]
+army_cap = 16  # (tune) s62 with the navy-free order
+build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
+
+[matchup.layout2.expedition.authority.tier1]
+army_cap = 12
+build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
+
+[matchup.layout2.expedition.authority.tier2]
+army_cap = 16
+build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]
