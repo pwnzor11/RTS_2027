@@ -1072,3 +1072,12 @@ questions (Q-s63-1, Q-s63-2). k3s-cluster repo synced with the laptop folder (it
 **Problems / notes:** the cluster was slower than planned (queen still cordoned for Tdarr, ~34 slots): screens were cut to seeds 1-32 and two
 biomes by editing the job configmaps. The session's worker restarted once (the helper's branch and the cloud files survived).
 **Next session should:** HANDOFF "Start here".
+
+## Session 64 · 2026-12-13 (Q-s63-1 a: the Expedition's navy-free tiers 1-2 only against the Authority)
+**Outcome:** owner: "just go ahead with the next session"; s63's questions taken as recommended (assumed — confirm). Code: per-tier subtables
+in matchup tables (helper S64-MTIER, Sonnet, one round). Data: D-396's order and caps moved into `[matchup.layout1|2.expedition.authority.tier1|2]`;
+the faction rows back to s42. Cluster: 16 of 16 identity rows game-for-game equal to the s62 controls; campaign sweep 0 of 168 moved.
+Owner asked what is left before a 1.0: listed in HANDOFF "Start here" (release plan).
+**Decisions:** D-399. **Questions:** none open (Q-s63-1/2 answered as assumed).
+**Helpers:** one Sonnet (S64-MTIER, ~22 min, 14 tests, no fix round). Worktree by hand again.
+**Next session should:** HANDOFF "Start here" (1.0 release candidate).

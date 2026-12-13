@@ -1,26 +1,48 @@
-# Handoff: Session 64 — owner answers on Q-s63-1 / Q-s63-2, then the next milestone
-Last commit: `docs: Session 63 handoff` on integ-s63 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
-VM has no git-lfs; no LFS file changed in s63; `art/booklet/authority/auth_airfield.png` was restored there from LFS in s63).
-Where things stand: LAN fixes D-397 (Expedition landing check and ocean edge in the LAN lobby; a dropped client is told) checked in two real
-game windows on the cluster; balance screens rejected every lever tried for the Expedition ladder and the low-tier Left Behind (D-398).
-Decisions up to D-398. OPEN_QUESTIONS: Q-s63-1 (🟡), Q-s63-2 (⚪). PENDING Q-s56-1 in code (unchanged).
+# Handoff: Session 65 — release candidate for version 1.0
+Last commit: `docs: Session 64 handoff` on integ-s64 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+VM has no git-lfs; no LFS file changed in s64; pulling there needs delete permission for git's lock files, and a long pull can leave
+`.git/HEAD.lock`: remove it and `git update-ref refs/heads/main <origin/main sha> <old sha>` if the files are already updated).
+Where things stand: D-399 (s64): matchup tables take per-tier subtables; the Expedition's navy-free tiers 1-2 apply only against the Authority,
+checked game for game on the cluster, campaign sweep unchanged. Decisions up to D-399. OPEN_QUESTIONS: none. PENDING Q-s56-1 in code.
+The owner wants to wrap up and build **version 1.0** to start playing (s64).
 
-## Start here (session 64; shown to the user as the plan; nothing starts until they say go)
-1. **Ask the owner** Q-s63-1 (Expedition ladder; recommended: per-tier matchup keys, the navy-free order only against the Authority) and
-   Q-s63-2 (low-tier Left Behind; recommended: leave tiers 1-2, a unit pass later). If (a) for Q-s63-1: loader change + screen with ladder rows.
-2. Owner-time items: Windows Firewall prompt + Wi-Fi + co-op for M9-15 (the rest was done in windows, USER_CHECKS session 63), M7-14
-   human play-test, the game log for M10-27.
-3. Next milestone per ROADMAP once the questions are settled.
+## Start here (session 65; shown to the user as the plan; nothing starts until they say go)
+**Ask first (one round):** confirm the open assumptions that a release fixes in place: D-399 / Q-s63-1, Q-s63-2 (assumed in s64), the Kokoro
+voice output licence "CC0, ASSUMED, M8-18" (docs/CREDITS.md line ~38), PENDING Q-s56-1 (PlanBias expansion tick), and whether to rewrite git
+history to move the large binaries into LFS before 1.0 (T-04, D-321: Field Manual PDF ~39 MB, voice ogg, skins, portraits). Recommendation:
+confirm all, and leave the history alone (a rewrite breaks every clone; LFS for new files only).
+1. **Release candidate:** bump `Directory.Build.props` `<Version>` 0.1.5 -> 1.0.0; tag `v1.0.0-rc1` (annotated, notes from the README) so
+   `.github/workflows/release.yml` runs for the first time with a version tag (only `nightly` exists): Windows tests, publish win-x64 self-contained,
+   headless smoke test, zip, Inno Setup installer (`installer/rts_2027.iss`), GitHub release. Fix whatever that first run turns up.
+2. **Release checks on the built package** (cluster + game windows, s63 kit `claude/rts/s63/ui/`): first start, tutorial, one skirmish per
+   faction on a generated map, a campaign mission per faction, save/load, a replay, LAN between two nodes. Windows-only parts (installer, Firewall)
+   are the owner's.
+3. **Docs for players:** README "Install and play" for the release zip / installer; release notes (what is in 1.0, known issues); refresh the
+   Field Manual PDF (last full build s48: numbers changed since; run `tools/booklet/data/resolve_rules.py --strict` and the full build, ~6 min).
+4. **Close stale rows by decision (T-08):** the ROADMAP `[~]` balance rows from before the D-310 freeze (M4-16, M12-07..12b, M13-13/16/19/22/23/26/28/29/37,
+   M16-03/08/09) and BACKLOG rows whose status sections say done but whose table rows were never struck through.
+5. Then the owner tags `v1.0.0` (or the lead with the owner's go).
+**Not needed for 1.0 (later, by choice):** unit voice barks (V-01), the 35-65 % goal on every per-map row (B-01, needs the freeze lifted), the
+Left Behind v Expedition unit numbers (Q-s63-2), layout 2 as default (A-06), the local-model commander rerun (A-10).
+**Owner-only before or after 1.0:** Windows Firewall prompt + Wi-Fi + co-op (M9-15), the human play-test of the Expedition (M7-14) and of
+exp_07/09/12 at tier 5, the game log for the silent radio (M10-27).
 
 ## Half-finished work
-- Nothing in code. Cluster jobs s63a/b/c read and deleted; tallies in k3s-cluster claude/rts/s63/s63_ladder.txt and s63_lb.txt.
+- Nothing in code. Cluster jobs s64a and sw64 read (outputs /work/out/s64a, /work/out/sw64).
 
 ## Waiting on the user
-- The session-63 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-63).
-- Delete the branches on GitHub (the session refuses it): integ-s56..integ-s63, integ-s61b, s58-cv2, s58-cv3, s58-cv4.
-- queen stays cordoned for Tdarr (the cluster has ~34 job slots without it).
+- The session-64 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-64).
+- Delete the branches on GitHub (the session refuses it): integ-s56..integ-s64, integ-s61b, s58-cv2, s58-cv3, s58-cv4.
+- queen stays cordoned for Tdarr (~34 job slots without it).
 
 ## How to run this session
+- Session 64 lessons:
+  - **Prove a data move with identity, not a new table:** when a change only re-routes existing settings, run the new build against the old
+    build with each old data set on one 8-seed chunk per row and compare every game line (`claude/rts/s64/p64.py`); 16 rows took ~20 min and
+    made a 256-game re-measure unnecessary.
+  - Matchup tables only apply with a generator layout (AiDriver.MapLayout > 0): campaign missions and maps without generator data keep the
+    faction tier rows.
+
 - Session 63 lessons:
   - **The game client runs on the cluster in a virtual screen.** k3s-cluster `claude/rts/s63/ui/`: `gamebld63.sh` (Game + Tools for linux-x64,
     LFS data pulled for data/ only, ~2.5 min on huntsman), `ui63.py up huntsman,prince` (host-network pods with Xvfb, PulseAudio null sink,

@@ -53,6 +53,11 @@ hardest winnable setting, D-349; exp_07/09/12 tier 5 needs an owner play-check);
 `main_dist_sea`, candidate F1 (D-350) decide running. Open: F1 landing, layout-2 Directorate v Expedition (~80), C-03, C-04, T-12; new note:
 auth_10 tier-5 raid squads above ~30 units raise a Lua error (left at the original sizes).
 
+## Status after sessions 63-64 (2026-12-13)
+s63: LAN fixes from a two-window test on the cluster (D-397); O-01 down to the Windows Firewall prompt, Wi-Fi and co-op; O-03: the voice path works on
+Linux, the log from the owner's PC is still needed. s64: the s62 follow-up on the Expedition ladder is done (D-399, navy-free tiers 1-2 only against
+the Authority); the low-tier Left Behind is left as it is (D-399). Before 1.0 (owner, s64): see HANDOFF "Start here".
+
 ## Status after session 62 (2026-12-06)
 B-04 done as the owner's global compromise (D-396): `build_repertoire` in faction tier tables; Expedition tiers 1-2 build no early navy, caps 12/16.
 New follow-ups: the Expedition tier ladder (3 v 2 41 %), the Left Behind at tiers 1-2 (loses 83-93 % to the Expedition).
