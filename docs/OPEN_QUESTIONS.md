@@ -4,6 +4,17 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
+- 🟡 Q-s63-1 · The Expedition tier ladder after D-396: the tier-3 Expedition beats its tier 2 only 30-40 % of the time (Rust Belt, Glass Coast,
+  Mountains), and on Glass Coast tier 1 also beats tier 2. Tested in s63 and rejected: a tier-2 cap of 15, a navy-free tier 3 (D-398).
+  Options: (a) **matchup-scoped build orders: the navy-free order only against the Authority (needs per-tier matchup keys, a small loader
+  change), tiers 1-2 against the others go back to the navy order** (recommended: it is where the navy-free order helped, s62); (b) a weaker
+  tier-2 order in the mirror only (an expedition.expedition matchup), cheap but it hides the problem for human players; (c) accept the
+  inverted ladder (a human mostly meets one tier at a time). Recommendation: (a). docs/balance/s63_session.md §1.
+- ⚪ Q-s63-2 · The low-tier Left Behind: tier 1 loses every AI game (0-6 %), tier 2 loses 79-86 % to the Expedition. Its vehicles (Buggy,
+  Harpoon Wagon, Organ wagon) lose cost for cost to the Glide Tank and the Buggy to Marines; its infantry wins. Options: (a) **leave tiers
+  1-2 as they are (an easy tier 1 is what a human picks it for) and look at Left Behind v Expedition as unit numbers in a later balance
+  pass** (recommended); (b) ship the grown tier-1 bags (L1t1: +13-36 against the Authority and the Directorate) and accept tier 1 ≈ tier 2;
+  (c) a code lever: a per-matchup infantry share for the AI (more infantry against the Expedition). docs/balance/s63_session.md §2.
 
 ## Answered
 - ✅ Q-s59-1 · B-03: should ore outlast long games? About 6 % of tier-3 games (layout 2, 60 000 ticks) end in a real stalemate because the whole

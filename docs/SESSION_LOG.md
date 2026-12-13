@@ -1058,3 +1058,17 @@ v the Authority T1 13 -> 27 %, T2 29 -> 60 %; Left Behind rows and 3 v 2 (41 %) 
 **Helpers:** none. Lead: trace, loader change, screens, decide, sweep, docs.
 **Problems / notes:** one screen was submitted with too few indices (fixed by an offset job); three screens stopped once the decide replaced them.
 **Next session should:** HANDOFF "Start here".
+
+## Session 63 · 2026-12-12/13 (play-tests in real game windows on the cluster; Expedition ladder and low-tier Left Behind screens)
+**Outcome:** owner: "do the play tests yourself with the cluster", "1- both", "merge and push yourself". The game client ran in virtual screens on
+huntsman and prince over the LAN (k3s-cluster claude/rts/s63/ui/): discovery, join, chat, Ready/Start, pause, wait + Drop all worked; two bugs
+found and fixed (D-397, helper S63-LAN): the LAN lobby let the Expedition start on a map without a landing coast (it could never deploy), and a
+dropped client waited for itself forever. Both re-checked in the windows. The radio voice plays on Linux (M10-27 is the owner's PC). Expedition
+ladder: tier-2 cap 15 and navy-free tier 3 both rejected; low-tier Left Behind: retreats and grown tier-1 bags rejected (D-398); two owner
+questions (Q-s63-1, Q-s63-2). k3s-cluster repo synced with the laptop folder (it is now a git working copy).
+**Decisions:** D-397, D-398. **Questions:** Q-s63-1, Q-s63-2 (open).
+**Helpers:** one Sonnet (S63-LAN, ~7 min, no fix round; the lead added nothing to it). Agent worktree isolation was refused: a hand-made
+`git worktree add` worked.
+**Problems / notes:** the cluster was slower than planned (queen still cordoned for Tdarr, ~34 slots): screens were cut to seeds 1-32 and two
+biomes by editing the job configmaps. The session's worker restarted once (the helper's branch and the cloud files survived).
+**Next session should:** HANDOFF "Start here".

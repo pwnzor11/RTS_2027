@@ -178,6 +178,11 @@ public sealed class LanOverlay
             buttons.Add((LanText.Resume, new LanOverlayAction(LanOverlayActionKind.Resume)));
             return;
         }
+        if (session.WasDropped)
+        {
+            lines.Add(LanText.YouWereDropped);   // S63-LAN: stays on screen (the chat notice fades), and no waiting list after it
+            return;
+        }
         if (session.ShowWaiting)
         {
             foreach (int peer in session.WaitingFor)

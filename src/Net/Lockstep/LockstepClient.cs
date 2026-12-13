@@ -151,7 +151,7 @@ public sealed class LockstepClient
         if (steps > 0 || _now - _progressSentUs >= LockstepTiming.TickMicroseconds)
         {
             _progressSentUs = _now;
-            if (!HostLost) _transport.Send(LockstepHost.HostPeer, new NetMessage.Progress(Tick - 1), reliable: false);
+            if (!HostLost && !DroppedSelf) _transport.Send(LockstepHost.HostPeer, new NetMessage.Progress(Tick - 1), reliable: false);
         }
     }
 
@@ -160,7 +160,7 @@ public sealed class LockstepClient
         Command[] commands = _buffer.Take();
         _stepSim(t, commands);
         int after = t + 1;
-        if (after % SimConstants.HashIntervalTicks == 0 && !HostLost)
+        if (after % SimConstants.HashIntervalTicks == 0 && !HostLost && !DroppedSelf)
         {
             (ulong value, ulong[] sub) = _hashOf(after);
             _transport.Send(LockstepHost.HostPeer, new NetMessage.Hash(after, value, sub));
@@ -187,12 +187,20 @@ public sealed class LockstepClient
                 }
                 break;
             case NetMessage.Waiting waiting:
-                Waiting = (waiting.Peers, waiting.WaitedMs);
+                // S63-LAN: a client never waits for itself, and a dropped client waits for nobody
+                int self = _transport.LocalPeer;
+                int[] others = DroppedSelf ? Array.Empty<int>() : waiting.Peers.Contains(self) ? waiting.Peers.Where(p => p != self).ToArray() : waiting.Peers;
+                Waiting = (others, others.Length == 0 ? 0 : waiting.WaitedMs);
                 break;
             case NetMessage.PeerDropped dropped:
-                if (!_droppedPeers.Contains(dropped.Peer)) _droppedPeers.Add(dropped.Peer);
-                if (dropped.Peer == _transport.LocalPeer) DroppedSelf = true;
-                PeerDropped?.Invoke(dropped);
+                bool fresh = !_droppedPeers.Contains(dropped.Peer);
+                if (fresh) _droppedPeers.Add(dropped.Peer);
+                if (dropped.Peer == _transport.LocalPeer)
+                {
+                    DroppedSelf = true;
+                    Waiting = (Array.Empty<int>(), 0);   // the host's last Waiting names this client: it is stale now
+                }
+                if (fresh) PeerDropped?.Invoke(dropped);   // the host repeats the notice to a dropped client until it stops talking
                 break;
             case NetMessage.Desync desync:
                 Desync = (desync.Tick, desync.Peers);
@@ -214,6 +222,7 @@ public sealed class LockstepClient
     {
         if (HostLost) return;
         HostLost = true;
+        Waiting = (Array.Empty<int>(), 0);   // whatever the host last said it waited for will never end
         HostLeft?.Invoke(reason);
     }
 }
