@@ -1,28 +1,39 @@
-# Handoff: Session 63 — the Expedition tier ladder after B-04, or the next milestone
-Last commit: `docs: Session 62 handoff` on integ-s62 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
-VM has no git-lfs; pulling there needs delete permission for git's lock files; no LFS file changed in s62).
-Where things stand: B-04 shipped as the owner's global compromise (D-396): `build_repertoire` is allowed in `[faction.<id>.tierN]` tables; the
-Expedition's tiers 1-2 build a navy-free order with army caps 12/16. v the Authority tier 1 13 -> 27 %, tier 2 29 -> 60 %; the Left Behind rows
-and the Expedition's own 3 v 2 (69 -> 41 %) got worse; campaign sweep unchanged. Decisions up to D-396. OPEN_QUESTIONS: none.
-PENDING Q-s56-1 in code (unchanged).
+# Handoff: Session 64 — owner answers on Q-s63-1 / Q-s63-2, then the next milestone
+Last commit: `docs: Session 63 handoff` on integ-s63 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
+VM has no git-lfs; no LFS file changed in s63; `art/booklet/authority/auth_airfield.png` was restored there from LFS in s63).
+Where things stand: LAN fixes D-397 (Expedition landing check and ocean edge in the LAN lobby; a dropped client is told) checked in two real
+game windows on the cluster; balance screens rejected every lever tried for the Expedition ladder and the low-tier Left Behind (D-398).
+Decisions up to D-398. OPEN_QUESTIONS: Q-s63-1 (🟡), Q-s63-2 (⚪). PENDING Q-s56-1 in code (unchanged).
 
-## Start here (session 63; shown to the user as the plan; nothing starts until they say go)
-1. **Ask the owner** whether the Expedition ladder (tier 3 now loses to tier 2, 41 %) needs work: options in docs/balance/s62_session.md §4
-   (tier-2 cap 14-15, or a navy-free start at tier 3 with a full tier-3 re-measure).
-2. **Low-tier Left Behind** (loses 83-93 % to the Expedition at tiers 1-2; its own tier-1/2 AI was already the weakest): a screen like s62's.
-3. Owner-time items: M7-14 Expedition play-test (now with the new tier-1/2 Expedition), M9-15 game windows, M10-27 voice log.
+## Start here (session 64; shown to the user as the plan; nothing starts until they say go)
+1. **Ask the owner** Q-s63-1 (Expedition ladder; recommended: per-tier matchup keys, the navy-free order only against the Authority) and
+   Q-s63-2 (low-tier Left Behind; recommended: leave tiers 1-2, a unit pass later). If (a) for Q-s63-1: loader change + screen with ladder rows.
+2. Owner-time items: Windows Firewall prompt + Wi-Fi + co-op for M9-15 (the rest was done in windows, USER_CHECKS session 63), M7-14
+   human play-test, the game log for M10-27.
+3. Next milestone per ROADMAP once the questions are settled.
 
 ## Half-finished work
-- Nothing in code. Cluster jobs read: s62e..s62k, s62sw; s62h/i/j stopped early on purpose (the decide replaced them).
+- Nothing in code. Cluster jobs s63a/b/c read and deleted; tallies in k3s-cluster claude/rts/s63/s63_ladder.txt and s63_lb.txt.
 
 ## Waiting on the user
-- The session-62 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-62).
-- Laptop folder: `art/booklet/authority/auth_airfield.png` (an LFS file) is missing from the working tree there; restore it from Windows with
-  `git checkout -- art/booklet/authority/auth_airfield.png`.
-- Delete the branches on GitHub (the session refuses it): integ-s56..integ-s62, integ-s61b, s58-cv2, s58-cv3, s58-cv4.
-- M9-15 game-window check; M7-14 Expedition play-test; huntsman power brick / BIOS / NVMe (USER_CHECKS session 50). queen stays cordoned for Tdarr.
+- The session-63 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-63).
+- Delete the branches on GitHub (the session refuses it): integ-s56..integ-s63, integ-s61b, s58-cv2, s58-cv3, s58-cv4.
+- queen stays cordoned for Tdarr (the cluster has ~34 job slots without it).
 
 ## How to run this session
+- Session 63 lessons:
+  - **The game client runs on the cluster in a virtual screen.** k3s-cluster `claude/rts/s63/ui/`: `gamebld63.sh` (Game + Tools for linux-x64,
+    LFS data pulled for data/ only, ~2.5 min on huntsman), `ui63.py up huntsman,prince` (host-network pods with Xvfb, PulseAudio null sink,
+    xdotool; PriorityClass `ui-test` preempts batch pods, which rerun), then `ui63.py sh <node> 'game'`, `k <keys>` (each key held 0.25 s;
+    the software-rendered game polls once a frame), `c <x> <y>` (click), `ui63.py shot <node> file.jpg`, stage, look. One window: ~5 GB, 2-3
+    cores. Keep each exec under ~90 s (the SSH channel dies, exit 143) and never `pkill -f` a pattern that appears in your own command line.
+  - **Menus drift when keys are sent blind:** the main menu's first-run dialog and "Continue" change what Return does; click by coordinates
+    from the last screenshot instead.
+  - **Cut a running screen by editing its configmap** (new pods read it): a `[ $CH -lt 4 ] || exit 0` or biome filter line after the `read`;
+    finished pieces stay. With ~34 slots a 640-piece row screen takes ~4-5 h; plan 32 seeds a row and two biomes first.
+  - **Agent worktree isolation was refused**; `git worktree add -b wp/<id> <dir> integ-sNN` by hand and name the directory in the brief.
+  - **A stronger tier needs its ladder rows next to it** (again): L1t1 lifted the tier-1 Left Behind and broke 2 v 1 (96.9 -> 52.3).
+
 - Session 62 lessons:
   - **Trace one game before screening levers:** the building count (18 v 10) pointed at the build order in one run; four blind lever screens in s61 had not.
   - **Every strength change at one tier needs the ladder rows beside it** (n v n-1 and n+1 v n): a stronger tier 1 or 2 breaks the order quickly.

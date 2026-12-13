@@ -1015,3 +1015,16 @@ Numbers: docs/balance/s60_session.md; LAN: docs/reviews/2026-12-04_s60_lan_clust
 - Skirmish v an Expedition AI at Recruit or Regular: it no longer builds a Quay, Shipyard or Flight Deck early; it builds a second Hover Yard and
   Billet and attacks with larger groups (up to 12 units at Recruit, 16 at Regular). At Veteran and above it plays as before (navy included).
   It should feel tougher at the two low tiers, especially for an Authority player. Numbers: docs/balance/s62_session.md.
+
+## Session 63 — LAN fixes from the two-window test (D-397)
+Two real game windows on two cluster machines ran the LAN steps (docs/reviews/2026-12-13_s63_window_playtest.md). Still for you: the Windows
+Firewall prompt on the first Host, one game over Wi-Fi, the co-op steps of session 55, and how it feels.
+- LAN Game → Host, map "rustbelt m2"; on PC 2 join and set your side to Overseas Expedition, Ready: the host's lobby shows "Slot 2: the Overseas
+  Expedition needs a map with a landing coast." and Start does nothing. Pick a generated map (the `>` arrows on the Map line, past the hand-made
+  maps): Start works, and the Expedition player starts by the sea and can Deploy the Command Ship (D) into a Landing Depot.
+  (After switching away from a refused map, the old sentence can stay on the host's screen until Start is pressed; Start still works.)
+- In a LAN match, make PC 2 stop answering for a while (pull its cable, or put it to sleep for about 15 s): the host shows "Waiting for <name>... 0:12"
+  and a "Drop <name>" button after 10 s. Press it: an AI takes PC 2's side and the host plays on. When PC 2 comes back it shows
+  "You were dropped from the match. You can keep watching." (before the fix it showed "Waiting for <its own name>..." forever).
+- M10-27 (silent radio voice): the same voice lines play in the Linux game window, so please send the game log from the PC where the radio is
+  silent (%APPDATA%\RTS_2027\logs\rts_2027.log after a mission with radio lines): look for lines starting with "audio: voice".

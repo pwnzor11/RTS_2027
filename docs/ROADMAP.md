@@ -207,7 +207,7 @@ systems (water locomotion, ships, landings). Lore, roster, art, AI.
 - [x] M7-09 Carrier and air (session 10, D-147; no ammo system, no hangar UI)
 - [x] M7-10 AI Expedition (session 11, PR #26: establish, convoy escorts, strikes, withdraw; naval deploy + tender lane fixes D-150/D-151; Archive entries; LLM naval fields) — naval strikes and income tuning continue in M7-14
 - [x] M7-11 Art (owner PC, D-084): all 46 Expedition sprites (PR #28, variant A, D-149) and the four floating docks (PR #34, variant C, D-158)
-- [ ] M7-14 Game layer + acceptance — game layer done (PR #26); income tuned (D-152, docs/balance/m7_income.md: medium/large pass, small +12..22 %); golden replay + 210-game soak 0 desyncs (docs/balance/m7_14_acceptance.md); open: §6 bullet 1 (win vs every tier; s61 D-394: the AI wins some games v every faction on every map at tiers 1-3 (s61) and 4-5 (s38); the human win is the owner play-test; s62 D-396: tiers 1-2 build no early navy, v the Authority T1 27 % / T2 60 %), Q-55 docks, owner play-test s38: Expedition AI per tier v each faction on 4 maps (32 games, docs/balance/s38_balance.md): wins at least some games at every tier except tier 1 v Authority.
+- [ ] M7-14 Game layer + acceptance — game layer done (PR #26); income tuned (D-152, docs/balance/m7_income.md: medium/large pass, small +12..22 %); golden replay + 210-game soak 0 desyncs (docs/balance/m7_14_acceptance.md); open: §6 bullet 1 (win vs every tier; s61 D-394: the AI wins some games v every faction on every map at tiers 1-3 (s61) and 4-5 (s38); the human win is the owner play-test; s62 D-396: tiers 1-2 build no early navy, v the Authority T1 27 % / T2 60 %), Q-55 docks, owner play-test s38: Expedition AI per tier v each faction on 4 maps (32 games, docs/balance/s38_balance.md): wins at least some games at every tier except tier 1 v Authority.; s63: the tier ladder after D-396 measured on three maps (3 v 2 30-40 %), neither tier-2 cap 15 nor a navy-free tier 3 fixes it (D-398, docs/balance/s63_session.md); an Expedition player in the game window deploys and builds on a coast map
 
 - [x] M7-15 Floating docks (Q-55 (a), D-153, D-156): wholly-on-water docks touching the shore, AI siting, drop the South stop-gap; redraw the four dock sprites (pilot first)
 - [x] M7-16 Aircraft ammo (D-156): 4-5 rounds, rearm at the carrier, carrier balance table
@@ -353,6 +353,8 @@ Plan: docs/design/20_m9_lan_plan.md (§9 = owner answers, D-213). Built overnigh
 - [x] M9-14 Independent review fixes (shared network clock, desync resolve, bundle cap, failed start, hash bounds, late leavers, resync errors)
 - [ ] M9-15 Owner two-PC LAN test (and a Wi-Fi test); Q-74 chat in replays. s60: the network side is proven headless on the cluster (M9-16); what is left
   is the game windows: lobby screens, Windows firewall prompt, Wi-Fi, chat, co-op in two windows (USER_CHECKS session 60)
+  s63: two real game windows on two cluster nodes over the LAN (docs/reviews/2026-12-13_s63_window_playtest.md): discovery, join, chat,
+  Ready/Start, pause, wait + Drop, Leave all work; two bugs fixed (D-397). Left for the owner: Windows Firewall prompt, Wi-Fi, co-op steps, feel.
 - [x] M9-16 s60 `Tools lan host` / `lan join`: separate processes on separate machines; cluster runs x86 + Pi, discovery, 4 players, 20 000 ticks tier 5, mid-match drop (D-392)
 
 ## M10 · Polish
@@ -407,3 +409,4 @@ Art pass, music/SFX, balance, installer.
 - [x] M11-30 Objective guidance: every active objective in the bar, one guided highlight, complete/failed banners, markers for every objective (s37, D-283)
 - [x] M11-31 In-universe on-screen text pass, text scanner and tests (s37, D-284; telegram briefing style waits for the owner)
 - [~] M10-27 Radio voice silent on the owner's PC: diagnostics added (s37, D-285); root cause waits for the owner's next log
+  (s63: the voice path works in the Linux game window, lines play and sound comes out; so the cause is on the owner's PC)

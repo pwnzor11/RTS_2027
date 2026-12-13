@@ -2927,3 +2927,21 @@ Directorate 15.2 -> 18.3 % and 53.4 -> 53.9 %; v the Left Behind 81.2 -> 93.4 % 
 Campaign sweep: none of 168 cases moved. Tiers 3-5 unchanged. **Why:** owner, after the first screens showed the navy helps against the
 Directorate and costs against the Authority: "ship a global compromise". **Alternatives:** Authority-only matchup tables (needs per-tier matchup
 keys, recommended by the lead); park it. **Status:** owner decision. docs/balance/s62_session.md.
+
+### D-397 · 2026-12-13 · Session 63: two LAN bugs from the two-window test are fixed (M9-15)
+**Decision:** (1) the LAN lobby refuses Start when an open Expedition slot is on a hand-made map without a landing coast, with the skirmish
+setup's sentence, and gives a generated map one ocean edge for an Expedition slot (the skirmish rules, D-127/D-156, now also in the lobby);
+(2) a dropped client is told: the host repeats the PeerDropped notice (at most once a second) to a dropped peer that keeps talking, and a
+client never lists itself in the waiting overlay, clears it when dropped or when the host is lost, and keeps "You were dropped from the match.
+You can keep watching." on screen. No wire-format change. **Why:** found by running two real game windows on two cluster nodes over the LAN
+(docs/reviews/2026-12-13_s63_window_playtest.md): on "rustbelt m2" the Expedition player could never deploy, and a briefly frozen client sat on
+"Waiting for <its own name>" forever. Both checked again in the windows after the fix. **Alternatives:** a new "you are dropped" message type
+(not needed). **Status:** lead (bug fixes, no product choice).
+
+### D-398 · 2026-12-13 · Session 63: no balance change for the Expedition ladder or the low-tier Left Behind
+**Decision:** nothing ships from the s63 screens; D-396 stands. Expedition: a tier-2 cap of 15 and a navy-free tier 3 (alone and together)
+leave 3 v 2 at 38-42 % on Rust Belt, the cap costs 2 v 1 eleven points there, and the navy-free tier 3 costs tier 3 16-32 points against the other
+factions. Left Behind: retreats at tiers 1-2 do nothing at tier 1; growing the tier-1 unit bags lifts tier 1 against the Authority and the
+Directorate but not the Expedition and pulls tier 1 level with tier 2 (2 v 1 96.9 -> 52.3 %). **Why:** each lever fixes one row by breaking
+the ladder or another faction (docs/balance/s63_session.md). **Alternatives:** ship L1t1 and accept tier 1 ≈ tier 2; the next steps are owner
+questions Q-s63-1 and Q-s63-2. **Status:** lead, from the numbers; owner to choose the next step.
