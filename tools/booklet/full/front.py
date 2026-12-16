@@ -23,7 +23,7 @@ def foreword():
 
 def pages():
     cover = Page(f"""<div class="art" style="background-image:url({img('data/images/stills/still_authority_act4.png', 1600, True)});background-position:50% 50%"></div><div class="shade"></div>
-<div class="top"><div class="logo">RTS<span>·</span>2027</div><div class="tag">Ashfall · The War for the Surface</div></div>
+<div class="top"><div class="logo"><span>40</span> YEARS<br>AFTER</div><div class="tag">Ashfall · The War for the Surface</div></div>
 <div class="bottom"><div class="manual">Field Manual</div><div class="sub">Operations handbook for commanders of the Authority, the Directorate, the Left Behind and the Overseas Expedition</div>
 <div class="stripe"></div><div class="fine"><span>Open source · GPL v3</span><span>Windows</span></div></div>""",
                  extra='cover', toc='Front matter')
