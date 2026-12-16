@@ -21,7 +21,7 @@ An optional LLM commander can run the AI's strategy and talk in character. You s
 **Map generator.** Four biomes: Rust Belt, Glass Coast, Mountains and Ash Plains. Three sizes: 64, 96 and 128 cells
 square.
 
-**Field Manual.** A 144-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
+**Field Manual.** A 152-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
 with a two-page quick-reference card beside it.
 
 ## Install
@@ -37,7 +37,7 @@ files are kept, and LAN setup.
 - Balance is frozen for 1.0. Some faction and map pairings are uneven. The low AI tiers of The Left Behind and the lower
   AI tiers of the Overseas Expedition are the most uneven.
 - Unit voice barks are not in yet. The radio voices in the campaign are in.
-- Saves and replays from earlier development builds do not load.
+- Saves and replays from earlier development builds may not load (D-220).
 
 ## Credits and licence
 
