@@ -23,6 +23,10 @@ function OnInit()
   Objective.AddHidden("fight", "Destroy the enemy camp", true)
 
   -- M11-05: where the HUD points for each lesson (arrow, ground marker, minimap ping; J jumps there).
+  -- S65 (M17-07): the camp's riflemen are run by the built-in AI, which sent them at the player during the first lessons.
+  -- Hold them at their camp: they fight back there in lesson 7 but never leave it.
+  AI.Defend(1, "camp")
+
   Objective.SetTarget("move", "rally")
   Objective.SetTarget("attack", "dummy")
   Objective.SetTarget("power", "yard")
