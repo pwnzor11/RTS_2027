@@ -1,4 +1,4 @@
-# RTS_2027
+# 40 Years After (repo: RTS_2027)
 
 Open-source (GPL v3) 2D real-time strategy game in the classic Command & Conquer style. Windows only.
 

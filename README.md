@@ -1,10 +1,12 @@
-# RTS_2027
+# 40 Years After
+
+(Formerly developed under the working title RTS_2027; the repository keeps that name.)
 
 A 2D real-time strategy game in the classic Command & Conquer style, set in an atompunk world that never got past 1962.
 Build a base, gather ashfall, raise an army and break the other side's. Four factions, a full campaign for each, and
 skirmish against AI. Windows only; free software (GPL v3).
 
-RTS_2027 is not affiliated with or endorsed by Electronic Arts; no EA code, art or audio is included.
+40 Years After is not affiliated with or endorsed by Electronic Arts; no EA code, art or audio is included.
 
 > **Spoiler-free.** This file describes the setup, the factions, the systems and the content. It deliberately leaves out
 > the campaign plot, the endings, the secrets and the leaders' private files. Those live in `docs/lore/`, the campaign
@@ -584,6 +586,6 @@ The publish folder holds the game, its `data/` folder, `LICENSE`, `NOTICE.md` an
 
 ## Licence
 
-RTS_2027 is free software under the GNU General Public License version 3. See [LICENSE](LICENSE) (including the
+40 Years After is free software under the GNU General Public License version 3. See [LICENSE](LICENSE) (including the
 additional permission for MonoGame), [NOTICE.md](NOTICE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
 and [docs/LICENSING.md](docs/LICENSING.md) for the rules that apply to code and assets.

@@ -34,7 +34,7 @@ public static class LobbyMenuView
     private static readonly Rgba TextDim = new(0x7A, 0x7C, 0x70);
 
     /// <summary>The game's name as drawn in the title.</summary>
-    public const string Title = "RTS_2027";
+    public const string Title = "40 Years After";
 
     /// <summary>The line under the title.</summary>
     // ASSUMED (M3-16): the tagline wording (from the setting doc: forty years after the exchange, ash still falls).

@@ -70,7 +70,7 @@ public sealed record CampaignProgress(
     public string ToToml()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# RTS_2027 campaign progress. Delete this file to restart this faction's campaign.");
+        sb.AppendLine("# 40 Years After campaign progress. Delete this file to restart this faction's campaign.");
         sb.AppendLine("version = " + Version.ToString(CultureInfo.InvariantCulture));
         sb.AppendLine("faction = " + Quote(Faction));
         sb.AppendLine("completed = " + List(Completed));

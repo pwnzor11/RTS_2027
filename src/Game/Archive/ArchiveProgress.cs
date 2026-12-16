@@ -107,7 +107,7 @@ public sealed class ArchiveProgress
     public string ToToml()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# RTS_2027 Archive progress. Delete this file to lock everything again.");
+        sb.AppendLine("# 40 Years After Archive progress. Delete this file to lock everything again.");
         sb.AppendLine($"version = {CurrentVersion}");
         Write(sb, "encounters", _encounters);
         Write(sb, "research", _research);

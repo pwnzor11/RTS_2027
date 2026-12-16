@@ -94,7 +94,7 @@ public sealed class AboutScreen : IScreen
         int textW = width - 2 * pad;
         Wrap(textW, scale);
         int top = panel.Y + pad + line + 2 * scale;
-        BitmapFont.Draw(sb, _s.Pixel, $"About RTS_2027   version {BuildInfo.Version}", new Vector2(panel.X + pad, panel.Y + pad), TitleColour, scale, FontWeight.Bold);
+        BitmapFont.Draw(sb, _s.Pixel, $"About 40 Years After   version {BuildInfo.Version}", new Vector2(panel.X + pad, panel.Y + pad), TitleColour, scale, FontWeight.Bold);
         int bottom = panel.Bottom - pad - line - scale;
         _visibleLines = Math.Max(3, (bottom - top) / line);
         for (int i = 0; i < _visibleLines && _scroll + i < _lines.Count; i++)

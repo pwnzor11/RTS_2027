@@ -1,6 +1,6 @@
 # Third-party notices
 
-This file lists every third-party component in the RTS_2027 Windows build (the publish folder, `publish/Game`),
+This file lists every third-party component in the 40 Years After Windows build (the publish folder, `publish/Game`),
 with its version, licence and upstream source. It is copied into the publish output as `THIRD_PARTY_NOTICES.md`.
 The project's own licence and the GPL v3 section 7 permission are in `LICENSE`; project notices are in `NOTICE.md`.
 Facts were taken from the NuGet packages the build restores (licence fields and copyright text in each package).
@@ -53,7 +53,7 @@ libraries; the rest belong to the .NET runtime.
 
 ## OpenAL Soft (LGPL): dynamic linking and replacement
 
-`openal.dll` is an OpenAL Soft build (version 1.24.3) that RTS_2027 loads dynamically at run time. It is not
+`openal.dll` is an OpenAL Soft build (version 1.24.3) that 40 Years After loads dynamically at run time. It is not
 statically linked into `Game.exe`. You may replace `openal.dll` in the game folder with another build of OpenAL
 Soft that works with the same interface, and the game will load it.
 
@@ -265,8 +265,8 @@ Contributors) is the same MIT licence used for the .NET family of packages.
 ## MonoGame (Microsoft Public License)
 
 MonoGame.Framework is licensed under the Microsoft Public License (Ms-PL). Per the MonoGame licence file, a few
-portions are under the MIT License (copyright The Mono.Xna Team). RTS_2027 is a GPL v3 program; the additional
-permission under GPL v3 section 7 in `LICENSE` covers combining RTS_2027 with MonoGame and its native libraries.
+portions are under the MIT License (copyright The Mono.Xna Team). 40 Years After is a GPL v3 program; the additional
+permission under GPL v3 section 7 in `LICENSE` covers combining 40 Years After with MonoGame and its native libraries.
 The MonoGame source is at https://github.com/MonoGame/MonoGame .
 
 ## 0 A.D. art (Creative Commons Attribution-ShareAlike 3.0)

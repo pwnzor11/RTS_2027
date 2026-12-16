@@ -1,4 +1,4 @@
-# RTS_2027 1.0
+# 40 Years After 1.0
 
 ## What is in 1.0
 
@@ -41,5 +41,5 @@ files are kept, and LAN setup.
 
 ## Credits and licence
 
-RTS_2027 is free software under the GNU General Public License version 3. Third-party credits are in
+40 Years After is free software under the GNU General Public License version 3. Third-party credits are in
 [`CREDITS.md`](CREDITS.md) and [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).

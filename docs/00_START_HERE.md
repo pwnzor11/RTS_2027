@@ -2,7 +2,7 @@
 > Read this file first in every new session.
 
 ## What this project is
-RTS_2027 is an open-source, Windows-only, 2D-sprite real-time strategy game in the spirit of the
+40 Years After (working title RTS_2027) is an open-source, Windows-only, 2D-sprite real-time strategy game in the spirit of the
 classic Command & Conquer games (Tiberian Dawn / Red Alert era). It is a hobby project for the owner
 (pwnzor11) to learn game AI, game architecture and coding. No deadline.
 

@@ -70,9 +70,9 @@ jobs:
           # Notes: the tag message (an annotated tag); a lightweight tag falls back to its commit message.
           git fetch --tags --force
           $notes = git for-each-ref "refs/tags/${{ github.ref_name }}" --format='%(contents)'
-          if (-not $notes) { $notes = "RTS_2027 ${{ github.ref_name }}" }
+          if (-not $notes) { $notes = "40 Years After ${{ github.ref_name }}" }
           Set-Content -Path release_notes.md -Value $notes -Encoding utf8
           # A tag with a suffix (v1.0.0-rc1) is a pre-release, so the in-game update check and "latest" skip it.
           $pre = @(); if ("${{ github.ref_name }}".Contains('-')) { $pre = @('--prerelease') }
-          gh release create "${{ github.ref_name }}" --repo ${{ github.repository }} --title "RTS_2027 ${{ github.ref_name }}" --notes-file release_notes.md @pre (Get-ChildItem publish/out/*.zip).FullName (Get-ChildItem publish/installer/*.exe).FullName
+          gh release create "${{ github.ref_name }}" --repo ${{ github.repository }} --title "40 Years After ${{ github.ref_name }}" --notes-file release_notes.md @pre (Get-ChildItem publish/out/*.zip).FullName (Get-ChildItem publish/installer/*.exe).FullName
           if ($LASTEXITCODE -ne 0) { throw "Could not create the release (exit $LASTEXITCODE)." }
