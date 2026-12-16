@@ -2986,7 +2986,7 @@ corrected to match the lore. **Alternatives:** rename files, folders and the rep
 AI.Defend, AI.SetTier and the other hooks set in OnInit apply from the AI's first decision. The tutorial also holds its camp with
 AI.Defend. **Why:** OnInit runs inside the first Step, after the tick-0 AI collect; the tutorial's camp riflemen (an AI with no economy,
 so a "desperate" wave) attacked on tick 0 and killed an idle new player's four riflemen within two minutes (found in the s65 window test;
-`TutorialCampHoldsTests` fails without the fix). Campaign AIs also ignored their scripted tier on tick 0. Skirmish AIs are unchanged.
+`TutorialCampHoldsTests` fails without the fix). Campaign AIs also ignored their scripted tier on tick 0. Skirmish AIs are unchanged. Measured on the cluster (every mission, real AI, idle player, 18 000 ticks; tiers 1/3/5): no script errors; at tier 1 four missions change, auth_01, dir_02, exp_04 and lb_10, where the enemy no longer throws its starting army at the player on the first tick (an idle player now lasts past 15 minutes there); the bot campaign sweep (56 missions x tiers 1/3/5 x 12 seeds) is game for game unchanged.
 **Alternatives:** recall a launched wave when AI.Defend is set (treats the symptom). **Status:** lead (bug fix).
 
 ### D-404 · 2026-12-15 · Session 65: saves and replays after 1.0
