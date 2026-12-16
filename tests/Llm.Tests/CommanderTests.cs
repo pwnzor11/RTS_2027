@@ -63,7 +63,7 @@ public class CommanderTests
             {
                 SummaryRig.Run(Sim, 1);
                 if (c.Poll(Sim.ViewFor(0), out int arg, out CellCoord cell)) Issued.Add((Sim.Tick, arg, cell));
-                if (WaitForCalls && c.LastCall is { } t) await t.WaitAsync(TimeSpan.FromSeconds(10));
+                if (WaitForCalls && c.LastCall is { } t) await t.WaitAsync(TimeSpan.FromSeconds(60));   // S65: 10 s timed out once on a loaded Windows runner
             }
         }
 
