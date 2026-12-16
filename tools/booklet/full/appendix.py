@@ -116,7 +116,7 @@ def _licence_lines():
     def clean(s): return re.sub(r'\s+', ' ', s.replace('**', '').replace('`', '')).strip()
     our = clean(text.split('## Our license', 1)[1].split('## ', 1)[0])
     # Only the licence sentence and the owner's intent: never the reference-source section further down.
-    licence = next(s for s in our.split('. ') if s.startswith('RTS_2027 is licensed under'))
+    licence = next(s for s in our.split('. ') if s.startswith('40 Years After is licensed under'))
     intent = next(s for s in our.split('. ') if 'open source forever' in s)
     link_sec = clean(text.split('## Linking exception for MonoGame (D-055)', 1)[1].split('## ', 1)[0])
     link = next(s for s in link_sec.split('. ') if 'additional permission' in s)

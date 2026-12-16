@@ -27,7 +27,7 @@ A page is 5.5 x 8.5 in; text must not overflow the bottom (the page clips silent
   write yourself is NEW TEXT: put it on pages with `draft=True` (the owner reviews one full draft PDF).
 - Spoilers: premise and one-line teasers only. No mission endings, no deaths, no twists. Never name Order Seven, the Director's
   death, or how any campaign ends.
-- No "Command & Conquer" name, no EA trademarks, no real people. The game's name is RTS_2027; the tagline is "Ashfall · The War for the Surface".
+- No "Command & Conquer" name, no EA trademarks, no real people. The game's name is 40 Years After; the tagline is "Ashfall · The War for the Surface".
 - Facts about how the game plays (keys, menus, rules) must be read from the code or data you were pointed at; if you cannot verify
   a fact, leave it out and list it under QUESTIONS.
 - Hyphens and dashes: plain English, short sentences, no em dashes in new text.

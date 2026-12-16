@@ -30,7 +30,7 @@ def pages():
 
     inside = Page(STYLE + """<div class="fr-ic"><div class="kicker">Front matter</div><h2>About This Edition</h2>
 <h3>Licence</h3>
-<p>RTS_2027 is free software under the GNU General Public License, version 3. You may play it, copy it, study it and change
+<p>40 Years After is free software under the GNU General Public License, version 3. You may play it, copy it, study it and change
 it, and you may pass it on under the same licence. The full text is in the file <b>LICENSE</b> that comes with the game.</p>
 <h3>Open source forever</h3>
 <p>The game and its source code are open and will stay open. This manual is part of the project.</p>

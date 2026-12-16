@@ -71,11 +71,11 @@ internal static class CrashReport
         if (OperatingSystem.IsWindows())
         {
             string text = path is null
-                ? "RTS_2027 crashed. The crash log could not be written."
-                : $"RTS_2027 crashed. Details were written to {path}.";
+                ? "40 Years After crashed. The crash log could not be written."
+                : $"40 Years After crashed. Details were written to {path}.";
             try
             {
-                MessageBoxW(nint.Zero, text, "RTS_2027", MbOk | MbIconError);
+                MessageBoxW(nint.Zero, text, "40 Years After", MbOk | MbIconError);
             }
             catch (Exception)
             {
@@ -87,7 +87,7 @@ internal static class CrashReport
     private static string? WriteLog(Exception ex, string[] args)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("RTS_2027 crash report");
+        sb.AppendLine("40 Years After crash report");
         sb.AppendLine($"Time: {DateTime.Now:yyyy-MM-dd HH:mm:ss zzz}");
         sb.AppendLine($"Version: {BuildInfo.Version}");
         sb.AppendLine($"OS: {RuntimeInformation.OSDescription} ({RuntimeInformation.ProcessArchitecture})");

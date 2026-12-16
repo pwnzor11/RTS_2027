@@ -30,7 +30,7 @@ public sealed record CreditsDoc(string Title, string Subtitle, string Closing, I
     }
 
     /// <summary>What is shown when the file cannot be read.</summary>
-    public static CreditsDoc Fallback { get; } = new("RTS_2027", "Credits", "Thank you for playing.", Array.Empty<CreditsSection>());
+    public static CreditsDoc Fallback { get; } = new("40 Years After", "Credits", "Thank you for playing.", Array.Empty<CreditsSection>());
 
     /// <summary>Parses credits text; null when it is not valid TOML.</summary>
     public static CreditsDoc? Parse(string toml)
@@ -62,7 +62,7 @@ public sealed record CreditsDoc(string Title, string Subtitle, string Closing, I
             }
         }
 
-        return new CreditsDoc(Str(root, "title", "RTS_2027"), Str(root, "subtitle", "Credits"), Str(root, "closing"), sections);
+        return new CreditsDoc(Str(root, "title", "40 Years After"), Str(root, "subtitle", "Credits"), Str(root, "closing"), sections);
     }
 
     /// <summary>

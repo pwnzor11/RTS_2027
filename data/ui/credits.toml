@@ -1,6 +1,6 @@
 # Credits roll (M10-20). Mirrors docs/CREDITS.md in short form: every row of its tables must be covered by an entry's `match` text, and every entry must
 # match at least one row (tests/Game.Tests/M10/CreditsTests.cs checks both). Add a row to CREDITS.md, add or widen an entry here.
-title = "RTS_2027"
+title = "40 Years After"
 subtitle = "Credits"
 closing = "Thank you for playing."
 

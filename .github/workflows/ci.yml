@@ -134,5 +134,5 @@ jobs:
           $notes = "Rolling build of main at ${{ github.sha }} ($stamp UTC). Not a versioned release: it is replaced on every push to main."
           gh release view nightly --repo ${{ github.repository }} *> $null
           if ($LASTEXITCODE -eq 0) { gh release delete nightly --repo ${{ github.repository }} --yes --cleanup-tag }
-          gh release create nightly --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "RTS_2027 nightly" --notes $notes $files
+          gh release create nightly --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "40 Years After nightly" --notes $notes $files
           if ($LASTEXITCODE -ne 0) { throw "Could not create the nightly release (exit $LASTEXITCODE)." }
