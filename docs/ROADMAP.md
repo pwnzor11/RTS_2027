@@ -410,3 +410,11 @@ Art pass, music/SFX, balance, installer.
 - [x] M11-31 In-universe on-screen text pass, text scanner and tests (s37, D-284; telegram briefing style waits for the owner)
 - [~] M10-27 Radio voice silent on the owner's PC: diagnostics added (s37, D-285); root cause waits for the owner's next log
   (s63: the voice path works in the Linux game window, lines play and sound comes out; so the cause is on the owner's PC)
+
+## M17 · Version 1.0 (session 65, D-400)
+- [ ] M17-01 Release candidate: version 1.0.0, release workflow hardened (CI test settings, empty-folder smoke test, pre-release for suffixed tags), tag `v1.0.0-rc1`
+- [ ] M17-02 Release checks on the built game (cluster windows and headless): first start, tutorial, skirmish per faction, campaign mission per faction, save/load, replay, LAN
+- [ ] M17-03 Player docs: README "Install and play", release notes with known issues
+- [ ] M17-04 Field Manual PDF refreshed from current data (last full build s48)
+- [ ] M17-05 Close stale ROADMAP `[~]` rows from before the D-310 freeze and done BACKLOG rows (T-08)
+- [ ] M17-06 Owner tags `v1.0.0`
