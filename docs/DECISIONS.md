@@ -2965,3 +2965,10 @@ CC0 / no rights claimed (M8-18; docs/CREDITS.md). (3) Q-s56-1: `PlanBias.Default
 expansion_tick is 0 stays; the PENDING marker is removed. (4) No git history rewrite before 1.0 (T-04 / D-321): the large binaries already in
 history stay there; LFS for new large files only. **Why:** owner's answers to the session-65 briefing. **Alternatives:** a history rewrite into
 LFS (breaks every clone and fork). **Status:** owner.
+
+### D-401 · 2026-12-15 · Session 65: stale tracker rows from before the balance freeze are closed for 1.0 (T-08)
+**Decision:** the ROADMAP `[~]` balance and measurement rows left open from before the D-310 freeze (M4-16, M12-07..M12-12b, M13-13/16/19/22/23/26/28/29/37,
+M16-03/08/09) are closed; later balance work lives in BACKLOG B-01. M10-27 (the silent-radio game log) stays open as an owner check, not
+needed for 1.0. BACKLOG rows whose status sections already said done are struck through (88 rows, found by script). M16-08's owner play-checks
+move to USER_CHECKS rather than keeping the row open. **Why:** the owner asked for a 1.0 release; the rows described measurements the freeze
+ended. **Alternatives:** re-measure each row (needs the freeze lifted). **Status:** lead, under the owner's 1.0 go-ahead (session 65).
