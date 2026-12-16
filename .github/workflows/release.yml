@@ -13,7 +13,7 @@ jobs:
   release:
     name: Build and publish release
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,8 +24,14 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: Build
+        run: dotnet build RTS_2027.slnx -c Release
+
       - name: Test
-        run: dotnet test RTS_2027.slnx -c Release
+        # Same settings as ci.yml: the runner is slow while the AI and Sim suites run side by side.
+        env:
+          VSTEST_CONNECTION_TIMEOUT: "600"
+        run: dotnet test RTS_2027.slnx -c Release --no-build
 
       - name: Publish
         shell: pwsh
@@ -33,10 +39,13 @@ jobs:
           $ver = "${{ github.ref_name }}".TrimStart('v')
           dotnet publish src/Game -c Release -r win-x64 --self-contained -p:Version=$ver -o publish/Game
 
-      - name: Smoke test
+      - name: Smoke test from an empty folder
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath publish/Game/Game.exe -ArgumentList '--headless-check', '200' -WorkingDirectory publish/Game -Wait -PassThru -NoNewWindow
+          $smoke = Join-Path $env:RUNNER_TEMP 'smoke'
+          Remove-Item -Recurse -Force $smoke -ErrorAction SilentlyContinue
+          Copy-Item -Recurse -Force publish/Game $smoke
+          $p = Start-Process -FilePath (Join-Path $smoke 'Game.exe') -ArgumentList '--headless-check', '200' -WorkingDirectory $smoke -Wait -PassThru -NoNewWindow
           if ($p.ExitCode -ne 0) { throw "Published game failed the headless smoke test (exit $($p.ExitCode))." }
 
       - name: Zip game
@@ -63,4 +72,7 @@ jobs:
           $notes = git for-each-ref "refs/tags/${{ github.ref_name }}" --format='%(contents)'
           if (-not $notes) { $notes = "RTS_2027 ${{ github.ref_name }}" }
           Set-Content -Path release_notes.md -Value $notes -Encoding utf8
-          gh release create "${{ github.ref_name }}" --title "RTS_2027 ${{ github.ref_name }}" --notes-file release_notes.md (Get-ChildItem publish/out/*.zip).FullName (Get-ChildItem publish/installer/*.exe).FullName
+          # A tag with a suffix (v1.0.0-rc1) is a pre-release, so the in-game update check and "latest" skip it.
+          $pre = @(); if ("${{ github.ref_name }}".Contains('-')) { $pre = @('--prerelease') }
+          gh release create "${{ github.ref_name }}" --repo ${{ github.repository }} --title "RTS_2027 ${{ github.ref_name }}" --notes-file release_notes.md @pre (Get-ChildItem publish/out/*.zip).FullName (Get-ChildItem publish/installer/*.exe).FullName
+          if ($LASTEXITCODE -ne 0) { throw "Could not create the release (exit $LASTEXITCODE)." }
