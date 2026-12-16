@@ -13,7 +13,7 @@ RTS_2027 is not affiliated with or endorsed by Electronic Arts; no EA code, art 
 > own entries as you play.
 
 > **New session? Start with [`docs/00_START_HERE.md`](docs/00_START_HERE.md).**
-> **Setup and run: see [Run it](#run-it) below.**
+> **Build from source: see [Build from source](#build-from-source) below.**
 > **The Field Manual: [`docs/field_manual/RTS_2027_Field_Manual.pdf`](docs/field_manual/RTS_2027_Field_Manual.pdf)**
 > (144 pages, the 1990s-style game booklet) and the **[quick-reference card](docs/field_manual/RTS_2027_Quick_Reference.pdf)**
 > (2 pages). The manual lists each faction's campaign missions with a one-line premise, but no plot and no endings.
@@ -22,56 +22,66 @@ RTS_2027 is not affiliated with or endorsed by Electronic Arts; no EA code, art 
 
 ## Where it stands
 
-*Updated 2026-11-24 (session 43).*
+This is version 1.0 (build version 1.0.0). It has four factions, a campaign for each, skirmish against AI, LAN play
+and the Field Manual. The [release notes](docs/RELEASE_NOTES_1.0.md) list what is in 1.0 and the known issues.
 
-**Everything on the plan is built**: the simulation, skirmish with all four factions, a tutorial and sixteen campaign
-missions, the Archive, the map editor, replays, the optional LLM commander, LAN multiplayer and the printed Field Manual.
-What is left is testing and tuning: a two-PC LAN test, the AI difficulty ladder and start-corner balance (parked for now),
-and a slow dedicated art pass later.
+---
 
-| Milestone | Status |
+## Install and play
+
+For players. Windows 64-bit only. You do not need .NET: the game carries its own runtime. Download from the
+[Releases page](https://github.com/pwnzor11/RTS_2027/releases).
+
+### Installer
+
+1. Download `RTS_2027-<version>-win-x64-setup.exe` from the latest release and run it.
+2. Windows asks for permission to install, because the installer writes to Program Files.
+3. Windows SmartScreen may warn that the publisher is unknown, because the installer is not signed. Choose
+   "More info", then "Run anyway".
+4. Two boxes are unticked by default: "Create a desktop shortcut" and "Allow LAN games through Windows Firewall
+   (private networks)". Tick the firewall box only if you want LAN games. The installer adds a Start menu entry and
+   an uninstaller.
+
+### Zip
+
+Download `RTS_2027-<tag>-win-x64.zip`, extract it to any folder and run `Game.exe`. Nothing is installed.
+
+### Where your files are
+
+Settings, saves and other files go in `%APPDATA%\RTS_2027` (for most people, `C:\Users\<you>\AppData\Roaming\RTS_2027`):
+
+| Path | What is there |
 |---|---|
-| M1 / M1.5 Deterministic simulation core (20 Hz, integer maths, seeded RNG, replays) | Done |
-| M2 / M3 Playable skirmish: Authority and Directorate, full tech trees, tunnels and burrowing, superweapon, audio, main menu, Archive | Done |
-| M4 Skirmish depth: procedural maps (4 biomes, 3 sizes, 2 to 4 players), garrisons, three-tier tech, upgrades, spectator mode, map editor | Done; AI difficulty ladder balance parked |
-| M5 LLM commander: an optional language model sets strategy and talks in character (your own API key) | Done; a measured run with a real model is pending |
-| M6 The Left Behind: mobile rig bases, wrecks and salvage, raids, the Second Drift, AI, art | Done |
-| M7 The Overseas Expedition: ships, submarines, landings, carriers, home shipments, beachheads, floating docks, AI, art | Done; final acceptance and owner play-test open |
-| M8 Campaign for all four factions | Done: tutorial and 16 missions with endings |
-| M9 LAN multiplayer (2 to 4 players plus AI on a home network) | Built; owner two-PC test open |
-| M10 Polish: art depth pass, portraits and death frames, sound effects, music, weather, water, battle effects, medals, installer, update notice | Done (Warzone tracks and part kitbash tried and dropped) |
-| M11 UI and input overhaul | Done |
-| M12 Maps overhaul | Done: decals, props, generator decoration, map tools; map layout 2 exists but is off by default |
-| M13 Audit fixes | Done |
-| M14 Field Manual | Done: 144-page manual and a 2-page quick-reference card |
+| `settings.toml` | Your settings. Delete it to restore the defaults. |
+| `saves\campaign` and `saves\skirmish` | Saved games (`.rtss` files). |
+| `campaign_<faction>.toml` | Campaign progress for each faction. |
+| `replays` | Replays of the last skirmish, mission and sandbox session. |
+| `maps` | Your own maps. |
+| `screenshots` | Screenshots taken with the screenshot key. |
+| `logs\rts_2027.log` | A log of what the game printed. |
 
-**Today's game:** four playable factions with 77 units (infantry, vehicles, ships and aircraft), 72 structures and
-28 upgrades between them. A tutorial and 16 campaign missions (four acts for each faction). Four map biomes in three
-sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 244-entry Archive, three veterancy ranks and a supply
-cap of 200. About 3,400 automated tests (`[Fact]` and `[Theory]` methods) guard the simulation, the AI, the data files,
-the scripting and the tools.
+If the game crashes, it writes `logs\crash-<time>.txt` next to `Game.exe` and shows where it is.
 
-**Known gaps:** sessions 35 to 42 added per-faction AI tier overrides and map-generator fairness fixes, but the AI difficulty tiers are not yet evenly spaced and the AI still shows a small start-corner bias,
-map layout 2 is not the default yet, LAN play has not yet been tested between two real PCs, and the in-game art is the
-first full pass (a slow dedicated art pass comes after the game is finished).
+### First start
 
----
+The main menu lists, in order: Continue, Campaign, Drills, Skirmish, LAN Game, Map Editor, Replays, Archive,
+Profile, How to Play, Settings and Quit. Continue is greyed out until you have a saved game. Campaign has a Tutorial
+and a Load game entry, and it starts with a faction pick.
 
-## Install
+### LAN games
 
-Windows 64-bit, no .NET needed. Download from the [Releases page](https://github.com/pwnzor11/RTS_2027/releases):
+- Everyone needs the same version. A host refuses a player with a different game version or different game data,
+  and the message shows both versions.
+- Use a private network. The installer's firewall rule covers private networks only. The game uses UDP ports 47270
+  (game) and 47271 (finding games).
+- Up to four human players. Pick the game from the list, or type the host's address, such as `192.168.1.20`.
 
-- **Installer** (`RTS_2027-<version>-win-x64-setup.exe`): installs to Program Files, adds a Start menu entry and an uninstaller.
-  The optional "Allow LAN games through Windows Firewall (private networks)" box opens UDP ports 47270-47271 for the game on
-  private networks only; uninstalling removes the rule.
-- **Zip** (`RTS_2027-<tag>-win-x64.zip`): unzip anywhere and run `Game.exe`. Nothing is installed.
+### Updates
 
-The game checks GitHub once at start for a newer release and shows a "New version X.Y.Z available" line on the main menu.
-Turn it off in Settings (Check for updates at start). Releases are built by the `Release` workflow when a `v*` tag is pushed.
+The game checks GitHub once at start for a newer release and shows a "New version X.Y.Z available" line on the main
+menu. Turn it off in Settings with "Check for updates at start".
 
----
-
-## Run it
+### Build from source
 
 One-time setup: install the .NET SDK named in `global.json`, then install Git LFS and turn it on for your user:
 
