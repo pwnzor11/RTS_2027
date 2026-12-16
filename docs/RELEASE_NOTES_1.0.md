@@ -1,0 +1,45 @@
+# RTS_2027 1.0
+
+## What is in 1.0
+
+**Four factions.** Each one plays differently.
+
+- Continental Reconstruction Authority (Authority)
+- Directorate of the Interior (Directorate)
+- The Left Behind
+- Overseas Expedition (Expedition)
+
+**Campaigns.** There is a tutorial. Each faction has a campaign of 12 main missions. Two steps in each campaign offer an
+alternative mission, option B.
+
+**Skirmish against AI.** Play with two to four players, with AI opponents. The AI has five difficulty tiers, from 1 to 5.
+An optional LLM commander can run the AI's strategy and talk in character. You supply your own API key for it.
+
+**LAN multiplayer.** Up to four human players on a home network. See the LAN section of the
+[install guide](../README.md#install-and-play).
+
+**Map generator.** Four biomes: Rust Belt, Glass Coast, Mountains and Ash Plains. Three sizes: 64, 96 and 128 cells
+square.
+
+**Field Manual.** A 152-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
+with a two-page quick-reference card beside it.
+
+## Install
+
+Follow [Install and play](../README.md#install-and-play) in the README. It covers the installer, the zip, where your
+files are kept, and LAN setup.
+
+## Known issues
+
+- The installer and the .exe are unsigned, so Windows SmartScreen warns when you run them.
+- LAN play has been tested between machines on a home network. The Windows Firewall prompt and Wi-Fi play are still
+  being checked by the owner.
+- Balance is frozen for 1.0. Some faction and map pairings are uneven. The low AI tiers of The Left Behind and the lower
+  AI tiers of the Overseas Expedition are the most uneven.
+- Unit voice barks are not in yet. The radio voices in the campaign are in.
+- Saves and replays from earlier development builds may not load (D-220).
+
+## Credits and licence
+
+RTS_2027 is free software under the GNU General Public License version 3. Third-party credits are in
+[`CREDITS.md`](CREDITS.md) and [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).

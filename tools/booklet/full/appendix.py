@@ -177,20 +177,26 @@ def counter_page():
 
 
 # ---- page 2: keyboard reference -------------------------------------------------------------------------------------------
-def keyboard_page():
+def keyboard_pages():
+    """S65: the list outgrew one page (the last lines were clipped), so it runs over two pages, split between groups."""
     rows, _ = keys_table()
     order = ['Camera', 'Selection', 'Orders', 'Production', 'Other']
     groups = {g: [] for g in order}
     for grp, key, desc, aid in rows:
         groups[grp].append((key, desc))
-    parts = []
-    for g in order:
-        parts.append(f'<h3>{E(g)}</h3>')
-        for key, desc in groups[g]:
-            parts.append(f'<div class="ap-kr"><span class="ap-kk">{E(key)}</span><span class="ap-kd">{E(desc)}</span></div>')
-    body = (f'<h2>Keyboard reference</h2><p>Default keys. Most of them can be rebound on the Controls page.</p>'
-            f'<div class="ap-kb">{"".join(parts)}</div>')
-    return Page(body, runhead='Appendices', draft=False)
+    def block(names):
+        parts = []
+        for g in names:
+            parts.append(f'<h3>{E(g)}</h3>')
+            for key, desc in groups[g]:
+                parts.append(f'<div class="ap-kr"><span class="ap-kk">{E(key)}</span><span class="ap-kd">{E(desc)}</span></div>')
+        return f'<div class="ap-kb">{"".join(parts)}</div>'
+    # split where the two halves are closest in row count (headings count as a row)
+    sizes = [len(groups[g]) + 1 for g in order]
+    cut = min(range(1, len(order)), key=lambda i: abs(sum(sizes[:i]) - sum(sizes[i:])))
+    first = (f'<h2>Keyboard reference</h2><p>Default keys. Most of them can be rebound on the Controls page.</p>' + block(order[:cut]))
+    second = '<h2>Keyboard reference (continued)</h2>' + block(order[cut:])
+    return [Page(first, runhead='Appendices', draft=False), Page(second, runhead='Appendices', draft=False)]
 
 
 # ---- page 3: glossary -----------------------------------------------------------------------------------------------------
@@ -248,4 +254,4 @@ def credits_page():
 
 
 def pages():
-    return [counter_page(), keyboard_page(), glossary_page(), credits_page()]
+    return [counter_page(), *keyboard_pages(), glossary_page(), credits_page()]
