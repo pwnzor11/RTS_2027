@@ -25,6 +25,12 @@ RTS_2027 is not affiliated with or endorsed by Electronic Arts; no EA code, art 
 This is version 1.0 (build version 1.0.0). It has four factions, a campaign for each, skirmish against AI, LAN play
 and the Field Manual. The [release notes](docs/RELEASE_NOTES_1.0.md) list what is in 1.0 and the known issues.
 
+**The game:** four playable factions with 77 units (infantry, vehicles, ships and aircraft), 72 structures and
+28 upgrades between them. A tutorial and a campaign of 12 missions for each faction (two of them with an alternative
+mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 244-entry Archive,
+three veterancy ranks and a supply cap of 200. About 3,400 automated tests guard the simulation, the AI, the data files,
+the scripting and the tools.
+
 ---
 
 ## Install and play

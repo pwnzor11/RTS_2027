@@ -12,6 +12,7 @@ public sealed class ReadmeStatusTests
     {
         string readme = File.ReadAllText(Path.Combine(RepoPath.Root, "README.md"));
         Assert.DoesNotContain("Updated 2026-11-18 (session 34)", readme);
-        Assert.Contains("Updated 2026-11-24 (session 43)", readme);
+        Assert.DoesNotContain("Updated 2026-11-24 (session 43)", readme);
+        Assert.Contains("This is version 1.0", readme);   // S65: the status block is the 1.0 release paragraph
     }
 }
