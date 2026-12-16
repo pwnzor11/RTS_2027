@@ -15,4 +15,8 @@ public interface IMissionAiHooks
 
     /// <summary>The difficulty profile of tier <paramref name="tier"/> (1..5), or null when unknown (the slot keeps its own profile).</summary>
     DifficultyProfile? ProfileForTier(int tier);
+
+    /// <summary>S65 (D-403): false until the mission script has run OnInit (it runs inside the first Step, after the tick-0 AI collect).
+    /// While false the driver holds the AI's first decision, so hooks set in OnInit apply from the AI's very first decision.</summary>
+    bool Ready => true;
 }
