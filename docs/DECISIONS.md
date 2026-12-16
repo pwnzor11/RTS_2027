@@ -2957,3 +2957,11 @@ campaign missions the Expedition now plays the navy order at every opponent (D-3
 for game on the cluster (docs/balance/s64_session.md). The low-tier Left Behind stays as it is (an easy tier 1 is what a human picks it for;
 Left Behind v Expedition is a unit-numbers question for a later balance pass). **Why:** the owner said "just go ahead" with s63's questions open,
 so the lead took both recommendations. **Alternatives:** Q-s63-1 (b) and (c), Q-s63-2 (b) and (c). **Status:** assumed — confirm.
+
+### D-400 · 2026-12-15 · Session 65: the owner confirms the assumptions a 1.0 release fixes in place
+**Decision:** (1) D-399 stands as decided: the Expedition's navy-free tiers 1-2 apply only against the Authority (Q-s63-1 a) and the
+low-tier Left Behind stays as it is (Q-s63-2 a); D-399's "assumed — confirm" is confirmed. (2) The Kokoro-82M radio voice output is released
+CC0 / no rights claimed (M8-18; docs/CREDITS.md). (3) Q-s56-1: `PlanBias.DefaultExpansionBase` = 4800 ticks for a tier whose own
+expansion_tick is 0 stays; the PENDING marker is removed. (4) No git history rewrite before 1.0 (T-04 / D-321): the large binaries already in
+history stay there; LFS for new large files only. **Why:** owner's answers to the session-65 briefing. **Alternatives:** a history rewrite into
+LFS (breaks every clone and fork). **Status:** owner.

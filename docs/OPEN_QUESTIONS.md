@@ -4,7 +4,7 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- none (Q-s63-1 and Q-s63-2 taken as assumed — confirm in s64)
+- none (Q-s63-1, Q-s63-2 and Q-s56-1 confirmed by the owner in s65, D-400)
 
 ## Answered
 - ✅ Q-s63-1 · The Expedition tier ladder after D-396: the tier-3 Expedition beats its tier 2 only 30-40 % of the time (Rust Belt, Glass Coast,
