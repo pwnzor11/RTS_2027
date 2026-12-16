@@ -15,9 +15,10 @@ public sealed class ReadmeRosterNumbersTests
         string readme = Readme;
         Assert.Contains("77 units", readme);
         Assert.DoesNotContain("76 units", readme);
-        Assert.Contains("244-entry Archive", readme);
-        Assert.Contains("244 entries", readme);
+        Assert.Contains("247-entry Archive", readme);   // S65: data/archive holds 247 entries
+        Assert.Contains("247 entries", readme);
         Assert.DoesNotContain("243", readme);
+        Assert.DoesNotContain("244 entries", readme);
         Assert.Contains("| Units / structures / upgrades | 15 / 18 / 7 | 18 / 19 / 7 | 17 / 15 / 6 | 27 / 20 / 8 |", readme);
         Assert.Contains("| Grapeshot | 650 | 2 | Hover anti-infantry |", readme);
     }

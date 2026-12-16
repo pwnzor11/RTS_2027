@@ -115,7 +115,7 @@ def p01():
 <p class="lede">{G('The basics', 0)}</p>
 <h3>What you need to know first</h3>
 <ul>
-<li>RTS_2027 is a two-dimensional real-time strategy game for Windows. It is open source under the GNU General Public License, version 3.</li>
+<li>40 Years After is a two-dimensional real-time strategy game for Windows. It is open source under the GNU General Public License, version 3.</li>
 <li>The game runs at {TICKS} simulation ticks per second. Times in this manual are in seconds at normal speed. In a single-player game or skirmish you can run the game faster or slower with {K('GameSpeedUp')} and {K('GameSpeedDown')}.</li>
 <li>The first thing you see is the main menu (next page). If you are new, choose How to Play: it is the same guide this Part follows.</li>
 <li>Press {K('Pause')} to pause the game. Press Esc to back out of a mode, then to open the pause menu. Press F1 or ? for a list of every key.</li>

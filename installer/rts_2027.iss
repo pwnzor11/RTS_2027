@@ -1,4 +1,4 @@
-; Inno Setup 6 script for the RTS_2027 Windows installer (M10-22).
+; Inno Setup 6 script for the 40 Years After Windows installer (M10-22).
 ; Build: iscc /DAppVersion=0.1.5 /DSourceDir=..\publish\Game installer\rts_2027.iss
 ; Input: the self-contained win-x64 publish folder (dotnet publish src/Game -c Release -r win-x64 --self-contained -o publish/Game).
 
@@ -9,14 +9,14 @@
   #define SourceDir "..\publish\Game"
 #endif
 
-#define AppName "RTS_2027"
+#define AppName "40 Years After"
 #define AppExe "Game.exe"
 
 [Setup]
 AppId={{6F0C2B7A-4D1E-4A56-9C3B-5B7E2A8D9F10}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=RTS_2027 contributors
+AppPublisher=40 Years After contributors
 AppPublisherURL=https://github.com/pwnzor11/RTS_2027
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
@@ -46,9 +46,10 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{app
 
 [Run]
 ; Inbound UDP 47270-47271 for the game exe, private profile only.
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""RTS_2027 LAN (UDP)"" dir=in action=allow protocol=UDP localport=47270-47271 program=""{app}\{#AppExe}"" profile=private"; Flags: runhidden; Tasks: firewall; StatusMsg: "Adding firewall rule..."
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""40 Years After LAN (UDP)"" dir=in action=allow protocol=UDP localport=47270-47271 program=""{app}\{#AppExe}"" profile=private"; Flags: runhidden; Tasks: firewall; StatusMsg: "Adding firewall rule..."
 Filename: "{app}\{#AppExe}"; Description: "Start {#AppName}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 ; Runs always: deleting a rule that is not there only prints "No rules match", which is harmless.
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""RTS_2027 LAN (UDP)"""; Flags: runhidden; RunOnceId: "RemoveFirewallRule"
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""40 Years After LAN (UDP)"""; Flags: runhidden; RunOnceId: "RemoveFirewallRule"
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""RTS_2027 LAN (UDP)"""; Flags: runhidden; RunOnceId: "RemoveFirewallRuleLegacy"

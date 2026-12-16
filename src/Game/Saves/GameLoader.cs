@@ -24,6 +24,22 @@ public static class GameLoader
         $"This {what} was made with different game data (rules 0x{saved:x16}, this game has 0x{current:x16}). " +
         $"It was probably made by another version of the game and cannot be {(what == "save" ? "loaded" : "played")}.";
 
+    /// <summary>S65 (D-404): mid-mission saves and replays only work in the build that made them (version and commit). Returns the
+    /// message for the player when <paramref name="savedBuild"/> differs from this build, or null when they match or either side is an
+    /// unstamped development build ("dev" or empty). Campaign progress is a separate file and always carries over.</summary>
+    public static string? BuildMismatchMessage(string savedBuild, string what = "save") => BuildMismatchMessage(savedBuild, BuildInfo.Version, what);
+
+    /// <summary>As <see cref="BuildMismatchMessage(string, string)"/>, against <paramref name="currentBuild"/> (for tests).</summary>
+    public static string? BuildMismatchMessage(string savedBuild, string currentBuild, string what)
+    {
+        static bool Unstamped(string b) => b.Length == 0 || b == "dev";
+        if (Unstamped(savedBuild) || Unstamped(currentBuild) || savedBuild == currentBuild) return null;
+        string tail = what == "save"
+            ? "Saves only load in the version that made them. Your campaign progress is kept: start the mission again from the Campaign menu, or start a new skirmish."
+            : "Replays only play in the version that recorded them.";
+        return $"This {what} was made with version {savedBuild}; this is version {currentBuild}. {tail}";
+    }
+
     /// <summary>Reads the save at <paramref name="path"/> and rebuilds the game from the rules in <paramref name="rulesDir"/>.</summary>
     /// <exception cref="SaveLoadException">The file cannot be read, does not fit this game's data, or is damaged.</exception>
     public static LoadedGame Load(string path, string rulesDir)
@@ -41,6 +57,7 @@ public static class GameLoader
     public static LoadedGame Load(Stream input, string rulesDir)
     {
         GameSaveHeader header = GameSaveFile.ReadHeader(input);
+        if (BuildMismatchMessage(header.Build) is string buildMsg) throw new SaveLoadException(buildMsg);   // S65 (D-404)
         RuleSet rules;
         try { rules = RulesLoader.Load(rulesDir); }
         catch (RulesException e) { throw new SaveLoadException("The game data could not be loaded: " + e.Message, e); }

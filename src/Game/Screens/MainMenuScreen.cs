@@ -40,7 +40,7 @@ public sealed class MainMenuScreen : IScreen
         _hadSave = _saves.Newest() is not null;
         _campaignNotices = CampaignNotices();
         _lobby = new LobbyMenuController(Entries(_hadSave));
-        _plain = new MenuPanel("RTS_2027", _lobby.Entries.Select(e => new MenuItem(
+        _plain = new MenuPanel("40 Years After", _lobby.Entries.Select(e => new MenuItem(
             () => e.Enabled || e.Tooltip is null ? e.Label : $"{e.Label}   ({e.Tooltip})",
             e.Enabled ? () => Activate(e.Action) : null)).ToArray());
     }

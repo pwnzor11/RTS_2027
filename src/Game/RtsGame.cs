@@ -81,7 +81,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     /// <inheritdoc />
     protected override void Initialize()
     {
-        Window.Title = "RTS_2027";
+        Window.Title = "40 Years After";
         Window.AllowUserResizing = true;
         IsMouseVisible = true;
         Window.TextInput += (_, e) => _typed.Add(e.Character);
@@ -191,7 +191,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         _elapsed = gameTime.TotalGameTime;
         if (_elapsed >= _titleResetAt)
         {
-            Window.Title = "RTS_2027";
+            Window.Title = "40 Years After";
             _titleResetAt = TimeSpan.MaxValue;
         }
 
@@ -218,7 +218,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         if (input.ConsumePressed(GameAction.MuteSound))   // S56: Alt + M
         {
             _muteKey = !_muteKey;
-            Window.Title = _muteKey ? "RTS_2027 - sound off (Alt+M)" : "RTS_2027 - sound on";
+            Window.Title = _muteKey ? "40 Years After - sound off (Alt+M)" : "40 Years After - sound on";
             _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
         }
 
@@ -228,7 +228,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
             vs.Settings = vs.Settings with { MasterVolume = AudioSettings.StepMaster(vs.Settings.MasterVolume, volumeStep) };
             AudioSettings.Apply(vs.Audio, vs.Settings, _mutedInBackground);
             vs.Settings.Save();
-            Window.Title = "RTS_2027 - volume " + vs.Settings.MasterVolume + "%";
+            Window.Title = "40 Years After - volume " + vs.Settings.MasterVolume + "%";
             _titleResetAt = _elapsed + TimeSpan.FromSeconds(3);
         }
 
@@ -279,7 +279,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         {
             _screenshotRequested = false;
             string? saved = Screenshots.Save(GraphicsDevice);
-            Window.Title = saved is null ? "RTS_2027 - screenshot failed (see the log)" : "RTS_2027 - screenshot saved: " + Path.GetFileName(saved);
+            Window.Title = saved is null ? "40 Years After - screenshot failed (see the log)" : "40 Years After - screenshot saved: " + Path.GetFileName(saved);
             _titleResetAt = _elapsed + TimeSpan.FromSeconds(4);
         }
 

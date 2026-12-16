@@ -32,7 +32,7 @@ internal readonly record struct PlanBias
     /// <summary>Air share from which aircraft are built even by a tier without the air flag, and the aircraft cap grows.</summary>
     public const int AirMinShare = 150;   // (tune)
 
-    /// <summary>Expansion base tick for a tier whose own expansion_tick is 0 (never). PENDING Q-s56-1: owner to confirm.</summary>
+    /// <summary>Expansion base tick for a tier whose own expansion_tick is 0 (never). Q-s56-1 confirmed by the owner (D-400).</summary>
     public const int DefaultExpansionBase = 4800;   // (tune)
 
     /// <summary>The knobs for an opener at a tempo.</summary>

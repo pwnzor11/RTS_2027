@@ -1,6 +1,6 @@
-# RTS_2027 notices
+# 40 Years After notices
 
-- **Project:** RTS_2027 (working title), a 2D real-time strategy game.
+- **Project:** 40 Years After (working title RTS_2027), a 2D real-time strategy game.
 - **Copyright:** © RTS_2027 contributors.
 - **Licence:** GNU General Public License version 3, full text in `LICENSE`. `LICENSE` also grants the additional
   permission under GPL v3 section 7 for combining this program with MonoGame and the native libraries distributed

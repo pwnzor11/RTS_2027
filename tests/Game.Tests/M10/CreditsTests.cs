@@ -42,7 +42,7 @@ public sealed class CreditsTests
     {
         CreditsDoc doc = CreditsDoc.Load(RulesDir);
         Assert.NotSame(CreditsDoc.Fallback, doc);
-        Assert.Equal("RTS_2027", doc.Title);
+        Assert.Equal("40 Years After", doc.Title);
         Assert.True(doc.Sections.Count >= 3);
         Assert.All(doc.Sections, s => { Assert.NotEmpty(s.Heading); Assert.NotEmpty(s.Entries); });
         Assert.All(doc.Sections.SelectMany(s => s.Entries), e => { Assert.NotEmpty(e.Name); Assert.NotEmpty(e.Credit); Assert.NotEmpty(e.Match); });

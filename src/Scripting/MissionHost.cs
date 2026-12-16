@@ -53,6 +53,9 @@ public sealed partial class MissionHost : ISimExtension
 
     // ---- the "mission" state part (everything below is written by WriteState) ----
     private bool _initDone;
+
+    /// <summary>S65 (D-403): true once OnInit has run (the first Step of a new game; always true after a load).</summary>
+    public bool Initialised => _initDone;
     private bool _halted;
     private MissionOutcome _outcome;
     private ulong _rng;

@@ -1,14 +1,14 @@
 # Licensing
 
 ## Our license
-RTS_2027 is licensed under the **GNU GPL v3** (see `LICENSE` at the repo root). The owner's stated
+40 Years After is licensed under the **GNU GPL v3** (see `LICENSE` at the repo root). The owner's stated
 intent: this game is open source forever. GPL v3 was chosen because it is the license of the
 reference source we may reuse (below), so reuse carries no license conflict.
 
 ## Linking exception for MonoGame (D-055)
 MonoGame is licensed under the Ms-PL (with MIT for some portions), which the FSF classes as
 GPL-incompatible. The top of `LICENSE` therefore carries a GPL v3 §7 additional permission allowing
-RTS_2027 to be combined with and conveyed alongside MonoGame and its bundled native libraries. We can
+40 Years After to be combined with and conveyed alongside MonoGame and its bundled native libraries. We can
 grant it because every line of code here is ours (D-050). Not legal advice.
 
 ## Reference source: study only, never copy (D-050)
@@ -31,7 +31,7 @@ https://github.com/electronicarts/CnC_Remastered_Collection — GPL v3 with EA a
 5. **Indemnity** clause applies only if we assume contractual liability to recipients; we don't.
 
 The EA repo contains **code only**: no art, audio, music, video, maps or data files. Those ship with
-the paid game and are not licensed to us. Everything visual and audible in RTS_2027 must be original
+the paid game and are not licensed to us. Everything visual and audible in 40 Years After must be original
 or from a licence on the allow-list in D-033 (CC0, MIT, BSD, GPL-2 or later, GPL-3, OFL for fonts, CC BY-SA 4.0),
 with attribution recorded in `docs/CREDITS.md`. Where a pack offers a GPL or CC0 option, we use that option
 (for example the sci-fi-effects and LPC packs, see CREDITS). CC BY-SA 3.0 is excluded by D-033; the one

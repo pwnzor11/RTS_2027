@@ -28,7 +28,7 @@ public static class LastSkirmish
     public static string ToToml(SkirmishSettings s)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# RTS_2027: the last skirmish setup you started. Delete this file to start from the defaults.");
+        sb.AppendLine("# 40 Years After: the last skirmish setup you started. Delete this file to start from the defaults.");
         sb.AppendLine(FormattableString.Invariant($"version = {CurrentVersion}"));
         if (s.Map.File is { } file) sb.AppendLine(FormattableString.Invariant($"map_file = {Quote(file)}"));
         else if (s.Map.Generated is { } g)

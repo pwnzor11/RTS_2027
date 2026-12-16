@@ -17,7 +17,16 @@ public static class TitleArt
         ['2'] = new[] { "01110", "10001", "00001", "00010", "00100", "01000", "11111" },
         ['0'] = new[] { "01110", "10001", "10011", "10101", "11001", "10001", "01110" },
         ['7'] = new[] { "11111", "00001", "00010", "00100", "01000", "01000", "01000" },
+        // S65 (D-402): the letters of "40 Years After".
+        ['4'] = new[] { "00010", "00110", "01010", "10010", "11111", "00010", "00010" },
+        ['Y'] = new[] { "10001", "10001", "01010", "00100", "00100", "00100", "00100" },
+        ['E'] = new[] { "11111", "10000", "10000", "11110", "10000", "10000", "11111" },
+        ['A'] = new[] { "01110", "10001", "10001", "11111", "10001", "10001", "10001" },
+        ['F'] = new[] { "11111", "10000", "10000", "11110", "10000", "10000", "10000" },
     };
+
+    /// <summary>True when <paramref name="c"/> (upper-cased) has a block glyph, or is a space (drawn as a gap).</summary>
+    public static bool CanDraw(char c) => c == ' ' || Glyphs.ContainsKey(char.ToUpperInvariant(c));
 
     /// <summary>Width in cells of <paramref name="text"/>.</summary>
     public static int WidthCells(string text) => text.Length == 0 ? 0 : text.Length * 6 - 1;

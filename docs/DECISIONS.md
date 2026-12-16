@@ -2957,3 +2957,40 @@ campaign missions the Expedition now plays the navy order at every opponent (D-3
 for game on the cluster (docs/balance/s64_session.md). The low-tier Left Behind stays as it is (an easy tier 1 is what a human picks it for;
 Left Behind v Expedition is a unit-numbers question for a later balance pass). **Why:** the owner said "just go ahead" with s63's questions open,
 so the lead took both recommendations. **Alternatives:** Q-s63-1 (b) and (c), Q-s63-2 (b) and (c). **Status:** assumed — confirm.
+
+### D-400 · 2026-12-15 · Session 65: the owner confirms the assumptions a 1.0 release fixes in place
+**Decision:** (1) D-399 stands as decided: the Expedition's navy-free tiers 1-2 apply only against the Authority (Q-s63-1 a) and the
+low-tier Left Behind stays as it is (Q-s63-2 a); D-399's "assumed — confirm" is confirmed. (2) The Kokoro-82M radio voice output is released
+CC0 / no rights claimed (M8-18; docs/CREDITS.md). (3) Q-s56-1: `PlanBias.DefaultExpansionBase` = 4800 ticks for a tier whose own
+expansion_tick is 0 stays; the PENDING marker is removed. (4) No git history rewrite before 1.0 (T-04 / D-321): the large binaries already in
+history stay there; LFS for new large files only. **Why:** owner's answers to the session-65 briefing. **Alternatives:** a history rewrite into
+LFS (breaks every clone and fork). **Status:** owner.
+
+### D-401 · 2026-12-15 · Session 65: stale tracker rows from before the balance freeze are closed for 1.0 (T-08)
+**Decision:** the ROADMAP `[~]` balance and measurement rows left open from before the D-310 freeze (M4-16, M12-07..M12-12b, M13-13/16/19/22/23/26/28/29/37,
+M16-03/08/09) are closed; later balance work lives in BACKLOG B-01. M10-27 (the silent-radio game log) stays open as an owner check, not
+needed for 1.0. BACKLOG rows whose status sections already said done are struck through (88 rows, found by script). M16-08's owner play-checks
+move to USER_CHECKS rather than keeping the row open. **Why:** the owner asked for a 1.0 release; the rows described measurements the freeze
+ended. **Alternatives:** re-measure each row (needs the freeze lifted). **Status:** lead, under the owner's 1.0 go-ahead (session 65).
+
+### D-402 · 2026-12-15 · Session 65: the game is called "40 Years After"
+**Decision:** the game's visible name is "40 Years After" (title, window, installer, credits, About, README, release notes, Field Manual,
+notices). "RTS_2027" stays as the working title in code identifiers, the repository and solution names, file names of builds and PDFs,
+the save and settings folder (%APPDATA%\RTS_2027), the LAN discovery id and source copyright headers. The name follows the lore (the main
+menu's "Forty years after the exchange"). **Why:** owner: RTS_2027 was always a placeholder; first proposed "39 years after", then
+corrected to match the lore. **Alternatives:** rename files, folders and the repository too (breaks saves and links; not wanted for 1.0).
+**Status:** owner.
+
+### D-403 · 2026-12-15 · Session 65: mission AIs wait for the script's OnInit before their first decision
+**Decision:** the AI driver holds a mission AI's decisions until the mission script has run OnInit (`IMissionAiHooks.Ready`), so
+AI.Defend, AI.SetTier and the other hooks set in OnInit apply from the AI's first decision. The tutorial also holds its camp with
+AI.Defend. **Why:** OnInit runs inside the first Step, after the tick-0 AI collect; the tutorial's camp riflemen (an AI with no economy,
+so a "desperate" wave) attacked on tick 0 and killed an idle new player's four riflemen within two minutes (found in the s65 window test;
+`TutorialCampHoldsTests` fails without the fix). Campaign AIs also ignored their scripted tier on tick 0. Skirmish AIs are unchanged. Measured on the cluster (every mission, real AI, idle player, 18 000 ticks; tiers 1/3/5): no script errors; at tier 1 four missions change, auth_01, dir_02, exp_04 and lb_10, where the enemy no longer throws its starting army at the player on the first tick (an idle player now lasts past 15 minutes there); the bot campaign sweep (56 missions x tiers 1/3/5 x 12 seeds) is game for game unchanged.
+**Alternatives:** recall a launched wave when AI.Defend is set (treats the symptom). **Status:** lead (bug fix).
+
+### D-404 · 2026-12-15 · Session 65: saves and replays after 1.0
+**Decision:** campaign progress always carries over between versions. Saves (mission and skirmish) and replays only work in the build that made
+them (version and commit, `BuildInfo.Version` in their header); another build gets a clear message naming both versions (unstamped
+"dev" builds skip the check). Saves and replays from before 1.0 are discarded (D-220 continues for them). **Why:** owner, s65 (option a).
+**Alternatives:** full save compatibility across 1.x (costly to keep); no policy. **Status:** owner.

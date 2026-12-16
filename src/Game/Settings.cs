@@ -319,7 +319,7 @@ public sealed record Settings(
     public string ToToml()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# RTS_2027 settings. Delete this file to restore the defaults.");
+        sb.AppendLine("# 40 Years After settings. Delete this file to restore the defaults.");
         sb.AppendLine(FormattableString.Invariant($"version = {CurrentVersion}"));
         sb.AppendLine(FormattableString.Invariant($"fullscreen = {(Fullscreen ? "true" : "false")}"));
         sb.AppendLine(FormattableString.Invariant($"window_width = {WindowWidth}"));

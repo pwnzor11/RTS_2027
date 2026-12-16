@@ -7,7 +7,7 @@ public static class AboutContent
 {
     /// <summary>The licence notice (the standard GPL v3 "how to apply" wording plus the MonoGame permission).</summary>
     public const string Notice =
-        "RTS_2027 is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as "
+        "40 Years After is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as "
         + "published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.\n\n"
         + "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of "
         + "MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details: "

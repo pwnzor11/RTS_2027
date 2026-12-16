@@ -37,6 +37,9 @@ public sealed class MissionAiHooks : IMissionAiHooks
     }
 
     /// <inheritdoc />
+    public bool Ready => _host.Initialised;
+
+    /// <inheritdoc />
     public DifficultyProfile? ProfileForTier(int tier) => tier >= 1 && tier <= _tiers.Count ? _tiers[tier - 1] : null;
 
     private CellCoord? Centre(string zone) =>

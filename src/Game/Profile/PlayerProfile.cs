@@ -199,7 +199,7 @@ public sealed class PlayerProfile
     public string ToToml()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# RTS_2027 medals and records. Delete this file to start again.");
+        sb.AppendLine("# 40 Years After medals and records. Delete this file to start again.");
         sb.AppendLine(FormattableString.Invariant($"version = {CurrentVersion}"));
         sb.AppendLine();
         sb.AppendLine("[skirmish]");

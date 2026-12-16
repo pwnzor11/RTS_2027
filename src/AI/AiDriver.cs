@@ -116,6 +116,10 @@ public sealed class AiDriver
                 s.Orders.TakeOrderCommands(tick + Math.Max(1, CommandDelayOverride ?? s.Profile.CommandDelayTicks), s.Player, ref s.Sequence, outCommands);
             int interval = Math.Max(1, s.Profile.DecisionIntervalTicks);
             if (tick % interval != 0) continue;   // D-065: all slots think on the same tick (a per-slot stagger biased mirror matches)
+            // S65 (M17-07, D-403): a mission script's OnInit runs inside the first Step, after this tick-0 collect, so a tick-0 decision
+            // ignored its AI.Defend / AI.SetTier (the tutorial's camp attacked on tick 0 and was never recalled). Until the script has
+            // initialised, mission AIs wait for the next decision tick. Skirmish AIs (no hooks) are unchanged.
+            if (_hooks is not null && !_hooks.Ready) continue;
             s.Tick = tick;
             s.Delay = Math.Max(1, CommandDelayOverride ?? s.Profile.CommandDelayTicks);
             s.Out = outCommands;
