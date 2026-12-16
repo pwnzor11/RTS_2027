@@ -2990,7 +2990,7 @@ so a "desperate" wave) attacked on tick 0 and killed an idle new player's four r
 **Alternatives:** recall a launched wave when AI.Defend is set (treats the symptom). **Status:** lead (bug fix).
 
 ### D-404 · 2026-12-15 · Session 65: saves and replays after 1.0
-**Decision:** campaign progress always carries over between versions. Mid-mission saves and replays only work in the build that made
+**Decision:** campaign progress always carries over between versions. Saves (mission and skirmish) and replays only work in the build that made
 them (version and commit, `BuildInfo.Version` in their header); another build gets a clear message naming both versions (unstamped
 "dev" builds skip the check). Saves and replays from before 1.0 are discarded (D-220 continues for them). **Why:** owner, s65 (option a).
 **Alternatives:** full save compatibility across 1.x (costly to keep); no policy. **Status:** owner.

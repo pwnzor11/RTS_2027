@@ -1094,7 +1094,7 @@ AI at tiers 1/3/5, no script errors; bot campaign sweep game for game unchanged;
 GitHub account checked in the browser: nothing to clean (Actions storage 0 GB, LFS 0.3 of 10 GB, no Codespaces or packages; private-repo
 Actions minutes used up until the monthly reset).
 **Decisions:** D-400..D-404. **Questions:** none open.
-**Helpers:** five Haiku (T-08, docs, Field Manual, rename; one rebuild fix by the lead). Worktrees by hand.
+**Helpers:** four Haiku (T-08, docs, Field Manual, rename; the keyboard-page fix and the tutorial fix by the lead), one Sonnet fact-check. Worktrees by hand.
 **Problems / notes:** the campaign sweep's MissionBot runs without the AI driver, so it could not see D-403's bug; the new mission-check job
 (mc65) covers missions with the real AI. GitHub Actions logs and caches are refused by the session proxy; read run logs in the built-in browser.
 **Next session should:** HANDOFF "Start here".

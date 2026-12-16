@@ -8,7 +8,7 @@ Where things stand: version 1.0.0, the game is called "40 Years After" (D-402; r
 1. If `v1.0.0` is not tagged yet: check the rc1 release (installer on Windows, USER_CHECKS session 65) and tag `v1.0.0` with the owner's go
    (annotated tag, notes from docs/RELEASE_NOTES_1.0.md; release.yml builds and publishes it).
 2. Owner feedback from playing 1.0 first: bugs before anything else. Saves policy after 1.0 (D-404): a fix that changes the build makes
-   mid-mission saves and replays of the old build refuse to load with a message; campaign progress carries over. Bump `<Version>` per release
+   saves and replays of the old build refuse to load with a message; campaign progress carries over. Bump `<Version>` per release
    (1.0.1 for fixes).
 3. Later, by choice: unit voice barks (V-01), balance work on the B-01 rows (needs the D-310 freeze lifted), Left Behind v Expedition unit
    numbers (Q-s63-2 follow-up), layout 2 as default (A-06), the local-model commander rerun (A-10).

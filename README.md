@@ -17,7 +17,7 @@ skirmish against AI. Windows only; free software (GPL v3).
 > **New session? Start with [`docs/00_START_HERE.md`](docs/00_START_HERE.md).**
 > **Build from source: see [Build from source](#build-from-source) below.**
 > **The Field Manual: [`docs/field_manual/RTS_2027_Field_Manual.pdf`](docs/field_manual/RTS_2027_Field_Manual.pdf)**
-> (144 pages, the 1990s-style game booklet) and the **[quick-reference card](docs/field_manual/RTS_2027_Quick_Reference.pdf)**
+> (152 pages, the 1990s-style game booklet) and the **[quick-reference card](docs/field_manual/RTS_2027_Quick_Reference.pdf)**
 > (2 pages). The manual lists each faction's campaign missions with a one-line premise, but no plot and no endings.
 
 ---
@@ -29,8 +29,8 @@ and the Field Manual. The [release notes](docs/RELEASE_NOTES_1.0.md) list what i
 
 **The game:** four playable factions with 77 units (infantry, vehicles, ships and aircraft), 72 structures and
 28 upgrades between them. A tutorial and a campaign of 12 missions for each faction (two of them with an alternative
-mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 244-entry Archive,
-three veterancy ranks and a supply cap of 200. About 3,400 automated tests guard the simulation, the AI, the data files,
+mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 247-entry Archive,
+three veterancy ranks and a supply cap of 200. Nearly 5,000 automated tests guard the simulation, the AI, the data files,
 the scripting and the tools.
 
 ---
@@ -513,7 +513,7 @@ Every key can be rebound in Settings; **F1** or **?** lists them in game.
 
 ## The Archive
 
-An in-game encyclopaedia with 244 entries on history, the four factions, their units, structures and upgrades, the
+An in-game encyclopaedia with 247 entries on history, the four factions, their units, structures and upgrades, the
 technology and the leaders. Entries unlock as you play (some are open from the start), so it is safe to open without reading ahead.
 
 ---
@@ -524,7 +524,7 @@ A printed-style game booklet in the manner of a 1990s strategy-game manual (half
 world, each faction's lore and tech tree, every unit and structure with an illustration and its stats, the theatres and
 the campaigns (premises only, no spoilers).
 
-- **[`docs/field_manual/RTS_2027_Field_Manual.pdf`](docs/field_manual/RTS_2027_Field_Manual.pdf)**: the full manual, 144 pages (about 39 MB).
+- **[`docs/field_manual/RTS_2027_Field_Manual.pdf`](docs/field_manual/RTS_2027_Field_Manual.pdf)**: the full manual, 152 pages (about 39 MB).
 - **[`docs/field_manual/RTS_2027_Quick_Reference.pdf`](docs/field_manual/RTS_2027_Quick_Reference.pdf)**: the 2-page quick-reference card.
 
 | Cover | Inside page |

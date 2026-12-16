@@ -1040,10 +1040,10 @@ Firewall prompt on the first Host, one game over Wi-Fi, the co-op steps of sessi
 - **The name:** the main menu title reads "40 YEARS AFTER" in block letters above "Forty years after the exchange, the ash still falls.";
   the window title is "40 Years After"; About, the credits roll and the installer use the new name. The save and settings folder is still
   %APPDATA%\RTS_2027 (your settings and campaign progress stay).
-- **Tutorial (D-403):** Campaign → Play the tutorial, then do nothing for three minutes: your four riflemen are still alive (before the fix
+- **Tutorial (D-403):** Campaign → Tutorial (or "Play the tutorial" in the first-start offer), then do nothing for three minutes: your four riflemen are still alive (before the fix
   the camp's riflemen walked over and killed them in about two minutes). In lesson 7 the camp's riflemen fight back at their camp.
-- **Saves between versions (D-404):** a mid-mission save or replay from another version shows "This save was made with version …; this is
-  version …" and is not loaded. Campaign progress carries over.
+- **Saves between versions (D-404):** a save from another build shows "This save was made with version …; this is version …. Saves only
+  load in the version that made them. …" and is not loaded; a replay shows "This replay was made with version …". Campaign progress carries over.
 - **Installer:** run `RTS_2027-1.0.0-win-x64-setup.exe` from the GitHub release: SmartScreen warns (unsigned: More info → Run anyway); it
   installs to Program Files\40 Years After; the "Allow LAN games through Windows Firewall" box adds the rule "40 Years After LAN (UDP)";
   uninstalling removes it (and the old "RTS_2027 LAN (UDP)" rule).

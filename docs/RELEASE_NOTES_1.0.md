@@ -41,7 +41,7 @@ files are kept, and LAN setup.
 
 ## Saves between versions
 
-Campaign progress always carries over to new versions. Mid-mission saves and replays only work in the version that made
+Campaign progress always carries over to new versions. Saved games and replays only work in the version that made
 them; another version tells you so when you try to open one.
 
 ## Credits and licence
