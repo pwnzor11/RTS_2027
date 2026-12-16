@@ -413,8 +413,11 @@ Art pass, music/SFX, balance, installer.
 
 ## M17 · Version 1.0 (session 65, D-400)
 - [ ] M17-01 Release candidate: version 1.0.0, release workflow hardened (CI test settings, empty-folder smoke test, pre-release for suffixed tags), tag `v1.0.0-rc1`
-- [ ] M17-02 Release checks on the built game (cluster windows and headless): first start, tutorial, skirmish per faction, campaign mission per faction, save/load, replay, LAN
-- [ ] M17-03 Player docs: README "Install and play", release notes with known issues
-- [ ] M17-04 Field Manual PDF refreshed from current data (last full build s48)
-- [ ] M17-05 Close stale ROADMAP `[~]` rows from before the D-310 freeze and done BACKLOG rows (T-08)
-- [ ] M17-06 Owner tags `v1.0.0`
+- [x] M17-02 Release checks on the built game (s65, cluster): CI headless checks on the linux build; 160 AI games (10 pairings x 4 biomes x 2 seeds x 2 starts) game-for-game equal on arm64 and x86; every mission with the real AI at tiers 1/3/5 (no script errors); bot campaign sweep unchanged; 4-player UDP LAN soak in sync; game windows: first start, tutorial (found M17-07), new title
+- [x] M17-03 Player docs: README "Install and play", release notes with known issues (docs/RELEASE_NOTES_1.0.md)
+- [x] M17-04 Field Manual PDF refreshed from current data, new cover name, keyboard reference over two pages
+- [x] M17-05 Close stale ROADMAP `[~]` rows from before the D-310 freeze and done BACKLOG rows (T-08, D-401)
+- [x] M17-07 Tutorial: the camp attacked an idle new player on tick 0; mission AIs wait for the script's OnInit (D-403)
+- [x] M17-08 The game is called "40 Years After" (visible name; D-402)
+- [x] M17-09 Saves and replays only load in the build that made them; campaign progress carries over (D-404)
+- [ ] M17-06 Tag `v1.0.0` (after rc1 is checked)
