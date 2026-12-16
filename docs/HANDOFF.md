@@ -1,6 +1,6 @@
 # Handoff: Session 66 — after version 1.0
 Last commit: `docs: Session 65 handoff` on integ-s65 (PR #152 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`
-(the bridge VM has no git-lfs; LFS files did not change in s65 except none; the Field Manual PDFs are plain blobs).
+(the bridge VM has no git-lfs; no LFS file changed in s65; the Field Manual PDFs are plain blobs).
 Where things stand: version 1.0.0, the game is called "40 Years After" (D-402; repo, paths and file names keep RTS_2027). Release candidate
 `v1.0.0-rc1` (see SESSION_LOG s65 for whether it was tagged and checked). Decisions up to D-404. OPEN_QUESTIONS: none.
 
