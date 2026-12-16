@@ -1082,3 +1082,19 @@ Owner asked what is left before a 1.0: listed in HANDOFF "Start here" (release p
 **Helpers:** one Sonnet (S64-MTIER, ~22 min, 14 tests, no fix round). Worktree by hand again.
 **Problems / notes:** Windows CI failed three AI tests that pinned the old shipped data (D-396 rows, matchup count); fixed by the lead.
 **Next session should:** HANDOFF "Start here" (1.0 release candidate).
+
+## Session 65 · 2026-12-15 (version 1.0: release candidate, "40 Years After", tutorial fix)
+**Outcome:** owner confirmed D-399, Kokoro CC0, Q-s56-1 and no history rewrite (D-400). Version 1.0.0; release workflow hardened (M17-01).
+Player docs: README "Install and play", docs/RELEASE_NOTES_1.0.md (M17-03). Field Manual rebuilt, keyboard reference over two pages (M17-04).
+Stale tracker rows closed (T-08, D-401). Owner renamed the game "40 Years After" (visible name only, D-402); the block-letter menu title needed new
+glyphs. Window test on the cluster found the tutorial camp attacking an idle new player on tick 0: mission AIs now wait for the script's
+OnInit (D-403). Saves and replays only load in the build that made them; campaign progress carries over (D-404). `--mission-check` takes a tier.
+Release checks on the cluster (M17-02): CI headless checks on the linux build; 160 AI games equal on arm64 and x86; every mission with the real
+AI at tiers 1/3/5, no script errors; bot campaign sweep game for game unchanged; 4-player UDP LAN soak in sync.
+GitHub account checked in the browser: nothing to clean (Actions storage 0 GB, LFS 0.3 of 10 GB, no Codespaces or packages; private-repo
+Actions minutes used up until the monthly reset).
+**Decisions:** D-400..D-404. **Questions:** none open.
+**Helpers:** five Haiku (T-08, docs, Field Manual, rename; one rebuild fix by the lead). Worktrees by hand.
+**Problems / notes:** the campaign sweep's MissionBot runs without the AI driver, so it could not see D-403's bug; the new mission-check job
+(mc65) covers missions with the real AI. GitHub Actions logs and caches are refused by the session proxy; read run logs in the built-in browser.
+**Next session should:** HANDOFF "Start here".
