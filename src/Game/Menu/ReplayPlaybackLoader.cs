@@ -35,6 +35,7 @@ public static class ReplayPlaybackLoader
     /// beside the replay (<c>&lt;replay&gt;.map.toml</c>) be found first.</summary>
     public static ReplayPlayback Open(ReplayData data, string rulesDir, string? replayPath = null)
     {
+        if (Saves.GameLoader.BuildMismatchMessage(data.Header.Build, "replay") is string buildMsg) throw new SaveLoadException(buildMsg);   // S65 (D-404)
         string dataDir = Path.GetFullPath(Path.Combine(rulesDir, ".."));
         try
         {
