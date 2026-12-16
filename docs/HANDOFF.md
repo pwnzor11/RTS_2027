@@ -1,41 +1,42 @@
-# Handoff: Session 65 — release candidate for version 1.0
-Last commit: `docs: Session 64 handoff` on integ-s64 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (the bridge
-VM has no git-lfs; no LFS file changed in s64; pulling there needs delete permission for git's lock files, and a long pull can leave
-`.git/HEAD.lock`: remove it and `git update-ref refs/heads/main <origin/main sha> <old sha>` if the files are already updated).
-Where things stand: D-399 (s64): matchup tables take per-tier subtables; the Expedition's navy-free tiers 1-2 apply only against the Authority,
-checked game for game on the cluster, campaign sweep unchanged. Decisions up to D-399. OPEN_QUESTIONS: none. PENDING Q-s56-1 in code.
-The owner wants to wrap up and build **version 1.0** to start playing (s64).
+# Handoff: Session 66 — after version 1.0
+Last commit: `docs: Session 65 handoff` on integ-s65 (PR #152 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`
+(the bridge VM has no git-lfs; LFS files did not change in s65 except none; the Field Manual PDFs are plain blobs).
+Where things stand: version 1.0.0, the game is called "40 Years After" (D-402; repo, paths and file names keep RTS_2027). Release candidate
+`v1.0.0-rc1` (see SESSION_LOG s65 for whether it was tagged and checked). Decisions up to D-404. OPEN_QUESTIONS: none.
 
-## Start here (session 65; shown to the user as the plan; nothing starts until they say go)
-**Ask first (one round):** confirm the open assumptions that a release fixes in place: D-399 / Q-s63-1, Q-s63-2 (assumed in s64), the Kokoro
-voice output licence "CC0, ASSUMED, M8-18" (docs/CREDITS.md line ~38), PENDING Q-s56-1 (PlanBias expansion tick), and whether to rewrite git
-history to move the large binaries into LFS before 1.0 (T-04, D-321: Field Manual PDF ~39 MB, voice ogg, skins, portraits). Recommendation:
-confirm all, and leave the history alone (a rewrite breaks every clone; LFS for new files only).
-1. **Release candidate:** bump `Directory.Build.props` `<Version>` 0.1.5 -> 1.0.0; tag `v1.0.0-rc1` (annotated, notes from the README) so
-   `.github/workflows/release.yml` runs for the first time with a version tag (only `nightly` exists): Windows tests, publish win-x64 self-contained,
-   headless smoke test, zip, Inno Setup installer (`installer/rts_2027.iss`), GitHub release. Fix whatever that first run turns up.
-2. **Release checks on the built package** (cluster + game windows, s63 kit `claude/rts/s63/ui/`): first start, tutorial, one skirmish per
-   faction on a generated map, a campaign mission per faction, save/load, a replay, LAN between two nodes. Windows-only parts (installer, Firewall)
-   are the owner's.
-3. **Docs for players:** README "Install and play" for the release zip / installer; release notes (what is in 1.0, known issues); refresh the
-   Field Manual PDF (last full build s48: numbers changed since; run `tools/booklet/data/resolve_rules.py --strict` and the full build, ~6 min).
-4. **Close stale rows by decision (T-08):** the ROADMAP `[~]` balance rows from before the D-310 freeze (M4-16, M12-07..12b, M13-13/16/19/22/23/26/28/29/37,
-   M16-03/08/09) and BACKLOG rows whose status sections say done but whose table rows were never struck through.
-5. Then the owner tags `v1.0.0` (or the lead with the owner's go).
-**Not needed for 1.0 (later, by choice):** unit voice barks (V-01), the 35-65 % goal on every per-map row (B-01, needs the freeze lifted), the
-Left Behind v Expedition unit numbers (Q-s63-2), layout 2 as default (A-06), the local-model commander rerun (A-10).
-**Owner-only before or after 1.0:** Windows Firewall prompt + Wi-Fi + co-op (M9-15), the human play-test of the Expedition (M7-14) and of
-exp_07/09/12 at tier 5, the game log for the silent radio (M10-27).
+## Start here (session 66; shown to the user as the plan; nothing starts until they say go)
+1. If `v1.0.0` is not tagged yet: check the rc1 release (installer on Windows, USER_CHECKS session 65) and tag `v1.0.0` with the owner's go
+   (annotated tag, notes from docs/RELEASE_NOTES_1.0.md; release.yml builds and publishes it).
+2. Owner feedback from playing 1.0 first: bugs before anything else. Saves policy after 1.0 (D-404): a fix that changes the build makes
+   mid-mission saves and replays of the old build refuse to load with a message; campaign progress carries over. Bump `<Version>` per release
+   (1.0.1 for fixes).
+3. Later, by choice: unit voice barks (V-01), balance work on the B-01 rows (needs the D-310 freeze lifted), Left Behind v Expedition unit
+   numbers (Q-s63-2 follow-up), layout 2 as default (A-06), the local-model commander rerun (A-10).
+**Owner-only, still open:** the human play-test of the Expedition (M7-14), co-op in two windows (M9-15), the Windows radio-voice log (M10-27)
+if a laptop check in s65 did not settle it (SESSION_LOG s65 says).
 
 ## Half-finished work
-- Nothing in code. Cluster jobs s64a and sw64 read (outputs /work/out/s64a, /work/out/sw64).
+- Nothing in code. Cluster outputs: /work/out/{sk65a,sk65x,ms65,hc65,sw65,mc65,mc65o} (scripts k3s-cluster `claude/rts/s65/`).
 
 ## Waiting on the user
-- The session-64 PR merge if CI was still running at the end; play-checks (USER_CHECKS sessions 44-64).
-- Delete the branches on GitHub (the session refuses it): integ-s56..integ-s64, integ-s61b, s58-cv2, s58-cv3, s58-cv4.
-- queen stays cordoned for Tdarr (~34 job slots without it).
+- Delete branches on GitHub after the merge: integ-s65, wp/s65-tut (the session proxy refuses deletes).
+- queen stays cordoned for Tdarr.
 
 ## How to run this session
+- Session 65 lessons:
+  - **Run missions with the real AI, not only the MissionBot:** the bot sweep (SeedSweep) has no AI driver, so the tutorial's tick-0 attack
+    never showed. `Game.dll --mission-check <id> <ticks> [tier]` with an idle player across every mission (k3s-cluster `claude/rts/s65/mc65.sh`,
+    amd64, ~20 s a piece) is the check; compare old and new builds line by line.
+  - **A renamed title needs its glyphs:** the main menu's block letters (src/Game/Menu/TitleArt.cs) only hold the title's characters; a
+    test now checks every character of LobbyMenuView.Title.
+  - **Builds wait behind their own series on the x86 nodes:** with the UI pods (2 CPU each) plus a series on huntsman/prince, a 2-CPU build
+    sat Pending; set the series' parallelism to 0 until the build starts (`kubectl patch job ... parallelism`).
+  - **Actions logs:** the session proxy refuses /actions paths; check-runs give status only. Read a failing job's log in the built-in
+    browser (signed in): the job page lists the [FAIL] test names.
+  - **Cross-arch determinism as a release check:** run the same piece list as an arm64 job and an amd64 job and `cmp` the outputs (sk65).
+  - The cloud box can install .NET 10 with dot.net's dotnet-install.sh (allowed host); Game.Tests then runs in ~1 min (28 LFS asset
+    tests fail without LFS, as expected).
+
 - Session 64 lessons:
   - **Prove a data move with identity, not a new table:** when a change only re-routes existing settings, run the new build against the old
     build with each old data set on one 8-seed chunk per row and compare every game line (`claude/rts/s64/p64.py`); 16 rows took ~20 min and
