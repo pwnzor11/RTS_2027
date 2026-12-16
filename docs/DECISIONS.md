@@ -2972,3 +2972,25 @@ M16-03/08/09) are closed; later balance work lives in BACKLOG B-01. M10-27 (the 
 needed for 1.0. BACKLOG rows whose status sections already said done are struck through (88 rows, found by script). M16-08's owner play-checks
 move to USER_CHECKS rather than keeping the row open. **Why:** the owner asked for a 1.0 release; the rows described measurements the freeze
 ended. **Alternatives:** re-measure each row (needs the freeze lifted). **Status:** lead, under the owner's 1.0 go-ahead (session 65).
+
+### D-402 · 2026-12-15 · Session 65: the game is called "40 Years After"
+**Decision:** the game's visible name is "40 Years After" (title, window, installer, credits, About, README, release notes, Field Manual,
+notices). "RTS_2027" stays as the working title in code identifiers, the repository and solution names, file names of builds and PDFs,
+the save and settings folder (%APPDATA%\RTS_2027), the LAN discovery id and source copyright headers. The name follows the lore (the main
+menu's "Forty years after the exchange"). **Why:** owner: RTS_2027 was always a placeholder; first proposed "39 years after", then
+corrected to match the lore. **Alternatives:** rename files, folders and the repository too (breaks saves and links; not wanted for 1.0).
+**Status:** owner.
+
+### D-403 · 2026-12-15 · Session 65: mission AIs wait for the script's OnInit before their first decision
+**Decision:** the AI driver holds a mission AI's decisions until the mission script has run OnInit (`IMissionAiHooks.Ready`), so
+AI.Defend, AI.SetTier and the other hooks set in OnInit apply from the AI's first decision. The tutorial also holds its camp with
+AI.Defend. **Why:** OnInit runs inside the first Step, after the tick-0 AI collect; the tutorial's camp riflemen (an AI with no economy,
+so a "desperate" wave) attacked on tick 0 and killed an idle new player's four riflemen within two minutes (found in the s65 window test;
+`TutorialCampHoldsTests` fails without the fix). Campaign AIs also ignored their scripted tier on tick 0. Skirmish AIs are unchanged.
+**Alternatives:** recall a launched wave when AI.Defend is set (treats the symptom). **Status:** lead (bug fix).
+
+### D-404 · 2026-12-15 · Session 65: saves and replays after 1.0
+**Decision:** campaign progress always carries over between versions. Mid-mission saves and replays only work in the build that made
+them (version and commit, `BuildInfo.Version` in their header); another build gets a clear message naming both versions (unstamped
+"dev" builds skip the check). Saves and replays from before 1.0 are discarded (D-220 continues for them). **Why:** owner, s65 (option a).
+**Alternatives:** full save compatibility across 1.x (costly to keep); no policy. **Status:** owner.
