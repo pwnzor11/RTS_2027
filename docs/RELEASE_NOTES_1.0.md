@@ -37,7 +37,12 @@ files are kept, and LAN setup.
 - Balance is frozen for 1.0. Some faction and map pairings are uneven. The low AI tiers of The Left Behind and the lower
   AI tiers of the Overseas Expedition are the most uneven.
 - Unit voice barks are not in yet. The radio voices in the campaign are in.
-- Saves and replays from earlier development builds may not load (D-220).
+- Saves and replays from development builds before 1.0 do not load in 1.0.
+
+## Saves between versions
+
+Campaign progress always carries over to new versions. Mid-mission saves and replays only work in the version that made
+them; another version tells you so when you try to open one.
 
 ## Credits and licence
 
