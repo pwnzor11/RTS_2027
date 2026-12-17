@@ -41,7 +41,14 @@ public static class DrillText
     public static string Thresholds(DrillDef def) =>
         Threshold(def, DrillMedal.Gold) + "   " + Threshold(def, DrillMedal.Silver) + "   " + Threshold(def, DrillMedal.Bronze);
 
-    /// <summary>The best result of a drill for the list: "Gold  1:52" or "Not played".</summary>
-    public static string Best(DrillRecord record) =>
-        !record.Won ? "Not played" : (record.Medal > 0 ? MedalName(record.BestMedal) : "No medal") + "  " + Time(record.BestSeconds);
+    /// <summary>
+    /// The best result of a drill for the list: "Gold  1:52" (a time drill), "Silver  2 lost" (a losses drill, S67 PT-93) or "Not played".
+    /// </summary>
+    public static string Best(DrillRecord record, DrillDef? def = null)
+    {
+        if (!record.Won) return "Not played";
+        string medal = record.Medal > 0 ? MedalName(record.BestMedal) : "No medal";
+        if (def is { IsTime: false }) return medal + "  " + (record.BestLost >= 0 ? record.BestLost + " lost" : "losses not recorded");
+        return medal + "  " + Time(record.BestSeconds);
+    }
 }

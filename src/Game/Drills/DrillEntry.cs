@@ -13,5 +13,5 @@ namespace Rts.Game.Drills;
 public sealed record DrillEntry(string Id, string Title, DrillDef Def, DrillRecord Record)
 {
     /// <summary>The menu row text.</summary>
-    public string Label => Title + "   " + DrillText.Best(Record);
+    public string Label => Title + "   " + DrillText.Best(Record, Def);
 }
