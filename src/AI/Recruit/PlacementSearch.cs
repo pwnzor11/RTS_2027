@@ -91,7 +91,7 @@ internal sealed class PlacementSearch
                 var foot = new Rect(x, y, x + w - 1, y + h - 1);
                 if (OnMouth(foot)) continue;   // D-157: a structure on a refinery dock cell or factory exit starves the economy for good
                 if (tier <= 2 && !LanesOk(view, bt, foot, x, y)) continue;
-                if (tier == 0 && !GapOk(foot, 2)) continue;
+                if (tier == 0) continue;   // experiment K: compact first (touching or 2+ apart), no 2-cell spacing tier
                 if (tier == 1 && !(legacy ? GapOk(foot, 1) : NoOneWideGap(foot))) continue;
                 if (!view.CanPlace(type, new CellCoord(x, y))) continue;
                 cell = new CellCoord(x, y);
