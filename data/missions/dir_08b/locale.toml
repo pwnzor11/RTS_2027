@@ -25,3 +25,14 @@
 "d8b.obj.order" = "Destroy the battalion in the south-east yard and leave nothing standing"
 "d8b.obj.shaft" = "Keep the shaft head"
 "d8b.timer.order" = "Redistribution"
+
+[voice]
+"d8b.radio.order" = "voice/leader_dir_larkin/d8b.radio.order.ogg"
+"d8b.radio.weather" = "voice/leader_dir_larkin/d8b.radio.weather.ogg"
+"d8b.radio.thrall" = "voice/leader_dir_thrall/d8b.radio.thrall.ogg"
+"d8b.radio.sighted" = "voice/leader_dir_thrall/d8b.radio.sighted.ogg"
+"d8b.radio.sortie" = "voice/leader_dir_larkin/d8b.radio.sortie.ogg"
+"d8b.radio.ran" = "voice/leader_dir_thrall/d8b.radio.ran.ogg"
+"d8b.radio.escaped" = "voice/leader_dir_thrall/d8b.radio.escaped.ogg"
+"d8b.radio.win" = "voice/leader_dir_larkin/d8b.radio.win.ogg"
+"d8b.radio.done" = "voice/leader_dir_thrall/d8b.radio.done.ogg"

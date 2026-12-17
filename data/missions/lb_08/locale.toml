@@ -32,3 +32,17 @@
 "l8.obj.speaker" = "Bring the old Kettle's loudspeaker truck to the east edge"
 "l8.timer.column" = "The next column crosses the ford"
 "l8.timer.deadline" = "The main column closes the Flat"
+
+[voice]
+"l8.radio.start" = "voice/leader_lb_calloway_ross/l8.radio.start.ogg"
+"l8.radio.tindall" = "voice/leader_lb_tindall/l8.radio.tindall.ogg"
+"l8.radio.hint" = "voice/leader_lb_calloway_ross/l8.radio.hint.ogg"
+"l8.radio.wave1" = "voice/leader_lb_calloway_ross/l8.radio.wave1.ogg"
+"l8.radio.wave2" = "voice/leader_lb_calloway_ross/l8.radio.wave2.ogg"
+"l8.radio.wave3" = "voice/leader_lb_calloway_ross/l8.radio.wave3.ogg"
+"l8.radio.late" = "voice/leader_lb_tindall/l8.radio.late.ogg"
+"l8.radio.kettle" = "voice/leader_lb_tindall/l8.radio.kettle.ogg"
+"l8.radio.packed" = "voice/leader_lb_calloway_ross/l8.radio.packed.ogg"
+"l8.radio.speaker" = "voice/leader_lb_tindall/l8.radio.speaker.ogg"
+"l8.radio.win" = "voice/leader_lb_calloway_ross/l8.radio.win.ogg"
+"l8.radio.winnames" = "voice/leader_lb_tindall/l8.radio.winnames.ogg"

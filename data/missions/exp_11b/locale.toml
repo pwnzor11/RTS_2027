@@ -30,3 +30,15 @@
 "e11b.obj.full" = "Bring all three homeward tankers home"
 "e11b.timer.castoff" = "Homeward tankers cast off"
 "e11b.timer.spent" = "Raid spent"
+
+[voice]
+"e11b.radio.start" = "voice/leader_exp_aldersey/e11b.radio.start.ogg"
+"e11b.radio.strand" = "voice/leader_exp_strand/e11b.radio.strand.ogg"
+"e11b.radio.raid1" = "voice/leader_exp_aldersey/e11b.radio.raid1.ogg"
+"e11b.radio.raid2" = "voice/leader_exp_strand/e11b.radio.raid2.ogg"
+"e11b.radio.raid3" = "voice/leader_exp_aldersey/e11b.radio.raid3.ogg"
+"e11b.radio.raid4" = "voice/leader_exp_strand/e11b.radio.raid4.ogg"
+"e11b.radio.castoff" = "voice/leader_exp_aldersey/e11b.radio.castoff.ogg"
+"e11b.radio.home" = "voice/leader_exp_aldersey/e11b.radio.home.ogg"
+"e11b.radio.spent" = "voice/leader_exp_strand/e11b.radio.spent.ogg"
+"e11b.radio.win" = "voice/leader_exp_aldersey/e11b.radio.win.ogg"

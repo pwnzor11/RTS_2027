@@ -23,3 +23,12 @@
 "lb6.obj.bank" = "Salvage 800 ash from the train and bank it at the Yard"
 "lb6.obj.engine" = "Open the engine car and take its strongbox"
 "lb6.timer.crews" = "Recovery crews arrive"
+
+[voice]
+"lb6.radio.start" = "voice/leader_lb_calloway_ross/lb6.radio.start.ogg"
+"lb6.radio.hint" = "voice/leader_lb_calloway_ross/lb6.radio.hint.ogg"
+"lb6.radio.scouts" = "voice/leader_lb_calloway_ross/lb6.radio.scouts.ogg"
+"lb6.radio.half" = "voice/leader_lb_calloway_ross/lb6.radio.half.ogg"
+"lb6.radio.late" = "voice/leader_lb_calloway_ross/lb6.radio.late.ogg"
+"lb6.radio.win" = "voice/leader_lb_calloway_ross/lb6.radio.win.ogg"
+"lb6.radio.engine" = "voice/leader_lb_calloway_ross/lb6.radio.engine.ogg"

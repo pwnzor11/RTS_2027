@@ -28,3 +28,13 @@
 "e8b.obj.listen" = "Hold the Survey Hover on the pad until the receivers are done"
 "e8b.timer.cells" = "Hover cells run dry"
 "e8b.timer.relief" = "Directorate relief column"
+
+[voice]
+"e8b.radio.start" = "voice/leader_exp_strand/e8b.radio.start.ogg"
+"e8b.radio.met" = "voice/leader_exp_strand/e8b.radio.met.ogg"
+"e8b.radio.plateau" = "voice/leader_exp_strand/e8b.radio.plateau.ogg"
+"e8b.radio.landed" = "voice/leader_exp_strand/e8b.radio.landed.ogg"
+"e8b.radio.relief" = "voice/leader_exp_strand/e8b.radio.relief.ogg"
+"e8b.radio.counter" = "voice/leader_exp_strand/e8b.radio.counter.ogg"
+"e8b.radio.seized" = "voice/leader_exp_strand/e8b.radio.seized.ogg"
+"e8b.radio.win" = "voice/leader_exp_strand/e8b.radio.win.ogg"

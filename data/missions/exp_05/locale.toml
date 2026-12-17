@@ -27,3 +27,14 @@
 "e5.obj.out" = "Run the log out to open sea"
 "e5.obj.board" = "Read the evacuation board on the platform"
 "e5.timer.tide" = "The launch waits"
+
+[voice]
+"e5.radio.start" = "voice/leader_exp_strand/e5.radio.start.ogg"
+"e5.radio.found" = "voice/leader_exp_strand/e5.radio.found.ogg"
+"e5.radio.aldersey" = "voice/leader_exp_aldersey/e5.radio.aldersey.ogg"
+"e5.radio.board" = "voice/leader_exp_strand/e5.radio.board.ogg"
+"e5.radio.band" = "voice/leader_exp_strand/e5.radio.band.ogg"
+"e5.radio.band2" = "voice/leader_exp_strand/e5.radio.band2.ogg"
+"e5.radio.cleared" = "voice/leader_exp_strand/e5.radio.cleared.ogg"
+"e5.radio.logged" = "voice/leader_exp_strand/e5.radio.logged.ogg"
+"e5.radio.win" = "voice/leader_exp_strand/e5.radio.win.ogg"

@@ -31,3 +31,17 @@
 "l11.obj.beacon" = "Break the Landing Beacon and the Flight Deck"
 "l11.obj.all" = "Bring all six of the taken home"
 "l11.timer.lift" = "The flight lifts the taken off again"
+
+[voice]
+"l11.radio.start" = "voice/leader_lb_calloway_ross/l11.radio.start.ogg"
+"l11.radio.hint" = "voice/leader_lb_calloway_ross/l11.radio.hint.ogg"
+"l11.radio.kit" = "voice/leader_lb_calloway_ross/l11.radio.kit.ogg"
+"l11.radio.kell" = "voice/leader_exp_kell/l11.radio.kell.ogg"
+"l11.radio.sortie" = "voice/leader_lb_calloway_ross/l11.radio.sortie.ogg"
+"l11.radio.pen" = "voice/leader_lb_calloway_ross/l11.radio.pen.ogg"
+"l11.radio.kellpen" = "voice/leader_exp_kell/l11.radio.kellpen.ogg"
+"l11.radio.beacon" = "voice/leader_lb_calloway_ross/l11.radio.beacon.ogg"
+"l11.radio.home" = "voice/leader_lb_calloway_ross/l11.radio.home.ogg"
+"l11.radio.all" = "voice/leader_lb_calloway_ross/l11.radio.all.ogg"
+"l11.radio.win" = "voice/leader_lb_calloway_ross/l11.radio.win.ogg"
+"l11.radio.kellwin" = "voice/leader_exp_kell/l11.radio.kellwin.ogg"

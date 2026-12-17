@@ -31,3 +31,16 @@
 "e9.obj.lift" = "Bring twelve of the fourteen stranded people back to the strip"
 "e9.obj.camp" = "Overfly the camp south of the pocket and read its wall"
 "e9.timer.window" = "The weather window"
+
+[voice]
+"e9.radio.start" = "voice/leader_exp_kell/e9.radio.start.ogg"
+"e9.radio.strand" = "voice/leader_exp_strand/e9.radio.strand.ogg"
+"e9.radio.kell" = "voice/leader_exp_kell/e9.radio.kell.ogg"
+"e9.radio.reached" = "voice/leader_exp_kell/e9.radio.reached.ogg"
+"e9.radio.camp" = "voice/leader_exp_kell/e9.radio.camp.ogg"
+"e9.radio.band" = "voice/leader_exp_kell/e9.radio.band.ogg"
+"e9.radio.patrol" = "voice/leader_exp_kell/e9.radio.patrol.ogg"
+"e9.radio.fighters" = "voice/leader_exp_kell/e9.radio.fighters.ogg"
+"e9.radio.band2" = "voice/leader_exp_kell/e9.radio.band2.ogg"
+"e9.radio.patrol2" = "voice/leader_exp_kell/e9.radio.patrol2.ogg"
+"e9.radio.win" = "voice/leader_exp_kell/e9.radio.win.ogg"

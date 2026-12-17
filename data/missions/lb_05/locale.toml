@@ -31,3 +31,18 @@
 "l5.obj.mother" = "Take Nobody's Daughter's Mother Rig whole"
 "l5.timer.muster" = "The hold marches on the well"
 "l5.timer.gathering" = "The Gathering moves on"
+
+[voice]
+"l5.radio.start" = "voice/leader_lb_calloway_ross/l5.radio.start.ogg"
+"l5.radio.tindall" = "voice/leader_lb_tindall/l5.radio.tindall.ogg"
+"l5.radio.hint" = "voice/leader_lb_calloway_ross/l5.radio.hint.ogg"
+"l5.radio.rig" = "voice/leader_lb_tindall/l5.radio.rig.ogg"
+"l5.radio.muster" = "voice/leader_lb_calloway_ross/l5.radio.muster.ogg"
+"l5.radio.outpost" = "voice/leader_lb_calloway_ross/l5.radio.outpost.ogg"
+"l5.radio.names" = "voice/leader_lb_tindall/l5.radio.names.ogg"
+"l5.radio.answer" = "voice/leader_lb_calloway_ross/l5.radio.answer.ogg"
+"l5.radio.answerdown" = "voice/leader_lb_calloway_ross/l5.radio.answerdown.ogg"
+"l5.radio.well" = "voice/leader_lb_calloway_ross/l5.radio.well.ogg"
+"l5.radio.mother" = "voice/leader_lb_tindall/l5.radio.mother.ogg"
+"l5.radio.win" = "voice/leader_lb_calloway_ross/l5.radio.win.ogg"
+"l5.radio.winnames" = "voice/leader_lb_tindall/l5.radio.winnames.ogg"

@@ -25,3 +25,14 @@
 "e11.obj.sail" = "See at least three tankers into the open sea"
 "e11.obj.full" = "Lose no tanker"
 "e11.timer.sail" = "Tankers sail"
+
+[voice]
+"e11.radio.start" = "voice/leader_exp_strand/e11.radio.start.ogg"
+"e11.radio.aldersey" = "voice/leader_exp_aldersey/e11.radio.aldersey.ogg"
+"e11.radio.raid1" = "voice/leader_exp_strand/e11.radio.raid1.ogg"
+"e11.radio.raid2" = "voice/leader_exp_aldersey/e11.radio.raid2.ogg"
+"e11.radio.raid3" = "voice/leader_exp_strand/e11.radio.raid3.ogg"
+"e11.radio.raid4" = "voice/leader_exp_strand/e11.radio.raid4.ogg"
+"e11.radio.sail" = "voice/leader_exp_strand/e11.radio.sail.ogg"
+"e11.radio.win" = "voice/leader_exp_strand/e11.radio.win.ogg"
+"e11.radio.win2" = "voice/leader_exp_aldersey/e11.radio.win2.ogg"
