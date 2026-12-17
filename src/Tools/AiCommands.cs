@@ -33,7 +33,7 @@ public static class AiCommands
         "         (s32) a mirror game, both AIs on one random stream: prints the first tick at which player 0 is no longer the 180-degree image of player 1\n" +
         "  <tier> is 1..5 or recruit|regular|veteran|elite|commissar (default regular). Seeds are first..first+N-1 (first defaults to 1).";
 
-    private static readonly string[] MatchOptions = ["a", "b", "seeds", "ticks", "size", "out", "record-dir", "flat", "starts", "start", "first", "faction-a", "faction-b", "trace", "game", "extras", "layout", "biome", "income", "mopup", "ledger", "econ", "handicap-a", "handicap-b"];
+    private static readonly string[] MatchOptions = ["a", "b", "seeds", "ticks", "size", "out", "record-dir", "flat", "starts", "start", "first", "faction-a", "faction-b", "trace", "game", "extras", "layout", "biome", "income", "gaps", "mopup", "ledger", "econ", "handicap-a", "handicap-b"];
     private static readonly string[] TimelineOptions = ["a", "b", "seed", "ticks", "size", "swap", "trace", "dump", "faction-a", "faction-b", "layout", "biome"];
     private static readonly string[] MirrorOptions = ["a", "seed", "ticks", "size", "faction", "layout", "biome", "show"];
     private static readonly string[] DuelsOptions = ["units", "a", "b", "budget", "seeds", "ticks", "out", "shard", "mirror"];
@@ -90,6 +90,7 @@ public static class AiCommands
         a = a! with { Handicap = handicapA }; b = b! with { Handicap = handicapB };
         if (!ParseMapChoice(flags, out MapChoice? choice, out error)) return UsageError(error!);
         _income = flags.ContainsKey("income");
+        _gapsOn = flags.ContainsKey("gaps");
         bool army = false;
         if (flags.TryGetValue("start", out string? startArg))
         {
@@ -1002,7 +1003,8 @@ public static class AiCommands
                 var incomePrev = new int[2];
                 var shipMarks = new int[2, 3];             // M7-14: shipment credits paid by 3/5/10 min
                 bool expo = a.Faction == Faction.Expedition || b.Faction == Faction.Expedition;
-                if (trace is not null || lbx is not null || expo || _income || _ledgerOn)
+                var gapCount = new int[2];
+                if (trace is not null || lbx is not null || expo || _income || _ledgerOn || _gapsOn)
                     obs = (sim, x, y, sa, sb) =>
                     {
                         endSim = sim;
@@ -1023,6 +1025,7 @@ public static class AiCommands
                         tenderPrev.Clear();
                         foreach (var t in sim.Shipments.Tenders) tenderPrev.Add((t.Player, t.Vehicle));
                         if (sim.Tick == 12000) for (int q = 0; q < 2; q++) decayAt10[q] = sim.Shipments.DecayStep[q == 0 ? sa : sb];
+                        if (_gapsOn && sim.Tick == 12000) for (int q = 0; q < 2; q++) gapCount[q] = OneWideGaps(sim, w.Rules, q == 0 ? sa : sb);
                         int m = sim.Tick == 3600 ? 0 : sim.Tick == 6000 ? 1 : sim.Tick == 12000 ? 2 : -1;
                         if (m >= 0) for (int q = 0; q < 2; q++) { PlayerStats ps = sim.StatsOf((byte)(q == 0 ? sa : sb)); marks[q, m] = ps.CreditsHarvested + ps.ShipmentIncome; shipMarks[q, m] = ps.ShipmentIncome; }
                     };
@@ -1071,6 +1074,7 @@ public static class AiCommands
                     Console.WriteLine($"seed {s} game {g + 1} (A in slot {(aInSlot0 ? 0 : 1)}, A at start {(aInSlot0 != swapSlots ? 0 : 1)}): {result} at tick {r.EndTick} (health A {r.ValueA}, B {r.ValueB}){adjNote}");
                     if (start == AiStartMode.Economy)
                         Console.WriteLine($"    A: {Stats(r.StatsA)} | B: {Stats(r.StatsB)}");
+                    if (_gapsOn) Console.WriteLine($"    gaps at 12000 (1-wide passable cells between own buildings): A {gapCount[0]} | B {gapCount[1]}");
                     if (expo || _income)
                         Console.WriteLine($"    income at 3/5/10 min (harvested + shipments): A {marks[0, 0]}/{marks[0, 1]}/{marks[0, 2]} | B {marks[1, 0]}/{marks[1, 1]}/{marks[1, 2]}");
                     if (expo)
@@ -1086,7 +1090,27 @@ public static class AiCommands
     }
 
     private static int _traceEvery, _traceGame;
-    private static bool _extras, _income, _ledgerOn, _econ;
+    private static bool _extras, _income, _ledgerOn, _econ, _gapsOn;
+
+    /// <summary>A-11: counts cells that are not under any building whose two opposite neighbours (N+S or E+W) are both cells of this player's buildings.</summary>
+    private static int OneWideGaps(Simulation sim, SimRules rules, byte player)
+    {
+        int mw = sim.Setup.Map.Width, mh = sim.Setup.Map.Height;
+        var own = new bool[mw * mh]; var any = new bool[mw * mh];
+        for (int i = 1; i < sim.Buildings.Capacity; i++)
+        {
+            if (!sim.Buildings.Slots.IsIndexAlive(i) || sim.Buildings.Health[i] <= 0) continue;
+            BuildingType t = rules.Buildings[sim.Buildings.TypeIndex[i]];
+            CellCoord c = sim.Buildings.Cell[i];
+            for (int y = c.Y; y < c.Y + t.FootprintH && y < mh; y++)
+                for (int x = c.X; x < c.X + t.FootprintW && x < mw; x++) { any[y * mw + x] = true; if (sim.Buildings.Player[i] == player) own[y * mw + x] = true; }
+        }
+        int n = 0;
+        for (int y = 1; y < mh - 1; y++)
+            for (int x = 1; x < mw - 1; x++)
+                if (!any[y * mw + x] && ((own[(y - 1) * mw + x] && own[(y + 1) * mw + x]) || (own[y * mw + x - 1] && own[y * mw + x + 1]))) n++;
+        return n;
+    }
     private static UnitLedger? _ledger;
     private static long[,] _extraSum = new long[2, 4];
 
