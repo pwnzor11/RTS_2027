@@ -212,7 +212,7 @@ armour, faster vehicles, longer sight, quicker charging. Each faction has six to
 ### Supply caps
 
 The army size is capped. Every unit costs 1, 2 or 3 supply by price band (up to 400 credits, up to 900, above), and
-each faction's main base building adds 20 and its supply building (the Authority's Ration Hall, the Directorate's Bunk Gallery, the Expedition's Provision Store) adds 10, up to a ceiling of 200.
+each faction's main base building adds 20 and its supply building (the Authority's Ration Hall and the Directorate's Bunk Gallery) adds 10. The Expedition's Provision Store adds 10 while a shipment has stocked it recently, and 5 when it is not stocked. The total stops at a ceiling of 200.
 
 ### Veterancy
 
