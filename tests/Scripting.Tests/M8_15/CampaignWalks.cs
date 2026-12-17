@@ -492,10 +492,11 @@ internal static partial class CampaignWalks
             CellCoord target = stage == 0 ? new CellCoord(47, 64) : stage == 1 ? new CellCoord(47, 78) : new CellCoord(47, 86);
             // S67: a player sends the newly trained units after the army too (the group list is refreshed on every march order).
             var seen = new HashSet<EntityId>(group.ConvertAll(g => g.Id));
-            for (int i = 1; i < s.Units.Capacity; i++)
-                if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && seen.Add(s.Units.Slots.IdOf(i))) group.Add((s.Units.Slots.IdOf(i), ActorKind.Vehicle));
-            for (int i = 1; i < s.Infantry.Capacity; i++)
-                if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0 && seen.Add(s.Infantry.Slots.IdOf(i))) group.Add((s.Infantry.Slots.IdOf(i), ActorKind.Infantry));
+            Simulation live = bot.Sim;   // not a captured Simulation: a mid-walk load rebinds the bot to a new one
+            for (int i = 1; i < live.Units.Capacity; i++)
+                if (live.Units.Slots.IsIndexAlive(i) && live.Units.Player[i] == 0 && seen.Add(live.Units.Slots.IdOf(i))) group.Add((live.Units.Slots.IdOf(i), ActorKind.Vehicle));
+            for (int i = 1; i < live.Infantry.Capacity; i++)
+                if (live.Infantry.Slots.IsIndexAlive(i) && live.Infantry.Player[i] == 0 && seen.Add(live.Infantry.Slots.IdOf(i))) group.Add((live.Infantry.Slots.IdOf(i), ActorKind.Infantry));
             foreach ((EntityId id, ActorKind kind) in group)
             {
                 bool alive = kind == ActorKind.Vehicle ? bot.Sim.Units.Slots.IsAlive(id) : bot.Sim.Infantry.Slots.IsAlive(id);
