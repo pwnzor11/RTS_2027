@@ -11,7 +11,7 @@
   "leader_exp_kell":         {"voice": "bf_isabella", "speed": 1.0, "who": "Air Marshal Perpetua Kell (Expedition): fleet air arm commander, loud and affectionate, rescue pilot"},
   "leader_lb_calloway_ross": {"voice": "am_onyx", "speed": 1.0, "who": "War-captain Jessup Calloway-Ross (Left Behind): rig-master, loud, rough, best driver on the Drift"},
   "leader_tut_instructor":   {"voice": "am_adam", "speed": 1.0, "who": "Tutorial instructor, unnamed (Basic Training, northern range): walks the Commander through each lesson one step at a time, patient and reassuring (\"Nothing here can hurt you, so take your time\")"},
-  "leader_dir_lund":         {"voice": "bf_lily", "speed": 1.0, "who": "Dr. Perpetua Lund (Directorate): chief of the Isotope Works, intelligent, lonely, impatient with slogans"},
-  "leader_lb_tindall":       {"voice": "af_sarah", "speed": 1.0, "who": "Marrow Tindall (Left Behind): Speaker of the caravans, former railhead telegraphist, calm and practical"},
+  "leader_dir_lund":         {"voice": "af_nova", "speed": 1.0, "who": "Dr. Perpetua Lund (Directorate): chief of the Isotope Works, intelligent, lonely, impatient with slogans"},
+  "leader_lb_tindall":       {"voice": "af_jessica", "speed": 1.0, "who": "Marrow Tindall (Left Behind): Speaker of the caravans, former railhead telegraphist, calm and practical"},
   "leader_lb_vane":          {"voice": "af_kore", "speed": 0.92, "who": "Old Ottoline Vane (Left Behind): the oldest woman on the Drift, slow and certain"}
 }
