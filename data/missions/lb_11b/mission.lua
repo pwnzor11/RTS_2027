@@ -87,7 +87,7 @@ function SortieGap()
 end
 
 function SortieSize()
-  local sizes = { 1, 1, 2, 2, 7 }
+  local sizes = { 1, 1, 2, 2, 3 }
   return sizes[Mission.Difficulty()]
 end
 

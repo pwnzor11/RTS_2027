@@ -84,7 +84,7 @@ end
 
 -- Convoys: tier 1..5 sets the escort by unit count only.
 function EscortSize()
-  local sizes = { 1, 1, 1, 2, 5 }
+  local sizes = { 1, 1, 1, 2, 3 }
   return sizes[Mission.Difficulty()]
 end
 
