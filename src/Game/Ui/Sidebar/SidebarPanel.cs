@@ -402,12 +402,18 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
         DrawPowerBar(batch, pixel, l, snapshot.Tick);
         DrawButton(batch, pixel, l.SellButton, "SELL", Mode == SidebarMode.Sell);
         DrawButton(batch, pixel, l.RepairButton, "REPAIR", Mode == SidebarMode.Repair);
+        // S67 PT-107: either every tab shows its key letter or none does, so the row reads evenly.
+        bool withKeys = true;
         for (int i = 0; i < l.Tabs.Count; i++)
         {
             var tab = (SidebarTab)i;
-            string caption = SidebarTabs.KeyName(tab) + " " + SidebarTabs.Caption(tab);
-            // Five or six tabs share the width: when the key letter does not fit, the bare caption does.
-            if (BitmapFont.Measure(caption, _ui, FontWeight.Regular) > l.Tabs[i].Width - 4) caption = SidebarTabs.Caption(tab);
+            if (BitmapFont.Measure(SidebarTabs.KeyName(tab) + " " + SidebarTabs.Caption(tab), _ui, FontWeight.Regular) > l.Tabs[i].Width - 4) withKeys = false;
+        }
+
+        for (int i = 0; i < l.Tabs.Count; i++)
+        {
+            var tab = (SidebarTab)i;
+            string caption = withKeys ? SidebarTabs.KeyName(tab) + " " + SidebarTabs.Caption(tab) : SidebarTabs.Caption(tab);
             DrawButton(batch, pixel, l.Tabs[i], caption, tab == _tab, _ui, isTab: true);
         }
 
