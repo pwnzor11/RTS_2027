@@ -1,12 +1,13 @@
 # Handoff: Session 67 — owner checks, then version 1.0.0
 Last commit: `docs: Session 66 handoff` on integ-s66 (PR #153 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`
 (the bridge VM has no git-lfs; s66 added 72 small ogg files as plain blobs, no LFS file changed).
-Where things stand: release candidate `v1.0.0-rc1` on main after s66 (see SESSION_LOG s66 for whether the tag and its release run went through).
+Where things stand: session 66 is on main (merge commit aae8049, PR #153, Windows CI green). **The `v1.0.0-rc1` tag is NOT pushed:** the session's proxy refuses tag pushes; the owner runs `git tag -a v1.0.0-rc1 aae8049 -m "1.0.0 release candidate 1"` and `git push origin v1.0.0-rc1` (release.yml then builds the zip and installer as a pre-release).
 Session 66 resolved every parked item it could without the owner at the keyboard. Decisions up to D-417. OPEN_QUESTIONS: Q-s66-1..11, all
 "assumed — confirm" (the owner asked for a hands-off night and a list of assumptions in the morning).
 
 ## Start here (session 67; shown to the user as the plan; nothing starts until they say go)
 **Ask first (one round):** the eleven assumptions in OPEN_QUESTIONS (recommendation for each: keep).
+0. If the rc1 tag is not on GitHub yet, the owner pushes it (above); check the release run and its installer.
 1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one
    mission with sound on the rc1 build (send `%APPDATA%/RTS_2027/logs/rts_2027.log` if a radio line is silent). USER_CHECKS session 66 for the new features.
 2. Developer notes: the owner plays a Debug build, presses Ctrl+F1 on a problem, and runs `/process-new-notes` in Claude Code in the repo folder

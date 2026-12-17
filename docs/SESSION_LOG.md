@@ -1116,4 +1116,5 @@ for game to the measured variants (29 of 29 paired pieces).
 and it cost two cluster rounds (the first tables ran on a build with a crippled Expedition). huntsman restarted twice under load and was cordoned
 by someone else: the night ran on the Pis and prince. Two worker restarts of the session; no work lost. Not done: Left Behind ladder at
 tiers 4-5, tier-5 pairings, draws, layout 2 re-measure, the Glass Coast half of the Directorate tier 4-5 confirm (16 games a cell).
+Landed by PR #153 (merge aae8049). The `v1.0.0-rc1` tag could not be pushed from the session (proxy 403 on tag refs and on the tags API): left for the owner. The laptop folder was brought to aae8049 by checking out the 234 changed files and moving the branch ref (a plain merge refused on stat-dirty LFS files).
 **Next session should:** HANDOFF "Start here".
