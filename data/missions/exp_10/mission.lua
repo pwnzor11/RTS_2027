@@ -124,7 +124,8 @@ function Poll()
       Reinforce.Zone(1, Squad(Pick({ 2, 3, 4, 8, 12 }), Pick({ 0, 1, 1, 3, 6 }), Pick({ 0, 0, 1, 2, 3 })), "dunes_w", Map.Center("landing"))
     end
   end
-  if state.loaded and Actor.CountInZone("landing", 0) >= 3 then
+  -- the win needs at least three of the Ironbound that went up (seen off the beach) back on the beach (PT-23, PT-36)
+  if state.loaded and IronBack() >= 3 then
     state.over = true
     Objective.Complete("out")
     Media.MessageKey("e10.win")
@@ -132,6 +133,20 @@ function Poll()
     Mission.TimerCancel("launch")
     Mission.Win(0)
   end
+end
+
+-- Ironbound Troopers (tags iron1..iron4) that went up the dunes and are now back on the south beach. A trooper is marked as soon as it
+-- is seen off the beach, so the squad that never left does not count.
+function IronBack()
+  local back = 0
+  for i = 1, 4 do
+    local c = Actor.Cell("iron" .. i)
+    if c ~= nil then
+      if not InZone(c, "landing") then state["went" .. i] = true
+      elseif state["went" .. i] then back = back + 1 end
+    end
+  end
+  return back
 end
 
 function Fail(key)
