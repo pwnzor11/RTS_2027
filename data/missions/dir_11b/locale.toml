@@ -12,6 +12,7 @@
 "d11b.taken" = "A tanker is boarded and stopped. It counts as sunk."
 "d11b.radio.board" = "Sappers in the shallows and a tanker in the lane, Commander. Hold the ground and keep the destroyers off them."
 "d11b.radio.taken" = "The tanker is dead in the water, Commander. Its crew went over the side. Count it with the sunk."
+"d11b.board_full" = "No more prize crews, Commander. Sink the rest."
 "d11b.radio.lund_taken" = "Lund. If it is held and not burnt, the Works would like to see what is in the tanks."
 "d11b.sunk" = "A tanker is sunk."
 "d11b.away" = "A tanker has reached the east exit."

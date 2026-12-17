@@ -185,4 +185,21 @@ public sealed class S53Dir11bTests
         Assert.Empty(m.Host.Errors);
         Assert.DoesNotContain(m.Host.Dialogue, d => d.Key == "d11b.radio.taken");
     }
+
+    /// <summary>Q-C03-1: at most two tankers can be taken; a third is not boarded and the crews-used-up line plays once. The mission stays winnable by sinking.</summary>
+    [Fact]
+    public void At_most_two_tankers_can_be_taken()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(1);
+        var bot = new MissionBot(m);
+        Garrison(m, "dir_sapper", 22, 90, 3);
+        bot.RunUntil(() => m.Host.Dialogue.Any(d => d.Key == "d11b.board_full"), 9000, every: 5);
+        Assert.Contains(m.Host.Dialogue, d => d.Key == "d11b.board_full");
+        bot.Idle(5500);   // the rest of the convoys sail past the party
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(2, m.Host.Dialogue.Count(d => d.Key == "d11b.radio.taken"));
+        Assert.Equal(1, m.Host.Dialogue.Count(d => d.Key == "d11b.board_full"));
+        Assert.DoesNotContain(m.Host.Dialogue, d => d.Key == "d11b.radio.win");   // two taken are not a win (quota 6): the rest must be sunk
+    }
 }

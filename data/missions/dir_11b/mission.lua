@@ -4,7 +4,7 @@
 -- Optional capture (Q-C03-1, scripted; no new sim rule): the API cannot change an owner or remove an actor, so a "boarded" tanker is halted in the lane and marked taken. Three or more sappers
 -- of the shift standing in the west-shore shallows (zone pier) while a loaded tanker is in the sea zone beside them (pier_sea) and no destroyer is within ESCORT_RANGE cells of that tanker
 -- board it once BOARD_TICKS polls in a row hold (one fixed duration, D-061: tiers change unit counts only). If the party is thinned out, the tanker sails out of the zone or an escort closes, the count starts again.
--- A taken tanker counts toward the quota like a sunk one (state.taken) and completes the bonus objective "take"; sinking stays the faster and surer way, taking costs sappers standing in range of the lane.
+-- At most MAX_TAKEN (2) tankers can be taken: after that no boarding is started and the prize crews are used up (d11b.board_full). A taken tanker counts toward the quota like a sunk one (state.taken) and completes the bonus objective "take"; sinking stays the faster and surer way, taking costs sappers standing in range of the lane.
 -- Rules of this sandbox: integers only, callbacks are TOP-LEVEL named functions, script data lives in the global `state`.
 
 local THRALL = "leader_dir_thrall"
@@ -14,6 +14,7 @@ local WAYPOINTS = { { x = 24, y = 91 }, { x = 44, y = 91 }, { x = 66, y = 91 }, 
 local FIRST_CONVOY = 2400
 local CONVOY_GAP = 3600
 local BOARD_TICKS = 300                 -- fifteen seconds at 20 ticks a second: the boarding party must hold the shallows this long
+local MAX_TAKEN = 2                 -- prize crews: at most two tankers can be taken, so sinking stays the way to win
 local BOARD_SAPPERS = 3                 -- sappers needed in zone pier
 local ESCORT_RANGE = 9                  -- a destroyer this close (cells, either axis) to the tanker stops the boarding
 local EXIT_X = 82                        -- a tanker east of this column has got away (zone far_sea)
@@ -180,6 +181,7 @@ function Boardable(tag)
 end
 
 function CheckBoarding()
+  if state.taken >= MAX_TAKEN then return end
   if Actor.CountInZone("pier", 0, "dir_sapper") < BOARD_SAPPERS then
     state.boarding = ""
     state.hold = 0
@@ -214,6 +216,10 @@ function Take(tag)
   state.hold = 0
   Media.MessageKey("d11b.taken")
   Dialogue.Say(THRALL, THRALL, "d11b.radio.taken")
+  if state.taken >= MAX_TAKEN then
+    Media.MessageKey("d11b.board_full")
+    Dialogue.Say(THRALL, THRALL, "d11b.board_full")
+  end
   if Objective.Status("take") == "active" then
     Objective.Complete("take")
     Objective.ClearTarget("take")
