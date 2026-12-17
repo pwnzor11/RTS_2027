@@ -104,6 +104,11 @@ credit = "Generated with Kokoro-82M (Apache-2.0)."
 match = ["Radio voice lines"]
 
 [[section.entry]]
+name = "Unit voices"
+credit = "Generated with Kokoro-82M (Apache-2.0)."
+match = ["Unit voice barks"]
+
+[[section.entry]]
 name = "Music"
 credit = "Generated with ACE-Step 1.5. Released CC0."
 match = ["Music tracks"]

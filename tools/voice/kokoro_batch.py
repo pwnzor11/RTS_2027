@@ -18,8 +18,14 @@ Usage (from the repo root):
   python tools/voice/kokoro_batch.py --force                    # redo files that already exist
   python tools/voice/kokoro_batch.py --no-radio                 # skip the radio band-pass
   python tools/voice/kokoro_batch.py --dry-run                  # list what would be made, load no model
+  python tools/voice/kokoro_batch.py --barks                    # the 72 unit voice barks (V-01) -> data/audio/voice/barks/<faction>/
+  python tools/voice/kokoro_batch.py --barks --only expedition  # one faction's barks
+  python tools/voice/kokoro_batch.py --barks --dry-run          # list the 72 files; no model, no ffmpeg, no numpy needed
 
 leaders.json per leader: "voice" (Kokoro voice id such as bm_george; empty = not voiced yet), "speed" (1.0 default), "who".
+Unit barks (--barks): the texts are in data/audio/barks.toml, the voice per faction and crew set in tools/voice/barks.json
+("voice", "speed", "radio"). Vehicle crews get the light radio band-pass, infantry stays clean; both are normalised to the same -18 LUFS.
+Runs on a Debian container as well as Windows, CPU only: pip install kokoro soundfile numpy, apt install espeak-ng ffmpeg.
 The first letter of the voice id picks the accent: a* American (lang 'a'), b* British (lang 'b').
 """
 import argparse
@@ -114,6 +120,52 @@ def load_lines():
                 continue
             lines.append((parts[1], key, text, rel))
     return lines
+
+
+def load_barks():
+    """[(id, faction, set, situation, text, file_rel_to_audio)] from data/audio/barks.toml, in file order."""
+    path = os.path.join(ROOT, "data", "audio", "barks.toml")
+    with open(path, "rb") as f:
+        data = tomllib.load(f)
+    out = []
+    for b in data.get("bark", []):
+        out.append((b["id"], b["faction"], b["set"], b["situation"], b["text"], b["file"]))
+    return out
+
+
+def run_barks(a, speaker):
+    """Render every barks.toml line to its ogg (V-01). Honours --only <faction>, --force, --dry-run, --no-radio."""
+    with open(os.path.join(HERE, "barks.json"), encoding="utf-8") as f:
+        voices = json.load(f)
+    lines = [b for b in load_barks() if not a.only or b[1] == a.only]
+    if a.only and not lines:
+        sys.exit(f"no barks for faction {a.only!r} (factions: authority, directorate, left_behind, expedition)")
+    ffmpeg = None if a.dry_run else find_ffmpeg()
+    made = skipped = 0
+    for i, (bid, faction, bset, situation, text, rel) in enumerate(lines, 1):
+        cfg = voices.get(faction, {}).get(bset)
+        if not cfg or not cfg.get("voice"):
+            sys.exit(f"tools/voice/barks.json has no voice for {faction}/{bset}")
+        ogg = os.path.join(ROOT, "data", "audio", *rel.split("/"))
+        if os.path.isfile(ogg) and not a.force:
+            skipped += 1
+            continue
+        radio = bool(cfg.get("radio", False)) and a.radio
+        if a.dry_run:
+            print(f"would make data/audio/{rel}  ({cfg['voice']}, speed {cfg.get('speed', 1.0)}, {'radio' if radio else 'clean'}): {text}")
+            made += 1
+            continue
+        wav = os.path.join(HERE, "out", "barks", faction, f"{bset}_{situation}_{rel.rsplit('_', 1)[-1][:-4]}.wav")
+        if not os.path.isfile(wav) or a.force:
+            write_wav(wav, speaker.say(text, cfg["voice"], float(cfg.get("speed", 1.0))))
+        to_ogg(ffmpeg, wav, ogg, radio)
+        made += 1
+        print(f"[{i}/{len(lines)}] {bid}")
+    total = sum(os.path.getsize(os.path.join(ROOT, "data", "audio", *b[5].split("/"))) for b in lines
+                if os.path.isfile(os.path.join(ROOT, "data", "audio", *b[5].split("/"))))
+    verb = "would make" if a.dry_run else "made"
+    print(f"done: {len(lines)} bark files in scope, {made} {verb}, {skipped} already existed; "
+          f"{total} bytes ({total / 1024:.1f} KiB) of bark audio on disk for this scope")
 
 
 def clean(text):
@@ -240,8 +292,9 @@ def audition(a, leaders, lines, speaker):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--barks", action="store_true", help="render the unit voice barks of data/audio/barks.toml (V-01); --only takes a faction id")
     ap.add_argument("--audition", action="store_true", help="candidate voices per leader -> tools/voice/audition/")
-    ap.add_argument("--only", help="only this leader id")
+    ap.add_argument("--only", help="only this leader id (with --barks: this faction id)")
     ap.add_argument("--force", action="store_true", help="redo files that already exist")
     ap.add_argument("--radio", dest="radio", action="store_true", default=True, help="radio band-pass 300-3400 Hz (default)")
     ap.add_argument("--no-radio", dest="radio", action="store_false", help="no band-pass")
@@ -249,10 +302,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="list the work; load no model, write nothing")
     a = ap.parse_args()
 
+    speaker = Speaker(a.device)
+    if a.barks:
+        run_barks(a, speaker)
+        return
     with open(os.path.join(HERE, "leaders.json"), encoding="utf-8") as f:
         leaders = json.load(f)
     lines = load_lines()
-    speaker = Speaker(a.device)
 
     if a.audition:
         audition(a, leaders, lines, speaker)

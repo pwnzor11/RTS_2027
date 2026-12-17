@@ -82,6 +82,8 @@ public sealed class SettingsScreen : IScreen
             Volume("Music volume", s => s.MusicVolume, (s, v) => s with { MusicVolume = v }),
             Volume("Effects volume", s => s.SfxVolume, (s, v) => s with { SfxVolume = v }),
             Volume("Ambience volume", s => s.AmbienceVolume, (s, v) => s with { AmbienceVolume = v }),   // S22
+            new MenuItem(() => $"Unit voices: {(_s.Settings.UnitVoices ? "On" : "Off")}", ToggleUnitVoices, _ => ToggleUnitVoices(),
+                new MenuButton("Toggle", ToggleUnitVoices)),   // V-01
             new MenuItem(() => UiText.Format(UiText.AutosaveSetting, "interval", Autosave.IntervalText(_s.Settings.AutosaveMinutes)),
                 () => StepAutosave(1), StepAutosave, new MenuButton("<", () => StepAutosave(-1)), new MenuButton(">", () => StepAutosave(1))),   // D-205
             new MenuItem(() => $"Camera cue on new objective: {(_s.Settings.CameraCueOnNewObjective ? "On" : "Off")}", ToggleCameraCue, _ => ToggleCameraCue(),
@@ -211,6 +213,12 @@ public sealed class SettingsScreen : IScreen
     private void ToggleAdditiveGlow() => _s.Settings = _s.Settings with { AdditiveGlow = !_s.Settings.AdditiveGlow };   // S45 V-04
 
     private void ToggleScreenShake() => _s.Settings = _s.Settings with { ScreenShake = !_s.Settings.ScreenShake };
+
+    private void ToggleUnitVoices()   // V-01
+    {
+        _s.Settings = _s.Settings with { UnitVoices = !_s.Settings.UnitVoices };
+        AudioSettings.Apply(_s.Audio, _s.Settings);
+    }
 
     private void ToggleOrderLines() => _s.Settings = _s.Settings with { ShowOrderLines = !_s.Settings.ShowOrderLines };   // QOL-10
 

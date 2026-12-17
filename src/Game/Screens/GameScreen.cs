@@ -175,6 +175,19 @@ public sealed class GameScreen : IScreen, IFocusPausable
     // The player this screen plays: 0 in single player, the save's local player for a loaded game, the peer's own player in LAN (M9).
     private byte Me => _sim?.Local ?? SimSnapshotSource.LocalPlayer;
 
+    /// <summary>V-01: the first selected unit that is the local player's (its type tells the unit voice which bark to say), or null. Read-only; for the audio layer.</summary>
+    public UnitView? BarkLeadUnit()
+    {
+        if (_spectatorMode || _selection.Count == 0) return null;
+        UnitKey key = _selection.Units[0];
+        foreach (RenderUnit r in _renderUnits)
+        {
+            if (r.View.Player == Me && UnitKey.Of(r.View) == key) return r.View;
+        }
+
+        return null;
+    }
+
     /// <summary>Creates a sandbox game screen. <paramref name="skirmish"/> supplies the seed (null = the default sandbox seed).</summary>
     public static GameScreen CreateSandbox(GameServices services, bool empty, SkirmishSettings? skirmish)
     {
