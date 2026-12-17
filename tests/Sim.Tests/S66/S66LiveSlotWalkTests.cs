@@ -207,3 +207,58 @@ public class S66LiveSlotWalkTests
     }
 }
 
+
+/// <summary>M-28 (s66, FOLLOWUP-10): the binary-searched path queue answers exactly as the old linear scan, through a save/load.</summary>
+public class S66PathQueueTests
+{
+    private static string Trace(bool linear, ulong seed)
+    {
+        var map = Pathing.PathServiceTests.Flat(40, 40);
+        var table = Pathing.PathServiceTests.Table();
+        var svc = new Rts.Sim.Pathing.PathService(map, table, 300) { ForceLinearQueueSearch = linear };
+        var rng = new SimRandom(seed);
+        var ids = new List<(int Id, int N)>();
+        var sb = new System.Text.StringBuilder();
+        for (int step = 0; step < 400; step++)
+        {
+            int ops = rng.Next(12);
+            for (int o = 0; o < ops; o++)
+            {
+                int k = rng.Next(10);
+                if (k < 3) ids.Add((svc.Request(new CellCoord(rng.Next(40), rng.Next(40)), new CellCoord(rng.Next(40), rng.Next(40)), Locomotion.Foot), 1));
+                else if (k < 5)
+                {
+                    int n = 1 + rng.Next(5);
+                    var froms = new List<CellCoord>();
+                    for (int f = 0; f < n; f++) froms.Add(new CellCoord(rng.Next(40), rng.Next(40)));
+                    ids.Add((svc.RequestGroup(froms, new CellCoord(rng.Next(40), rng.Next(40)), Locomotion.Wheeled), n));
+                }
+                else if (ids.Count > 0)
+                {
+                    var (id, n) = ids[rng.Next(ids.Count)];
+                    int idx = rng.Next(n + 1) - (rng.Next(8) == 0 ? 1 : 0);
+                    if (k < 8) { PathStatus st = svc.Poll(id, idx, out var path); sb.Append($"P{id}.{idx}:{st}:{path.Count};"); }
+                    else if (k < 9) { svc.ReleaseMember(id, idx); sb.Append($"R{id}.{idx};"); }
+                    else { svc.Cancel(id); sb.Append($"C{id};"); }
+                }
+            }
+            if (rng.Next(3) == 0) svc.Process();
+            if (step == 200)
+            {
+                var ms = new MemoryStream(); var w = new BinaryWriter(ms); svc.Write(w); w.Flush(); ms.Position = 0;
+                svc = new Rts.Sim.Pathing.PathService(map, table, 300) { ForceLinearQueueSearch = linear };
+                svc.Read(new BinaryReader(ms));
+                Assert.True(svc.QueueSortedById);
+            }
+        }
+        var end = new MemoryStream(); var bw = new BinaryWriter(end); svc.Write(bw); bw.Flush();
+        sb.Append(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(end.ToArray())));
+        return sb.ToString();
+    }
+
+    [Theory]
+    [InlineData(1UL)]
+    [InlineData(2UL)]
+    [InlineData(3UL)]
+    public void BinarySearchedQueue_MatchesTheLinearScan(ulong seed) => Assert.Equal(Trace(true, seed), Trace(false, seed));
+}
