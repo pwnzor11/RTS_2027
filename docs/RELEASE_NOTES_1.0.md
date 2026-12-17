@@ -24,6 +24,14 @@ square.
 **Field Manual.** A 152-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
 with a two-page quick-reference card beside it.
 
+**Unit voices.** Units answer when you select them and when you order a move or an attack. Settings > Unit voices turns them off.
+
+**Tanker Run.** In the Directorate's option B mission, three Sappers can board a tanker in the west-shore shallows.
+
+**No sound device.** If the game finds no sound device, the main menu says so. Plugging the device in clears the line; sound returns after a restart.
+
+**Quality of life.** A "Storage full" alert, colour-blind health bars, hiding the sidebar, an idle army button, and "Play again (same settings, new seed)" after a skirmish.
+
 ## Install
 
 Follow [Install and play](../README.md#install-and-play) in the README. It covers the installer, the zip, where your

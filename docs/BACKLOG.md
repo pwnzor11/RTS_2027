@@ -9,6 +9,12 @@ The s43 audit ids (e.g. SIMECON-07) are kept in each row so the audit README §5
 **Severity is not size.** The audit rated many of these LOW because a player rarely meets them in one match; several are whole mechanics
 (M-01..M-09, M-13, M-15, U-05, C-02..C-04). Treat this list as the main work of the next sessions.
 
+## Status after session 66 (2026-12-17)
+Done on integ-s66 (D-405..D-414): M-19 (D-407); M-28 for the sim scans (D-409; the revealed-cells cache and FOLLOWUP-09 not done); A-10 (rerun
+closed, D-413); A-11 (AI base sites, D-408; the Directorate siege knob and the LB v Exp loss tables not built); U-13 (wave 6, D-412); V-01 (code and
+72 lines, D-410; audio render pending); V-07 (D-413). The dir_11b Tanker Run capture (D-411, Q-C03-1) is built. Still open: the balance pass (lead),
+the owner checks (M9-15, M7-14, M10-27), and every row not struck above.
+
 ## Status after session 44 (2026-11-25)
 Done on main (D-317..D-322): B-00; M-01..M-18 (M-14 overlay, M-16 rule, M-13 already worked), M-20..M-26 (M-26 three off-by-ones), A-02, A-03,
 U-05, U-11, C-08, C-09, O-04, O-05, O-06, B-06, B-07, T-08/A-04 (closed under D-310), M-19 (kept, D-319), A-06 (parked). O-09: 16 of 17 briefings
@@ -157,7 +163,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~M-16~~ | Deploy Command Ship/Landing Depot only on a landing-coast cell | vehicles.toml:897 TODO M7-04 | comment says not enforced by data (verify against s18 item 16 fix) | S | no (done; s65 T-08) |
 | ~~M-17~~ | Naval gunfire designating a ground cell | vehicles.toml:915 TODO M7-14 | comment only; no rule field | S | no (done; s65 T-08) |
 | ~~M-18~~ | Surfaced vs submerged armour, dive timing, torpedoes | vehicles.toml:820 TODO M7-05 | comment still present; s18 item 14 fixed part (ship_light); torpedoes absent | S | no (done; s65 T-08) |
-| M-19 | Left Behind yard free-Gleaner loop (600 yard, free 600 harvester, 50 % refund) never decided | s18 §2.3; FOLLOWUP-02, SIMECON-05 | buildings.toml:675 `free_unit = "lb_gleaner"`; MinorRulesAuditTests pins it; no D-id says "keep" | S | yes |
+| ~~M-19~~ | Left Behind yard free-Gleaner loop (600 yard, free 600 harvester, 50 % refund) never decided | s18 §2.3; FOLLOWUP-02, SIMECON-05 | buildings.toml:675 `free_unit = "lb_gleaner"`; MinorRulesAuditTests pins it; no D-id says "keep" | S | yes (done s66, D-407) |
 | ~~M-20~~ | `irradiated` tag has no consumer (Volunteer, Reactor Crawler) | ROSTER-AD-05 | no warhead sets `bonus_vs_irradiated_percent` | S | yes (done; s65 T-08) |
 | ~~M-21~~ | `dir_up_mass_conscription` multiplies a build_time that is 0 | ROSTER-AD-03 | not changed (s43 README) | S | no (done; s65 T-08) |
 | ~~M-22~~ | Flak Gun hurts own aircraft within 1 cell (`auth_he` hits_allies) | ROSTER-AD-07 | not changed | S | yes (outcome) (done; s65 T-08) |
@@ -166,7 +172,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~M-25~~ | Ashfall resist: any resist 1..999 gives the same 1 damage (Lead Lining does nothing) | SIMECON-08 | not changed | S | yes (done; s65 T-08) |
 | ~~M-26~~ | Unit at 0 HP acts one more tick; depth charge cannot aim at a just-fired sub; stealth timer off by one | SIMCOMBAT-04/05/06 | not changed | S | no (done; s65 T-08) |
 | ~~M-27~~ | Saves have no integrity hash or end marker | SIMCORE-04 | not changed | S | no (done; s65 T-08) |
-| M-28 | Sim spatial index (acquire, splash, sonar/stealth/blackout scans, aura recompute, path-cache invalidation by ore depletion, linear path queue) | D-314, M15-09, FOLLOWUP-06..10 | `[ ]` M15-09; AcquireTarget indexed in s47 (cee4661); the other listed scans still walk all 4608 slots | L | no (own session, determinism risk) |
+| ~~M-28~~ | Sim spatial index (acquire, splash, sonar/stealth/blackout scans, aura recompute, path-cache invalidation by ore depletion, linear path queue) | D-314, M15-09, FOLLOWUP-06..10 | `[ ]` M15-09; AcquireTarget indexed in s47 (cee4661); the other listed scans still walk all 4608 slots | L | no (own session, determinism risk) (done s66, D-409; two parts not done: a per-tick revealed-cells cache and FOLLOWUP-09, see D-409) |
 | ~~M-28b~~ | Live-position index for the scans M-28 left out: splash, sonar, stealth, blackout, aura recompute (path-cache invalidation and the linear path queue stay as listed in M-28) | D-338 (2) | AcquireTarget uses the start-of-tick snapshot index (cee4661); these scans read live positions and still walk all 4608 slots | L | no (own session, determinism risk) (done; s65 T-08) |
 | M-29 | D-311 items 5-11 landing (SIMECON-01..04, SIMCORE-03 sim half) | M15-04 `[~]`, HANDOFF checkpoint | on `bal-s43` / `wp/a43-simB`, not on integ-s43 (no_build_threshold 64, no QueueStamp) | M | yes: land only if bal43 stays inside D-305; assumed Second Drift threshold 24 |
 | ~~M-30~~ | `techs.toml` and `terrain.toml` still headed "placeholder fixture" and `test_armor_up`, `test_unlock_turret` unused | ROSTER-AD-09 | not changed | S | no (done; s65 T-08) |
@@ -200,8 +206,8 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | A-07 | Map stamps (ruins, groves, craters) generator pass off by default, lobby switch only | M12-13 | `Stamps` is a lobby opt-in | S | no |
 | ~~A-08~~ | LLM commander directives that matter: timed orders, counter-building, split armies, richer feedback | D-161, design 15 (Raid, AttackAt, ExpandTo, Reserve exist; no strength gain, D-285) | doc says "nothing decided"; ladders equal the random control | L | yes (done; s65 T-08) |
 | ~~A-09~~ | LLM-chosen build plan ("new design round, later") | D-286 alternatives | no design doc | L | yes (done; s65 T-08) |
-| A-10 | M5-14 model rerun on the guarded build (qwen3:30b job cm36); real-API (gpt) run waits for the owner's key (D-257) | ROADMAP M5-14 "Open" | no result file after s37 | M | yes (key) |
-| A-11 | Directorate-only `siege percent` knob; 1-wide corridors between AI buildings still jam head-on (M13-40); LB v Exp loss tables (M13-22) | s15_siege "Open / next"; M13-40; s23_probes "Open" | not added; balance frozen | M | yes |
+| ~~A-10~~ | M5-14 model rerun on the guarded build (qwen3:30b job cm36); real-API (gpt) run waits for the owner's key (D-257) | ROADMAP M5-14 "Open" | no result file after s37 | M | yes (key) (done s66, D-413) |
+| ~~A-11~~ | Directorate-only `siege percent` knob; 1-wide corridors between AI buildings still jam head-on (M13-40); LB v Exp loss tables (M13-22) | s15_siege "Open / next"; M13-40; s23_probes "Open" | not added; balance frozen | M | yes (done s66, D-408 for the corridor half; the Directorate siege knob and the LB v Exp loss tables are not built) |
 
 ## 4. UI / UX (14 rows)
 | id | what | where parked | evidence still not done | size | owner? |
@@ -218,19 +224,19 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~U-10~~ | Atomic writes never flushed to disk (GAMESYS-08) | s43 not changed | no `Flush(true)` in src | S | no (done; s65 T-08) |
 | ~~U-11~~ | Authority refinery called "Ashfall Refinery" in Archive/manual/README, "Refinery" in tutorial and tips (TEXT-08) | s43 not changed | | S | yes (name) (done; s65 T-08) |
 | ~~U-12~~ | In-game tech-tree viewer; drill missions with medals | s18 README §3 top-12 #12 | no TechTree or Drill code in src/Game | M | yes (done; s65 T-08) |
-| U-13 | About 70 of about 100 s18 QoL candidates unbuilt (only top-12 and the s43 20 are done) | wave1/qol-cnc.md, qol-modern.md | D-313 built 20; rest unscreened | L | yes (pick) |
+| ~~U-13~~ | About 70 of about 100 s18 QoL candidates unbuilt (only top-12 and the s43 20 are done) | wave1/qol-cnc.md, qol-modern.md | D-313 built 20; rest unscreened | L | yes (pick) (wave 6 done s66, D-412; the remaining candidates need sim commands or owner product choices) |
 | ~~U-14~~ | GAMESYS-05 menu polls `SaveCatalog.Newest()` every 2 s and opens every save header; per-frame allocation half was fixed | s43 audit: open | only FOLLOWUP-11/12 commits | S | no (done; s65 T-08) |
 
 ## 5. Audio / voice / art (8 rows)
 | id | what | where parked | evidence still not done | size | owner? |
 |---|---|---|---|---|---|
-| V-01 | Unit voice barks (select/move acknowledgements) | D-214 "Piper barks later with M8-18"; D-234 Q-83 "unit barks after the SFX picks" | sounds.toml `unit_select`/`move_ack` are click samples; no unit voice folder (data/audio/voice has 12 leader/instructor dirs) | M | no (approved order) |
+| ~~V-01~~ | Unit voice barks (select/move acknowledgements) | D-214 "Piper barks later with M8-18"; D-234 Q-83 "unit barks after the SFX picks" | sounds.toml `unit_select`/`move_ack` are click samples; no unit voice folder (data/audio/voice has 12 leader/instructor dirs) | M | no (approved order) (done s66, D-410; audio render pending) |
 | V-02 | Radio voice silent on the owner's PC | M10-27 `[~]`, D-285 | diagnostics only; root cause waits for the owner's log | S | yes (owner log) |
 | ~~V-03~~ | ~~Expedition + Left Behind infantry art pass (11 units)~~ done s45: 11 sheets rendered on the cluster and landed (6ee64d1); the stopped helper was an earlier attempt | M15-11 `[ ]` | helper stopped by a safeguard; work uncommitted in cloud `/home/claude/wt/infB` only | M | no (done; s65 T-08) |
 | ~~V-04~~ | Art gaps from design 18 that were never built: tread-mark decals, debris chunks, effect budget/priority cap, cloud shadows, road junction/end-cap pieces, water shimmer, additive glow | design 18 §3 (most marked "no pick") | no hits for tread/junction/shimmer/cloud shadow in src; Debris only as props | M | yes (taste) (done; s65 T-08) |
 | ~~V-05~~ | Per-vehicle FX anchors (muzzle, dust) wait for "the next art pass that opens the vehicle scripts" | M10-06b, D-274 | not done | M | no (done; s65 T-08) |
 | ~~V-06~~ | `PlayVoice` decodes an OGG on the game thread every call, no voice limiter; `Song` never disposed (GAMESYS-06) | s43 not changed | | S | no (done; s65 T-08) |
-| V-07 | Generated SFX licence "CC0 (ASSUMED, M3-INT: owner to confirm)" | CREDITS.md:34 | still assumed | S | yes |
+| ~~V-07~~ | Generated SFX licence "CC0 (ASSUMED, M3-INT: owner to confirm)" | CREDITS.md:34 | still assumed | S | yes (done s66, D-413) |
 | V-08 | Ending-slide art | see C-01 | | | |
 
 ## 6. LAN / net (5 rows)

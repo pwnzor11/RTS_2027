@@ -33,10 +33,10 @@ UNKNOWN_LICENCE = "unknown — ask owner"
 
 # Licence wording per source, as in docs/CREDITS.md. The checker imports these, so there is one source of truth.
 LICENCE = {
-    "sfxr": "CC0 (ASSUMED, owner to confirm)",
+    "sfxr": "CC0 (confirmed by the owner, s66)",
     "stable-audio-open-1.0": "Stability AI Community License; shipped under GPL-3.0",
     "ace-step-1.5": "CC0",
-    "kokoro-82m": "Apache-2.0 model; output CC0 (ASSUMED)",
+    "kokoro-82m": "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)",
 }
 
 # The repo script that makes each source's files.
