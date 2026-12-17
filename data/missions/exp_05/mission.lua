@@ -28,7 +28,8 @@ function OnInit()
   -- the scavengers stay a team for the whole mission (Player.KeepAlive, S47), whatever happens to their units
   Player.KeepAlive(1, true)
   -- the guard on the wreck, a picket at the evacuation platform (counts follow the tier, D-061)
-  Actor.CreateGroup(Squad(Pick({ 5, 7, 9, 12, 15 }), 0, Pick({ 0, 1, 2, 3, 4 })), 1, { x = 33, y = 49 })
+  -- the wreck guard is tagged wreck1..wreckN so the clear check can see every one of them, wherever it stands (PT-22)
+  state.guards = #Actor.CreateGroup(Squad(Pick({ 5, 7, 9, 12, 15 }), 0, Pick({ 0, 1, 2, 3, 4 })), 1, { x = 33, y = 49 }, { tagPrefix = "wreck" })
   Actor.CreateGroup(Squad(Pick({ 2, 2, 3, 4, 5 }), 0, 0), 1, { x = 47, y = 52 })
 
   Mission.Timer("tide", 4800, TideTurned, "e5.timer.tide")
@@ -94,10 +95,18 @@ function BandTwo()
   Reinforce.Edge(1, Squad(Pick({ 2, 3, 4, 6, 8 }), Pick({ 0, 0, 1, 2, 3 }), Pick({ 0, 0, 1, 1, 2 })), { x = 63, y = 12 + Random.Next(9) }, { x = 33, y = 49 })
 end
 
+-- True while any of the tagged wreck guard is still alive, inside the zone or not.
+function GuardAlive()
+  for i = 1, state.guards do
+    if Actor.Alive("wreck" .. i) then return true end
+  end
+  return false
+end
+
 -- One poll covers the three steps: the wreck is cleared, the log is taken, the log reaches open sea.
 function Poll()
   if state.over then return end
-  if state.found and not state.cleared and Actor.CountInZone("relief_wreck", 1) == 0 then
+  if state.found and not state.cleared and not GuardAlive() and Actor.CountInZone("relief_wreck", 1) == 0 then
     state.cleared = true
     Media.MessageKey("e5.cleared")
     Dialogue.Say(SPEAKER, SPEAKER, "e5.radio.cleared")
