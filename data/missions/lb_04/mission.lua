@@ -197,6 +197,12 @@ function CheckMission()
   else
     state.rigGone = 0
   end
+  -- PT-16: the computer player calls its landed marines back to the beach, so they never fight at the camp. Keep sending them to the camp while the counter is open.
+  if Objective.Status("counter") == "active" and state.landing then
+    for i, tag in pairs(state.landingTags) do
+      if Actor.Alive(tag) then Actor.Order(tag, "attackmove", Map.Center("camp")) end
+    end
+  end
   if Objective.Status("counter") == "active" and state.landing and (Mission.Difficulty() < 4 or state.landing2) and not LandingAlive() then
     Objective.Complete("counter")
     Media.MessageKey("lb4.counter.down")
