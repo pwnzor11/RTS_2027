@@ -9,7 +9,7 @@ using Rts.Game.Screens;
 namespace Rts.Game.DevNotes;
 
 /// <summary>
-/// S66-DEVCHAT: the window-level part of the developer note (Debug builds only). Key: Pause/Break or Scroll Lock (neither is bound by the game;
+/// S66-DEVCHAT: the window-level part of the developer note (Debug builds only). Key: Ctrl+F1, Pause/Break or Scroll Lock (the last two: neither is bound by the game;
 /// Scroll Lock cannot be bound at all, Backquote is the game's "cycle subtype" key). The order of events is the same as the screenshot key's:
 /// <list type="number">
 /// <item>Update: the key is pressed; the context (scene, camera, selection) is read and a grab is requested.</item>
@@ -42,7 +42,9 @@ public sealed class DevNoteHost
 
         if (_grabRequested) return;
         if (IsOpen(screens)) return;
+        bool ctrl = input.Keyboard.IsKeyDown(Keys.LeftControl) || input.Keyboard.IsKeyDown(Keys.RightControl);
         bool pressed = input.ConsumePressed(Keys.Pause) | input.ConsumePressed(Keys.Scroll);   // both consumed on purpose
+        if (ctrl && input.ConsumePressed(Keys.F1)) pressed = true;   // Ctrl+F1 for keyboards without Pause / Scroll Lock; consumed here, so the controls list (plain F1) does not open
         if (!pressed) return;
         (_context, _lan) = Describe(screens);
         _grabRequested = true;

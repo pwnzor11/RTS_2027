@@ -237,7 +237,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
 
         if (input.ConsumePressed(GameAction.Screenshot)) _screenshotRequested = true;   // S47: taken at the end of this frame's draw
 #if DEBUG
-        _devNotes.Update(input, _screens, _services, NotifyTitle);   // S66-DEVCHAT: Pause/Break or Scroll Lock opens the developer note window
+        _devNotes.Update(input, _screens, _services, NotifyTitle);   // S66-DEVCHAT: Ctrl+F1 (or Pause/Break, or Scroll Lock) opens the developer note window
 #endif
 
         if (_services is { } svc)
