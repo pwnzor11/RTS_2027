@@ -19,7 +19,12 @@ internal static partial class CampaignWalks
     /// walk tests (BalanceTableTests, CampaignPlaythroughTests) skip the pairs on it. Tiers 4 and 5 are measured, never listed.
     /// The measured result of every pair is in /home/claude/v/harness/walks_ai.md (PT-P4).
     /// </summary>
-    public static readonly IReadOnlySet<(string Mission, int Tier)> AiFailures = new HashSet<(string, int)>
+    public static IReadOnlySet<(string Mission, int Tier)> AiFailures =>
+        Environment.GetEnvironmentVariable("RTS_WALKS_NOSKIP") == "1" ? NoPairs : Listed;   // S67: the cluster run walks every pair
+
+    private static readonly IReadOnlySet<(string Mission, int Tier)> NoPairs = new HashSet<(string, int)>();
+
+    private static readonly IReadOnlySet<(string Mission, int Tier)> Listed = new HashSet<(string, int)>
     {
         // measured with the mission AI on (walks_ai.md): lost, not won, or won past the design limit
         ("dir_05", 3),
