@@ -332,7 +332,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
         {
             MissionGame game = MissionGame.FromSave(loaded);
             string id = loaded.Header.MissionId;
-            var campaign = loaded.Header.Coop ? Rts.Game.Lan.CoopFlow.Resume(services, game) : CampaignFlow.Resume(services, game);   // S18 MIS-02: a campaign mission keeps its campaign wiring; C-04-04: a co-op linked save records in the co-op file
+            // PT-88: a loaded drill keeps its medal end screen, best time and fixed tier (Restart starts it again as a drill).
+            var campaign = game.Def.Drill is not null ? DrillFlow.Resume(services, game)
+                : loaded.Header.Coop ? Rts.Game.Lan.CoopFlow.Resume(services, game) : CampaignFlow.Resume(services, game);   // S18 MIS-02: a campaign mission keeps its campaign wiring; C-04-04: a co-op linked save records in the co-op file
             var mission = new GameScreen(services, sim, null, campaign?.Restart ?? (() => CreateMission(services, id)), skirmishMode: true);
             mission._mission = new MissionOverlay(game.Host, Rts.Game.Ui.Objectives.ObjectiveGuidance.BriefingOf(game));
             mission.EndOnMission(game);
