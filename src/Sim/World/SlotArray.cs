@@ -80,11 +80,36 @@ public sealed class SlotArray
 
     public EntityId IdOf(int index) => new((ushort)index, _generation[index]);
 
+    /// <summary>
+    /// M-28 (s66): the lowest alive index at or above <paramref name="from"/> (bitset word scan), or <see cref="int.MaxValue"/> when there
+    /// is none. <c>for (int i = s.NextAlive(1); i &lt; cap; i = s.NextAlive(i + 1))</c> visits exactly the slots that
+    /// <c>for (int i = 1; i &lt; cap; i++) { if (!s.IsIndexAlive(i)) continue; ... }</c> visits, in the same ascending order, each tested at
+    /// the same moment (after the previous visited slot's body), so the two loops are interchangeable even when the body allocates or frees.
+    /// </summary>
+    public int NextAlive(int from)
+    {
+        if (from < 1) from = 1;
+        if (from >= Capacity) return int.MaxValue;
+        int w = from >> 6;
+        ulong bits = _used[w] & (~0UL << (from & 63));
+        if (w == 0) bits &= ~1UL;   // index 0 is reserved, never an entity
+        while (true)
+        {
+            if (bits != 0)
+            {
+                int idx = (w << 6) + BitOperations.TrailingZeroCount(bits);
+                return idx < Capacity ? idx : int.MaxValue;
+            }
+            if (++w >= _used.Length) return int.MaxValue;
+            bits = _used[w];
+        }
+    }
+
     /// <summary>Alive indexes in ascending order.</summary>
     public IEnumerable<int> AliveIndexes()
     {
-        for (int i = 1; i < Capacity; i++)
-            if (IsIndexAlive(i)) yield return i;
+        for (int i = NextAlive(1); i < Capacity; i = NextAlive(i + 1))
+            yield return i;
     }
 
     /// <summary>Restore one slot's state when loading a save.</summary>

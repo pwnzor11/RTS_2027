@@ -1075,6 +1075,9 @@ public static class AiCommands
                     if (start == AiStartMode.Economy)
                         Console.WriteLine($"    A: {Stats(r.StatsA)} | B: {Stats(r.StatsB)}");
                     if (_gapsOn) Console.WriteLine($"    gaps at 12000 (1-wide passable cells between own buildings): A {gapCount[0]} | B {gapCount[1]}");
+                    // M-28 (s66): opt-in end-of-game state hash, to prove a sim speed-up changes nothing
+                    if (endSim is not null && Environment.GetEnvironmentVariable("RTS_MATCH_HASH") == "1")
+                        Console.WriteLine($"    end state: tick {endSim.Tick} hash 0x{endSim.ComputeStateHash():x16}");
                     if (expo || _income)
                         Console.WriteLine($"    income at 3/5/10 min (harvested + shipments): A {marks[0, 0]}/{marks[0, 1]}/{marks[0, 2]} | B {marks[1, 0]}/{marks[1, 1]}/{marks[1, 2]}");
                     if (expo)

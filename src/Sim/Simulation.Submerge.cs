@@ -38,17 +38,19 @@ public sealed partial class Simulation
     {
         // M-28b: only vehicles within the largest sonar radius of the cell can answer yes (the result is a yes/no, so the visit order is free).
         bool indexed = TryLiveCandidates(ActorKind.Vehicle, cell, MaxVehicleSonarRadius(), out ReadOnlySpan<int> cand);
-        int visits = indexed ? cand.Length : _units.Capacity - 1;
-        for (int c = 0; c < visits; c++)
+        int cap = _units.Capacity;
+        int c = -1, u = 0;   // M-28 (s66): the full walk visits live slots only (a free slot failed the first test anyway)
+        while (true)
         {
-            int i = indexed ? cand[c] : c + 1;
-            if (!_units.Slots.IsIndexAlive(i) || _units.Health[i] <= 0 || !IsFriendly(viewer, _units.Player[i])) continue;
-            int rad = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]].SonarRadius;   // assumed — confirm (M7-05): only vehicles carry sonar
-            if (rad > 0 && LeptonMath.ChebyshevCells(cell, _units.Position[i].ToCell()) <= rad) return true;
+            if (indexed) { if (++c >= cand.Length) break; u = cand[c]; }
+            else { u = _units.Slots.NextAlive(u + 1); if (u >= cap) break; }
+            if (!_units.Slots.IsIndexAlive(u) || _units.Health[u] <= 0 || !IsFriendly(viewer, _units.Player[u])) continue;
+            int rad = RulesOf(_units.Player[u]).Vehicles[_units.TypeIndex[u]].SonarRadius;   // assumed — confirm (M7-05): only vehicles carry sonar
+            if (rad > 0 && LeptonMath.ChebyshevCells(cell, _units.Position[u].ToCell()) <= rad) return true;
         }
-        for (int i = 1; i < _buildings.Capacity; i++)   // simfu-4: a building with sonar_radius (the Expedition picket)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))   // simfu-4: a building with sonar_radius (the Expedition picket)
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _buildings.Health[i] <= 0 || !IsFriendly(viewer, _buildings.Player[i])) continue;
+            if (_buildings.Health[i] <= 0 || !IsFriendly(viewer, _buildings.Player[i])) continue;
             BuildingType bt = RulesOf(_buildings.Player[i]).Buildings[_buildings.TypeIndex[i]];
             if (bt.SonarRadius <= 0) continue;
             CellCoord tl = _buildings.Cell[i];

@@ -45,8 +45,8 @@ public sealed partial class Simulation
     private int HangarUsed(int carrier, int except = 0)
     {
         int n = 0;
-        for (int j = 1; j < _units.Capacity; j++)
-            if (j != except && _naval.HangarOf[j] == carrier && _naval.AirState[j] != 0 && _units.Slots.IsIndexAlive(j)) n++;
+        for (int j = _units.Slots.NextAlive(1); j < _units.Capacity; j = _units.Slots.NextAlive(j + 1))   // M-28 (s66): live slots only; the tests below are pure reads
+            if (j != except && _naval.HangarOf[j] == carrier && _naval.AirState[j] != 0) n++;
         return n;
     }
 
@@ -54,8 +54,8 @@ public sealed partial class Simulation
     private int HangarDocked(int carrier)
     {
         int n = 0;
-        for (int j = 1; j < _units.Capacity; j++)
-            if (_naval.HangarOf[j] == carrier && _naval.AirState[j] == NavalState.AirDocked && _units.Slots.IsIndexAlive(j)) n++;
+        for (int j = _units.Slots.NextAlive(1); j < _units.Capacity; j = _units.Slots.NextAlive(j + 1))   // M-28 (s66): live slots only; the tests below are pure reads
+            if (_naval.HangarOf[j] == carrier && _naval.AirState[j] == NavalState.AirDocked) n++;
         return n;
     }
 
@@ -76,11 +76,10 @@ public sealed partial class Simulation
     /// <summary>Once per tick before the missions run: dock rides, repair, sortie timers, orphans of a lost carrier.</summary>
     private void RunCarriers()
     {
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))   // M-28 (s66): live slots only (both skips below were side-effect free)
         {
             int h = _naval.HangarOf[i];
             if (h == 0 && _naval.AirState[i] == 0) continue;
-            if (!_units.Slots.IsIndexAlive(i)) continue;
             byte owner = _units.Player[i];
             if (h > 0 && h < _units.Capacity && _units.Slots.IsIndexAlive(h) && _units.Health[h] <= 0) continue;   // dying: RunCleanup's OnCarrierDying decides
             if (h == 0 || !CarrierUsable(h, owner)) { Orphan(i); continue; }
@@ -128,9 +127,9 @@ public sealed partial class Simulation
     /// and send a dry one to a free carrier slot or to such a building.</summary>
     private void RunAircraftAmmo()
     {
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
         {
-            if (!_units.Slots.IsIndexAlive(i) || _naval.HangarOf[i] != 0 || _naval.AirState[i] != 0 || _units.Health[i] <= 0) continue;
+            if (_naval.HangarOf[i] != 0 || _naval.AirState[i] != 0 || _units.Health[i] <= 0) continue;
             byte owner = _units.Player[i];
             VehicleType vt = RulesOf(owner).Vehicles[_units.TypeIndex[i]];
             if (vt.Ammo <= 0 || vt.Locomotion != Locomotion.Air || _tunnels.VehicleLayer[i] != ActorLayer.Surface) continue;
@@ -188,7 +187,7 @@ public sealed partial class Simulation
     private int NearestFreeCarrier(byte owner, CellCoord from)
     {
         int best = 0, bestD = int.MaxValue;
-        for (int h = 1; h < _units.Capacity; h++)
+        for (int h = _units.Slots.NextAlive(1); h < _units.Capacity; h = _units.Slots.NextAlive(h + 1))   // M-28 (s66): CarrierUsable rejects a free slot first
         {
             if (!CarrierUsable(h, owner) || HangarUsed(h) >= RulesOf(owner).Vehicles[_units.TypeIndex[h]].AircraftSlots) continue;
             int d = CellDistance(from, _units.Position[h].ToCell());
@@ -240,9 +239,9 @@ public sealed partial class Simulation
     {
         if (!CarrierUsable(carrier, player) || !IsValidTarget(player, target)) return false;
         bool any = false;
-        for (int j = 1; j < _units.Capacity; j++)
+        for (int j = _units.Slots.NextAlive(1); j < _units.Capacity; j = _units.Slots.NextAlive(j + 1))   // M-28 (s66): live slots only
         {
-            if (_naval.HangarOf[j] != carrier || _naval.AirState[j] != NavalState.AirDocked || !_units.Slots.IsIndexAlive(j)) continue;
+            if (_naval.HangarOf[j] != carrier || _naval.AirState[j] != NavalState.AirDocked) continue;
             int weapon = WeaponOf(ActorKind.Vehicle, j);
             if (weapon < 0 || !WeaponCanTarget(RulesOf(player).Weapons[weapon], target.Kind, target.Id.Index)) continue;
             _tunnels.VehicleLayer[j] = ActorLayer.Surface;
@@ -284,7 +283,7 @@ public sealed partial class Simulation
     private bool TryBuildIntoHangar(byte player, int type, CellCoord? rally)
     {
         if (rally is not CellCoord rc || !FitsHangar(RulesOf(player).Vehicles[type])) return false;
-        for (int h = 1; h < _units.Capacity; h++)
+        for (int h = _units.Slots.NextAlive(1); h < _units.Capacity; h = _units.Slots.NextAlive(h + 1))   // M-28 (s66): CarrierUsable rejects a free slot first
         {
             if (!CarrierUsable(h, player)) continue;
             CellCoord cell = _units.Position[h].ToCell();
@@ -304,9 +303,9 @@ public sealed partial class Simulation
     /// <summary>A carrier is about to be removed (health &lt;= 0 in RunCleanup): docked aircraft are lost with it, the others are freed.</summary>
     private void OnCarrierDying(int carrier)
     {
-        for (int j = 1; j < _units.Capacity; j++)
+        for (int j = _units.Slots.NextAlive(1); j < _units.Capacity; j = _units.Slots.NextAlive(j + 1))   // M-28 (s66): live slots only
         {
-            if (_naval.HangarOf[j] != carrier || !_units.Slots.IsIndexAlive(j)) continue;
+            if (_naval.HangarOf[j] != carrier) continue;
             if (_naval.AirState[j] == NavalState.AirDocked)
             {
                 OnStatsLost(_units.Player[j], ActorKind.Vehicle);

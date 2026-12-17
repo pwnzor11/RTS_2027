@@ -76,9 +76,9 @@ public sealed partial class Simulation
     private void RunMines()
     {
         MineState m = _mines;
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
         {
-            if (!_units.Slots.IsIndexAlive(i) || _units.Health[i] <= 0) continue;
+            if (_units.Health[i] <= 0) continue;
             VehicleType vt = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]];
             if (vt.MineCapacity <= 0 && vt.MineSweepRadius <= 0) continue;
             CellCoord cur = _units.Position[i].ToCell();
@@ -91,9 +91,9 @@ public sealed partial class Simulation
             if (vt.MineSweepRadius > 0 && vt.MineSweepTicks > 0 && Tick % vt.MineSweepTicks == 0) SweepMines(_units.Player[i], cur, vt.MineSweepRadius);
         }
         if (m.Count == 0) return;
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
         {
-            if (!_units.Slots.IsIndexAlive(i) || _units.Health[i] <= 0 || !IsNavalShip(ActorKind.Vehicle, i) || IsHiddenSub(ActorKind.Vehicle, i)) continue;
+            if (_units.Health[i] <= 0 || !IsNavalShip(ActorKind.Vehicle, i) || IsHiddenSub(ActorKind.Vehicle, i)) continue;
             CellCoord cell = _units.Position[i].ToCell();
             byte owner = _units.Player[i];
             for (int s = 1; s < m.Live.Length; s++)
@@ -159,9 +159,9 @@ public sealed partial class Simulation
 
     private bool NearOwnWaterBuilding(byte player, CellCoord cell)
     {
-        for (int b = 1; b < _buildings.Capacity; b++)
+        for (int b = _buildings.Slots.NextAlive(1); b < _buildings.Capacity; b = _buildings.Slots.NextAlive(b + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(b) || _buildings.Health[b] <= 0 || !IsFriendly(player, _buildings.Player[b])) continue;
+            if (_buildings.Health[b] <= 0 || !IsFriendly(player, _buildings.Player[b])) continue;
             BuildingType bt = RulesOf(_buildings.Player[b]).Buildings[_buildings.TypeIndex[b]];
             if (!bt.WaterBuilding) continue;
             CellCoord tl = _buildings.Cell[b];

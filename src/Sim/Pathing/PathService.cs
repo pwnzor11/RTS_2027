@@ -81,6 +81,16 @@ public sealed class PathService : ISimStatePart
     private readonly int _h;
 
     private readonly List<Req> _queue = new();
+    // M-28 (s66, FOLLOWUP-10): ids are handed out in increasing order and queued at the end, removals keep the order, and Read restores
+    // the saved order, so the queue is sorted by id and FindQueued can binary-search it. Checked on every append and load; if it ever
+    // did not hold, FindQueued falls back to the old linear scan. Derived flag: not saved, not hashed.
+    private bool _queueSorted = true;
+
+    /// <summary>Test hook (M-28): true forces the old linear queue scan, to compare it with the binary search. Scratch, not state.</summary>
+    internal bool ForceLinearQueueSearch { get; set; }
+
+    /// <summary>Test view (M-28): whether the queue is known to be sorted by id.</summary>
+    internal bool QueueSortedById => _queueSorted;
     private readonly SortedDictionary<int, Entry[]> _results = new();
     private int _nextId = 1;
     private int _debt;
@@ -153,7 +163,7 @@ public sealed class PathService : ISimStatePart
     public int Request(CellCoord from, CellCoord to, Locomotion loco, byte passer)
     {
         var r = new Req { Id = _nextId++, Loco = loco, Passer = passer, To = to, Froms = new[] { from } };
-        _queue.Add(r);
+        Enqueue(r);
         return r.Id;
     }
 
@@ -168,7 +178,7 @@ public sealed class PathService : ISimStatePart
         var arr = new CellCoord[froms.Count];
         for (int i = 0; i < arr.Length; i++) arr[i] = froms[i];
         var r = new Req { Id = _nextId++, Loco = loco, Passer = passer, Group = true, To = to, Froms = arr };
-        _queue.Add(r);
+        Enqueue(r);
         return r.Id;
     }
 
@@ -198,6 +208,31 @@ public sealed class PathService : ISimStatePart
         LastProcessCost = (int)Math.Min(spent, int.MaxValue);
     }
 
+    private void Enqueue(Req r)
+    {
+        if (_queue.Count > 0 && _queue[_queue.Count - 1].Id >= r.Id) _queueSorted = false;
+        _queue.Add(r);
+    }
+
+    /// <summary>Position of the queued request with this id, or -1: the first match of the old front-to-back scan (ids are unique).</summary>
+    private int FindQueued(int id)
+    {
+        if (!_queueSorted || ForceLinearQueueSearch)
+        {
+            for (int i = 0; i < _queue.Count; i++) if (_queue[i].Id == id) return i;
+            return -1;
+        }
+        int lo = 0, hi = _queue.Count - 1;
+        while (lo <= hi)
+        {
+            int mid = lo + ((hi - lo) >> 1);
+            int m = _queue[mid].Id;
+            if (m == id) return mid;
+            if (m < id) lo = mid + 1; else hi = mid - 1;
+        }
+        return -1;
+    }
+
     private int SolveAt(int k)
     {
         Req r = _queue[k];
@@ -224,8 +259,8 @@ public sealed class PathService : ISimStatePart
     public PathStatus Poll(int id, int index, out IReadOnlyList<CellCoord> path)
     {
         path = Array.Empty<CellCoord>();
-        for (int i = 0; i < _queue.Count; i++)
-            if (_queue[i].Id == id) return index >= 0 && index < _queue[i].Froms.Length ? PathStatus.Pending : PathStatus.Unknown;
+        int qi = FindQueued(id);
+        if (qi >= 0) return index >= 0 && index < _queue[qi].Froms.Length ? PathStatus.Pending : PathStatus.Unknown;
         if (!_results.TryGetValue(id, out Entry[]? entries) || index < 0 || index >= entries.Length) return PathStatus.Unknown;
         Entry e = entries[index];
         if (e.Status == PathStatus.Unknown) return PathStatus.Unknown;
@@ -246,8 +281,8 @@ public sealed class PathService : ISimStatePart
     /// </summary>
     public void ReleaseMember(int id, int index)
     {
-        for (int i = 0; i < _queue.Count; i++)
-            if (_queue[i].Id == id)
+        int i = FindQueued(id);
+        if (i >= 0)
             {
                 Req q = _queue[i];
                 if (!q.Group || index < 0 || index >= q.Froms.Length) { if (!q.Group) _queue.RemoveAt(i); return; }
@@ -262,8 +297,8 @@ public sealed class PathService : ISimStatePart
     /// <summary>Drops a queued request or an unpolled result.</summary>
     public void Cancel(int id)
     {
-        for (int i = 0; i < _queue.Count; i++)
-            if (_queue[i].Id == id) { _queue.RemoveAt(i); return; }
+        int i = FindQueued(id);
+        if (i >= 0) { _queue.RemoveAt(i); return; }
         _results.Remove(id);
     }
 
@@ -692,7 +727,7 @@ public sealed class PathService : ISimStatePart
     public void Read(BinaryReader r)
     {
         _nextId = r.ReadInt32(); _debt = r.ReadInt32();
-        _queue.Clear(); _results.Clear(); _cache.Clear();
+        _queue.Clear(); _results.Clear(); _cache.Clear(); _queueSorted = true;
         _epoch++;   // M13-05: region labels are recomputed after a load
         int q = r.ReadInt32();
         for (int i = 0; i < q; i++)
@@ -708,6 +743,8 @@ public sealed class PathService : ISimStatePart
             for (int k = 0; k < req.Froms.Length; k++) req.Froms[k] = new CellCoord(r.ReadInt32(), r.ReadInt32());
             _queue.Add(req);
         }
+        _queueSorted = true;
+        for (int i = 1; i < _queue.Count; i++) if (_queue[i - 1].Id >= _queue[i].Id) { _queueSorted = false; break; }
         int n = r.ReadInt32();
         for (int i = 0; i < n; i++)
         {

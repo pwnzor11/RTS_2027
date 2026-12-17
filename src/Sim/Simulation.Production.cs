@@ -55,9 +55,9 @@ public sealed partial class Simulation
     /// <summary>True if the player owns an alive building whose id or provides list contains <paramref name="id"/>.</summary>
     private bool OwnsProvider(byte player, string id)
     {
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _buildings.Player[i] != player) continue;
+            if (_buildings.Player[i] != player) continue;
             BuildingType bt = BuildingTypeAt(i);
             if (string.Equals(bt.Id, id, StringComparison.Ordinal)) return true;
             for (int k = 0; k < bt.Provides.Count; k++)
@@ -77,8 +77,8 @@ public sealed partial class Simulation
     private int CountFactories(byte player, ProductionCategory category)
     {
         int n = 0;
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && IsGeneralFactory(i, category)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && IsGeneralFactory(i, category)
                 && _rigs.PackTicksLeft[i] == 0) n++;   // M6-03: a packing rig does not produce
         return n;
     }
@@ -97,8 +97,8 @@ public sealed partial class Simulation
         EntityId chosen = _production.Primary[ProductionState.Lane(player, category)];
         if (!chosen.IsNone && _buildings.Slots.IsAlive(chosen) && _buildings.Player[chosen.Index] == player
             && IsGeneralFactory(chosen.Index, category) && _rigs.PackTicksLeft[chosen.Index] == 0) return chosen;   // M6-03
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && IsGeneralFactory(i, category)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && IsGeneralFactory(i, category)
                 && _rigs.PackTicksLeft[i] == 0)   // M6-03
                 return _buildings.Slots.IdOf(i);
         return EntityId.None;
@@ -151,8 +151,8 @@ public sealed partial class Simulation
         IReadOnlyList<BuildingType> types = RulesOf(player).Buildings;
         if (typeIndex < 0 || typeIndex >= types.Count || types[typeIndex].Superweapon.Length == 0) return false;
         int n = 0;
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && BuildingTypeAt(i).Superweapon.Length > 0) n++;
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && BuildingTypeAt(i).Superweapon.Length > 0) n++;
         for (int c = (int)ProductionCategory.Structure; c <= (int)ProductionCategory.Defence; c++)
         {
             int lane = ProductionState.Lane(player, (ProductionCategory)c);
@@ -283,9 +283,9 @@ public sealed partial class Simulation
     {
         int radius = Setup.Rules.Economy.BuildRadius;
         int ax0 = topLeft.X, ay0 = topLeft.Y, ax1 = ax0 + bt.FootprintW - 1, ay1 = ay0 + bt.FootprintH - 1;
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _buildings.Player[i] != player) continue;
+            if (_buildings.Player[i] != player) continue;
             BuildingType other = BuildingTypeAt(i);
             if (other.Wall || other.Gate) continue;   // integration: gates are wall pieces (M3-04)
             CellCoord oc = _buildings.Cell[i];
@@ -342,8 +342,8 @@ public sealed partial class Simulation
     private void RunProductionTick()
     {
         // Note who owns a base before cleanup can remove it (a building killed this tick still counts as "ever had one").
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && !(BuildingTypeAt(i).Wall || BuildingTypeAt(i).Gate)) _production.EverHadBase[_buildings.Player[i]] = true;
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (!(BuildingTypeAt(i).Wall || BuildingTypeAt(i).Gate)) _production.EverHadBase[_buildings.Player[i]] = true;
         for (int p = 0; p < _players.Count; p++)
         {
             var player = (byte)p;
@@ -464,8 +464,8 @@ public sealed partial class Simulation
         Locomotion cls = MoveClass.Of(RulesOf(player).Vehicles[type]);
         EntityId primary = PrimaryFactoryOf(player, ProductionCategory.Vehicle);
         if (!primary.IsNone && FactoryReaches(primary.Index, cls)) return primary;
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && IsGeneralFactory(i, ProductionCategory.Vehicle)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && IsGeneralFactory(i, ProductionCategory.Vehicle)
                 && _rigs.PackTicksLeft[i] == 0 && FactoryReaches(i, cls))
                 return _buildings.Slots.IdOf(i);
         return EntityId.None;
@@ -477,8 +477,8 @@ public sealed partial class Simulation
     {
         VehicleType vt = RulesOf(player).Vehicles[type];
         Locomotion cls = MoveClass.Of(vt);
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && _buildings.Health[i] > 0 && _rigs.PackTicksLeft[i] == 0
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && _buildings.Health[i] > 0 && _rigs.PackTicksLeft[i] == 0
                 && string.Equals(BuildingTypeAt(i).Id, vt.BuiltAt, StringComparison.Ordinal) && FactoryReaches(i, cls))
                 return _buildings.Slots.IdOf(i);
         return EntityId.None;
@@ -573,10 +573,10 @@ public sealed partial class Simulation
 
     private bool ActorStandsOn(CellCoord c)
     {
-        for (int i = 1; i < _units.Capacity; i++)
-            if (_units.Slots.IsIndexAlive(i) && _units.Position[i].ToCell() == c) return true;
-        for (int i = 1; i < _infantry.Capacity; i++)
-            if (_infantry.Slots.IsIndexAlive(i) && _infantry.Position[i].ToCell() == c) return true;
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
+            if (_units.Position[i].ToCell() == c) return true;
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
+            if (_infantry.Position[i].ToCell() == c) return true;
         return false;
     }
 
@@ -624,14 +624,14 @@ public sealed partial class Simulation
         int n = _players.Count;
         Span<bool> has = n <= 1024 ? stackalloc bool[n] : new bool[n];
         RevertEmptyRuins();   // M4-15: emptied flipped neutral ruins go back to neutral first
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _garrison.HomeOwner[i] == GarrisonState.NoOwner   // M4-15: a flipped ruin is no base
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_garrison.HomeOwner[i] == GarrisonState.NoOwner   // M4-15: a flipped ruin is no base
                 && !(BuildingTypeAt(i).Wall || BuildingTypeAt(i).Gate)) has[_buildings.Player[i]] = true;
         EnsureLifelineTypes();   // A43 SIMECON-04: the same root-type test as the no-rebuild rule
         bool[] rootBuilding = _lifelineBuilding!;
-        for (int v = 1; v < _units.Capacity; v++)   // M6-03: a packed rig is a base in transit, not a lost one
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))   // M6-03: a packed rig is a base in transit, not a lost one
         {
-            if (!_units.Slots.IsIndexAlive(v) || _units.Health[v] <= 0) continue;
+            if (_units.Health[v] <= 0) continue;
             // S19 M13-02 (D-173/D-205): a live founder (Command Ship, MCV) is a base too, but only if it deploys into a base-capable building
             // (A43 SIMECON-04: the Directorate Bore deploys into a Hatch, a tunnel entrance, which is not a base).
             int into = RulesOf(_units.Player[v]).Vehicles[_units.TypeIndex[v]].DeploysInto;

@@ -41,8 +41,8 @@ public sealed partial class Simulation
     /// <summary>True if the player owns an alive building that researches upgrades.</summary>
     private bool OwnsResearchBuilding(byte player)
     {
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && _buildings.Health[i] > 0 && BuildingTypeAt(i).Researches)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && _buildings.Health[i] > 0 && BuildingTypeAt(i).Researches)
                 return true;
         return false;
     }

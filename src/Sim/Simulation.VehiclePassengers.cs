@@ -22,8 +22,8 @@ public sealed partial class Simulation
     private int VehiclesAboard(EntityId transport)
     {
         int n = 0;
-        for (int v = 1; v < _units.Capacity; v++)
-            if (_units.Slots.IsIndexAlive(v) && _tunnels.VehicleLayer[v] == ActorLayer.Passenger && _tunnels.VehicleCarrier[v] == transport) n++;
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
+            if (_tunnels.VehicleLayer[v] == ActorLayer.Passenger && _tunnels.VehicleCarrier[v] == transport) n++;
         return n;
     }
 
@@ -90,9 +90,9 @@ public sealed partial class Simulation
     /// <summary>Every tick (from SyncPassengers): vehicle passengers ride at their transport's position and hold no cell.</summary>
     private void SyncVehiclePassengers()
     {
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _tunnels.VehicleLayer[v] != ActorLayer.Passenger) continue;
+            if (_tunnels.VehicleLayer[v] != ActorLayer.Passenger) continue;
             EntityId carrier = _tunnels.VehicleCarrier[v];
             if (carrier.IsNone) continue;   // the layer was forced without boarding (tests): nothing to ride
             if (!_units.Slots.IsAlive(carrier)) { RemoveMobileQuietly(ActorKind.Vehicle, v); continue; }   // cannot happen: OnTransportDying removes them
@@ -104,9 +104,9 @@ public sealed partial class Simulation
     /// <summary>The carrier is dying: its vehicle passengers (and their soldiers) are lost without a death weapon.</summary>
     private void LoseVehiclePassengers(EntityId transport)
     {
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _tunnels.VehicleLayer[v] != ActorLayer.Passenger || _tunnels.VehicleCarrier[v] != transport) continue;
+            if (_tunnels.VehicleLayer[v] != ActorLayer.Passenger || _tunnels.VehicleCarrier[v] != transport) continue;
             OnTransportDying(v);   // D-205 (SIM-RULES-10): a carried APC takes its own soldiers down with it
             RemoveMobileQuietly(ActorKind.Vehicle, v);
         }
@@ -149,9 +149,9 @@ public sealed partial class Simulation
     /// False when none can land; those stay aboard.</summary>
     private bool LandNextVehicle(EntityId carrier, CellCoord shore)
     {
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _tunnels.VehicleLayer[v] != ActorLayer.Passenger || _tunnels.VehicleCarrier[v] != carrier) continue;
+            if (_tunnels.VehicleLayer[v] != ActorLayer.Passenger || _tunnels.VehicleCarrier[v] != carrier) continue;
             if (!FindVehicleLandCell(carrier.Index, v, shore, 0, out CellCoord cell)) continue;
             LandVehicle(v, cell);
             return true;
@@ -162,9 +162,9 @@ public sealed partial class Simulation
     /// <summary>Instant unload (Deploy on a plain transport): every vehicle that has a cell in ring 1..2 lands; the rest stay aboard.</summary>
     private void UnloadVehiclePassengers(EntityId carrier, CellCoord at)
     {
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _tunnels.VehicleLayer[v] != ActorLayer.Passenger || _tunnels.VehicleCarrier[v] != carrier) continue;
+            if (_tunnels.VehicleLayer[v] != ActorLayer.Passenger || _tunnels.VehicleCarrier[v] != carrier) continue;
             if (FindVehicleLandCell(carrier.Index, v, at, 1, out CellCoord cell)) LandVehicle(v, cell);
         }
     }

@@ -90,9 +90,9 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
-            for (int i = 1; i < slots.Capacity; i++)
+            for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))
             {
-                if (!slots.IsIndexAlive(i) || HealthAt(kind, i) <= 0) continue;
+                if (HealthAt(kind, i) <= 0) continue;
                 if (IsFriendly(c.Player, PlayerAt(kind, i))) continue;
                 if (SuperweaponSpares(kind, i)) continue;
                 int d = kind == ActorKind.Building ? FootprintDistance(i, c.Cell) : LeptonMath.ChebyshevCells(c.Cell, PositionAt(kind, i).ToCell());
@@ -164,9 +164,9 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
-            for (int i = 1; i < slots.Capacity; i++)
+            for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))
             {
-                if (!slots.IsIndexAlive(i) || HealthAt(kind, i) <= 0) continue;
+                if (HealthAt(kind, i) <= 0) continue;
                 if (IsFriendly(owner, PlayerAt(kind, i))) continue;
                 if (SuperweaponSpares(kind, i)) continue;   // underground, garrisoned or dived: spared, like splash (D-142, D-205, D-311)
                 int d = kind == ActorKind.Building ? FootprintDistance(i, cell) : LeptonMath.ChebyshevCells(cell, PositionAt(kind, i).ToCell());
@@ -205,9 +205,9 @@ public sealed partial class Simulation
     /// <summary>Per tick (last in RunEffects): charge superweapon buildings.</summary>
     private void RunSuperweaponCharge()
     {
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i)) continue;
+            // M-28 (s66): live slots only, same ascending order
             BuildingType bt = BuildingTypeAt(i);
             if (!IsSuperweapon(bt) || _buildings.Health[i] <= 0 || _players.Defeated[_buildings.Player[i]]) continue;
             int rate = ChargeRatePermille(_buildings.Player[i]);
@@ -260,9 +260,9 @@ public sealed partial class Simulation
     {
         List<SuperweaponView>? list = null;
         int rate = ChargeRatePermille(player);
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _buildings.Player[i] != player || _buildings.Health[i] <= 0) continue;
+            if (_buildings.Player[i] != player || _buildings.Health[i] <= 0) continue;
             BuildingType bt = BuildingTypeAt(i);
             if (!IsSuperweapon(bt)) continue;
             int charge = Math.Min(_effects.BuildingCharge[i], bt.SuperweaponChargeTicks);
