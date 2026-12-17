@@ -427,7 +427,7 @@ Art pass, music/SFX, balance, installer.
 - [x] M18-02 M-19 Left Behind yard: a sold building never pays back more than its price less its free unit (D-407)
 - [x] M18-03 A-11 AI base sites leave no 1-wide gaps; the Expedition keeps its spacing rule (D-408)
 - [x] M18-04 M-28 sim speed-up with identical results; two parts not done (D-409)
-- [x] M18-05 V-01 unit voice barks: code and 72 lines done (D-410); audio rendered on the cluster (72 files, 847 KiB) (no .ogg in data/audio/voice/barks/ yet)
+- [x] M18-05 V-01 unit voice barks: code and 72 lines done (D-410); audio rendered on the cluster (72 files, 847 KiB)
 - [x] M18-06 dir_11b "Tanker Run" scripted capture of up to two tankers (Q-C03-1, D-411)
 - [x] M18-07 U-13 wave 6: six quality-of-life items (D-412)
 - [x] M18-08 A-10 LLM commander rerun on the 1.0 candidate, closed (D-413)
