@@ -369,6 +369,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     {
         _missionGame = game;
         IsGameOver = () => game.IsOver;
+        if (_sim is not null) _sim.Host.Veto = game.Permits;   // PT-90: a mission may keep a building (sell = false)
     }
 
     // PT-92: a finished game leaves no autosave for Continue to reopen from 0:00. Only the autosave files this game wrote or was loaded from
@@ -401,6 +402,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
     // PT-5: a notice that waits for the first frame of this screen (the toast needs the game clock).
     private string? _pendingNotice;
     private const int NoticeMs = 6000;
+
+    // PT-90: a mission may keep a building from being sold (sell = false on its [[actors]] entry).
+    private const string SellRefusedText = "This building cannot be sold in this mission.";
 
     /// <summary>PT-5: shows a one-line notice on this game screen from its first frame.</summary>
     public void ShowNotice(string text) => _pendingNotice = text;
@@ -976,6 +980,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
                 _selection.Remove(action.Unit);
                 break;
             case Rts.Game.Ui.Card.CardActionKind.Sell when _sim is not null && !_selectedBuilding.IsNone:
+                if (_missionGame is not null && !_missionGame.Host.SellAllowed(_selectedBuilding)) { _toast.Show(SellRefusedText, _nowMs); break; }   // PT-90
                 if (_sellConfirm.Click(_selectedBuilding, _nowMs)) _sim.Host.Issue(SidebarCommands.Sell(Me, _selectedBuilding));   // D-205: the second click within 2 s sells
                 break;
             case Rts.Game.Ui.Card.CardActionKind.Repair when _sim is not null && !_selectedBuilding.IsNone:

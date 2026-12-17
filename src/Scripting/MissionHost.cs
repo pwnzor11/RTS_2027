@@ -116,6 +116,21 @@ public sealed partial class MissionHost : ISimExtension
     /// <summary>The mission definition.</summary>
     public MissionDef Def { get; }
 
+    /// <summary>
+    /// PT-90: false when <paramref name="building"/> carries the tag of a mission actor declared with <c>sell = false</c> (its sale is refused).
+    /// Any other building, or a building with no tag, may be sold. Reads the tags the script state keeps, so a loaded game keeps the rule.
+    /// </summary>
+    public bool SellAllowed(EntityId building)
+    {
+        for (int k = 0; k < _tags.Count; k++)
+        {
+            if (_tags[k].Value.Id != building) continue;
+            foreach (MissionActor a in Def.Actors) if (a.Tag == _tags[k].Key && !a.Sellable) return false;
+            return true;
+        }
+        return true;
+    }
+
     /// <summary>xxHash64 of the script source, stored in the state part: a save made with another script refuses to load.</summary>
     public ulong SourceHash { get; }
 
