@@ -332,6 +332,7 @@ cost = 900  # ASSUMED (M4-07) # s22 M13-13 (D-223): 800 -> 900
 prerequisites = ["auth_factory"]
 
 [dir_ash_sower]   # lays radiation with a contaminate-only weapon (design 08 §4)
+rad_resist_permille = 1000  # PT-10 (D-424): the Archive's lead aprons; it stands in its own fallout
 veteran = false  # VET-4: its weapon deals no damage (it lays foam/ash/blackout/decon), so it never earns kills; an armed type would default to ranking
 faction = "directorate"
 tier = 2
