@@ -33,6 +33,41 @@ public sealed class S49Exp09Tests
         Assert.True(m.Sim.Players.KeepAlive[2]);
     }
 
+    /// <summary>D-422 (S67): the lift needs the escort. The Skyhooks alone (the Gunships and Jets lost at the start) cannot carry twelve home at tiers 1-3.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void A_lift_without_the_gunships_and_jets_does_not_win_at_tiers_1_to_3(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        Simulation s = m.Sim;
+        int gun = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_gunship", v => v.Id);
+        int jet = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_jet", v => v.Id);
+        int killed = 0;
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && (s.Units.TypeIndex[i] == gun || s.Units.TypeIndex[i] == jet)) { s.Units.Health[i] = 0; killed++; }
+        Assert.Equal(6, killed);   // four Gunships and two Jets
+        WalkResult r = CampaignWalks.Play(Mission, tier, m);
+        Assert.Empty(r.Errors);
+        Assert.False(r.Won, r.Diagnostics);
+    }
+
+    /// <summary>D-422 (S67): an idle player does not win exp_09 at tiers 1-3 (nothing flies by itself; the weather window closes).</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void An_idle_player_does_not_win_at_tiers_1_to_3(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(tier);
+        var bot = new MissionBot(m);
+        bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 6000, every: 20);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+    }
+
     [Fact]
     public void The_mission_is_wired_into_the_campaign_data()
     {

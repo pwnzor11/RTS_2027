@@ -490,6 +490,12 @@ internal static partial class CampaignWalks
         void March()
         {
             CellCoord target = stage == 0 ? new CellCoord(47, 64) : stage == 1 ? new CellCoord(47, 78) : new CellCoord(47, 86);
+            // S67: a player sends the newly trained units after the army too (the group list is refreshed on every march order).
+            var seen = new HashSet<EntityId>(group.ConvertAll(g => g.Id));
+            for (int i = 1; i < s.Units.Capacity; i++)
+                if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && seen.Add(s.Units.Slots.IdOf(i))) group.Add((s.Units.Slots.IdOf(i), ActorKind.Vehicle));
+            for (int i = 1; i < s.Infantry.Capacity; i++)
+                if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0 && seen.Add(s.Infantry.Slots.IdOf(i))) group.Add((s.Infantry.Slots.IdOf(i), ActorKind.Infantry));
             foreach ((EntityId id, ActorKind kind) in group)
             {
                 bool alive = kind == ActorKind.Vehicle ? bot.Sim.Units.Slots.IsAlive(id) : bot.Sim.Infantry.Slots.IsAlive(id);
@@ -1314,15 +1320,20 @@ internal static partial class CampaignWalks
         Need(bot.Done("fuel"), bot, "fuel");
 
         bool pushed = false;
+        int clearTicks = 0;
         for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver; guard++)
         {
             if (guard % 60 == 0) bot.Sim.Shipments.LastArrivalTick[0] = bot.Sim.Tick;   // M-10: stands in for the convoy that keeps the stores stocked (no Anchorage here)
             if (guard % 40 == 0) bot.Train(bot.Count("exp_glide_tank") < 12 || bot.Count("exp_marine") >= 12 ? "exp_glide_tank" : "exp_marine");
             if (guard % 60 == 0)
             {
-                if (bot.Done("hold") && bot.Count("exp_glide_tank") >= 10) pushed = true;
+                if (!pushed && bot.Done("hold") && bot.Count("exp_glide_tank") >= 10) pushed = true;
                 CellCoord? near = ExpeditionMissionTestKit.EnemyNear(bot.Sim, depot, 20);
-                ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, pushed ? target : near ?? hold);
+                // S67: once the redoubt's field army is down the force goes on to the Shaft and then the Device (an attack-move stops where nothing is in range).
+                bool fieldClear = pushed && ExpeditionMissionTestKit.EnemyNear(bot.Sim, new CellCoord(48, 14), 16) is null;
+                if (fieldClear) clearTicks += 60; else clearTicks = 0;
+                CellCoord pushTarget = clearTicks > 1500 ? new CellCoord(50, 11) : clearTicks > 600 ? new CellCoord(45, 14) : target;
+                ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, pushed ? pushTarget : near ?? hold);
             }
             else bot.Idle();
         }
@@ -1448,28 +1459,26 @@ internal static partial class CampaignWalks
         {
             if (guard % 5 != 0) { bot.Idle(20); continue; }
             Simulation s = bot.Sim;
-            int nearest = int.MaxValue;
+            int nearest = int.MaxValue, nearestEscort = int.MaxValue;
             var cmds = new List<Command>();
             for (int i = 1; i < s.Units.Capacity; i++)
             {
                 if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0 || s.Units.Health[i] <= 0) continue;
                 bool isTender = s.Units.TypeIndex[i] == tender;
-                if (isTender)
-                {
-                    CellCoord c = s.Units.Position[i].ToCell();
-                    nearest = Math.Min(nearest, Math.Max(Math.Abs(c.X - legs[leg].X), Math.Abs(c.Y - legs[leg].Y)));
-                }
+                CellCoord c = s.Units.Position[i].ToCell();
+                int d = Math.Max(Math.Abs(c.X - legs[leg].X), Math.Abs(c.Y - legs[leg].Y));
+                if (isTender) nearest = Math.Min(nearest, d); else nearestEscort = Math.Min(nearestEscort, d);
             }
-            // escorts run one leg ahead; the tenders follow the current leg
-            int ahead = Math.Min(leg + 1, legs.Length - 1);
+            // S67 (D-422): the convoy needs an escort at each gate, so the warships attack-move to the current leg with the tenders and the convoy only goes on to the next leg
+            // once a tender and a warship are both there.
             for (int i = 1; i < s.Units.Capacity; i++)
             {
                 if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0 || s.Units.Health[i] <= 0) continue;
                 bool isTender = s.Units.TypeIndex[i] == tender;
-                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), isTender ? CommandKind.Move : CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, isTender ? legs[leg] : legs[ahead], (int)ActorKind.Vehicle));
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), isTender ? CommandKind.Move : CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, legs[leg], (int)ActorKind.Vehicle));
             }
             if (cmds.Count > 0) bot.Step(cmds);
-            if (nearest <= 3 && leg < legs.Length - 1) leg++;
+            if (nearest <= 3 && nearestEscort <= 6 && leg < legs.Length - 1) leg++;
         }
     }
 

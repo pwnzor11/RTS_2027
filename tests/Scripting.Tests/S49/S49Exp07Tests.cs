@@ -48,6 +48,43 @@ public sealed class S49Exp07Tests
         Assert.True(m.Sim.Players.KeepAlive[2]);
     }
 
+    /// <summary>D-422 (S67): an idle player does not win exp_07 at tiers 1-3; the convoy only moves when it is sent, and the squall closes the coast.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void An_idle_player_does_not_win_at_tiers_1_to_3(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(tier);
+        var bot = new MissionBot(m);
+        bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 12000, every: 20);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+    }
+
+    /// <summary>D-422 (S67): a bare dash (the tenders sent north on a Move order, the escorts left at the start) does not win at tiers 1-3; the rocket crews on the cliffs sink the convoy unless it is escorted and the cliffs are fought.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void A_bare_tender_dash_without_escorts_does_not_win_at_tiers_1_to_3(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(tier);
+        var bot = new MissionBot(m);
+        Simulation s = m.Sim;
+        int tender = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_supply_tender", v => v.Id);
+        var cmds = new List<Command>();
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == tender)
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Move, s.Units.Slots.IdOf(i), default, new CellCoord(4, 12), (int)ActorKind.Vehicle));
+        bot.Step(cmds);
+        bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 12000, every: 20);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+    }
+
     [Fact]
     public void The_mission_is_wired_into_the_campaign_data()
     {

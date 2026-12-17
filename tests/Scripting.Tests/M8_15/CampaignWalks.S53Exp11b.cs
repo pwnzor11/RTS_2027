@@ -24,8 +24,10 @@ internal static partial class CampaignWalks
         CellCoord[] shore = ExpeditionMissionTestKit.Spots(bot.Sim, new CellCoord(84, 83), 1, 6, c => c.X >= 78 && c.X <= 85 && c.Y >= 76 && c.Y <= 85);
         CellCoord[] spots = shore.Concat(ExpeditionMissionTestKit.Spots(bot.Sim, depot, 2, 9, c => c.X >= 74 && c.X <= 85 && c.Y >= 74 && c.Y <= 85)).ToArray();
         bot.Train("exp_flight_deck");
+        // S67: the first flight comes down the coast from the north onto the stay half, so the first three SAM Mounts go up on the north shore beside it.
+        CellCoord[] north = ExpeditionMissionTestKit.Spots(bot.Sim, new CellCoord(84, 75), 1, 5, c => c.X >= 79 && c.X <= 86 && c.Y >= 70 && c.Y <= 79);
         for (int k = 1; k <= 6; k++)
-            Need(bot.BuildAndPlace("exp_sam", spots, 2000), bot, "SAM mount " + k);
+            Need(bot.BuildAndPlace("exp_sam", k <= 3 ? north : spots, 2000), bot, "SAM mount " + k);
         for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; guard++)
         {
             if (guard % 60 == 0 && bot.Count("exp_jet") < 4) bot.Train("exp_jet");
