@@ -37,4 +37,13 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("War Factory", briefing);
         Assert.Contains("Vehicle Factory", briefing);
     }
+
+    [Fact]
+    public void Auth_05_logbook_line_matches_stepping_on_it_and_patrol_line_allows_for_tier_1()   // PT-116
+    {
+        // LogFound completes the log objective on the spot; nothing is carried home. Patrol() sends nothing at tier 1.
+        Assert.DoesNotContain("home", Text("auth_05", "a5.radio.log"));
+        Assert.DoesNotContain("Their patrols will come up", Text("auth_05", "a5.radio.hatch1"));
+        Assert.Contains("may come up", Text("auth_05", "a5.radio.hatch1"));
+    }
 }
