@@ -4,7 +4,7 @@
 -- Sandbox rules: integers only, TOP-LEVEL named callbacks, data in the global `state`. Pressure follows Mission.Difficulty() by unit count only (D-061).
 
 local SPEAKER = "leader_lb_calloway_ross"
-local CLOCK = 4200        -- ticks until the crawlers are on the air at the rigs, if any still run
+local CLOCK = 1600        -- ticks until the crawlers are on the air at the rigs, if any still run: they arrive at 1220 to 1540 ticks unopposed (PT-33)
 local RETUNE_HOLD = 160   -- ticks a Tinker has to stand beside the broken crawler
 
 function OnInit()
@@ -47,9 +47,9 @@ function OnInit()
   Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 8, 10 }), Pick({ 0, 0, 1, 4, 5 })), 1, { x = 52, y = 49 })
 
   Mission.Timer("air", CLOCK, OnTheAir, "l9.timer.air")
-  Trigger.AfterDelay(600, Hint)
-  Trigger.AfterDelay(1500, Halfway)
-  Trigger.AfterDelay(2800, Close)
+  Trigger.AfterDelay(300, Hint)
+  Trigger.AfterDelay(600, Halfway)
+  Trigger.AfterDelay(1000, Close)
   Trigger.Every(20, Watch)
   Trigger.OnDestroyed("broken", BrokenLost)
   Trigger.OnDestroyed("rig1", RigDown)
