@@ -21,6 +21,9 @@
 # Objective and timer labels
 "lb6.obj.open" = "Shoot open all eight cars of the train"
 "lb6.obj.bank" = "Salvage 800 ash from the train and bank it at the Yard"
+"lb6.obj.bank1" = "Salvage 500 ash from the train and bank it at the Yard"
+"lb6.obj.bank2" = "Salvage 550 ash from the train and bank it at the Yard"
+"lb6.obj.bank5" = "Salvage 1200 ash from the train and bank it at the Yard"
 "lb6.obj.engine" = "Open the engine car and take its strongbox"
 "lb6.timer.crews" = "Recovery crews arrive"
 
