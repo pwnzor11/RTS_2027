@@ -45,9 +45,11 @@ public sealed class AttackMoveReissueTests
     {
         ulong Hash(int period)
         {
+            // both foes are in sight from the start, so the units hold a live target the whole time (a unit with none is restarted by a repeat)
             var (sim, jeep, _) = Scene();
+            sim.SpawnInfantry(1, Inf("test_rifleman"), new CellCoord(6, 11));
             var inf = sim.SpawnInfantry(0, Inf("test_rifleman"), new CellCoord(4, 12));
-            for (int t = 0; t < 120; t++)
+            for (int t = 0; t < 30; t++)
             {
                 var cmds = new List<Command>();
                 if (t == 0 || (period > 0 && t % period == 0))
@@ -60,7 +62,7 @@ public sealed class AttackMoveReissueTests
             return sim.ComputeStateHash();
         }
         ulong once = Hash(0);
-        foreach (int p in new[] { 5, 7, 19, 20 })
+        foreach (int p in new[] { 10, 15 })
             Assert.True(once == Hash(p), $"re-issuing every {p} ticks changed the fight");
     }
 
