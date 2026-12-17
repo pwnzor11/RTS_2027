@@ -345,7 +345,7 @@ public sealed class LobbyScreen : IScreen
             var buttons = new List<MenuButton>();
             if (slot > 0) buttons.Add(new MenuButton("Kind", () => StepKind(slot)));
             buttons.Add(new MenuButton("Fac", () => _host!.UpdateSlot(slot, s => s with { Faction = SkirmishSetupScreen.NextFaction(s.Faction, 1) })));
-            buttons.Add(new MenuButton("Tier", () => _host!.UpdateSlot(slot, s => s.Kind == SlotKind.Ai ? s with { AiTier = s.AiTier % _tiers.Length + 1 } : s)));
+            if (d.Slots[slot].Slot.Kind == SlotKind.Ai) buttons.Add(new MenuButton("Tier", () => _host!.UpdateSlot(slot, s => s.Kind == SlotKind.Ai ? s with { AiTier = s.AiTier % _tiers.Length + 1 } : s)));   // S67 PT-112: only a computer slot has a tier
             buttons.Add(new MenuButton("Team", () => _host!.UpdateSlot(slot, s => s with { Team = (s.Team + 1) % SkirmishSettings.MaxSlots })));
             buttons.Add(new MenuButton("Col", () => _host!.CycleColour(slot)));
             if (d.Slots[slot].IsTaken && d.Slots[slot].Peer != 0) buttons.Add(new MenuButton("Kick", () => _host!.Kick(d.Slots[slot].Peer)));

@@ -54,20 +54,20 @@ public static class FactionPickModel
         {
             string[] idParts = id.Split('_');
             string? faction = idParts[0] switch { "auth" => "authority", "dir" => "directorate", "lb" => "left_behind", "exp" => "expedition", _ => null };
-            if (faction == null || !service.Factions.Contains(faction)) return "opens after " + string.Join(" or ", def.OpenAfter);
+            if (faction == null || !service.Factions.Contains(faction)) return "Opens after " + string.Join(" or ", def.OpenAfter);
             int place = service.Campaign(faction).Missions.Select((m, i) => (m, i)).Where(x => x.m.Id == id || x.m.Alternative == id).Select(x => x.i + 1).FirstOrDefault();
-            if (place == 0) return "opens after " + string.Join(" or ", def.OpenAfter);
+            if (place == 0) return "Opens after " + string.Join(" or ", def.OpenAfter);
             parts.Add((NameOf(faction), place));
         }
 
-        if (parts.Count == 0) return "locked";
+        if (parts.Count == 0) return "Locked";   // S67 PT-112: the lock text starts a capital, as the rest of the screen does
         // Group the places: one place for all factions reads as one sentence; different places read per faction.
         var places = parts.Select(p => p.Place).Distinct().ToList();
         if (places.Count == 1)
         {
             var names = parts.Select(p => p.Name).Distinct();
-            return $"opens after mission {places[0]} of the {string.Join(" or ", names)} campaign";
+            return $"Opens after mission {places[0]} of the {string.Join(" or ", names)} campaign";
         }
-        return "opens after " + string.Join(" or ", parts.Select(p => $"mission {p.Place} of the {p.Name} campaign"));
+        return "Opens after " + string.Join(" or ", parts.Select(p => $"mission {p.Place} of the {p.Name} campaign"));
     }
 }

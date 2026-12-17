@@ -39,8 +39,8 @@ public sealed class CampaignScreensTests : IDisposable
         Assert.True(Row(rows, "directorate").Open);
         FactionPickRow lb = Row(rows, "left_behind");
         Assert.False(lb.Open);
-        Assert.Equal("opens after mission 4 of the Authority or Directorate campaign", lb.Reason);
-        Assert.Equal("opens after mission 8 of the Authority or Directorate campaign", Row(rows, "expedition").Reason);
+        Assert.Equal("Opens after mission 4 of the Authority or Directorate campaign", lb.Reason);
+        Assert.Equal("Opens after mission 8 of the Authority or Directorate campaign", Row(rows, "expedition").Reason);
         Assert.Contains("locked", lb.Label);
     }
 
