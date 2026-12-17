@@ -19,6 +19,9 @@ public sealed record GameSaveHeader
 
     private const int MaxAiStateBytes = 1 << 22;
 
+    /// <summary>S67 PT-73: the most players a save can name (the largest mission has six). Player numbers at or above it are damage.</summary>
+    public const int MaxSavePlayers = 8;
+
     /// <summary>Header version of this save.</summary>
     public int Version { get; init; } = CurrentVersion;
 
@@ -195,7 +198,9 @@ public sealed record GameSaveHeader
         string mapName = r.ReadString();
         ulong rulesHash = r.ReadUInt64();
         byte local = r.ReadByte();
+        if (local >= MaxSavePlayers) throw new InvalidDataException($"the local player is {local}, but a save names at most {MaxSavePlayers} players");   // PT-73
         int tick = r.ReadInt32();
+        if (tick < 0) throw new InvalidDataException($"the tick is {tick}, but a game cannot be saved before tick 0");   // PT-73
         string missionId = r.ReadString();
         ulong scriptHash = r.ReadUInt64();
         string build = r.ReadString();
@@ -209,6 +214,7 @@ public sealed record GameSaveHeader
         for (int i = 0; i < aiCount; i++)
         {
             var slot = new SavedAi(r.ReadByte(), r.ReadString(), r.ReadInt32(), (Faction)r.ReadByte(), r.ReadUInt64());
+            if (slot.Slot >= MaxSavePlayers) throw new InvalidDataException($"an AI is in slot {slot.Slot}, but a save names at most {MaxSavePlayers} players");   // PT-73
             if (version >= 3 && r.ReadBoolean())
             {
                 int length = r.ReadInt32();
@@ -234,6 +240,7 @@ public sealed record GameSaveHeader
             pending.Add(new Command(exec, player, seq, kind, subject, target, cell, r.ReadInt32(), r.ReadInt32()));
         }
         int seqCount = r.ReadUInt16();
+        if (seqCount > MaxSavePlayers) throw new InvalidDataException($"{seqCount} command sequences, but a save names at most {MaxSavePlayers} players");   // PT-73
         var sequences = new ushort[seqCount];
         for (int i = 0; i < seqCount; i++) sequences[i] = r.ReadUInt16();
         if (version >= 4 && skirmish is not null)

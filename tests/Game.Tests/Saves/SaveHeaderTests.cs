@@ -47,6 +47,22 @@ public sealed class SaveHeaderTests
     }
 
     [Fact]
+    public void A_local_player_out_of_range_is_refused_with_a_clear_message()   // S67 PT-73
+    {
+        byte[] bytes = Write(Sample() with { LocalPlayer = 9 });
+        var e = Assert.Throws<SaveLoadException>(() => GameSaveFile.ReadHeader(new MemoryStream(bytes)));
+        Assert.Contains("the local player is 9", e.Message);
+    }
+
+    [Fact]
+    public void A_negative_tick_is_refused_with_a_clear_message()   // S67 PT-73
+    {
+        byte[] bytes = Write(Sample() with { Tick = -5 });
+        var e = Assert.Throws<SaveLoadException>(() => GameSaveFile.ReadHeader(new MemoryStream(bytes)));
+        Assert.Contains("the tick is -5", e.Message);
+    }
+
+    [Fact]
     public void A_newer_header_version_is_refused_with_a_clear_message()
     {
         byte[] bytes = Write(Sample());
