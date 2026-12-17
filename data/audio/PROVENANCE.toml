@@ -2648,3 +2648,2943 @@ source = "ace-step-1.5"
 tool = "tools/audio/export_music.py"
 licence = "CC0"
 notes = "ACE-Step 1.5 take exported by tools/audio/export_music.py"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a11.radio.cache.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a11.radio.dray.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a11.radio.second.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a11.radio.third.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a11b.radio.cache.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a11b.radio.dray.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a7.radio.dray.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a7.radio.log.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_dray/a7.radio.thanks.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_fenn/a9.radio.fenn.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_fenn/a9.radio.m1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_fenn/a9.radio.m2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_fenn/a9.radio.m3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_fenn/a9.radio.m4.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_fenn/a9.radio.stand.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_fenn/d12.radio.fenn.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a10.radio.pell.ledger.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a10.radio.pell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a12.radio.pell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a12.radio.pellwin.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a12.radio.sky.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a6.radio.elevator.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a6.radio.grain.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a6.radio.pell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a6.radio.spur.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a7.radio.pell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a8.radio.pell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a8.radio.pell2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a8b.radio.pell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_pell/a8b.radio.pell2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.airfield.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.camp1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.howitzer.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.ledger.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.office.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.raid1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.raid2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.raid3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.sortie.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a10.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11.radio.crew.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11.radio.first.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11b.radio.first.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11b.radio.second.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11b.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a11b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.air1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.air2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.airfield.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.crossed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.dark.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.flyers.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.half.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.raid.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.sortie.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a12.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.hatch1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.hatch2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.hatches.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.log.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.patrol.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.pole.down.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.pole.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a5.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.half.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.hall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.raid1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.raid2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.sortie.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.tank.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a6.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a7.radio.alert.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a7.radio.found.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a7.radio.hunt1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a7.radio.hunt2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a7.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a7.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.ground.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.light.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.moles1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.moles2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.moles3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.mortar.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.first.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.ground.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.last.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.light.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.moles1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.moles2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.mortar.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.sealed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.second.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.wave1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a8b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a9.radio.m3.wren.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a9.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a9.radio.watch1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/a9.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/e6.radio.wrenfield.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/e7.radio.wrenfield.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_auth_wrenfield/l7.radio.wren.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.camp.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.crest.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.dirigible.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.hunt.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.picket.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.relief.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.speaker.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.speakers.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d10.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.cross.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.hatch.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.listen.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.patrol.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.sortie.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.wave.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d12.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.alarm1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.alarm2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.dark.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.lullaby.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.plant1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.plant2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d5.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d6.radio.camp.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d6.radio.column.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d6.radio.patrol.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d6.radio.rail.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d6.radio.stakes.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d6.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d6.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.chase.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.column1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.column2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.cutoff.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.probe.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.route.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.silo.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d7.radio.winv.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8.radio.basin.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8.radio.notebook.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8.radio.order.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8.radio.pass.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8.radio.silenced.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8.radio.weather.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8b.radio.order.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8b.radio.sortie.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8b.radio.weather.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d8b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.alarm.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.caravan1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.east.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.fusedn.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.fuseds.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.line.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.patrol.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.relays.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.soft.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.spare.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/d9.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/e8.radio.larkin.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_larkin/e8.radio.larkin_end.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d10.radio.lund.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d11.radio.lund.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d11b.radio.lund.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d11b.radio.lund_taken.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d6.radio.bore.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d6.radio.lund.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d6.radio.smelter.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d7.radio.core.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d7.radio.lund.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d7.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_lund/d7.radio.winch.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/a11.radio.armed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/a11.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/a11b.radio.closed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/a11b.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/a7.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d10.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.beach.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.dredge.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.fleet.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.sam.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.ship.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.thrall2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.board_full.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.board.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.convoy1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.convoy2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.convoy3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.lost.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.taken.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.thrall2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d11b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d12.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d7.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d8.radio.report.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d8b.radio.done.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d8b.radio.escaped.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d8b.radio.ran.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d8b.radio.sighted.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d8b.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_dir_thrall/d9.radio.thrall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11.radio.aldersey.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11.radio.raid2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11.radio.win2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11b.radio.castoff.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11b.radio.home.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11b.radio.raid1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11b.radio.raid3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11b.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e11b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_aldersey/e5.radio.aldersey.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.band.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.band2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.camp.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.fighters.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.kell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.patrol.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.patrol2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.reached.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/e9.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/l11.radio.kell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/l11.radio.kellpen.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/l11.radio.kellwin.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/l11b.radio.kell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/l11b.radio.kellwin.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_kell/l12.radio.kell.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_roque/e10.radio.cores.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_roque/e10.radio.roque.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_roque/e6.radio.roque.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_roque/e6.radio.wreck.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e10.radio.loaded.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e10.radio.open.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e10.radio.site.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e10.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e10.radio.watch.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e10.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11.radio.raid1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11.radio.raid3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11.radio.raid4.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11.radio.sail.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11b.radio.raid2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11b.radio.raid4.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11b.radio.spent.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e11b.radio.strand.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.beachhead.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.garrison.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.guns.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.held.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.hhour.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.landed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.quarter.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.ship2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.wave1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.wave2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e12.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.band.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.band2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.board.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.cleared.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.found.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.logged.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e5.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.battery.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.dredge.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.landed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.shells.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.ship2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.wave2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e6.radio.works.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e7.radio.cliffs.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e7.radio.guns.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e7.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e7.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8.radio.heard.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8.radio.listened.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8.radio.met.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8.radio.plateau.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8.radio.relief.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.counter.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.landed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.met.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.plateau.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.relief.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.seized.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e8b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_exp_strand/e9.radio.strand.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/a9.radio.drift.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/d9.radio.caravan2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.cores.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.north.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.northdown.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.warnnorth.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.warnwest.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.west.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.westdown.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l10.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.all.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.beacon.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.home.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.kit.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.pen.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.sortie.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.deck.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.first.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.kit.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.sortie.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.stores.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.tanks.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l11b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l12.radio.eyes.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l12.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l12.radio.patrol.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l12.radio.shot.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l12.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l12.radio.wasted.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l12.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.answer.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.answerdown.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.muster.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.outpost.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.well.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l5.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l7.radio.column.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l7.radio.fuel.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l7.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l7.radio.rear.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l7.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l7.radio.trucks.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l7.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8.radio.packed.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8.radio.wave1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8.radio.wave2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8.radio.wave3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.relief.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.wave1.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.wave2.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.wave3.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.wave4.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l8b.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l9.radio.bonus.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l9.radio.close.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l9.radio.half.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l9.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l9.radio.retune.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l9.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/l9.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/lb6.radio.engine.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/lb6.radio.half.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/lb6.radio.hint.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/lb6.radio.late.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/lb6.radio.scouts.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/lb6.radio.start.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_calloway_ross/lb6.radio.win.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l12.radio.dark.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l12.radio.tindall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l5.radio.mother.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l5.radio.names.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l5.radio.rig.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l5.radio.tindall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l5.radio.winnames.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l7.radio.envoylost.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l7.radio.envoyout.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l7.radio.letgo.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l7.radio.tindall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8.radio.kettle.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8.radio.late.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8.radio.speaker.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8.radio.tindall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8.radio.winnames.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8b.radio.kettle.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8b.radio.speaker.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8b.radio.tindall.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_tindall/l8b.radio.winnames.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_vane/l10.radio.ledger.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_vane/l10.radio.vane.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
+
+[[file]]
+path = "audio/voice/leader_lb_vane/l10.radio.winvane.ogg"
+source = "kokoro-82m"
+tool = "tools/voice/kokoro_batch.py"
+licence = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)"
+notes = "preset voice per leader in tools/voice/leaders.json (s67, D-425)"
