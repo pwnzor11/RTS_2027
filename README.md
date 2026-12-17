@@ -374,7 +374,7 @@ Upgrades: Blackout Canisters, Fervour, Hot Cores, Lead Lining, Mass Conscription
 | Rolling Fort | 1400 | 3 | The caravans' heavy |
 | Rotor | 1000 | 3 | Autogyro gunship |
 | Kite | 500 | 3 | One-use glider bomber |
-| Packed Rig | 1500 | 1 | A rig in transit |
+| Packed Rig | 1500 | 1 | Not built: the start-kit form of a rig |
 
 | Structures | Role |
 |---|---|
@@ -417,13 +417,13 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 | Barrage Lander | 1100 | 3 | Tracked rocket artillery |
 | Patrol Launch | 300 | 1 | Light scout boat |
 | Landing Craft | 500 | 1 | Beachable transport |
-| Supply Tender | 1500 | 1 | Convoy freighter |
+| Supply Tender | 1500 | 1 | Not built: spawned by home shipments |
 | Destroyer | 900 | 2 | Gun warship that detects submarines |
 | Missile Submarine | 1100 | 2 | Silent striker |
 | Minelayer | 500 | 2 | Unarmed sea hull that lays mines |
 | Cruiser | 1700 | 3 | Bombardment ship |
 | Carrier | 2200 | 3 | Floating airbase |
-| Command Ship | 1500 | 1 | Expedition flagship |
+| Command Ship | 1500 | 1 | Not built: the start unit, deployed ashore |
 | Gyro Scout | 350 | 2 | Rotary scout |
 | Skyhook | 700 | 2 | VTOL troop transport |
 | Jet Fighter | 1000 | 2 | Air superiority fighter |
