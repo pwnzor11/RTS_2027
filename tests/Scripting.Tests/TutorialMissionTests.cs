@@ -70,6 +70,32 @@ public sealed class TutorialMissionTests
         Assert.All(m.Host.Objectives, o => Assert.Equal(ObjectiveStatus.Completed, o.Status));
     }
 
+    /// <summary>PT-4: a refinery built before lesson 6 (its store already full) still completes the harvest lesson.</summary>
+    [Fact]
+    public void An_early_refinery_completes_the_harvest_lesson()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        var bot = new MissionBot(m);
+        var yard = new CellCoord(3, 3);
+        CellCoord[] spots = Around(yard, 8);
+
+        bot.OrderAll(CommandKind.Move, new CellCoord(12, 5));
+        Assert.True(bot.RunUntilObjective("move", TickLimit), bot.Diagnostics());
+        bot.OrderAll(CommandKind.AttackMove, new CellCoord(18, 5));
+        Assert.True(bot.RunUntilObjective("attack", TickLimit), bot.Diagnostics());
+        Assert.True(bot.BuildAndPlace("auth_power", spots), bot.Diagnostics());
+        Assert.True(bot.RunUntilObjective("power", TickLimit), bot.Diagnostics());
+        Assert.True(bot.BuildAndPlace("auth_refinery", spots), bot.Diagnostics());
+        bot.Idle(1500);   // the Scraper fills the refinery store (capped) long before lesson 6 starts
+        Assert.True(bot.BuildAndPlace("auth_barracks", spots), bot.Diagnostics());
+        Assert.True(bot.RunUntilObjective("barracks", TickLimit), bot.Diagnostics());
+        bot.Train("auth_rifleman");
+        Assert.True(bot.RunUntilObjective("train", TickLimit), bot.Diagnostics());
+        bot.Train("auth_rifleman");
+
+        Assert.True(bot.RunUntilObjective("harvest", TickLimit), bot.Diagnostics());
+    }
+
     /// <summary>Cells in rings around a 3x3 building at <paramref name="origin"/>, nearest first, two cells apart.</summary>
     private static CellCoord[] Around(CellCoord origin, int radius)
     {
