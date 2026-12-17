@@ -354,6 +354,83 @@ public sealed class GameScreen : IScreen, IFocusPausable
     public static GameScreen CreateDemo(GameServices services) =>
         new(services, null, null, () => CreateDemo(services));
 
+#if DEBUG
+    /// <summary>S66-DEVCHAT (Debug builds only): true in a LAN match, where the note window must not pause the game.</summary>
+    public bool IsLanMatch => _lan is not null;
+
+    /// <summary>
+    /// S66-DEVCHAT (Debug builds only): what is being played, the view, the selection and the cursor cell, for a developer note. Read only: it
+    /// looks at the snapshot and the camera and never touches the simulation. Values that are not known are left null; it never throws.
+    /// </summary>
+    public Rts.Game.DevNotes.DevNoteContext DescribeForDevNote()
+    {
+        var none = Array.Empty<Rts.Game.DevNotes.DevNoteUnit>();
+        try
+        {
+            Rts.Game.DevNotes.DevNoteScene scene = DevNoteScene();
+            Rectangle view = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
+            Vector2 centre = _camera.WorldFromScreen(new Point(view.X + view.Width / 2, view.Y + view.Height / 2)) / Camera.CellPx;
+            var camera = new Rts.Game.DevNotes.DevNoteCamera(Math.Round(centre.X, 1), Math.Round(centre.Y, 1), _camera.Zoom);
+            CellCoord cursor = Camera.CellAt(_camera.WorldFromScreen(_mouse));
+            return new Rts.Game.DevNotes.DevNoteContext(nameof(GameScreen), scene, camera, DevNoteSelection(), new Rts.Game.DevNotes.DevNoteCell(cursor.X, cursor.Y));
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or IndexOutOfRangeException or NullReferenceException or KeyNotFoundException)
+        {
+            return new Rts.Game.DevNotes.DevNoteContext(nameof(GameScreen), null, null, none, null);
+        }
+    }
+
+    private Rts.Game.DevNotes.DevNoteScene DevNoteScene()
+    {
+        if (_sim is null) return new Rts.Game.DevNotes.DevNoteScene("demo");
+        string kind = _mission is not null ? "mission" : _skirmishMode ? "skirmish" : "sandbox";
+        Rts.Data.MapGenParams? gen = Skirmish?.Map.Generated;
+        ulong? mapSeed = gen?.Seed ?? (Skirmish is null && kind == "sandbox" ? SimSnapshotSource.DefaultSeed : null);
+        ulong? simSeed = _missionGame is { } mg ? mg.Def.Seed : Skirmish?.SimSeed;
+        int? aiTier = Skirmish?.Slots.FirstOrDefault(sl => sl.Kind == SlotKind.Ai)?.AiTier;
+        string? faction = null;
+        try { faction = _sim.Sim.HudFor(Me).Faction.ToString(); }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or IndexOutOfRangeException) { /* a spectator or odd slot: unknown */ }
+        return new Rts.Game.DevNotes.DevNoteScene(kind, _missionGame?.Def.Id, _sim.Map.Name, gen?.Biome.ToString(), mapSeed, simSeed, gen?.Layout, aiTier, faction, _sim.Tick);
+    }
+
+    // The selected units (up to 20) with their rules id and cell, then the selected building when there is one and room is left.
+    private IReadOnlyList<Rts.Game.DevNotes.DevNoteUnit> DevNoteSelection()
+    {
+        var list = new List<Rts.Game.DevNotes.DevNoteUnit>();
+        if (_sim is null) return list;
+        SimRules rules = _sim.Rules;
+        SimSnapshot snap = _sim.Current;
+        foreach (UnitKey key in _selection.Units)
+        {
+            if (list.Count >= Rts.Game.DevNotes.DevNoteContext.Max) break;
+            foreach (UnitView u in snap.Units)
+            {
+                if (u.Id != key.Id || UnitKey.Of(u) != key) continue;
+                bool vehicle = u.Kind == UnitKind.Vehicle;
+                int count = vehicle ? rules.Vehicles.Count : rules.Infantry.Count;
+                string type = (uint)u.TypeIndex < (uint)count ? (vehicle ? rules.Vehicles[u.TypeIndex].Id : rules.Infantry[u.TypeIndex].Id) : "unknown";
+                CellCoord cell = u.Position.ToCell();
+                list.Add(new Rts.Game.DevNotes.DevNoteUnit(type, u.Id.ToString(), cell.X, cell.Y));
+                break;
+            }
+        }
+
+        if (list.Count < Rts.Game.DevNotes.DevNoteContext.Max && !_selectedBuilding.IsNone)
+        {
+            foreach (BuildingView b in snap.Buildings)
+            {
+                if (b.Id != _selectedBuilding) continue;
+                string type = (uint)b.TypeIndex < (uint)rules.Buildings.Count ? rules.Buildings[b.TypeIndex].Id : "unknown";
+                list.Add(new Rts.Game.DevNotes.DevNoteUnit(type, b.Id.ToString(), b.Cell.X, b.Cell.Y));
+                break;
+            }
+        }
+
+        return list;
+    }
+#endif
+
     /// <inheritdoc />
     public bool BlocksUpdateBelow => true;
 

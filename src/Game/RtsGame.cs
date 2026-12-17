@@ -43,6 +43,9 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     private KeyboardState _previousKeys;
     private KeyboardState _previousSeen;   // S56: last frame's keyboard as the game saw it (sticky Shift)
     private readonly StickyShift _stickyShift = new();
+#if DEBUG
+    private readonly Rts.Game.DevNotes.DevNoteHost _devNotes = new();   // S66-DEVCHAT: Debug builds only
+#endif
     private readonly StickyCtrl _stickyCtrl = new();   // S57 modern X7 (follow-up)
     private bool _muteKey;   // S56: Alt+M has sound switched off (this run only)
     private MouseState _previousMouse;
@@ -233,6 +236,9 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         }
 
         if (input.ConsumePressed(GameAction.Screenshot)) _screenshotRequested = true;   // S47: taken at the end of this frame's draw
+#if DEBUG
+        _devNotes.Update(input, _screens, _services, NotifyTitle);   // S66-DEVCHAT: Pause/Break or Scroll Lock opens the developer note window
+#endif
 
         if (_services is { } svc)
         {
@@ -283,6 +289,10 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
             _titleResetAt = _elapsed + TimeSpan.FromSeconds(4);
         }
 
+#if DEBUG
+        _devNotes.AfterDraw(GraphicsDevice, NotifyTitle);   // S66-DEVCHAT: the frame is complete and the note window is not on the stack yet
+#endif
+
         _framesCounted++;
         _fpsWindowSeconds += gameTime.ElapsedGameTime.TotalSeconds;
         if (_fpsWindowSeconds >= 1.0)
@@ -294,6 +304,15 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
 
         base.Draw(gameTime);
     }
+
+#if DEBUG
+    // S66-DEVCHAT: a short result line in the window title, like the screenshot key.
+    private void NotifyTitle(string text)
+    {
+        Window.Title = "40 Years After - " + text;
+        _titleResetAt = _elapsed + TimeSpan.FromSeconds(4);
+    }
+#endif
 
     /// <inheritdoc />
     protected override void OnExiting(object sender, ExitingEventArgs args)
