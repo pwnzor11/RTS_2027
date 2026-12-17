@@ -16,8 +16,9 @@ public sealed class MissionAiMoveTests
 {
     private const int Ticks = 1500;
 
-    /// <summary>State hash of auth_02 at tier 3 after 1500 ticks stepped by SimHost with the mission AI, taken before the move.</summary>
-    private const ulong GoldenAuth02Tier3 = 18396407955165354555UL;
+    /// <summary>State hash of auth_02 at tier 3 after 1500 ticks stepped by SimHost with the mission AI. Re-pinned at S67 PT-89 (the same attack-move
+    /// re-issued no longer restarts the mission): 18396407955165354555 -> 3273592771848514104. The parity with the old code was proven before PT-89.</summary>
+    private const ulong GoldenAuth02Tier3 = 3273592771848514104UL;
 
     private static ulong RunThroughSimHost(MissionGame game)
     {

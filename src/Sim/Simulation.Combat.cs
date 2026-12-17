@@ -544,6 +544,12 @@ public sealed partial class Simulation
             }
             case CommandKind.AttackMove:
                 if (!InMap(c.Cell)) return;
+                // S67 (PT-89): the same attack-move again (to the cell the unit is already marching to) changes nothing. It used to restart the
+                // mission, which dropped the acquired target and the scan/chase timers, so a player (or the walk bot) who repeats the order every
+                // few seconds got a different fight depending on the phase of the repeat. A new destination, or a unit that has arrived (Guard), still re-orders.
+                if ((store!.NextMission[i] == MissionKind.AttackMove && store.NextCell[i] == c.Cell)
+                    || (store.NextMission[i] == MissionKind.None && store.Mission[i] == MissionKind.AttackMove && e.GuardPoint == c.Cell))
+                    return;
                 e.GuardPoint = c.Cell; e.GuardPending = true; e.AttackTarget = default;
                 Queue(store!, i, MissionKind.AttackMove, c.Cell, default);
                 break;
