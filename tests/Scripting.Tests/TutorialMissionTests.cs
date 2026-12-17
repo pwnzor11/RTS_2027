@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.Scripting.Tests.M8_15;
 using Rts.Sim;
 using Rts.Sim.Core;
+using Xunit.Abstractions;
 
 namespace Rts.Scripting.Tests;
 
@@ -10,6 +12,11 @@ public sealed class TutorialMissionTests
 {
     private const string Mission = "tut_01";
     private const int TickLimit = 20000;
+    private readonly ITestOutputHelper _out;
+
+    public TutorialMissionTests(ITestOutputHelper output) => _out = output;
+
+    public static IEnumerable<object[]> Tiers() => AiWalkSupport.Rows(Mission);
 
     [Fact]
     public void Idle_player_gets_no_script_errors_no_loss_and_only_the_first_lesson()
@@ -26,11 +33,14 @@ public sealed class TutorialMissionTests
         Assert.Equal(2, m.Def.Schema);
     }
 
-    [Fact]
-    public void A_bot_completes_every_lesson_in_order_and_wins()
+    // D-420 / PT-P4: the walk runs at tiers 1-5 with the mission's computer player attached; tiers 4-5 are measured only.
+    [WalkTheory]
+    [MemberData(nameof(Tiers))]
+    public void A_bot_completes_every_lesson_in_order_and_wins(string id, int tier) => AiWalkSupport.Walk(_out, id, tier, () => Walk(tier));
+
+    private static void Walk(int tier)
     {
-        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
-        var bot = new MissionBot(m);
+        (MissionSession m, MissionBot bot) = AiWalkSupport.Start(Mission, tier);
         var yard = new CellCoord(3, 3);
 
         // 1. select and move: walk the squad onto the rally ground.

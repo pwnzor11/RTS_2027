@@ -101,13 +101,6 @@ internal static partial class CampaignWalks
         _ => 30000,
     };
 
-    /// <summary>The tiers the per-mission test supports for this mission's walk.</summary>
-    public static int[] Tiers(string id) => id switch
-    {
-        "auth_04" or "dir_01" or "exp_01" => new[] { 3, 5 },
-        _ => new[] { 1, 3, 5 },
-    };
-
     /// <summary>
     /// D-420: the mission's computer player for session <paramref name="m"/> exactly as the game builds it (<see cref="MissionAi"/>: one AI
     /// per "ai" slot, the profile of <paramref name="tier"/>, the mission's seed, the script hooks). Null when the mission has no AI slot.
