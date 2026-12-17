@@ -17,4 +17,13 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("six minutes", Text("lb_12", "l12.radio.hint"));
         Assert.DoesNotContain("six minutes", Text("lb_12", "l12.radio.wasted"));
     }
+
+    [Fact]
+    public void Exp_03_hold_objective_does_not_promise_an_air_raid_that_only_tiers_4_and_5_send()   // PT-114
+    {
+        // exp_03 AirRaid: Pick({ 0, 0, 0, 2, 2 }) by tier, so bombers come only at tiers 4 and 5.
+        string hold = Text("exp_03", "e3.obj.hold");
+        Assert.DoesNotContain("the air raid", hold);
+        Assert.Contains("any bombers that come", hold);
+    }
 }
