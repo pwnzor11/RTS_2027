@@ -161,7 +161,8 @@ public sealed class S53Lb11bTests
         Assert.True(r.Failure is null, r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
-        Assert.True(r.Won, r.Diagnostics);   // D-349: tier 5 still wins the walk
+        // D-420 (S67): tier 5 is only measured with the computer player on; the run must end cleanly (no errors, no locale warnings) but need not win.
+        Assert.True(r.Won || r.Outcome == "Lost", r.Diagnostics);
     }
 
     private static bool IsType(Simulation s, int building, string typeId) =>

@@ -39,7 +39,7 @@ with the mission AI on (D-420); tiers 4-5 are only measured.
 | lb_05 | the well's AI cash 800 at every tier -> 0 / 300 / 600 / 800 / 1200 | indirectly |
 | lb_06 | ash to bank before the crews come: 800 at every tier -> 500 / 550 / 800 / 800 / 1200, with matching objective texts | yes |
 | lb_09 | clock 3:30 -> 1:20; hints at 0:15, 0:30, 0:50 (were 0:30, 1:15, 2:20) | yes |
-| lb_12 | the fleet AI's cash 800 -> 0 / 200 / 400 / 800 / 1200, and at tiers 1-3 its banked cash is capped at 0 / 150 / 300; a third Dynamo Rig at the camp so the Drift charges on time (fires at about 4:00 again, matching the hint) | yes (a new building) |
+| lb_12 | the fleet AI's cash 800 at every tier -> 0 / 0 / 200 / 800 / 1200, and at tiers 1-3 its banked cash is capped at 0; extra anchorage marines 0/2/5/10/15 -> 0/1/3/10/15 and scramble marines 0/2/4/8/12 -> 0/1/3/8/12; a third Dynamo Rig at the camp so the Drift charges on time (fires at about 4:00, as the hint says) | yes (a new building) |
 | auth_01 | lose after 1:00 with no armed unit left (new text "a1.lost.stranded") | yes |
 | exp_05 | wreck guards fixed (objective bug) | no |
 | exp_07 | the cliffs gate, cape gate and harbour now also need a warship beside the tenders; texts: start line adds "with a warship beside them: tenders alone are not cleared"; objectives "Take the tenders and an escort past the Directorate cliffs", "Round the cape under the Authority shore gun, escort alongside", "Bring at least three tenders and an escort into the roads" | yes |
