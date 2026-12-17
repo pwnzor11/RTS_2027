@@ -28,6 +28,14 @@ public sealed class SidebarLayout
         RepairButton = repair; Tabs = tabs; Grid = grid; Minimap = minimap; Columns = columns; Rows = rows; CameoSize = cameoSize; Gap = gap;
     }
 
+    /// <summary>
+    /// S66 U-13: this layout with the sidebar hidden. The map takes the whole window and every sidebar part is empty, so nothing draws or
+    /// takes a click there. The cameo size, columns and gap stay as they were so the layout maths still holds.
+    /// </summary>
+    public SidebarLayout Hidden(int windowWidth, int windowHeight) => new(
+        Rectangle.Empty, new Rectangle(0, 0, windowWidth, windowHeight), Rectangle.Empty, Rectangle.Empty, Rectangle.Empty, Rectangle.Empty,
+        Rectangle.Empty, Rectangle.Empty, Rectangle.Empty, Array.Empty<Rectangle>(), Rectangle.Empty, Rectangle.Empty, Columns, Rows, CameoSize, Gap);
+
     /// <summary>The whole sidebar.</summary>
     public Rectangle Panel { get; }
 

@@ -627,6 +627,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             return;
         }
 
+        if (_sidebar is not null) _sidebar.Hidden = _s.Settings.HideSidebar;   // S66 U-13
         _sidebar?.Update(input, _camera, _s.Viewport.Width, _s.Viewport.Height, _s.UiFactor);
         HandlePackKeyAndPlacement(input);   // M6-09: K, and the unpack footprint on the map
         HandleBeaconTarget(input);          // S44 M-15: the map click after "Drop beacon"
@@ -872,9 +873,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (!_hudHidden) _card?.Draw(sb, _s.Pixel, _mouse, _orders is { AttackMoveArmed: true });   // M11-04
         if (!_hudHidden) DrawToast(sb);   // D-205
         _chat.Draw(sb, _s.Pixel, _s.UiScale, new Point(8, _s.Viewport.Height - Hud.HeightOf(1, _s.UiScale) - 12), _s.Viewport.Width - 16);
-        if (!_hudHidden) _sidebar?.Draw(sb, _s.Pixel, snapshot);   // QOL-18
-        if (!_hudHidden && _mission is not null && _sidebar is not null) _mission.Guidance.DrawMinimap(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);   // M11-05
-        if (!_hudHidden && _sidebar is not null) _alerts.DrawMinimapPings(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight, snapshot.Tick);   // M11-10d
+        if (!_hudHidden) _sidebar?.Draw(sb, _s.Pixel, snapshot);   // QOL-18 (S66 U-13: a hidden sidebar draws nothing; its layout is empty)
+        if (!_hudHidden && _mission is not null && _sidebar is { Hidden: false }) _mission.Guidance.DrawMinimap(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);   // M11-05
+        if (!_hudHidden && _sidebar is { Hidden: false }) _alerts.DrawMinimapPings(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight, snapshot.Tick);   // M11-10d
         if (!_hudHidden) DrawPings(sb, snapshot, false);   // A43-QOL-09
         if (!_hudHidden)   // QOL-18: the map buttons go with the HUD
         {
@@ -2043,7 +2044,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     {
         _pings.Prune(_nowMs);
         if (_pings.Pings.Count == 0) return;
-        MinimapMath? mini = world || _sidebar is null ? null : MinimapMath.Fit(_sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);
+        MinimapMath? mini = world || _sidebar is null or { Hidden: true } ? null : MinimapMath.Fit(_sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);
         foreach (MapPing p in _pings.Pings)
         {
             Color c = p.Player == Me ? new Color(0xF0, 0xD0, 0x40) : new Color(0x60, 0xD0, 0xF0);

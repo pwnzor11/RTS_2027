@@ -81,6 +81,7 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "Easier-tier tip after a defeat", st => st.EasierTierTip, (st, v) => st with { EasierTierTip = v });   // S60 Q-s59-2: off by default
         // S66 U-13 wave 6
         ColourBlindRow(rows);
+        Toggle(rows, "Hide the sidebar", st => st.HideSidebar, (st, v) => st with { HideSidebar = v });   // S66 U-13: the map takes the full width
     }
 
     // S66 U-13: "Health bar colours: Standard" or "Colour-blind" (the same flip as a toggle, with its own words).

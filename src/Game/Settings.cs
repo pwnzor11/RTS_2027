@@ -33,6 +33,7 @@ namespace Rts.Game;
 /// <param name="KeyMap">Rebound keys (D-172 (6)); null = the default bindings. Stored in a <c>[keys]</c> table of action id = key name; missing or unknown entries are ignored.</param>
 /// <param name="ShowDiagnostics">Show the tick / state hash / fps line in play (M11-03). Default false; files without the key get false.</param>
 /// <param name="UnitVoices">V-01: unit voice barks on select and orders (default true; files without the key get true).</param>
+/// <param name="HideSidebar">S66 U-13: the sidebar is hidden and the map uses the full width (default false: the sidebar shows).</param>
 /// <param name="ColourBlindHealthBars">S66 U-13: health bars use the blue, yellow and dark ramp with notches at 50 and 25 percent (default false: green, yellow, red).</param>
 /// <param name="CameraCueOnNewObjective">Pan the camera to a new mission objective's target (M11-05; default true).</param>
 /// <param name="AutosaveMinutes">D-205: single-player autosave every this many minutes of play (plus one at the start of a match), into 3 rotating slots; 0 = off. Default 5; files without the key get 5.</param>
@@ -134,7 +135,8 @@ public sealed record Settings(
     bool HighContrastHud = false,
     bool EasierTierTip = false,
     bool UnitVoices = true,
-    bool ColourBlindHealthBars = false)
+    bool ColourBlindHealthBars = false,
+    bool HideSidebar = false)
 {
     /// <summary>The <c>UiSkin</c> value for faction skins.</summary>
     public const string UiSkinFaction = "faction";
@@ -318,7 +320,8 @@ public sealed record Settings(
             root.TryGetValue("high_contrast_hud", out object? v_hc) && v_hc is bool b_hc ? b_hc : d.HighContrastHud,
             root.TryGetValue("easier_tier_tip", out object? v_ett) && v_ett is bool b_ett ? b_ett : d.EasierTierTip,
             root.TryGetValue("unit_voices", out object? v_uv) && v_uv is bool b_uv ? b_uv : d.UnitVoices,
-            root.TryGetValue("colour_blind_health_bars", out object? v_cbh) && v_cbh is bool b_cbh ? b_cbh : d.ColourBlindHealthBars);
+            root.TryGetValue("colour_blind_health_bars", out object? v_cbh) && v_cbh is bool b_cbh ? b_cbh : d.ColourBlindHealthBars,
+            root.TryGetValue("hide_sidebar", out object? v_hs) && v_hs is bool b_hs ? b_hs : d.HideSidebar);
     }
 
     /// <summary>The settings as TOML text.</summary>
@@ -459,6 +462,8 @@ public sealed record Settings(
         sb.AppendLine(FormattableString.Invariant($"unit_voices = {(UnitVoices ? "true" : "false")}"));
         sb.AppendLine("# Health bar colours: false = green, yellow, red; true = blue, yellow, dark with notches at 50 and 25 percent (S66 U-13)");
         sb.AppendLine(FormattableString.Invariant($"colour_blind_health_bars = {(ColourBlindHealthBars ? "true" : "false")}"));
+        sb.AppendLine("# Hide the sidebar: the map uses the full width (S66 U-13; the same setting shows it again)");
+        sb.AppendLine(FormattableString.Invariant($"hide_sidebar = {(HideSidebar ? "true" : "false")}"));
         sb.AppendLine("# Pan the camera to a new mission objective's target (M11-05)");
         sb.AppendLine(FormattableString.Invariant($"camera_cue_on_new_objective = {(CameraCueOnNewObjective ? "true" : "false")}"));
         IReadOnlyList<(string Id, int Volume)> alerts = Alerts.Overrides();
