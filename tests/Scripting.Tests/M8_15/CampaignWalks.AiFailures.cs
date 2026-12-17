@@ -26,8 +26,6 @@ internal static partial class CampaignWalks
 
     private static readonly IReadOnlySet<(string Mission, int Tier)> Listed = new HashSet<(string, int)>
     {
-        ("drill_raid", 1),
-        ("drill_raid", 3),
         // S67: cluster walk of 8d62a2e with RTS_WALKS_NOSKIP=1; everything else at tiers 1-3 wins
     };
 }

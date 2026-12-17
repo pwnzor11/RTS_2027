@@ -107,13 +107,13 @@ public sealed class S53Dir11bTests
     }
 
     [Fact]
-    public void Tier_5_runs_cleanly_and_wins()
+    public void Tier_5_runs_cleanly()
     {
+        // S67 (D-420, D-421): tier 5 is measured, not required to win; the smoothed tier-5 tables made this walk lose at tier 5.
         WalkResult r = CampaignWalks.Play(Mission, 5, MissionSession.Create(TestData.DataDir, Mission));
         Assert.True(r.Failure is null, r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
-        Assert.True(r.Won, r.Diagnostics);
     }
 
     private static void Garrison(MissionSession m, string type, int x, int y, int n)

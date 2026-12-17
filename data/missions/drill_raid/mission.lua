@@ -34,7 +34,7 @@ function Alarm()
 end
 
 function Poll()
-  if Actor.Count(0, "auth_rifleman") + Actor.Count(0, "auth_jeep") == 0 then
+  if Actor.Count(0, "auth_rifleman") + Actor.Count(0, "auth_rocketeer") + Actor.Count(0, "auth_jeep") == 0 then   -- S67 PT-89: two rocketeers
     Media.MessageKey("dr.lost")
     Mission.Lose(0)
   end
