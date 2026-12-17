@@ -28,7 +28,7 @@ public static class FactionPickModel
         {
             CampaignDef def = service.Campaign(f);
             bool open = service.IsFactionOpen(f);
-            rows.Add(new FactionPickRow(f, NameOf(f), open, open ? "" : LockReason(def), service.Progress(f).Completed.Count(id => def.SlotOf(id) != null), def.Missions.Count));
+            rows.Add(new FactionPickRow(f, NameOf(f), open, open ? "" : LockReason(def, service), service.Progress(f).Completed.Count(id => def.SlotOf(id) != null), def.Missions.Count));
         }
 
         return rows;
@@ -43,23 +43,31 @@ public static class FactionPickModel
         _ => "Authority",
     };
 
-    /// <summary>"opens after act 2 of the Authority or Directorate campaign" from the <c>open_after</c> ids (prefix auth/dir/lb/exp, number = act).</summary>
-    public static string LockReason(CampaignDef def)
+    /// <summary>
+    /// "opens after mission 4 of the Authority or Directorate campaign" from the <c>open_after</c> ids (prefix auth/dir/lb/exp). The number is the
+    /// mission's place in its campaign's play order (S67 PT-75), not the number in its id.
+    /// </summary>
+    public static string LockReason(CampaignDef def, CampaignService service)
     {
-        var acts = new SortedSet<int>();
-        var names = new List<string>();
+        var parts = new List<(string Name, int Place)>();
         foreach (string id in def.OpenAfter)
         {
-            string[] parts = id.Split('_');
-            string? faction = parts[0] switch { "auth" => "authority", "dir" => "directorate", "lb" => "left_behind", "exp" => "expedition", _ => null };
-            if (faction == null || parts.Length < 2 || !int.TryParse(parts[1], out int act)) return "opens after " + string.Join(" or ", def.OpenAfter);
-            acts.Add(act);
-            string n = NameOf(faction);
-            if (!names.Contains(n)) names.Add(n);
+            string[] idParts = id.Split('_');
+            string? faction = idParts[0] switch { "auth" => "authority", "dir" => "directorate", "lb" => "left_behind", "exp" => "expedition", _ => null };
+            if (faction == null || !service.Factions.Contains(faction)) return "opens after " + string.Join(" or ", def.OpenAfter);
+            int place = service.Campaign(faction).Missions.Select((m, i) => (m, i)).Where(x => x.m.Id == id || x.m.Alternative == id).Select(x => x.i + 1).FirstOrDefault();
+            if (place == 0) return "opens after " + string.Join(" or ", def.OpenAfter);
+            parts.Add((NameOf(faction), place));
         }
 
-        if (acts.Count == 0) return "locked";
-        string actText = $"act {acts.Min}";
-        return $"opens after {actText} of the {string.Join(" or ", names)} campaign";
+        if (parts.Count == 0) return "locked";
+        // Group the places: one place for all factions reads as one sentence; different places read per faction.
+        var places = parts.Select(p => p.Place).Distinct().ToList();
+        if (places.Count == 1)
+        {
+            var names = parts.Select(p => p.Name).Distinct();
+            return $"opens after mission {places[0]} of the {string.Join(" or ", names)} campaign";
+        }
+        return "opens after " + string.Join(" or ", parts.Select(p => $"mission {p.Place} of the {p.Name} campaign"));
     }
 }

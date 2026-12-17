@@ -55,7 +55,7 @@ public sealed class CampaignProgressFilesTests : IDisposable
         for (int i = 0; i < rows.Count; i++) Assert.Equal(rows[i].Reason, screen.HintAt(i + 1));
         Assert.Equal("", screen.HintAt(rows.Count + 1));   // Load game
         int lb = rows.ToList().FindIndex(r => r.Faction == "left_behind");
-        Assert.Equal("opens after act 2 of the Authority or Directorate campaign", screen.HintAt(lb + 1));
+        Assert.Equal("opens after mission 4 of the Authority or Directorate campaign", screen.HintAt(lb + 1));
     }
 
     [Fact]
