@@ -28,11 +28,18 @@ function OnInit()
   Dialogue.Say(THRALL, THRALL, "d11.radio.start")
   Camera.Focus("beachhead", 120)
 
-  -- The beachhead's own AI plays at the chosen tier and stays home; every sortie of the fleet comes from the script (unit count by tier, D-061).
-  AI.SetTier(1, Mission.Difficulty())
+  -- The beachhead's own AI (the recruit profile at tiers 1-3, D-427) defends its ground; every sortie of the fleet comes from the script (unit count by tier, D-061).
+  AI.SetTier(1, Pick({ 1, 1, 1, 4, 5 }))   -- S67 (D-427): the beachhead AI plays the recruit profile at tiers 1-3
   AI.Defend(1, "beachhead")
   Player.KeepAlive(1, true)   -- only this script ends the mission, never the beachhead's last building
+  -- S67 (D-427): the beachhead lands with a thin purse at tiers 1-3, so it cannot build out to the shift's own ground before the first boat.
+  Player.AddCash(1, Pick({ -1500, -1500, -1500, 0, 0 }))
   PlaceGarrison()
+  -- S67 (D-427): pickets by the shaft (tiers 1-3), so the shaft is not lost while the shift is away on the beachhead.
+  local pickets = { { x = 44, y = 64 }, { x = 49, y = 64 }, { x = 43, y = 68 } }
+  for i = 1, Pick({ 3, 3, 3, 0, 0 }) do
+    Actor.Create("dir_pillbox", 0, pickets[i])
+  end
 
   Trigger.OnDestroyed("shaft", ShaftLost)
   Trigger.Every(20, Poll)
