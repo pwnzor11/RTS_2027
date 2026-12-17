@@ -3037,3 +3037,54 @@ them (version and commit, `BuildInfo.Version` in their header); another build ge
 ### D-417 · 2026-12-17 · Session 66: balance pass result: unit numbers unchanged, layout 2 stays off, open items listed
 **Decision:** no unit number changes for 1.0 (three Left Behind / Marine packages measured and rejected, s66_session.md §2). Layout 2 (A-06) stays off: its table could not be re-measured on the final build in this session. Open and listed in the release notes: the Left Behind ladder at tiers 4-5 (tier 3 is its strongest AI), tier-5 pairings across factions (never tuned; Directorate v Expedition about 20 %), draws up to a third of Authority v Directorate games. B-08 (tier-1 defences outranged) was looked at in the unit audit only: range decides most duels; no change.
 **Why:** the stop rule of D-405 (ship the best measured set). **Status:** decided by the lead; assumed — confirm.
+
+### D-418 · 2026-12-17 · Session 67: the playtest report is checked and fixed in waves
+**Decision:** the 2026-12-17 playtest report (161 items, docs/reviews/2026-12-17_playtest_verification.md) was checked item by item against
+d0dc60c with a rig that plays missions as the game does (computer player on). Every confirmed item is fixed; the lead lists changed numbers and
+text for the owner's review at the end (owner: "fix all, list changes"). Work lands in waves (blockers and majors, then minors, then polish
+and text), one PR per wave after Windows CI. The eleven session-66 assumptions (Q-s66-1..11) are confirmed as recommended.
+**Why:** owner, s67. **Status:** owner.
+
+### D-419 · 2026-12-17 · Session 67: what a mission script places is the script's (engine rule)
+**Decision:** buildings and units a mission places or tags belong to the script: the built-in computer player never sells them and never gives
+them orders, unless the script hands them over. Superweapons are never sold by the AI's cash rescue. A neutral player's idle harvesters do not
+start harvesting by themselves. Mission scripts are then fixed on top. **Why:** the AI sold story buildings (auth_04 Sunrise Device, dir_02
+posts), called guards and columns home and let convoy trucks wander (report B group). **Alternatives:** per-mission script patches only (the
+next mission can fall into the same trap). **Status:** owner.
+
+### D-420 · 2026-12-17 · Session 67: campaign walks run with the computer player; tiers 1-3 must win
+**Decision:** the campaign walk tests attach the AI driver as the game does and run at all five tiers. Tiers 1, 2 and 3 must win; tiers 4
+and 5 are measured and reported. **Why:** the walks ran without the computer player and missed most of the report's mission bugs.
+**Alternatives:** tiers 1-4 must win; all five must win. **Status:** owner.
+
+### D-421 · 2026-12-17 · Session 67: tier 5 is about 1.5 times tier 4 in mission tables
+**Decision:** every tier-5 step in a mission's strength tables is capped at about 1.5 times its tier-4 value (auth_02's raids, auth_08b,
+dir_01, dir_08b, lb_11b, lb_12, exp_08 and the rest). **Why:** tier 5 was a cliff (auth_02: 38 units at tier 4, 227 at tier 5).
+**Alternatives:** about 2x; leave it. **Status:** owner.
+
+### D-422 · 2026-12-17 · Session 67: missions won without play are made to need play
+**Decision:** exp_11 and exp_11b (won idle at the default tiers), the exp_07 convoy dash and the exp_09 one-trip lift are tuned so they need
+real play; the dir_07 mole route stays (a fair, clever play). exp_05, exp_09 and exp_10 objective checks are fixed as bugs.
+**Status:** owner.
+
+### D-423 · 2026-12-17 · Session 67: an Expedition Command Ship at sea stops counting as a base after 5 minutes
+**Decision:** an unlanded Command Ship counts as a base for the first 5 minutes of a game; after that an Expedition player with no building
+gets the D-173 no-rebuild clock like any other player, with an on-screen warning. **Alternatives:** the AI hunts the last ship; both.
+**Status:** owner.
+
+### D-424 · 2026-12-17 · Session 67: the Ash Sower and Ash Thrower are radiation-proof; own fallout warns
+**Decision:** the two ash vehicles take no radiation damage (the Archive's lead aprons). Superweapon fallout still hurts everyone; a player
+whose units stand in their own fallout gets a warning. **Alternatives:** own radiation never hurts own units. **Status:** owner.
+
+### D-425 · 2026-12-17 · Session 67: every campaign mission gets radio voices
+**Decision:** the 40 campaign missions without voiced radio lines get them, rendered on the cluster with the same Kokoro voices as the
+first four missions of each campaign; the owner listens and swaps any that sound wrong. **Alternatives:** say so in the release notes only.
+**Status:** owner.
+
+### D-426 · 2026-12-17 · Session 67: the skirmish defeat rule stays and is shown
+**Decision:** D-173 stays (a player with no buildings who cannot rebuild is beaten after 2 minutes); How to Play says so and an on-screen
+countdown shows while the clock runs. **Alternatives:** an army keeps a player alive. **Status:** owner.
+
+### D-427 · 2026-12-17 · Session 67: hard missions are retuned to the tier 1-3 walk rule
+**Decision:** dir_11 and lb_05 (and any mission the with-AI walks find) are retuned until a sensible walk wins at tiers 1-3 with the
+computer player on; exp_08 and exp_08b at tiers 4-5 are measured and noted only. **Status:** owner.
