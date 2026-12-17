@@ -27,9 +27,6 @@ internal static partial class CampaignWalks
     private static readonly IReadOnlySet<(string Mission, int Tier)> Listed = new HashSet<(string, int)>
     {
         ("auth_04", 2),
-        ("dir_11", 1),
-        ("dir_11", 2),
-        ("dir_11", 3),
         ("exp_04", 3),
         ("drill_raid", 1),
         ("drill_raid", 3),
