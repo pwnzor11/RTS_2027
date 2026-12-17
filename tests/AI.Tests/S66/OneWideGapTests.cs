@@ -40,7 +40,7 @@ public sealed class OneWideGapTests(ITestOutputHelper output)
     [InlineData("auth_conyard", "auth_power")]
     [InlineData("dir_shaft", "dir_reactor_vent")]
     [InlineData("lb_mother_rig", "lb_dynamo_rig")]
-    [InlineData("exp_landing_depot", "exp_pile_house")]
+    // The Expedition keeps the pre-s66 spacing rule (its base stopped growing under the gap-free rule), so it is not in this list.
     public void RepeatedPlacements_LeaveNoOneWideGap(string yardId, string smallId)
     {
         SimRules rules = TestWorld.Rules.Sim;

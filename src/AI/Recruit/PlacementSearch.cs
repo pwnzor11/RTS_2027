@@ -82,14 +82,17 @@ internal sealed class PlacementSearch
         _cands.Sort((a, b) => a.Score != b.Score ? a.Score.CompareTo(b.Score) : a.Centre != b.Centre ? a.Centre.CompareTo(b.Centre)
             : a.Y != b.Y ? flipY * a.Y.CompareTo(b.Y) : flipX * a.X.CompareTo(b.X));
 
-        for (int tier = 0; tier <= 3; tier++)
+        // s66 A-11: the Expedition keeps the spacing rule it had (one cell or more, then lanes only, then anything). Its base grows inside the
+        // landing area, and with either gap-free rule it stopped at 7 buildings and never got its Anchorage or Shipyard (ExpeditionAiTests).
+        bool legacy = bt.Faction == Faction.Expedition;
+        for (int tier = legacy ? 1 : 0; tier <= 3; tier++)
             foreach (var (_, _, x, y) in _cands)
             {
                 var foot = new Rect(x, y, x + w - 1, y + h - 1);
                 if (OnMouth(foot)) continue;   // D-157: a structure on a refinery dock cell or factory exit starves the economy for good
                 if (tier <= 2 && !LanesOk(view, bt, foot, x, y)) continue;
-                if (tier == 0 && !GapOk(foot)) continue;
-                if (tier == 1 && !NoOneWideGap(foot)) continue;
+                if (tier == 0 && !GapOk(foot, 2)) continue;
+                if (tier == 1 && !(legacy ? GapOk(foot, 1) : NoOneWideGap(foot))) continue;
                 if (!view.CanPlace(type, new CellCoord(x, y))) continue;
                 cell = new CellCoord(x, y);
                 return true;
@@ -139,9 +142,11 @@ internal sealed class PlacementSearch
                       : new Rect(x - LaneHalfWidth - OutletWidth, oy0, x - LaneHalfWidth - 1, oy1));
     }
 
-    private bool GapOk(Rect foot)
+    /// <summary>True when the footprint keeps <paramref name="cells"/> or more free cells to every other building of ours (A-11: 2 for the
+    /// gap-free rule; 1 is the rule from before s66, kept for the Expedition).</summary>
+    private bool GapOk(Rect foot, int cells)
     {
-        Rect grown = foot.Grow(2);   // A-11: a gap of 2+ cells (was Grow(1): a one-cell gap, i.e. the 1-wide corridor)
+        Rect grown = foot.Grow(cells);
         foreach (Rect b in _blocks)
             if (grown.Intersects(b)) return false;
         return true;
