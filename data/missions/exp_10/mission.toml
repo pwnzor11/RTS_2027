@@ -100,22 +100,22 @@ cell = [45, 84]
 type = "exp_ironbound"
 player = 0
 cell = [42, 82]
-
+tag = "iron1"
 [[actors]]
 type = "exp_ironbound"
 player = 0
 cell = [43, 82]
-
+tag = "iron2"
 [[actors]]
 type = "exp_ironbound"
 player = 0
 cell = [44, 82]
-
+tag = "iron3"
 [[actors]]
 type = "exp_ironbound"
 player = 0
 cell = [45, 82]
-
+tag = "iron4"
 [[actors]]
 type = "auth_wall"
 player = 1

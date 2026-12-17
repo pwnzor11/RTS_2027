@@ -23,6 +23,6 @@
 "e10.obj.reach" = "Reach the launch site in the south dunes"
 "e10.obj.breach" = "Blow the depot hatch with the Divers"
 "e10.obj.stock" = "Hold the depot hall while the stock is carried out"
-"e10.obj.out" = "Get the party back to the south beach"
+"e10.obj.out" = "Get at least three of the party back to the south beach"
 "e10.obj.cores" = "Find out what is left of the gantry test stand"
 "e10.timer.launch" = "The launch waits"

@@ -3,6 +3,7 @@
 using Rts.Scripting.Tests.M8_15;
 using Rts.Sim;
 using Rts.Sim.Core;
+using Rts.Sim.Rules;
 
 namespace Rts.Scripting.Tests.S49;
 
@@ -120,6 +121,26 @@ public sealed class S49Exp09Tests
         Assert.True(bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 200, every: 5), bot.Diagnostics());
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
         Assert.Contains(m.Host.Messages, x => x.Text.Contains("stranded group"));
+    }
+
+    /// <summary>PT-25: the pocket objective waits for a Skyhook; the stranded pioneers stand in the pocket from tick 0.</summary>
+    [Fact]
+    public void The_pocket_objective_completes_when_a_skyhook_gets_there_not_at_the_start()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        var bot = new MissionBot(m);
+        bot.Idle(60);
+        Assert.False(bot.Done("reach"), bot.Diagnostics());
+
+        Simulation s = m.Sim;
+        int type = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_skyhook", x => x.Id);
+        EntityId hook = default;
+        for (int i = 1; i < s.Units.Capacity && hook == default; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == type) hook = s.Units.Slots.IdOf(i);
+        Assert.NotEqual(default, hook);
+        bot.Send(CommandKind.Move, hook, new CellCoord(71, 58), (int)ActorKind.Vehicle);
+        Assert.True(bot.RunUntil(() => bot.Done("reach"), 6000, every: 10), bot.Diagnostics());
+        Assert.Empty(m.Host.Errors);
     }
 
     [Theory]

@@ -36,7 +36,6 @@ function OnInit()
   state.survivors = Actor.CreateGroup(types, 0, Map.Center("pocket"), { formation = "box", tagPrefix = "surv" })
 
   Mission.Timer("window", 5400, WindowClosed, "e9.timer.window")
-  Trigger.OnEnter("pocket", 0, PocketReached)
   Trigger.OnEnter("camp", 0, CampFound)
   -- the flight is all there is to carry them: the script ends the mission when it is gone
   Trigger.OnAllDestroyed(0, FlightLost)
@@ -142,9 +141,19 @@ function PatrolTwo()
   Reinforce.Zone(2, Patrol(Pick({ 2, 3, 4, 6, 9 }), 0, Pick({ 0, 0, 1, 2, 3 })), "north_dunes", Map.Center("pocket"))
 end
 
+-- A Skyhook (tags hook1..hook3) over the pocket reaches it. The stranded pioneers stand there from tick 0, so they never count (PT-25).
+function HookInPocket()
+  for i = 1, 3 do
+    local c = Actor.Cell("hook" .. i)
+    if c ~= nil and InZone(c, "pocket") then return true end
+  end
+  return false
+end
+
 -- One poll covers the win and the lose checks. A rider's cell is its transport's cell (Actor.Cell reads the synced position), so a lifted survivor over the strip counts.
 function Poll()
   if state.over then return end
+  if not state.reached and HookInPocket() then PocketReached() end
   local alive = 0
   local home = 0
   for i = 1, #state.survivors do

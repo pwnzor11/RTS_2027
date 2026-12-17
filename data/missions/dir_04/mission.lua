@@ -115,7 +115,7 @@ end
 
 -- The Device is charged: the player fires it (Special command at the Ash Ridge command).
 function Charged()
-  if state.done then return end
+  if state.done or state.charged then return end   -- a shot before this timer already counted the charge
   -- The timer is only an estimate: a power loss pauses the real charge, so ask the Device (S19 MIS-18).
   if not Actor.Charged("device") then
     Trigger.AfterDelay(40, Charged)
@@ -129,15 +129,22 @@ function Charged()
 end
 
 -- The Device's shot (S45 C-05: the sim's superweapon-fired event). Detection only: state.shot records it; the win rule below does not depend on it.
+-- A shot is only accepted once the Device is charged, so the shot itself counts the charge (PT-1: a shot in the gap before the timer).
 function SunriseShot()
   state.shot = true
+  if not state.charged then
+    state.charged = true
+    Objective.Complete("hold")
+    Media.MessageKey("d4.charged")
+    Dialogue.Say(SPEAKER, SPEAKER, "d4.radio.charged")
+  end
 end
 
 -- Once charged, the command post falling wins (old rule, kept for the D-222 sweep); razing it before the charge loses the mission (S19 MIS-09).
 function SunriseFired()
   if state.done then return end
-  if not state.charged then
-    -- The command post fell to anything but the Device: the order cannot be carried out, a loss (owner pick, S19 MIS-09).
+  if not state.charged or not state.shot then
+    -- The command post fell to anything but the Device's shot (before or after the charge): the order cannot be carried out, a loss (owner pick, S19 MIS-09; PT-40).
     state.done = true
     Objective.Fail("fire")
     Mission.Lose(0)

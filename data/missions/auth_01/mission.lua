@@ -9,6 +9,7 @@ function OnInit()
   state.raids = 0
   state.raidTags = {}
   state.surveyors = 2
+  state.stranded = 0
 
   Objective.Add("reach", "a1.obj.reach", true)
   Objective.Add("scrapers", "a1.obj.scrapers", true)
@@ -114,6 +115,28 @@ function RaidTwo()
   if Mission.Difficulty() >= 4 then types[#types + 1] = "auth_jeep" end
   Raid(types, { x = 44 + Random.Next(4), y = 0 })
   Trigger.Every(40, CheckRaids)
+  Trigger.Every(20, CheckStranded)
+end
+
+-- PT-34: with no armed unit left, the raiders on the survey site are not going to be beaten. After 60 seconds of that the survey is lost.
+function CheckStranded()
+  if state.phase ~= "survey" then return end
+  local armed = Actor.Count(0, "auth_rifleman") + Actor.Count(0, "auth_jeep")
+  local raiders = 0
+  for i, tag in pairs(state.raidTags) do
+    if Actor.Alive(tag) then raiders = raiders + 1 end
+  end
+  if armed > 0 or raiders == 0 then
+    state.stranded = 0
+    return
+  end
+  state.stranded = state.stranded + 20
+  if state.stranded >= 1200 then
+    state.phase = "done"
+    Objective.Fail("hold")
+    Media.MessageKey("a1.lost.stranded")
+    Mission.Lose(0)
+  end
 end
 
 function CheckRaids()

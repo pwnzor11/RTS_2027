@@ -153,7 +153,7 @@ function OtherShot() state.other = state.other + 1 end
     }
 
     [Fact]
-    public void Dir04_command_post_razed_by_other_means_after_the_charge_still_wins()
+    public void Dir04_command_post_razed_by_other_means_after_the_charge_loses()   // PT-40: only the Device's shot wins this way
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, "dir_04");
         var bot = new MissionBot(m);
@@ -164,7 +164,8 @@ function OtherShot() state.other = state.other + 1 end
         Kill(m, "auth_engineering", 1);
         bot.Idle(5);
         Assert.Equal("false", TestAccess.StateValue(m.Host, "shot"));
-        Assert.Equal(MissionOutcome.Won, m.Host.Outcome);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+        Assert.DoesNotContain(m.Host.Messages, x => x.Text.Contains("The Sunrise has fired"));
     }
 
     [Fact]
