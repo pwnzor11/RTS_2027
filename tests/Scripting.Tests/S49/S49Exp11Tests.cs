@@ -110,6 +110,21 @@ public sealed class S49Exp11Tests
         Assert.Empty(m.Host.Errors);
     }
 
+    /// <summary>PT-24 (D-422): an idle player does not hold the anchorage at tiers 1-3; the pre-placed SAM Mounts do not beat every raid.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void An_idle_player_loses_the_anchorage_at_tiers_1_to_3(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(tier);
+        var bot = new MissionBot(m);
+        bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 9000, every: 20);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+    }
+
     [Theory]
     [InlineData(1)]
     [InlineData(3)]
