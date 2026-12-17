@@ -26,4 +26,15 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("the air raid", hold);
         Assert.Contains("any bombers that come", hold);
     }
+
+    [Fact]
+    public void Drill_build_names_the_Vehicle_Factory_the_player_has_to_build()   // PT-115
+    {
+        // auth_factory is titled "Vehicle Factory" in data/archive/structures_authority.toml; drill_build waits for auth_factory.
+        Assert.Equal("Build a Vehicle Factory", Text("drill_build", "db.obj.factory"));
+        Assert.Contains("Vehicle Factory", Text("drill_build", "db.start"));
+        string briefing = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "drill_build", "briefing.md"));
+        Assert.DoesNotContain("War Factory", briefing);
+        Assert.Contains("Vehicle Factory", briefing);
+    }
 }
