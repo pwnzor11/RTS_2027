@@ -1459,28 +1459,26 @@ internal static partial class CampaignWalks
         {
             if (guard % 5 != 0) { bot.Idle(20); continue; }
             Simulation s = bot.Sim;
-            int nearest = int.MaxValue;
+            int nearest = int.MaxValue, nearestEscort = int.MaxValue;
             var cmds = new List<Command>();
             for (int i = 1; i < s.Units.Capacity; i++)
             {
                 if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0 || s.Units.Health[i] <= 0) continue;
                 bool isTender = s.Units.TypeIndex[i] == tender;
-                if (isTender)
-                {
-                    CellCoord c = s.Units.Position[i].ToCell();
-                    nearest = Math.Min(nearest, Math.Max(Math.Abs(c.X - legs[leg].X), Math.Abs(c.Y - legs[leg].Y)));
-                }
+                CellCoord c = s.Units.Position[i].ToCell();
+                int d = Math.Max(Math.Abs(c.X - legs[leg].X), Math.Abs(c.Y - legs[leg].Y));
+                if (isTender) nearest = Math.Min(nearest, d); else nearestEscort = Math.Min(nearestEscort, d);
             }
-            // escorts run one leg ahead; the tenders follow the current leg
-            int ahead = Math.Min(leg + 1, legs.Length - 1);
+            // S67 (D-422): the convoy needs an escort at each gate, so the warships attack-move to the current leg with the tenders and the convoy only goes on to the next leg
+            // once a tender and a warship are both there.
             for (int i = 1; i < s.Units.Capacity; i++)
             {
                 if (!s.Units.Slots.IsIndexAlive(i) || s.Units.Player[i] != 0 || s.Units.Health[i] <= 0) continue;
                 bool isTender = s.Units.TypeIndex[i] == tender;
-                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), isTender ? CommandKind.Move : CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, isTender ? legs[leg] : legs[ahead], (int)ActorKind.Vehicle));
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), isTender ? CommandKind.Move : CommandKind.AttackMove, s.Units.Slots.IdOf(i), default, legs[leg], (int)ActorKind.Vehicle));
             }
             if (cmds.Count > 0) bot.Step(cmds);
-            if (nearest <= 3 && leg < legs.Length - 1) leg++;
+            if (nearest <= 3 && nearestEscort <= 6 && leg < legs.Length - 1) leg++;
         }
     }
 
