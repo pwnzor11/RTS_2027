@@ -168,9 +168,8 @@ internal static class HarvestMission
         byte player = store.Player[i];
         BuildingStore b = sim.Buildings;
         bool onDock = false;
-        for (int k = 1; k < b.Capacity && !onDock; k++)
+        for (int k = b.Slots.NextAlive(1); k < b.Capacity && !onDock; k = b.Slots.NextAlive(k + 1))   // M-28 (s66): live slots only, same order
         {
-            if (!b.Slots.IsIndexAlive(k)) continue;
             EntityId rid = b.Slots.IdOf(k);
             if (!RefineryOk(sim, rid, player) || DockCell(sim, rid) != cur) continue;
             EntityId occ = eco.DockOccupant[k];
@@ -263,9 +262,9 @@ internal static class HarvestMission
     {
         EconomyState eco = sim.Economy;
         UnitStore units = sim.Units;
-        for (int j = 1; j < units.Capacity; j++)
+        for (int j = units.Slots.NextAlive(1); j < units.Capacity; j = units.Slots.NextAlive(j + 1))
         {
-            if (j == self || !units.Slots.IsIndexAlive(j) || units.Mission[j] != MissionKind.Harvest || eco.Goal[j] != c) continue;
+            if (j == self || units.Mission[j] != MissionKind.Harvest || eco.Goal[j] != c) continue;
             if (eco.HarvestState[j] != (byte)HarvestStep.Seek) return true;
         }
         return false;
@@ -440,9 +439,9 @@ internal static class HarvestMission
         BuildingStore b = sim.Buildings;
         EntityId best = default;
         long bestDist = long.MaxValue;
-        for (int k = 1; k < b.Capacity; k++)
+        for (int k = b.Slots.NextAlive(1); k < b.Capacity; k = b.Slots.NextAlive(k + 1))
         {
-            if (!b.Slots.IsIndexAlive(k)) continue;
+            // M-28 (s66): live slots only, same ascending order
             EntityId id = b.Slots.IdOf(k);
             if (!RefineryOk(sim, id, player)) continue;
             CellCoord d = DockCell(sim, id);
@@ -470,9 +469,9 @@ internal static class HarvestMission
                 return false;
         }
         UnitStore units = sim.Units;
-        for (int j = 1; j < units.Capacity; j++)
+        for (int j = units.Slots.NextAlive(1); j < units.Capacity; j = units.Slots.NextAlive(j + 1))
         {
-            if (j == i || !units.Slots.IsIndexAlive(j) || units.Mission[j] != MissionKind.Return) continue;
+            if (j == i || units.Mission[j] != MissionKind.Return) continue;
             if (eco.DockTarget[j] == rid && eco.DockState[j] == (byte)DockStep.Wait && eco.Ticket[j] < eco.Ticket[i]) return false;
         }
         return true;

@@ -32,6 +32,7 @@ public static class AudioSettings
     public static void Apply(IAudio audio, Settings settings, bool muted)
     {
         int master = muted ? 0 : settings.MasterVolume;
+        if (AudioBootstrap.Director?.Barks is { } barks) barks.Enabled = settings.UnitVoices;   // V-01
         if (audio is MonoGameAudio mono)
         {
             mono.MusicVolume = settings.MusicVolume;

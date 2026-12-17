@@ -77,20 +77,24 @@ public sealed class MinorRulesAuditTests
 
     // ---- SIM-RULES-09 --------------------------------------------------------------------------
 
-    // S18 audit: pins current behaviour of SIM-RULES-09 (rule + shipped numbers); flip the assertion when fixed.
+    // S18 audit SIM-RULES-09, fixed in s66 (M-19): a building that comes with a free unit never pays back more than its price less that unit's.
     [Fact]
-    public void Audit_YardPlaceAndSell_GrantsAFreeHarvesterEveryCycle_ForHalfItsPrice()
+    public void YardPlaceAndSell_PaysNothingBack_SoTheFreeHarvesterCostsTheYardsPrice()
     {
         SimRules r = RealRules();
         int yard = SimRules.IndexOf(r.Buildings, "lb_yard", b => b.Id), gleaner = SimRules.IndexOf(r.Vehicles, "lb_gleaner", v => v.Id);
         Assert.Equal(gleaner, r.Buildings[yard].FreeUnit);
-        int refund = (int)((long)r.Economy.SellRefundPermille * r.Buildings[yard].Cost / 1000);
         Assert.Equal(600, r.Buildings[yard].Cost);
         Assert.Equal(600, r.Vehicles[gleaner].Cost);
-        Assert.Equal(300, refund);                                         // net price of each harvester through the loop: 600 - 300
 
         var sim = new Simulation(new SimSetup(1, MapData.CreateFlat(40, 40), 2, r, 1) { AllowDebug = true });
         Assert.False(sim.PlaceBuilding(0, SimRules.IndexOf(r.Buildings, "lb_mother_rig", b => b.Id), new CellCoord(30, 30)).IsNone);   // a base, so selling the yard is not defeat
+        Assert.Equal(0, sim.SellRefund(r.Buildings[yard]));                // 600 yard - 600 Gleaner: nothing left to pay back
+        foreach (string id in new[] { "auth_refinery", "dir_smelter_vent", "exp_dredge_works" })   // the other refineries keep the plain half price
+        {
+            BuildingType other = r.Buildings[SimRules.IndexOf(r.Buildings, id, x => x.Id)];
+            Assert.Equal((int)((long)r.Economy.SellRefundPermille * other.Cost / 1000), sim.SellRefund(other));
+        }
         int funds = sim.Funds(0);
         const int Cycles = 5;
         for (int k = 0; k < Cycles; k++)
@@ -105,7 +109,7 @@ public sealed class MinorRulesAuditTests
         int gleaners = 0;
         for (int i = 1; i < sim.Units.Capacity; i++) if (sim.Units.Slots.IsIndexAlive(i) && sim.Units.TypeIndex[i] == gleaner) gleaners++;
         Assert.Equal(Cycles, gleaners);                                    // one more harvester per cycle, no factory involved
-        Assert.Equal(funds + Cycles * refund, sim.Funds(0));
+        Assert.Equal(funds, sim.Funds(0));                                 // the sale pays nothing back: each harvester cost the yard's 600
     }
 
     // ---- SIM-RULES-10 --------------------------------------------------------------------------

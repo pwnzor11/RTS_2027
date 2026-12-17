@@ -17,10 +17,10 @@ public sealed class AudioProvenanceTests
     /// <summary>The allowed source and the licence wording it must carry (docs/CREDITS.md, Audio table).</summary>
     private static readonly Dictionary<string, string> LicenceBySource = new(StringComparer.Ordinal)
     {
-        ["sfxr"] = "CC0 (ASSUMED, owner to confirm)",
+        ["sfxr"] = "CC0 (confirmed by the owner, s66)",
         ["stable-audio-open-1.0"] = "Stability AI Community License; shipped under GPL-3.0",
         ["ace-step-1.5"] = "CC0",
-        ["kokoro-82m"] = "Apache-2.0 model; output CC0 (ASSUMED)",
+        ["kokoro-82m"] = "Apache-2.0 model; output CC0 (confirmed by the owner, D-400)",
         [UnknownSource] = UnknownLicence,
     };
 

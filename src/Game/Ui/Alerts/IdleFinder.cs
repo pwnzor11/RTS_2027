@@ -31,6 +31,29 @@ public static class IdleFinder
         }
     }
 
+    /// <summary>
+    /// S66 U-13: true for a living own combat unit: a vehicle with a primary weapon that is not a harvester, or an infantry with a primary weapon
+    /// that is not an engineer. Buildings and aircraft are not counted here.
+    /// </summary>
+    public static bool IsCombatUnit(ViewActor a, SimRules rules)
+    {
+        if (a.Ghost || a.Health <= 0 || a.TypeIndex < 0) return false;
+        if (a.Kind == ActorKind.Vehicle)
+            return a.TypeIndex < rules.Vehicles.Count && rules.Vehicles[a.TypeIndex].PrimaryWeapon >= 0 && rules.Vehicles[a.TypeIndex].HarvestCapacity == 0;
+        if (a.Kind == ActorKind.Infantry)
+            return a.TypeIndex < rules.Infantry.Count && rules.Infantry[a.TypeIndex].PrimaryWeapon >= 0 && !rules.Infantry[a.TypeIndex].Engineer;
+        return false;
+    }
+
+    /// <summary>S66 U-13: appends the idle combat units of <paramref name="own"/> to <paramref name="dest"/>, in list (slot) order, with the same idle test as the harvesters.</summary>
+    public static void Army(IReadOnlyList<ViewActor> own, SimRules rules, List<ViewActor> dest)
+    {
+        foreach (ViewActor a in own)
+        {
+            if (IsCombatUnit(a, rules) && a.Idle && !a.Underground) dest.Add(a);
+        }
+    }
+
     /// <summary>The production lane's queue, or null when the lane has none.</summary>
     public static QueueView? LaneOf(PlayerHud hud, ProductionCategory category)
     {

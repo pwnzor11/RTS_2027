@@ -79,6 +79,22 @@ public sealed class PlaySettingsScreen : IScreen
         Toggle(rows, "Big sidebar cameos", st => st.BigCameos, (st, v) => st with { BigCameos = v });   // S59 cnc#41-style icon zoom
         Toggle(rows, "High-contrast HUD", st => st.HighContrastHud, (st, v) => st with { HighContrastHud = v });   // S59 modern
         Toggle(rows, "Easier-tier tip after a defeat", st => st.EasierTierTip, (st, v) => st with { EasierTierTip = v });   // S60 Q-s59-2: off by default
+        // S66 U-13 wave 6
+        ColourBlindRow(rows);
+        Toggle(rows, "Hide the sidebar", st => st.HideSidebar, (st, v) => st with { HideSidebar = v });   // S66 U-13: the map takes the full width
+        Toggle(rows, "Idle army button", st => st.IdleArmyButton, (st, v) => st with { IdleArmyButton = v });   // S66 U-13: off by default
+    }
+
+    // S66 U-13: "Health bar colours: Standard" or "Colour-blind" (the same flip as a toggle, with its own words).
+    private void ColourBlindRow(List<MenuItem> rows)
+    {
+        void Flip()
+        {
+            _s.Settings = _s.Settings with { ColourBlindHealthBars = !_s.Settings.ColourBlindHealthBars };
+            MenuSounds.Play(_s.Audio, MenuSounds.Move);
+        }
+
+        rows.Add(new MenuItem(() => $"Health bar colours: {(_s.Settings.ColourBlindHealthBars ? "Colour-blind" : "Standard")}", Flip, _ => Flip(), new MenuButton("Toggle", Flip)));
     }
 
     /// <summary>The row text of an on/off setting: "Name: On".</summary>

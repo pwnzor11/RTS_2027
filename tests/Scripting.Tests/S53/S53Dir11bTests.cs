@@ -27,7 +27,7 @@ public sealed class S53Dir11bTests
         Assert.Empty(m.Host.Errors);
         Assert.Empty(m.Def.Locale.Warnings);
         Assert.Equal(MissionOutcome.None, m.Host.Outcome);
-        Assert.Equal(new[] { "sink" }, m.Host.VisibleObjectives.Select(o => o.Id));   // the tank farms bonus stays hidden
+        Assert.Equal(new[] { "sink", "take" }, m.Host.VisibleObjectives.Select(o => o.Id));   // the tank farms bonus stays hidden; Q-C03-1: the optional tanker capture is listed
         Assert.Single(m.Host.Timers);   // the first-convoy clock
     }
 
@@ -114,5 +114,92 @@ public sealed class S53Dir11bTests
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
         Assert.True(r.Won, r.Diagnostics);
+    }
+
+    private static void Garrison(MissionSession m, string type, int x, int y, int n)
+    {
+        int idx = Rts.Sim.Rules.SimRules.IndexOf(m.Sim.Setup.Rules.Infantry!, type, i => i.Id);
+        for (int k = 0; k < n; k++) m.Sim.SpawnInfantry(0, idx, new CellCoord(x + k, y));
+    }
+
+    /// <summary>Q-C03-1: two sappers on the west-shore shallows while an unescorted tanker sails past board it: the bonus objective completes, the tanker is halted and counts toward the quota.</summary>
+    [Fact]
+    public void Sappers_in_the_shallows_board_a_tanker_and_it_counts_toward_the_quota()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(1);   // no destroyers at tier 1
+        var bot = new MissionBot(m);
+        Garrison(m, "dir_sapper", 22, 90, 3);   // BOARD_SAPPERS = 3
+        bool taken = bot.RunUntil(() => m.Host.Dialogue.Any(d => d.Key == "d11b.radio.taken"), 6000, every: 5);
+        Assert.True(taken, bot.Diagnostics());
+        Assert.Empty(m.Host.Errors);
+        Assert.Empty(m.Def.Locale.Warnings);
+        Assert.Equal(ObjectiveStatus.Completed, m.Host.Objectives.Single(o => o.Id == "take").Status);
+        Assert.Equal(ObjectiveStatus.Active, m.Host.Objectives.Single(o => o.Id == "sink").Status);
+        Assert.Contains(m.Host.Dialogue, d => d.Key == "d11b.radio.board");
+        Assert.Contains(m.Host.Dialogue, d => d.Key == "d11b.radio.lund_taken");
+        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        Assert.Equal(MissionOutcome.None, m.Host.Outcome);
+        // the taken tanker counts toward the quota (6 at tier 1): five more sunk tankers must win, not six
+        Simulation s = m.Sim;
+        for (int i = 1; i < s.Infantry.Capacity; i++) if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0) s.Infantry.Health[i] = 0;   // the party is gone: no second boarding
+        int tender = Rts.Sim.Rules.SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_supply_tender", v => v.Id);
+        int killed = 0;
+        for (int t = 0; t < 12000 && killed < 5 && m.Host.Outcome == MissionOutcome.None; t += 20)
+        {
+            bot.Idle(20);
+            for (int i = 1; i < s.Units.Capacity && killed < 5; i++)
+                if (s.Units.Slots.IsIndexAlive(i) && s.Units.Health[i] > 0 && s.Units.Player[i] == 1 && s.Units.TypeIndex[i] == tender && s.Units.Position[i].ToCell().X >= 38)
+                { s.Units.Health[i] = 0; killed++; }
+        }
+        Assert.True(killed == 5, $"killed {killed} outcome {m.Host.Outcome} " + bot.Diagnostics());
+        bot.Idle(100);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Won, m.Host.Outcome);
+        Assert.Equal(1, m.Host.Dialogue.Count(d => d.Key == "d11b.radio.taken"));
+    }
+
+    /// <summary>Q-C03-1: two sappers cannot board; the bonus stays open.</summary>
+    [Fact]
+    public void Two_sappers_are_not_a_boarding_party()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(1);
+        var bot = new MissionBot(m);
+        Garrison(m, "dir_sapper", 22, 90, 2);   // two are not enough
+        bot.Idle(5000);
+        Assert.Empty(m.Host.Errors);
+        Assert.DoesNotContain(m.Host.Dialogue, d => d.Key == "d11b.radio.taken");
+        Assert.Equal(ObjectiveStatus.Active, m.Host.Objectives.Single(o => o.Id == "take").Status);
+    }
+
+    /// <summary>Q-C03-1: a destroyer sailing with the convoy (tier 3 and up) keeps the first convoy from being boarded.</summary>
+    [Fact]
+    public void An_escort_beside_the_tanker_stops_the_boarding()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(3);
+        var bot = new MissionBot(m);
+        Garrison(m, "dir_sapper", 22, 90, 3);
+        bot.Idle(3600);   // the first convoy has passed the pier
+        Assert.Empty(m.Host.Errors);
+        Assert.DoesNotContain(m.Host.Dialogue, d => d.Key == "d11b.radio.taken");
+    }
+
+    /// <summary>Q-C03-1: at most two tankers can be taken; a third is not boarded and the crews-used-up line plays once. The mission stays winnable by sinking.</summary>
+    [Fact]
+    public void At_most_two_tankers_can_be_taken()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(1);
+        var bot = new MissionBot(m);
+        Garrison(m, "dir_sapper", 22, 90, 3);
+        bot.RunUntil(() => m.Host.Dialogue.Any(d => d.Key == "d11b.board_full"), 9000, every: 5);
+        Assert.Contains(m.Host.Dialogue, d => d.Key == "d11b.board_full");
+        bot.Idle(5500);   // the rest of the convoys sail past the party
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(2, m.Host.Dialogue.Count(d => d.Key == "d11b.radio.taken"));
+        Assert.Equal(1, m.Host.Dialogue.Count(d => d.Key == "d11b.board_full"));
+        Assert.DoesNotContain(m.Host.Dialogue, d => d.Key == "d11b.radio.win");   // two taken are not a win (quota 6): the rest must be sunk
     }
 }

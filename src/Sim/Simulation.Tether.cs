@@ -101,9 +101,9 @@ public sealed partial class Simulation
 
     private void RunBreachers()
     {
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _infantry.Health[i] <= 0) continue;
+            if (_infantry.Health[i] <= 0) continue;
             byte p = _infantry.Player[i];
             if (p >= _players.Count || _players.IsNeutral(p) || !RulesOf(p).Infantry[_infantry.TypeIndex[i]].Raider) continue;
             if (_tunnels.InfantryLayer[i] != ActorLayer.Surface) continue;

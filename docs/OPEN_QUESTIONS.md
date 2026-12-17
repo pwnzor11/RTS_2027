@@ -4,7 +4,18 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- none (Q-s63-1, Q-s63-2 and Q-s56-1 confirmed by the owner in s65, D-400)
+Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep.
+- Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
+- Q-s66-2 · 2026-12-16 · M-19 refund rule: a building with a free unit pays at most its price less that unit's price on sale (`Simulation.SellRefund`). Recommendation: keep → D-407.
+- Q-s66-3 · 2026-12-16 · A-11 Expedition exception: the Expedition tries two free cells, then its pre-s66 one-cell rule, never a touching site (scope widened in Q-s66-8). Recommendation: keep → D-408, D-416.
+- Q-s66-4 · 2026-12-16 · Unit voice barks: the 72 lines and voices, to be checked by ear. Recommendation: keep → D-410.
+- Q-s66-5 · 2026-12-16 · dir_11b Tanker Run capture: 3 Sappers, 300 ticks, a 9-cell destroyer check, at most two tankers, and the text. Recommendation: keep → D-411.
+- Q-s66-6 · 2026-12-16 · U-13 wave 6 pick and its defaults (docs/reviews/2026-12-16_s66_qol_pick.md). Recommendation: keep → D-412.
+- Q-s66-7 · 2026-12-16 · Cluster node huntsman stays cordoned. Someone cordoned it at 23:34 after two unexplained restarts; the lead left it so. Recommendation: keep.
+- Q-s66-8 · 2026-12-17 · A-11 scope: the gap-free rule for the Authority and the Directorate only (the Left Behind and the Expedition keep their old spacing). Recommendation: keep → D-416.
+- Q-s66-9 · 2026-12-17 · Skirmish ladder tables: Left Behind tier 1 grown bags, tier 2 expansion at 6000, Directorate tiers 4-5 without respond_to_attacks (cost: tier-2 Left Behind v Directorate about 70 %). Recommendation: keep → D-415.
+- Q-s66-10 · 2026-12-17 · No unit number changes; layout 2 stays off; the open ladder items wait for a later pass (Left Behind tiers 4-5 need a code lever; tier 5 across factions was never tuned). Options: (a) **ship 1.0 with them listed in the release notes**; (b) hold 1.0 for another balance pass. Recommendation: (a) → D-417.
+- Q-s66-11 · 2026-12-17 · Unit barks licence: credited like the radio voices (Kokoro output, CC0). Recommendation: confirm.
 
 ## Answered
 - ✅ Q-s63-1 · The Expedition tier ladder after D-396: the tier-3 Expedition beats its tier 2 only 30-40 % of the time (Rust Belt, Glass Coast,

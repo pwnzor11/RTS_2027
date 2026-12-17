@@ -157,6 +157,9 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
     /// <summary>The layout computed by the last <see cref="Update"/>.</summary>
     public SidebarLayout Layout => _layout;
 
+    /// <summary>S66 U-13: the sidebar is hidden (Settings > More play options > Hide the sidebar): the map uses the full width and nothing of the sidebar is drawn or clicked.</summary>
+    public bool Hidden { get; set; }
+
     /// <inheritdoc />
     public bool HitTest(Point screen) => _layout.Panel.Contains(screen);
 
@@ -202,6 +205,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
         _shipmentEta = pv.ShipmentEtaTicks; _shipmentPayload = pv.NextShipmentPayload; _shipmentDecay = pv.ShipmentDecayStep;
         _shipmentShown = ShipmentReadout.Shown(_shipmentEta, _shipmentPayload);
         _layout = SidebarLayout.Compute(windowWidth, windowHeight, _ui, SidebarTabs.CountFor(_hasAircraft), _supplyShown, _shipmentShown, _source.Map.Width, _source.Map.Height, UiScale.TextFactor, BigCameos);
+        if (Hidden) _layout = _layout.Hidden(windowWidth, windowHeight);   // S66 U-13: the map takes the whole window
         _mouse = input.MousePosition;
         _tooltip = null;
         HoveredArchiveId = null;   // QOL-19

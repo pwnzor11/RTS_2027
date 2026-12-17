@@ -37,6 +37,7 @@ public static class AlertInfo
         AlertKind.ProductionBlocked => UiText.Get(UiText.AlertProductionBlocked),
         AlertKind.HarvesterIdle => UiText.Get(UiText.AlertHarvesterIdle),
         AlertKind.EnemySpotted => "Enemy spotted",
+        AlertKind.StorageFull => "Storage full",
         _ => kind.ToString(),
     };
 
@@ -44,7 +45,7 @@ public static class AlertInfo
     public static AlertTone Tone(AlertKind kind) => kind switch
     {
         AlertKind.BaseUnderAttack or AlertKind.UnitUnderAttack or AlertKind.HarvesterUnderAttack or AlertKind.BuildingLost or AlertKind.UnitLost => AlertTone.Danger,
-        AlertKind.LowPower or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.HarvesterIdle or AlertKind.EnemySpotted => AlertTone.Warning,
+        AlertKind.LowPower or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.HarvesterIdle or AlertKind.EnemySpotted or AlertKind.StorageFull => AlertTone.Warning,
         _ => AlertTone.Good,
     };
 
@@ -54,7 +55,7 @@ public static class AlertInfo
     /// <summary>True when the same alert in different places counts as different (attacks, losses, superweapons); false when one line serves the whole map.</summary>
     public static bool PerArea(AlertKind kind) => kind switch
     {
-        AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower
+        AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower or AlertKind.StorageFull
             or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked => false,
         _ => true,
     };
@@ -62,13 +63,14 @@ public static class AlertInfo
     /// <summary>Whether the last-alert key can jump to this kind (it needs a place; routine "ready" alerts are left out so they cannot bury an attack).</summary>
     public static bool InJumpList(AlertKind kind) => kind switch
     {
-        AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower
+        AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower or AlertKind.StorageFull
             or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked => false,
         _ => true,
     };
 
     /// <summary>Whether a merged line shows "x3" (not for a state like low power).</summary>
-    public static bool ShowsCount(AlertKind kind) => kind != AlertKind.LowPower && kind != AlertKind.ProductionIdle && kind != AlertKind.ProductionBlocked;
+    public static bool ShowsCount(AlertKind kind) => kind != AlertKind.LowPower && kind != AlertKind.ProductionIdle && kind != AlertKind.ProductionBlocked
+        && kind != AlertKind.StorageFull;
 
     /// <summary>Minimum sim ticks between two counted occurrences of the same alert in the same area (the rate limit).</summary>
     public static int IntervalTicks(AlertKind kind) => kind switch
@@ -78,6 +80,7 @@ public static class AlertInfo
         AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.HarvesterIdle => 30 * TicksPerSecond,   // M13-15: a nag, not a siren
         AlertKind.SuperweaponReady or AlertKind.SuperweaponLaunched => 10 * TicksPerSecond,
         AlertKind.EnemySpotted => 15 * TicksPerSecond,   // S47: one line per area, not one per scout
+        AlertKind.StorageFull => 30 * TicksPerSecond,   // S66 U-13: a state, repeated slowly at most
         _ => 2 * TicksPerSecond,
     };
 }

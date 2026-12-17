@@ -62,12 +62,12 @@ public sealed partial class Simulation
     {
         EnsureLifelineTypes();
         bool[] bld = _lifelineBuilding!, veh = _lifelineVehicle!;
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && _buildings.Health[i] > 0
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && _buildings.Health[i] > 0
                 && _garrison.HomeOwner[i] == GarrisonState.NoOwner && bld[_buildings.TypeIndex[i]]) return true;
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _units.Player[v] != player || _units.Health[v] <= 0) continue;
+            if (_units.Player[v] != player || _units.Health[v] <= 0) continue;
             int t = _units.TypeIndex[v];
             if (_rigs.IsPackedRig(v))
             {

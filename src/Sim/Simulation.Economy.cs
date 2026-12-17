@@ -55,8 +55,8 @@ public sealed partial class Simulation
     public int StorageCap(byte player)
     {
         int cap = 0;
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player && _buildings.Health[i] > 0)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player && _buildings.Health[i] > 0)
                 cap += RulesOf(player).Buildings[_buildings.TypeIndex[i]].Storage;
         return cap;
     }
@@ -158,9 +158,9 @@ public sealed partial class Simulation
 
         int n = _players.Count;
         Span<int> powerOut = stackalloc int[n], powerUse = stackalloc int[n], storage = stackalloc int[n];
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _buildings.Health[i] <= 0) continue;
+            if (_buildings.Health[i] <= 0) continue;
             byte p = _buildings.Player[i];
             BuildingType bt = RulesOf(p).Buildings[_buildings.TypeIndex[i]];
             if (bt.Power > 0) powerOut[p] += bt.Power; else powerUse[p] -= bt.Power;

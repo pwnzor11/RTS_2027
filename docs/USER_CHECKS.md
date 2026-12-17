@@ -1048,3 +1048,23 @@ Firewall prompt on the first Host, one game over Wi-Fi, the co-op steps of sessi
   installs to Program Files\40 Years After; the "Allow LAN games through Windows Firewall" box adds the rule "40 Years After LAN (UDP)";
   uninstalling removes it (and the old "RTS_2027 LAN (UDP)" rule).
 - **Field Manual:** the cover reads "40 YEARS AFTER"; the keyboard reference runs over two pages (147-148) with nothing cut off.
+
+## Session 66 (2026-12-17) — parked items before 1.0 (D-405..D-414)
+1. **Developer notes (Debug build):** `dotnet run --project src/Game`. In a skirmish press Ctrl+F1, type a note, press Enter. A PNG and a JSON
+   file appear in `.devnotes/`. The PNG must not show the note window. Esc closes the window without saving. Your units must not react to typing.
+2. **No notes in Release:** `dotnet run --project src/Game -c Release`. Ctrl+F1 does nothing special. Plain F1 still lists the controls.
+3. **Processing notes:** in Claude Code, open the repo folder and run `/process-new-notes`. Each note becomes one commit. `git revert <sha>` undoes one.
+4. **Left Behind yard (M-19):** place a Left Behind yard and sell it. Nothing is paid back. The other factions' refineries still pay half.
+5. **AI bases (A-11):** spectate a skirmish (every slot AI) and press F2 for full vision. Authority and Directorate buildings stand touching or at least two
+   cells apart. There are no single-cell alleys. (The Left Behind and the Expedition keep their older spacing and may have them.)
+6. **Unit voices:** select and order units of each faction. Settings > "Unit voices" off returns the clicks.
+7. **Tanker Run (Directorate, choice B of slot 11):** hold the west-shore shallows with three Sappers while a tanker without an escort passes. It stops
+   and counts as sunk. A third tanker cannot be taken.
+8. **Six QoL items (U-13 wave 6), short form of the list in docs/reviews/2026-12-16_s66_qol_pick.md:**
+   - No sound device: the main-menu line shows; plugging the device in and clicking the window clears it.
+   - Storage full: the alert shows once and again only after the stored credits fall below 90 % of the cap and fill up.
+   - Colour-blind health bars (More play options): bars turn blue, yellow and dark.
+   - Hide the sidebar: the map takes the whole window; Off brings the sidebar back.
+   - Idle army button: it shows when combat units are idle; a click selects the next one.
+   - Play again (same settings, new seed): on the game-over menu after a skirmish.
+9. **No sound device:** unplug or disable the output device and start the game. The main menu shows "No sound device found: the game is running without sound."

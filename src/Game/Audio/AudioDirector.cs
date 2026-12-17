@@ -48,8 +48,9 @@ public sealed class AudioDirector
 
     /// <summary>Creates the director. <paramref name="listener"/> gives the camera centre (default <see cref="AudioListener.Position"/>); <paramref name="music"/> is optional.</summary>
     public AudioDirector(SoundBank bank, IAudio audio, Random rng, Func<LeptonCoord?>? listener = null, MusicPlayer? music = null,
-        Func<long>? wallClockMs = null, AmbiencePlayer? ambience = null)
+        Func<long>? wallClockMs = null, AmbiencePlayer? ambience = null, UnitBarks? barks = null)
     {
+        Barks = barks;
         _ambience = ambience;
         _wallClockMs = wallClockMs ?? DefaultWallClock;
         _bank = bank;
@@ -58,6 +59,9 @@ public sealed class AudioDirector
         _listener = listener ?? (() => AudioListener.Position);
         _music = music;
     }
+
+    /// <summary>V-01: the unit voice barks, or null when there is no audio for them. Select and order sounds try a bark first and fall back to the click sounds.</summary>
+    public UnitBarks? Barks { get; }
 
     private static readonly System.Diagnostics.Stopwatch WallWatch = System.Diagnostics.Stopwatch.StartNew();
 
@@ -87,6 +91,7 @@ public sealed class AudioDirector
         foreach (AudioEvent e in _scratch)
         {
             if (IsCombat(e.Kind)) _lastCombatTick = tick;
+            if (e.Kind == AudioEventKind.MoveAck && Barks?.TryBark(_deriver.LastAckWasAttack ? BarkSituation.Attack : BarkSituation.Move) == BarkResult.Played) continue;   // V-01: the bark replaces the click
             Play(e);
         }
 
@@ -102,7 +107,11 @@ public sealed class AudioDirector
     /// Plays an event that has no snapshot trace, such as selecting a unit. Same lookup as derived events, but the cooldown runs on the wall clock,
     /// not the sim clock, so UI sounds still work while the game is paused (S18 GAMEREND-04).
     /// </summary>
-    public void Notify(AudioEventKind kind, LeptonCoord? pos = null) => Play(new AudioEvent(kind, pos), wall: true);
+    public void Notify(AudioEventKind kind, LeptonCoord? pos = null)
+    {
+        if (kind == AudioEventKind.UnitSelect && Barks?.TryBark(BarkSituation.Select) == BarkResult.Played) return;   // V-01: the bark replaces the click
+        Play(new AudioEvent(kind, pos), wall: true);
+    }
 
     /// <summary>
     /// Asks for a music state from a screen outside a game (the briefing, the credits roll). It applies only while no game is on the

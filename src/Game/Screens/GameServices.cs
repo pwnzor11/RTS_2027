@@ -76,6 +76,9 @@ public sealed class GameServices
     /// <summary>The loaded sprite library (the How to Play illustrations draw from it), or null.</summary>
     public SpriteLibrary? Sprites { get; set; }
 
+    /// <summary>U-13 (S66): the no-sound-device notice and its retries, or null when not built.</summary>
+    public Rts.Game.Audio.AudioDeviceWatch? AudioWatch { get; set; }
+
     /// <summary>Asks the shell to apply window settings (full screen, window size) now. Null when there is no window to change.</summary>
     public Action<Settings>? ApplyDisplay { get; set; }
 

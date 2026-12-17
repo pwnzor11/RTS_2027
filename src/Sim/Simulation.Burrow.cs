@@ -56,9 +56,9 @@ public sealed partial class Simulation
     // mission: a diving unit climbs back out, a burrowed one surfaces where it is (Surface mission).
     private void RunBurrowOrphans()
     {
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
         {
-            if (!_units.Slots.IsIndexAlive(i)) continue;
+            // M-28 (s66): live slots only, same ascending order
             ActorLayer layer = _tunnels.VehicleLayer[i];
             if (layer != ActorLayer.Diving && layer != ActorLayer.Burrowed) continue;
             MissionKind m = _units.Mission[i];
@@ -70,9 +70,9 @@ public sealed partial class Simulation
 
     private void RunBuildingMorphs()
     {
-        for (int b = 1; b < _buildings.Capacity; b++)
+        for (int b = _buildings.Slots.NextAlive(1); b < _buildings.Capacity; b = _buildings.Slots.NextAlive(b + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(b) || _tunnels.BuildingMorphType[b] == 0) continue;
+            if (_tunnels.BuildingMorphType[b] == 0) continue;
             if (--_tunnels.BuildingMorphTicks[b] > 0) continue;
             int target = _tunnels.BuildingMorphType[b] - 1;
             _tunnels.BuildingMorphType[b] = 0; _tunnels.BuildingMorphTicks[b] = 0;

@@ -67,6 +67,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private readonly RectRegion _beaconRegion = new(Rectangle.Empty);
     private readonly RectRegion _idleHarvesterRegion = new(Rectangle.Empty);   // M13-15: idle harvester / idle factory buttons
     private readonly RectRegion _idleFactoryRegion = new(Rectangle.Empty);
+    private readonly RectRegion _idleArmyRegion = new(Rectangle.Empty);   // S66 U-13: idle combat units (Settings > More play options)
+    private readonly List<ViewActor> _idleArmy = new();
+    private EntityId _lastIdleArmy;
     private UnpackPlacement? _unpack;         // M6-09: the unpack footprint follows the cursor
     private readonly Selection _selection = new();
     private readonly OrderController? _orders; // null with --demo
@@ -174,6 +177,19 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     // The player this screen plays: 0 in single player, the save's local player for a loaded game, the peer's own player in LAN (M9).
     private byte Me => _sim?.Local ?? SimSnapshotSource.LocalPlayer;
+
+    /// <summary>V-01: the first selected unit that is the local player's (its type tells the unit voice which bark to say), or null. Read-only; for the audio layer.</summary>
+    public UnitView? BarkLeadUnit()
+    {
+        if (_spectatorMode || _selection.Count == 0) return null;
+        UnitKey key = _selection.Units[0];
+        foreach (RenderUnit r in _renderUnits)
+        {
+            if (r.View.Player == Me && UnitKey.Of(r.View) == key) return r.View;
+        }
+
+        return null;
+    }
 
     /// <summary>Creates a sandbox game screen. <paramref name="skirmish"/> supplies the seed (null = the default sandbox seed).</summary>
     public static GameScreen CreateSandbox(GameServices services, bool empty, SkirmishSettings? skirmish)
@@ -354,6 +370,83 @@ public sealed class GameScreen : IScreen, IFocusPausable
     public static GameScreen CreateDemo(GameServices services) =>
         new(services, null, null, () => CreateDemo(services));
 
+#if DEBUG
+    /// <summary>S66-DEVCHAT (Debug builds only): true in a LAN match, where the note window must not pause the game.</summary>
+    public bool IsLanMatch => _lan is not null;
+
+    /// <summary>
+    /// S66-DEVCHAT (Debug builds only): what is being played, the view, the selection and the cursor cell, for a developer note. Read only: it
+    /// looks at the snapshot and the camera and never touches the simulation. Values that are not known are left null; it never throws.
+    /// </summary>
+    public Rts.Game.DevNotes.DevNoteContext DescribeForDevNote()
+    {
+        var none = Array.Empty<Rts.Game.DevNotes.DevNoteUnit>();
+        try
+        {
+            Rts.Game.DevNotes.DevNoteScene scene = DevNoteScene();
+            Rectangle view = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
+            Vector2 centre = _camera.WorldFromScreen(new Point(view.X + view.Width / 2, view.Y + view.Height / 2)) / Camera.CellPx;
+            var camera = new Rts.Game.DevNotes.DevNoteCamera(Math.Round(centre.X, 1), Math.Round(centre.Y, 1), _camera.Zoom);
+            CellCoord cursor = Camera.CellAt(_camera.WorldFromScreen(_mouse));
+            return new Rts.Game.DevNotes.DevNoteContext(nameof(GameScreen), scene, camera, DevNoteSelection(), new Rts.Game.DevNotes.DevNoteCell(cursor.X, cursor.Y));
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or IndexOutOfRangeException or NullReferenceException or KeyNotFoundException)
+        {
+            return new Rts.Game.DevNotes.DevNoteContext(nameof(GameScreen), null, null, none, null);
+        }
+    }
+
+    private Rts.Game.DevNotes.DevNoteScene DevNoteScene()
+    {
+        if (_sim is null) return new Rts.Game.DevNotes.DevNoteScene("demo");
+        string kind = _mission is not null ? "mission" : _skirmishMode ? "skirmish" : "sandbox";
+        Rts.Data.MapGenParams? gen = Skirmish?.Map.Generated;
+        ulong? mapSeed = gen?.Seed ?? (Skirmish is null && kind == "sandbox" ? SimSnapshotSource.DefaultSeed : null);
+        ulong? simSeed = _missionGame is { } mg ? mg.Def.Seed : Skirmish?.SimSeed;
+        int? aiTier = Skirmish?.Slots.FirstOrDefault(sl => sl.Kind == SlotKind.Ai)?.AiTier;
+        string? faction = null;
+        try { faction = _sim.Sim.HudFor(Me).Faction.ToString(); }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or IndexOutOfRangeException) { /* a spectator or odd slot: unknown */ }
+        return new Rts.Game.DevNotes.DevNoteScene(kind, _missionGame?.Def.Id, _sim.Map.Name, gen?.Biome.ToString(), mapSeed, simSeed, gen?.Layout, aiTier, faction, _sim.Tick);
+    }
+
+    // The selected units (up to 20) with their rules id and cell, then the selected building when there is one and room is left.
+    private IReadOnlyList<Rts.Game.DevNotes.DevNoteUnit> DevNoteSelection()
+    {
+        var list = new List<Rts.Game.DevNotes.DevNoteUnit>();
+        if (_sim is null) return list;
+        SimRules rules = _sim.Rules;
+        SimSnapshot snap = _sim.Current;
+        foreach (UnitKey key in _selection.Units)
+        {
+            if (list.Count >= Rts.Game.DevNotes.DevNoteContext.Max) break;
+            foreach (UnitView u in snap.Units)
+            {
+                if (u.Id != key.Id || UnitKey.Of(u) != key) continue;
+                bool vehicle = u.Kind == UnitKind.Vehicle;
+                int count = vehicle ? rules.Vehicles.Count : rules.Infantry.Count;
+                string type = (uint)u.TypeIndex < (uint)count ? (vehicle ? rules.Vehicles[u.TypeIndex].Id : rules.Infantry[u.TypeIndex].Id) : "unknown";
+                CellCoord cell = u.Position.ToCell();
+                list.Add(new Rts.Game.DevNotes.DevNoteUnit(type, u.Id.ToString(), cell.X, cell.Y));
+                break;
+            }
+        }
+
+        if (list.Count < Rts.Game.DevNotes.DevNoteContext.Max && !_selectedBuilding.IsNone)
+        {
+            foreach (BuildingView b in snap.Buildings)
+            {
+                if (b.Id != _selectedBuilding) continue;
+                string type = (uint)b.TypeIndex < (uint)rules.Buildings.Count ? rules.Buildings[b.TypeIndex].Id : "unknown";
+                list.Add(new Rts.Game.DevNotes.DevNoteUnit(type, b.Id.ToString(), b.Cell.X, b.Cell.Y));
+                break;
+            }
+        }
+
+        return list;
+    }
+#endif
+
     /// <inheritdoc />
     public bool BlocksUpdateBelow => true;
 
@@ -473,6 +566,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_superweapon.Buttons.Count > 0 && input.LeftPressed) ClickSuperweaponButton(input);
         if (input.LeftPressed && _idleHarvesterRegion.HitTest(input.MousePosition)) { JumpToIdleHarvester(); input.ConsumeLeft(); }   // M13-15
         else if (input.LeftPressed && _idleFactoryRegion.HitTest(input.MousePosition)) { JumpToIdleFactory(); input.ConsumeLeft(); }
+        else if (input.LeftPressed && _idleArmyRegion.HitTest(input.MousePosition)) { JumpToIdleArmy(); input.ConsumeLeft(); }   // S66 U-13
         if (_specPanel is not null && _spec is not null && input.LeftPressed)
         {
             int row = _specPanel.RowAt(input.MousePosition, _s.UiScale);
@@ -489,6 +583,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             input.ConsumeMouseOver(_beaconRegion);
             input.ConsumeMouseOver(_idleHarvesterRegion);
             input.ConsumeMouseOver(_idleFactoryRegion);
+            input.ConsumeMouseOver(_idleArmyRegion);
             input.ConsumeMouseOver(_hudRegion);
             if (_card is not null) input.ConsumeMouseOver(_card);   // M11-04: clicks on the card never reach the map
             if (_mission is not null) input.ConsumeMouseOver(_mission.ObjectivesRegion);
@@ -537,6 +632,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             return;
         }
 
+        if (_sidebar is not null) _sidebar.Hidden = _s.Settings.HideSidebar;   // S66 U-13
         _sidebar?.Update(input, _camera, _s.Viewport.Width, _s.Viewport.Height, _s.UiFactor);
         HandlePackKeyAndPlacement(input);   // M6-09: K, and the unpack footprint on the map
         HandleBeaconTarget(input);          // S44 M-15: the map click after "Drop beacon"
@@ -739,7 +835,11 @@ public sealed class GameScreen : IScreen, IFocusPausable
                     _sampler.Timeline, restartable: false, retry: _lan.CanRetry ? RetryCoop : null)));   // C-04-04: the co-op host may retry after a loss
                 return;
             }
-            _s.Screens.Push(new GameOverScreen(_s, _restart, GameOverHeadline(), table, _spectatorMode, () => _sim?.SaveReplay(), _sampler.Timeline));
+            // S66 U-13: a single-player skirmish also offers Play again with the same settings and a new seed.
+            Func<IScreen>? again = _skirmishMode && !_spectatorMode && _mission is null && Skirmish is { } current
+                ? () => CreateSkirmish(_s, current.WithNewSeed(NewGameSeed())) : null;
+            _s.Screens.Push(new GameOverScreen(_s, _restart, GameOverHeadline(), table, _spectatorMode, () => _sim?.SaveReplay(), _sampler.Timeline,
+                playAgain: again));
         }
     }
 
@@ -751,6 +851,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         var frame = new SceneFrame(snapshot, _renderUnits, projectiles, _sim?.Sim, _sim?.Rules, _overlays, _selection, DragRectangle(), _groups);
 
         _s.Scene.HealthBarsAlways = HealthBarHold.Always(_s.Settings.HealthBarsAlways, _healthHeld);   // S58 U-13: Alt + H shows every bar while held
+        _s.Scene.HealthBarsColourBlind = _s.Settings.ColourBlindHealthBars;   // S66 U-13
         _s.Scene.LargerInfantry = _s.Settings.LargerInfantry;   // D-184
         _s.Scene.WeatherEnabled = _s.Settings.Weather;   // M10-12
         _s.Scene.ShakeEnabled = _s.Settings.ScreenShake;   // M10-14
@@ -781,9 +882,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (!_hudHidden) _card?.Draw(sb, _s.Pixel, _mouse, _orders is { AttackMoveArmed: true });   // M11-04
         if (!_hudHidden) DrawToast(sb);   // D-205
         _chat.Draw(sb, _s.Pixel, _s.UiScale, new Point(8, _s.Viewport.Height - Hud.HeightOf(1, _s.UiScale) - 12), _s.Viewport.Width - 16);
-        if (!_hudHidden) _sidebar?.Draw(sb, _s.Pixel, snapshot);   // QOL-18
-        if (!_hudHidden && _mission is not null && _sidebar is not null) _mission.Guidance.DrawMinimap(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);   // M11-05
-        if (!_hudHidden && _sidebar is not null) _alerts.DrawMinimapPings(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight, snapshot.Tick);   // M11-10d
+        if (!_hudHidden) _sidebar?.Draw(sb, _s.Pixel, snapshot);   // QOL-18 (S66 U-13: a hidden sidebar draws nothing; its layout is empty)
+        if (!_hudHidden && _mission is not null && _sidebar is { Hidden: false }) _mission.Guidance.DrawMinimap(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);   // M11-05
+        if (!_hudHidden && _sidebar is { Hidden: false }) _alerts.DrawMinimapPings(sb, _s.Pixel, _sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight, snapshot.Tick);   // M11-10d
         if (!_hudHidden) DrawPings(sb, snapshot, false);   // A43-QOL-09
         if (!_hudHidden)   // QOL-18: the map buttons go with the HUD
         {
@@ -816,7 +917,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         _card.SellArmed = _sellConfirm.IsArmed(_selectedBuilding, _nowMs);   // D-205
         if (!_card.Visible || !input.LeftPressed || _dragStart is not null) return;
         // GAMEUI-01: the corner map buttons are drawn over the card at large UI scales, so they get the click where they overlap.
-        Rectangle[] over = { _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds };
+        Rectangle[] over = { _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds, _idleArmyRegion.Bounds };
         Rts.Game.Ui.Card.CardAction action = _card.Click(input.MousePosition, input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift), over);
         if (!action.Consumed) return;
         input.ConsumeLeft();
@@ -918,12 +1019,17 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private readonly List<GameAlert> _idleAlerts = new();
     private EntityId _lastIdleHarvester, _lastIdleFactory;
 
+    // S66 U-13: a seed for a new game, drawn when the player picks Play again. Front end only: the game then runs from that seed as any other.
+    private static ulong NewGameSeed() => (ulong)Random.Shared.NextInt64(1, long.MaxValue);
+
     private void UpdateIdle(InputFrame input, bool typing)
     {
         _idleHarvesters.Clear();
         _idleFactories.Clear();
         _idleHarvesterRegion.Bounds = Rectangle.Empty;
         _idleFactoryRegion.Bounds = Rectangle.Empty;
+        _idleArmyRegion.Bounds = Rectangle.Empty;
+        _idleArmy.Clear();
         _harvestersTotal = _harvestersWorking = 0;
         if (_sim is null || !_skirmishMode || _spectatorMode || _gameOverShown) return;
         _sim.Sim.ViewFor(Me).CopyOwn(_ownScratch);
@@ -932,12 +1038,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
         foreach (ViewActor a in _ownScratch) if (IdleFinder.IsHarvester(a, _sim.Rules)) _harvestersTotal++;   // QOL-04
         _harvestersWorking = Math.Max(0, _harvestersTotal - _idleHarvesters.Count);
         IdleFinder.Factories(_ownScratch, _sim.Rules, hud, _idleFactories);
+        if (_s.Settings.IdleArmyButton) IdleFinder.Army(_ownScratch, _sim.Rules, _idleArmy);   // S66 U-13: off by default
         _idleAlerts.Clear();
         _idleWatch.Observe(_source.Current.Tick, _ownScratch, _sim.Rules, hud, _idleAlerts);
         foreach (GameAlert a in _idleAlerts) if (!Rts.Game.Ui.Alerts.AlertMix.Active.IsMuted(Rts.Game.Ui.Alerts.AlertMix.CategoryOf(a.Kind))) _alerts.Log.Add(a);   // QOL-12
 
         if (_idleHarvesters.Count > 0) _idleHarvesterRegion.Bounds = IdleButtonRect(0, IdleHarvesterCaption());
         if (_idleFactories.Count > 0) _idleFactoryRegion.Bounds = IdleButtonRect(1, IdleFactoryCaption());
+        if (_idleArmy.Count > 0) _idleArmyRegion.Bounds = IdleButtonRect(2, IdleArmyCaption());   // S66 U-13
         if (typing) return;
         if (input.ConsumePressed(GameAction.IdleHarvester)) JumpToIdleHarvester();
         if (input.ConsumePressed(GameAction.IdleFactory)) JumpToIdleFactory();
@@ -945,6 +1053,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     private string IdleHarvesterCaption() => UiText.Format(UiText.IdleHarvesterButton, "count", _idleHarvesters.Count.ToString(System.Globalization.CultureInfo.InvariantCulture))
         .Replace("{key}", KeyNames.Of(GameKeys.Active.Get(GameAction.IdleHarvester)), StringComparison.Ordinal);
+
+    private string IdleArmyCaption() => UiText.Format(UiText.IdleArmyButton, "count", _idleArmy.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));   // S66 U-13
 
     private string IdleFactoryCaption() => UiText.Format(UiText.IdleFactoryButton, "count", _idleFactories.Count.ToString(System.Globalization.CultureInfo.InvariantCulture))
         .Replace("{key}", KeyNames.Of(GameKeys.Active.Get(GameAction.IdleFactory)), StringComparison.Ordinal);
@@ -971,6 +1081,21 @@ public sealed class GameScreen : IScreen, IFocusPausable
         ClearBuildingSelection();
         _selection.Replace(new[] { new UnitKey(h.Kind, h.Id) });
         CentreCameraOn(Camera.CentreOf(h.Cell));
+    }
+
+    // S66 U-13: the next idle combat unit (slot order, wrapping), selected and centred like the idle harvester.
+    private void JumpToIdleArmy()
+    {
+        if (_sim is null || IdleFinder.Next(_idleArmy, _lastIdleArmy) is not { } u)
+        {
+            _toast.Show(UiText.Get(UiText.NoIdleArmy), _nowMs);
+            return;
+        }
+
+        _lastIdleArmy = u.Id;
+        ClearBuildingSelection();
+        _selection.Replace(new[] { new UnitKey(u.Kind, u.Id) });
+        CentreCameraOn(Camera.CentreOf(u.Cell));
     }
 
     private void JumpToIdleFactory()
@@ -1013,6 +1138,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         var scale = _s.UiScale;
         if (_idleHarvesters.Count > 0) DrawIdleButton(sb, _idleHarvesterRegion.Bounds, IdleHarvesterCaption(), scale);
         if (_idleFactories.Count > 0) DrawIdleButton(sb, _idleFactoryRegion.Bounds, IdleFactoryCaption(), scale);
+        if (_idleArmy.Count > 0) DrawIdleButton(sb, _idleArmyRegion.Bounds, IdleArmyCaption(), scale);   // S66 U-13
     }
 
     private void DrawIdleButton(SpriteBatch sb, Rectangle r, string caption, UiUnit scale)
@@ -1952,7 +2078,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     {
         _pings.Prune(_nowMs);
         if (_pings.Pings.Count == 0) return;
-        MinimapMath? mini = world || _sidebar is null ? null : MinimapMath.Fit(_sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);
+        MinimapMath? mini = world || _sidebar is null or { Hidden: true } ? null : MinimapMath.Fit(_sidebar.Layout.Minimap, snapshot.MapWidth, snapshot.MapHeight);
         foreach (MapPing p in _pings.Pings)
         {
             Color c = p.Player == Me ? new Color(0xF0, 0xD0, 0x40) : new Color(0x60, 0xD0, 0xF0);
@@ -2656,7 +2782,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         {
             Rectangle mapView = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
             Rectangle banner = _mission is null ? Rectangle.Empty : new Rectangle(_mission.ObjectivesRegion.Bounds.X, _mission.ObjectivesRegion.Bounds.Y, _mission.ObjectivesRegion.Bounds.Width, _mission.ObjectivesRegion.Bounds.Height + 48);
-            _alerts.DrawStack(sb, _s.Pixel, mapView, scale, snapshot.Tick, new[] { banner, _hudRegion.Bounds, _swRegion.Bounds, _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds, _specRegion.Bounds });
+            _alerts.DrawStack(sb, _s.Pixel, mapView, scale, snapshot.Tick, new[] { banner, _hudRegion.Bounds, _swRegion.Bounds, _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds, _idleArmyRegion.Bounds, _specRegion.Bounds });
         }
     }
 }

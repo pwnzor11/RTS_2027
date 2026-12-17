@@ -325,7 +325,7 @@ Source: docs/reviews/2026-11-07_owner_campaign_feedback.md. Audit: docs/reviews/
 - [x] M15-05 Data and campaign (D-311): Sonar Nets sonar range, edge reinforcements on free cells, auth_04 aircraft, Cistern and Tank Farm, commander stale window
 - [x] M15-06 Text matches data; Field Manual and quick reference rebuilt (D-311)
 - [x] M15-07 20 QoL items (D-313) + superweapon button/range + Repairing line + update check off by default (D-312)
-- [x] M15-08 Render allocations and culling (D-314); [ ] M15-09 sim spatial index (later, own session)
+- [x] M15-08 Render allocations and culling (D-314); [x] M15-09 sim spatial index (later, own session) (s66, D-409; two parts not done, see D-409)
 - [x] M15-10 Art pass (D-315): 67 buildings (63 with detail + 8-frame idle, 2 turret-facing sheets and 2 ruins detail only), 24 vehicles move state, 11 Authority/Directorate infantry variant C, terrain detail on four biomes
 - [x] M15-11 Expedition + Left Behind infantry fan-out (11 units; done s45, 6ee64d1, rendered on the cluster; the line was stale until s61)
 - [x] M15-12 Smoke without bubbles (D-316): volumetric plume and puffs, no baked sphere smoke, noise-broken decals, half the Mountains snow
@@ -408,7 +408,7 @@ Art pass, music/SFX, balance, installer.
 - [x] M13-36 Ash Plains river crossings are road decks (s37, D-281)
 - [x] M11-30 Objective guidance: every active objective in the bar, one guided highlight, complete/failed banners, markers for every objective (s37, D-283)
 - [x] M11-31 In-universe on-screen text pass, text scanner and tests (s37, D-284; telegram briefing style waits for the owner)
-- [~] M10-27 Radio voice silent on the owner's PC: diagnostics added (s37, D-285); root cause waits for the owner's next log — owner check, not needed for 1.0 (D-401)
+- [~] M10-27 Radio voice silent on the owner's PC: diagnostics added (s37, D-285); root cause waits for the owner's next log — owner check before `v1.0.0` (D-405, D-414; s66: the PC log shows the whole audio device failed on 2026-12-01)
   (s63: the voice path works in the Linux game window, lines play and sound comes out; so the cause is on the owner's PC)
 
 ## M17 · Version 1.0 (session 65, D-400)
@@ -421,3 +421,16 @@ Art pass, music/SFX, balance, installer.
 - [x] M17-08 The game is called "40 Years After" (visible name; D-402)
 - [x] M17-09 Saves and replays only load in the build that made them; campaign progress carries over (D-404)
 - [ ] M17-06 Tag `v1.0.0` (after rc1 is checked)
+
+## M18 · Session 66: parked items before 1.0 (D-405..D-417)
+- [x] M18-01 Developer notes: Ctrl+F1 in Debug builds, notes processed by `/process-new-notes` (D-406)
+- [x] M18-02 M-19 Left Behind yard: a sold building never pays back more than its price less its free unit (D-407)
+- [x] M18-03 A-11 AI base sites of the Authority and the Directorate leave no 1-wide gaps; the Left Behind and the Expedition keep their pre-s66 spacing rules (D-408, D-416)
+- [x] M18-04 M-28 sim speed-up with identical results; two parts not done (D-409)
+- [x] M18-05 V-01 unit voice barks: code and 72 lines done (D-410); audio rendered on the cluster (72 files, 847 KiB)
+- [x] M18-06 dir_11b "Tanker Run" scripted capture of up to two tankers (Q-C03-1, D-411)
+- [x] M18-07 U-13 wave 6: six quality-of-life items (D-412)
+- [x] M18-08 A-10 LLM commander rerun on the 1.0 candidate, closed (D-413)
+- [x] M18-09 V-07 generated sound effects confirmed CC0 (D-413)
+- [x] M18-10 Balance pass (D-415..D-417, docs/balance/s66_session.md): tier-3 table 23 of 24 rows in band on the final build; Left Behind tier 1 and Directorate tiers 4-5 repaired; unit numbers unchanged; open: Left Behind tiers 4-5, tier 5 across factions, draws, layout 2
+- [x] M18-11 Tag `v1.0.0-rc1` on the s66 merge commit (D-405); `v1.0.0` after the owner checks

@@ -124,7 +124,10 @@ public class MatchupKeysTests
         // S55 (D-367): plus two biome-scoped retreat floors.
         // S59 (D-384): plus layout-1 biome cells.
         // S64 (D-399): plus the layout-1 Expedition v Authority table (tier rows only); the layout-2 one gained tier rows too.
-        Assert.Equal(7, keys.Matchups.Count);
+        // S66 (D-415): plus 16 tier-only tables (Left Behind tiers 1-2 and Directorate tiers 4-5, against each of the four factions, on both layouts).
+        Assert.Equal(23, keys.Matchups.Count);
+        Assert.Equal(8, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 2 }));
+        Assert.Equal(8, keys.Matchups.Count(m => m.Faction == Dir && m.Biome is null && m.Tiers is { Count: 2 }));
         Assert.Contains(new MatchupOverride(2, Exp, Dir, AaNeedsAir: 1), keys.Matchups);
         Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Exp && m.Enemy == Auth && m.Biome is null && m.AaCapBeforeAir == 7 && m.Tiers is { Count: 2 });
         Assert.Contains(keys.Matchups, m => m.Layout == 1 && m.Faction == Exp && m.Enemy == Auth && m.Biome is null && m.AaCapBeforeAir is null && m.Tiers is { Count: 2 });

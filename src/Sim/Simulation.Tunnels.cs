@@ -263,9 +263,9 @@ public sealed partial class Simulation
         List<TunnelQueueEntry> queue = _tunnels.Queue;
         if (queue.Count == 0) return;
         int cap = Setup.Rules.Tunnels.NetworkCapPoints;
-        for (int b = 1; b < _buildings.Capacity; b++)
+        for (int b = _buildings.Slots.NextAlive(1); b < _buildings.Capacity; b = _buildings.Slots.NextAlive(b + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(b) || BuildingTypeAt(b).Entrance == TunnelSize.None) continue;
+            if (BuildingTypeAt(b).Entrance == TunnelSize.None) continue;
             EntityId id = _buildings.Slots.IdOf(b);
             int head = -1;
             for (int q = 0; q < queue.Count; q++)
@@ -380,9 +380,9 @@ public sealed partial class Simulation
 
     private void RetargetWalkers(MobileStore store, ActorKind kind, EntityId lost, byte owner, LeptonCoord from)
     {
-        for (int i = 1; i < store.Capacity; i++)
+        for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
         {
-            if (!store.Slots.IsIndexAlive(i) || store.Mission[i] != MissionKind.EnterTunnel || store.Target[i] != lost) continue;
+            if (store.Mission[i] != MissionKind.EnterTunnel || store.Target[i] != lost) continue;
             EntityId next = NearestTunnelNode(owner, from, TunnelSizeOf(kind, i), lost);
             if (next.IsNone) { if (store.NextMission[i] == MissionKind.None) Queue(store, i, MissionKind.Guard, default, default); continue; }
             store.Target[i] = next;

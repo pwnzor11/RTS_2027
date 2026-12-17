@@ -18,6 +18,7 @@ public sealed class AlertDeriver
 
     private readonly Func<UnitView, bool> _isHarvester;
     private readonly Func<byte, bool> _isEnemy;
+    private bool _storageFull;   // S66 U-13: latched once "Storage full" is raised; re-armed below 90 percent of the cap
 
     /// <summary>
     /// Creates the deriver. <paramref name="isHarvester"/> tells whether a unit is a harvester (null = none is); <paramref name="isEnemy"/> tells
@@ -42,6 +43,7 @@ public sealed class AlertDeriver
         if (Has(AudioEventKind.LowPower)) alerts.Add(new GameAlert(AlertKind.LowPower, tick));
         if (Has(AudioEventKind.UpgradeComplete)) alerts.Add(new GameAlert(AlertKind.UpgradeComplete, tick));    // M13-15 (the sound already exists)
         if (Has(AudioEventKind.LowFunds)) alerts.Add(new GameAlert(AlertKind.ProductionBlocked, tick));         // M13-15: the stalled-queue event
+        DeriveStorage(f.CurrentHud, tick, alerts);
         if (!stepped) return;
 
         IReadOnlyList<FxEvent> fx = cur.FxEvents ?? Array.Empty<FxEvent>();
@@ -128,6 +130,24 @@ public sealed class AlertDeriver
                 alerts.Add(new GameAlert(AlertKind.SuperweaponLaunched, tick, e.Pos));
                 break;
             }
+        }
+    }
+
+    /// <summary>
+    /// S66 U-13: "Storage full" once when the local player's stored credits reach the storage cap (a cap of 0 means no silo, so nothing).
+    /// It is raised again only after the stored credits fall below 90 percent of the cap and fill up once more. Reads the HUD only.
+    /// </summary>
+    private void DeriveStorage(PlayerHud? hud, int tick, List<GameAlert> alerts)
+    {
+        if (hud is not { StorageCap: > 0 } h) return;
+        if (!_storageFull && h.Stored >= h.StorageCap)
+        {
+            _storageFull = true;
+            alerts.Add(new GameAlert(AlertKind.StorageFull, tick));
+        }
+        else if (_storageFull && h.Stored * 10L < h.StorageCap * 9L)
+        {
+            _storageFull = false;
         }
     }
 

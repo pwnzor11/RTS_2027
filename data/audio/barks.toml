@@ -1,0 +1,581 @@
+# Unit voice barks (V-01): short acknowledgement lines spoken when a unit is selected or ordered.
+# 4 factions x 2 sets (infantry; vehicle = vehicles, ships and aircraft) x 3 situations (select, move, attack) x 3 lines = 72 lines.
+# Audio is generated offline by tools/voice/kokoro_batch.py --barks (voices in tools/voice/barks.json) into data/audio/<file>.
+# Until a file exists the game plays the click sounds instead (data/audio/sounds.toml). The game picks the three lines in turn (view-side counter).
+version = 1
+
+[[bark]]
+id = "authority_infantry_select_1"
+faction = "authority"
+set = "infantry"
+situation = "select"
+text = "Squad ready."
+file = "voice/barks/authority/infantry_select_1.ogg"
+
+[[bark]]
+id = "authority_infantry_select_2"
+faction = "authority"
+set = "infantry"
+situation = "select"
+text = "Standing by."
+file = "voice/barks/authority/infantry_select_2.ogg"
+
+[[bark]]
+id = "authority_infantry_select_3"
+faction = "authority"
+set = "infantry"
+situation = "select"
+text = "Citizen in service."
+file = "voice/barks/authority/infantry_select_3.ogg"
+
+[[bark]]
+id = "authority_infantry_move_1"
+faction = "authority"
+set = "infantry"
+situation = "move"
+text = "Moving out."
+file = "voice/barks/authority/infantry_move_1.ogg"
+
+[[bark]]
+id = "authority_infantry_move_2"
+faction = "authority"
+set = "infantry"
+situation = "move"
+text = "Proceeding."
+file = "voice/barks/authority/infantry_move_2.ogg"
+
+[[bark]]
+id = "authority_infantry_move_3"
+faction = "authority"
+set = "infantry"
+situation = "move"
+text = "Route noted."
+file = "voice/barks/authority/infantry_move_3.ogg"
+
+[[bark]]
+id = "authority_infantry_attack_1"
+faction = "authority"
+set = "infantry"
+situation = "attack"
+text = "Engaging."
+file = "voice/barks/authority/infantry_attack_1.ogg"
+
+[[bark]]
+id = "authority_infantry_attack_2"
+faction = "authority"
+set = "infantry"
+situation = "attack"
+text = "Firing."
+file = "voice/barks/authority/infantry_attack_2.ogg"
+
+[[bark]]
+id = "authority_infantry_attack_3"
+faction = "authority"
+set = "infantry"
+situation = "attack"
+text = "Target marked."
+file = "voice/barks/authority/infantry_attack_3.ogg"
+
+[[bark]]
+id = "authority_vehicle_select_1"
+faction = "authority"
+set = "vehicle"
+situation = "select"
+text = "Convoy ready."
+file = "voice/barks/authority/vehicle_select_1.ogg"
+
+[[bark]]
+id = "authority_vehicle_select_2"
+faction = "authority"
+set = "vehicle"
+situation = "select"
+text = "Crew standing by."
+file = "voice/barks/authority/vehicle_select_2.ogg"
+
+[[bark]]
+id = "authority_vehicle_select_3"
+faction = "authority"
+set = "vehicle"
+situation = "select"
+text = "Engine warm."
+file = "voice/barks/authority/vehicle_select_3.ogg"
+
+[[bark]]
+id = "authority_vehicle_move_1"
+faction = "authority"
+set = "vehicle"
+situation = "move"
+text = "Rolling."
+file = "voice/barks/authority/vehicle_move_1.ogg"
+
+[[bark]]
+id = "authority_vehicle_move_2"
+faction = "authority"
+set = "vehicle"
+situation = "move"
+text = "Route confirmed."
+file = "voice/barks/authority/vehicle_move_2.ogg"
+
+[[bark]]
+id = "authority_vehicle_move_3"
+faction = "authority"
+set = "vehicle"
+situation = "move"
+text = "Under way."
+file = "voice/barks/authority/vehicle_move_3.ogg"
+
+[[bark]]
+id = "authority_vehicle_attack_1"
+faction = "authority"
+set = "vehicle"
+situation = "attack"
+text = "Guns on target."
+file = "voice/barks/authority/vehicle_attack_1.ogg"
+
+[[bark]]
+id = "authority_vehicle_attack_2"
+faction = "authority"
+set = "vehicle"
+situation = "attack"
+text = "Firing now."
+file = "voice/barks/authority/vehicle_attack_2.ogg"
+
+[[bark]]
+id = "authority_vehicle_attack_3"
+faction = "authority"
+set = "vehicle"
+situation = "attack"
+text = "Engaging."
+file = "voice/barks/authority/vehicle_attack_3.ogg"
+
+[[bark]]
+id = "directorate_infantry_select_1"
+faction = "directorate"
+set = "infantry"
+situation = "select"
+text = "In service."
+file = "voice/barks/directorate/infantry_select_1.ogg"
+
+[[bark]]
+id = "directorate_infantry_select_2"
+faction = "directorate"
+set = "infantry"
+situation = "select"
+text = "Awaiting direction."
+file = "voice/barks/directorate/infantry_select_2.ogg"
+
+[[bark]]
+id = "directorate_infantry_select_3"
+faction = "directorate"
+set = "infantry"
+situation = "select"
+text = "Shift reporting."
+file = "voice/barks/directorate/infantry_select_3.ogg"
+
+[[bark]]
+id = "directorate_infantry_move_1"
+faction = "directorate"
+set = "infantry"
+situation = "move"
+text = "By your word."
+file = "voice/barks/directorate/infantry_move_1.ogg"
+
+[[bark]]
+id = "directorate_infantry_move_2"
+faction = "directorate"
+set = "infantry"
+situation = "move"
+text = "Moving quietly."
+file = "voice/barks/directorate/infantry_move_2.ogg"
+
+[[bark]]
+id = "directorate_infantry_move_3"
+faction = "directorate"
+set = "infantry"
+situation = "move"
+text = "Going up."
+file = "voice/barks/directorate/infantry_move_3.ogg"
+
+[[bark]]
+id = "directorate_infantry_attack_1"
+faction = "directorate"
+set = "infantry"
+situation = "attack"
+text = "Reclaiming it."
+file = "voice/barks/directorate/infantry_attack_1.ogg"
+
+[[bark]]
+id = "directorate_infantry_attack_2"
+faction = "directorate"
+set = "infantry"
+situation = "attack"
+text = "Order restored."
+file = "voice/barks/directorate/infantry_attack_2.ogg"
+
+[[bark]]
+id = "directorate_infantry_attack_3"
+faction = "directorate"
+set = "infantry"
+situation = "attack"
+text = "Firing, by order."
+file = "voice/barks/directorate/infantry_attack_3.ogg"
+
+[[bark]]
+id = "directorate_vehicle_select_1"
+faction = "directorate"
+set = "vehicle"
+situation = "select"
+text = "Crew in service."
+file = "voice/barks/directorate/vehicle_select_1.ogg"
+
+[[bark]]
+id = "directorate_vehicle_select_2"
+faction = "directorate"
+set = "vehicle"
+situation = "select"
+text = "Hatch sealed."
+file = "voice/barks/directorate/vehicle_select_2.ogg"
+
+[[bark]]
+id = "directorate_vehicle_select_3"
+faction = "directorate"
+set = "vehicle"
+situation = "select"
+text = "Listening."
+file = "voice/barks/directorate/vehicle_select_3.ogg"
+
+[[bark]]
+id = "directorate_vehicle_move_1"
+faction = "directorate"
+set = "vehicle"
+situation = "move"
+text = "Advancing, by order."
+file = "voice/barks/directorate/vehicle_move_1.ogg"
+
+[[bark]]
+id = "directorate_vehicle_move_2"
+faction = "directorate"
+set = "vehicle"
+situation = "move"
+text = "Surfacing route."
+file = "voice/barks/directorate/vehicle_move_2.ogg"
+
+[[bark]]
+id = "directorate_vehicle_move_3"
+faction = "directorate"
+set = "vehicle"
+situation = "move"
+text = "Rolling out."
+file = "voice/barks/directorate/vehicle_move_3.ogg"
+
+[[bark]]
+id = "directorate_vehicle_attack_1"
+faction = "directorate"
+set = "vehicle"
+situation = "attack"
+text = "Guns open."
+file = "voice/barks/directorate/vehicle_attack_1.ogg"
+
+[[bark]]
+id = "directorate_vehicle_attack_2"
+faction = "directorate"
+set = "vehicle"
+situation = "attack"
+text = "Order enforced."
+file = "voice/barks/directorate/vehicle_attack_2.ogg"
+
+[[bark]]
+id = "directorate_vehicle_attack_3"
+faction = "directorate"
+set = "vehicle"
+situation = "attack"
+text = "Directing fire."
+file = "voice/barks/directorate/vehicle_attack_3.ogg"
+
+[[bark]]
+id = "left_behind_infantry_select_1"
+faction = "left_behind"
+set = "infantry"
+situation = "select"
+text = "Listening."
+file = "voice/barks/left_behind/infantry_select_1.ogg"
+
+[[bark]]
+id = "left_behind_infantry_select_2"
+faction = "left_behind"
+set = "infantry"
+situation = "select"
+text = "Say the word."
+file = "voice/barks/left_behind/infantry_select_2.ogg"
+
+[[bark]]
+id = "left_behind_infantry_select_3"
+faction = "left_behind"
+set = "infantry"
+situation = "select"
+text = "Here."
+file = "voice/barks/left_behind/infantry_select_3.ogg"
+
+[[bark]]
+id = "left_behind_infantry_move_1"
+faction = "left_behind"
+set = "infantry"
+situation = "move"
+text = "Moving up."
+file = "voice/barks/left_behind/infantry_move_1.ogg"
+
+[[bark]]
+id = "left_behind_infantry_move_2"
+faction = "left_behind"
+set = "infantry"
+situation = "move"
+text = "Over the Drift."
+file = "voice/barks/left_behind/infantry_move_2.ogg"
+
+[[bark]]
+id = "left_behind_infantry_move_3"
+faction = "left_behind"
+set = "infantry"
+situation = "move"
+text = "On the move."
+file = "voice/barks/left_behind/infantry_move_3.ogg"
+
+[[bark]]
+id = "left_behind_infantry_attack_1"
+faction = "left_behind"
+set = "infantry"
+situation = "attack"
+text = "Hit them hard."
+file = "voice/barks/left_behind/infantry_attack_1.ogg"
+
+[[bark]]
+id = "left_behind_infantry_attack_2"
+faction = "left_behind"
+set = "infantry"
+situation = "attack"
+text = "Burn them out."
+file = "voice/barks/left_behind/infantry_attack_2.ogg"
+
+[[bark]]
+id = "left_behind_infantry_attack_3"
+faction = "left_behind"
+set = "infantry"
+situation = "attack"
+text = "Opening up."
+file = "voice/barks/left_behind/infantry_attack_3.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_select_1"
+faction = "left_behind"
+set = "vehicle"
+situation = "select"
+text = "Rig's ready."
+file = "voice/barks/left_behind/vehicle_select_1.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_select_2"
+faction = "left_behind"
+set = "vehicle"
+situation = "select"
+text = "Engine's hot."
+file = "voice/barks/left_behind/vehicle_select_2.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_select_3"
+faction = "left_behind"
+set = "vehicle"
+situation = "select"
+text = "Tracks are good."
+file = "voice/barks/left_behind/vehicle_select_3.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_move_1"
+faction = "left_behind"
+set = "vehicle"
+situation = "move"
+text = "Rolling out."
+file = "voice/barks/left_behind/vehicle_move_1.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_move_2"
+faction = "left_behind"
+set = "vehicle"
+situation = "move"
+text = "Mind the dust."
+file = "voice/barks/left_behind/vehicle_move_2.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_move_3"
+faction = "left_behind"
+set = "vehicle"
+situation = "move"
+text = "Crossing the Drift."
+file = "voice/barks/left_behind/vehicle_move_3.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_attack_1"
+faction = "left_behind"
+set = "vehicle"
+situation = "attack"
+text = "Guns hot."
+file = "voice/barks/left_behind/vehicle_attack_1.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_attack_2"
+faction = "left_behind"
+set = "vehicle"
+situation = "attack"
+text = "Lighting them up."
+file = "voice/barks/left_behind/vehicle_attack_2.ogg"
+
+[[bark]]
+id = "left_behind_vehicle_attack_3"
+faction = "left_behind"
+set = "vehicle"
+situation = "attack"
+text = "Firing!"
+file = "voice/barks/left_behind/vehicle_attack_3.ogg"
+
+[[bark]]
+id = "expedition_infantry_select_1"
+faction = "expedition"
+set = "infantry"
+situation = "select"
+text = "Reporting."
+file = "voice/barks/expedition/infantry_select_1.ogg"
+
+[[bark]]
+id = "expedition_infantry_select_2"
+faction = "expedition"
+set = "infantry"
+situation = "select"
+text = "At your service."
+file = "voice/barks/expedition/infantry_select_2.ogg"
+
+[[bark]]
+id = "expedition_infantry_select_3"
+faction = "expedition"
+set = "infantry"
+situation = "select"
+text = "Standing ready."
+file = "voice/barks/expedition/infantry_select_3.ogg"
+
+[[bark]]
+id = "expedition_infantry_move_1"
+faction = "expedition"
+set = "infantry"
+situation = "move"
+text = "Very good."
+file = "voice/barks/expedition/infantry_move_1.ogg"
+
+[[bark]]
+id = "expedition_infantry_move_2"
+faction = "expedition"
+set = "infantry"
+situation = "move"
+text = "Making way."
+file = "voice/barks/expedition/infantry_move_2.ogg"
+
+[[bark]]
+id = "expedition_infantry_move_3"
+faction = "expedition"
+set = "infantry"
+situation = "move"
+text = "Understood."
+file = "voice/barks/expedition/infantry_move_3.ogg"
+
+[[bark]]
+id = "expedition_infantry_attack_1"
+faction = "expedition"
+set = "infantry"
+situation = "attack"
+text = "Opening fire."
+file = "voice/barks/expedition/infantry_attack_1.ogg"
+
+[[bark]]
+id = "expedition_infantry_attack_2"
+faction = "expedition"
+set = "infantry"
+situation = "attack"
+text = "Engaging target."
+file = "voice/barks/expedition/infantry_attack_2.ogg"
+
+[[bark]]
+id = "expedition_infantry_attack_3"
+faction = "expedition"
+set = "infantry"
+situation = "attack"
+text = "Fire as bearing."
+file = "voice/barks/expedition/infantry_attack_3.ogg"
+
+[[bark]]
+id = "expedition_vehicle_select_1"
+faction = "expedition"
+set = "vehicle"
+situation = "select"
+text = "All stations ready."
+file = "voice/barks/expedition/vehicle_select_1.ogg"
+
+[[bark]]
+id = "expedition_vehicle_select_2"
+faction = "expedition"
+set = "vehicle"
+situation = "select"
+text = "Crew standing by."
+file = "voice/barks/expedition/vehicle_select_2.ogg"
+
+[[bark]]
+id = "expedition_vehicle_select_3"
+faction = "expedition"
+set = "vehicle"
+situation = "select"
+text = "Ready to proceed."
+file = "voice/barks/expedition/vehicle_select_3.ogg"
+
+[[bark]]
+id = "expedition_vehicle_move_1"
+faction = "expedition"
+set = "vehicle"
+situation = "move"
+text = "Course set."
+file = "voice/barks/expedition/vehicle_move_1.ogg"
+
+[[bark]]
+id = "expedition_vehicle_move_2"
+faction = "expedition"
+set = "vehicle"
+situation = "move"
+text = "Aye, proceeding."
+file = "voice/barks/expedition/vehicle_move_2.ogg"
+
+[[bark]]
+id = "expedition_vehicle_move_3"
+faction = "expedition"
+set = "vehicle"
+situation = "move"
+text = "Under way."
+file = "voice/barks/expedition/vehicle_move_3.ogg"
+
+[[bark]]
+id = "expedition_vehicle_attack_1"
+faction = "expedition"
+set = "vehicle"
+situation = "attack"
+text = "Firing now."
+file = "voice/barks/expedition/vehicle_attack_1.ogg"
+
+[[bark]]
+id = "expedition_vehicle_attack_2"
+faction = "expedition"
+set = "vehicle"
+situation = "attack"
+text = "Guns bearing."
+file = "voice/barks/expedition/vehicle_attack_2.ogg"
+
+[[bark]]
+id = "expedition_vehicle_attack_3"
+faction = "expedition"
+set = "vehicle"
+situation = "attack"
+text = "Engaging target."
+file = "voice/barks/expedition/vehicle_attack_3.ogg"

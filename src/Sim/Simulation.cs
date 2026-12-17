@@ -511,11 +511,11 @@ public sealed partial class Simulation
         PlacementResult m7 = CheckBeachheadAndWater(player, bt, x0, y0, table);   // M7-07: terrain per cell (water buildings) and the beachhead zone
         if (m7 != PlacementResult.Ok) return m7;
         // Map occupancy is not maintained for units yet, so also check unit positions directly.
-        for (int i = 1; i < _units.Capacity; i++)
-            if (_units.Slots.IsIndexAlive(i) && InRect(_units.Position[i].ToCell(), x0, y0, w, h)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
+            if (InRect(_units.Position[i].ToCell(), x0, y0, w, h)
                 && !IsAirUnit(ActorKind.Vehicle, i)) return PlacementResult.Blocked;   // M3-INT: air units hold no cell (M3-06)
-        for (int i = 1; i < _infantry.Capacity; i++)
-            if (_infantry.Slots.IsIndexAlive(i) && InRect(_infantry.Position[i].ToCell(), x0, y0, w, h)) return PlacementResult.Blocked;
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
+            if (InRect(_infantry.Position[i].ToCell(), x0, y0, w, h)) return PlacementResult.Blocked;
         if (BuildingStoreFull) return PlacementResult.StoreFull;   // M13-07: nothing can be placed, deployed or surfaced into a full store
         if (bt.Wall || bt.Gate) return PlacementResult.Ok;   // M3-04: wall and gate pieces are exempt from the gap rule (D-076)
         return SealsRegion(x0, y0, w, h) ? PlacementResult.SealsRegion : PlacementResult.Ok;
@@ -681,14 +681,14 @@ public sealed partial class Simulation
 
     private void RunMissions(MobileStore store, ActorKind kind)
     {
-        for (int i = 1; i < store.Capacity; i++)
+        for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
         {
-            if (!store.Slots.IsIndexAlive(i)) continue;
+            // M-28 (s66): live slots only, same ascending order
             if (store.NextMission[i] != MissionKind.None) Commence(store, kind, i);
         }
-        for (int i = 1; i < store.Capacity; i++)
+        for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
         {
-            if (!store.Slots.IsIndexAlive(i) || store.Mission[i] == MissionKind.None || store.WakeTick[i] > Tick) continue;
+            if (store.Mission[i] == MissionKind.None || store.WakeTick[i] > Tick) continue;
             if (store.Health[i] <= 0) continue;   // S44 (M-26, SIMCOMBAT-04): a 0-HP actor left by cleanup does nothing until it is removed
             store.WakeTick[i] = Tick + MissionHandlers.Handle(this, store, kind, i);
         }
@@ -734,9 +734,9 @@ public sealed partial class Simulation
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
             int cap = slots.Capacity;
-            for (int i = 1; i < cap; i++)
+            for (int i = slots.NextAlive(1); i < cap; i = slots.NextAlive(i + 1))
             {
-                if (!slots.IsIndexAlive(i) || HealthAt(kind, i) > 0) continue;
+                if (HealthAt(kind, i) > 0) continue;
                 if (kind == ActorKind.Building)
                 {
                     BuildingType dbt = BuildingTypeAt(i);
@@ -790,9 +790,9 @@ public sealed partial class Simulation
                 if (!same) _vision.ForgetBuilding(viewer, index);
             }
             // Record what the viewer sees of enemy buildings now.
-            for (int i = 1; i < _buildings.Capacity; i++)
+            for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
             {
-                if (!_buildings.Slots.IsIndexAlive(i) || IsFriendly(viewer, _buildings.Player[i])) continue;
+                if (IsFriendly(viewer, _buildings.Player[i])) continue;
                 BuildingType bt = BuildingTypeAt(i);
                 if (FootprintVisible(viewer, _buildings.Cell[i], bt.FootprintW, bt.FootprintH))
                     _vision.RecordBuildingSeen(viewer, i, new BuildingGhost(_buildings.Player[i], _buildings.TypeIndex[i],
@@ -841,8 +841,8 @@ public sealed partial class Simulation
             var kind = (ActorKind)k;
             MobileStore? store = StoreOf(kind);
             if (store == null) continue;   // buildings are listed below
-            for (int i = 1; i < store.Capacity; i++)
-                if (store.Slots.IsIndexAlive(i) && SeenBy(viewer, store.Player[i], store.Position[i])
+            for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
+                if (SeenBy(viewer, store.Player[i], store.Position[i])
                     && (viewer < 0 || !IsHiddenFrom((byte)viewer, kind, i)))   // M3: underground / stealthed enemies
                     list.Add(new UnitView(store.Slots.IdOf(i), (UnitKind)k, store.Player[i], store.TypeIndex[i],
                         store.Position[i], store.Facing[i], store.Health[i])

@@ -134,9 +134,9 @@ public sealed partial class Simulation
         int stamp = ++_hardStamp;
 
         // Seal cells: footprints of the team's live buildings, in slot order. Gates count (Wall = wall || gate).
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || !IsFriendly(player, _buildings.Player[i])) continue;
+            if (!IsFriendly(player, _buildings.Player[i])) continue;
             BuildingType bt = BuildingTypeAt(i);
             CellCoord tl = _buildings.Cell[i];
             for (int y = tl.Y; y < tl.Y + bt.FootprintH; y++)

@@ -206,6 +206,8 @@ public class HashCoverageTests
         ["PathService._heap"] = "A* open-list scratch, emptied at the start of every solve",
         ["PathService._stamp"] = "A* stamp counter; only equality with _seen/_closed matters within one solve",
         ["PathService.CacheEnabled"] = "a switch for tests and benchmarks; results do not depend on it",
+        ["PathService._queueSorted"] = "M-28 (s66): derived flag, the queue is sorted by id (true after every append in id order and after Read); picks binary search or the linear scan, same element either way",
+        ["PathService.ForceLinearQueueSearch"] = "M-28 (s66): a switch for tests; forces the linear queue scan, same element either way",
         ["PathService._passer"] = "passer of the request being solved, set at the start of every solve (M3-04 scratch)",
         ["PathService.GateOpen"] = "gate rule delegate wired by the Simulation constructor; a pure function of hashed state (M3-04)",
         ["PathService.CrushPathPenalty"] = "M12-16: copied from the rules ([props] crush_path_penalty, in RulesHash) by the Simulation constructor",
