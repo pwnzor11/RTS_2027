@@ -83,6 +83,8 @@ public sealed class EndingScreen : IScreen
             y += lineHeight;
         }
 
+        if (_model.SkippedForTier)   // S67 PT-79: say that some scenes need a harder tier
+            BitmapFont.Draw(sb, _s.Pixel, "Some scenes show only on harder tiers.", new Vector2(16, vp.Height - 2 * lineHeight - 8), new Color(0x8A, 0x92, 0x80), scale);
         string hint = $"{_model.Index + 1}/{_model.Frames.Count}   Click or Enter: next   Esc: skip";
         BitmapFont.Draw(sb, _s.Pixel, hint, new Vector2(16, vp.Height - lineHeight - 8), new Color(0x8A, 0x92, 0x80), scale);
     }
