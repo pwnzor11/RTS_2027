@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.AI;
 using Rts.Sim;
 using Rts.Sim.Core;
 using Rts.Sim.Rules;
@@ -46,6 +47,35 @@ internal sealed class MissionBot
     /// </summary>
     public Action<MissionBot>? BeforeTick { get; set; }
 
+    /// <summary>
+    /// D-420: the mission's computer player. When set, every tick the bot runs goes through it the way SimHost.StepCore runs a tick of the
+    /// game: the bot's commands join the pending list, the AI collects its own commands for the tick (each stamped by the driver with its
+    /// profile's command delay), and the sim steps once over the pending list, which then drops what has run. Null = no computer player.
+    /// </summary>
+    public AiDriver? Ai { get; set; }
+
+    private readonly List<Command> _pending = new();
+    private readonly List<Command> _aiScratch = new();
+
+    /// <summary>Runs one sim tick with the bot's <paramref name="commands"/>, and the computer player's when <see cref="Ai"/> is set.</summary>
+    private void Tick(IReadOnlyList<Command> commands)
+    {
+        Simulation sim = Sim;
+        if (Ai is not { } ai)
+        {
+            sim.Step(commands);
+            return;
+        }
+
+        _pending.AddRange(commands);
+        _aiScratch.Clear();
+        ai.Collect(sim, _aiScratch);
+        _pending.AddRange(_aiScratch);
+        int ran = sim.Tick;
+        sim.Step(_pending);
+        _pending.RemoveAll(c => c.ExecTick <= ran);
+    }
+
     /// <summary>Points the bot at a reloaded simulation and host; the bot's own memory (command counter) carries on.</summary>
     public void Rebind(Simulation sim, MissionHost host)
     {
@@ -60,7 +90,7 @@ internal sealed class MissionBot
     public void Step(IReadOnlyList<Command> commands)
     {
         BeforeTick?.Invoke(this);
-        Sim.Step(commands);
+        Tick(commands);
     }
 
     /// <summary>Runs one tick with no command.</summary>
@@ -76,7 +106,7 @@ internal sealed class MissionBot
     public void Send(CommandKind kind, EntityId subject, CellCoord cell, int arg, int arg2 = 0)
     {
         BeforeTick?.Invoke(this);
-        Sim.Step(new[] { new Command(Sim.Tick, _player, _seq++, kind, subject, default, cell, arg, arg2) });
+        Tick(new[] { new Command(Sim.Tick, _player, _seq++, kind, subject, default, cell, arg, arg2) });
     }
 
     /// <summary>Gives every mobile unit and soldier of the player the same order (Move, AttackMove, Guard...) and runs one tick.</summary>
@@ -91,7 +121,7 @@ internal sealed class MissionBot
         for (int i = 1; i < s.Infantry.Capacity; i++)
             if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == _player)
                 cmds.Add(new Command(s.Tick, _player, _seq++, kind, s.Infantry.Slots.IdOf(i), default, cell, (int)ActorKind.Infantry));
-        s.Step(cmds);
+        Tick(cmds);
     }
 
     /// <summary>Like <see cref="OrderAll"/> but harvesters and scrapers get the order too (missions whose objective is to move them).</summary>
@@ -106,7 +136,7 @@ internal sealed class MissionBot
         for (int i = 1; i < s.Infantry.Capacity; i++)
             if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == _player)
                 cmds.Add(new Command(s.Tick, _player, _seq++, kind, s.Infantry.Slots.IdOf(i), default, cell, (int)ActorKind.Infantry));
-        s.Step(cmds);
+        Tick(cmds);
     }
 
     /// <summary>Queues one item in a production queue (a structure, a unit...) by rules id. Fails the test on an unknown id.</summary>

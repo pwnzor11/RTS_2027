@@ -39,7 +39,7 @@ public sealed class SeedSweepTests
                 for (int k = from; k < from + n; k++)
                 {
                     string dir = SeedDir(root, k);
-                    WalkResult r = CampaignWalks.Play(id, tier, MissionSession.Create(dir, id));
+                    WalkResult r = CampaignWalks.PlayWithAi(id, tier, dir);   // D-420: with the computer player, as the game runs it
                     bool ok = r.Won && r.Tick < CampaignWalks.TickLimit(id);
                     if (ok) wins++;
                     ticks.Add(ok ? r.Tick.ToString() : "L");

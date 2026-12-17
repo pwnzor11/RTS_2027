@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.AI;
 using Rts.Sim;
 using Rts.Sim.Core;
 using Rts.Sim.Missions;
@@ -19,8 +20,10 @@ namespace Rts.Scripting.Tests.M8_15;
 /// <param name="LocaleWarnings">Number of locale warnings of the mission.</param>
 /// <param name="Hash">Final state hash.</param>
 /// <param name="Diagnostics">One-line state dump.</param>
+/// <param name="Outcome">The script's outcome at the end (None / Won / Lost).</param>
+/// <param name="Objectives">Every objective with its status at the end, "id=Status; ...".</param>
 internal sealed record WalkResult(string Mission, int Tier, bool Won, int Tick, int PlayerLosses, int EnemyLosses, string? Failure,
-    IReadOnlyList<string> Errors, int LocaleWarnings, ulong Hash, string Diagnostics);
+    IReadOnlyList<string> Errors, int LocaleWarnings, ulong Hash, string Diagnostics, string Outcome = "", string Objectives = "");
 
 /// <summary>A step of a campaign walk could not be driven (the walk stops; the result records why).</summary>
 internal sealed class WalkFailure : Exception
@@ -106,14 +109,32 @@ internal static partial class CampaignWalks
     };
 
     /// <summary>
+    /// D-420: the mission's computer player for session <paramref name="m"/> exactly as the game builds it (<see cref="MissionAi"/>: one AI
+    /// per "ai" slot, the profile of <paramref name="tier"/>, the mission's seed, the script hooks). Null when the mission has no AI slot.
+    /// </summary>
+    public static AiDriver? NewAi(MissionSession m, int tier, string? dataDir = null)
+    {
+        string rulesDir = Path.Combine(dataDir ?? TestData.DataDir, "rules");
+        return MissionAi.CreateWithHooks(m, rulesDir, tier, AiRegistry.RecruitId);
+    }
+
+    /// <summary>D-420: a fresh session of the mission walked at the tier with the computer player attached, as the game runs it.</summary>
+    public static WalkResult PlayWithAi(string missionId, int tier, string? dataDir = null)
+    {
+        MissionSession m = MissionSession.Create(dataDir ?? TestData.DataDir, missionId);
+        return Play(missionId, tier, m, null, NewAi(m, tier, dataDir));
+    }
+
+    /// <summary>
     /// Plays <paramref name="missionId"/> at <paramref name="tier"/> on the fresh session <paramref name="m"/> with the mission's winning
     /// bot walk. <paramref name="beforeTick"/> is installed as <see cref="MissionBot.BeforeTick"/>. Never throws for a walk that cannot be
-    /// driven: the reason is in <see cref="WalkResult.Failure"/>.
+    /// driven: the reason is in <see cref="WalkResult.Failure"/>. <paramref name="ai"/> is the mission's computer player (D-420, see
+    /// <see cref="NewAi"/>); null runs the walk with no computer player.
     /// </summary>
-    public static WalkResult Play(string missionId, int tier, MissionSession m, Action<MissionBot>? beforeTick = null)
+    public static WalkResult Play(string missionId, int tier, MissionSession m, Action<MissionBot>? beforeTick = null, AiDriver? ai = null)
     {
         m.Host.SetDifficulty(tier);
-        var bot = new MissionBot(m) { BeforeTick = beforeTick };
+        var bot = new MissionBot(m) { BeforeTick = beforeTick, Ai = ai };
         string? failure = null;
         try
         {
@@ -193,7 +214,8 @@ internal static partial class CampaignWalks
             }
         PlayerStats me = s.StatsOf(0);
         return new WalkResult(missionId, tier, won, s.Tick, me.UnitsLost + me.StructuresLost, enemyLosses, failure, host.Errors.ToArray(),
-            m.Def.Locale.Warnings.Count, s.ComputeStateHash(), bot.Diagnostics());
+            m.Def.Locale.Warnings.Count, s.ComputeStateHash(), bot.Diagnostics(), host.Outcome.ToString(),
+            string.Join("; ", host.Objectives.Select(o => o.Id + "=" + o.Status)));
     }
 
     private static void Need(bool ok, MissionBot bot, string what)
