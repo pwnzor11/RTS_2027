@@ -68,7 +68,7 @@ public sealed class OrderController
         if (!_source.TryGetTypeIndex(unit, out int type)) return false;
         Rts.Sim.Rules.SimRules r = _source.Rules;
         return unit.Kind == ActorKind.Vehicle
-            ? (uint)type < (uint)r.Vehicles.Count && r.Vehicles[type].PrimaryWeapon >= 0
+            ? (uint)type < (uint)r.Vehicles.Count && (r.Vehicles[type].PrimaryWeapon >= 0 || r.Vehicles[type].SecondaryWeapon >= 0 || r.Vehicles[type].TertiaryWeapon >= 0)   // PT-9
             : (uint)type < (uint)r.Infantry.Count && r.Infantry[type].PrimaryWeapon >= 0;
     }
 

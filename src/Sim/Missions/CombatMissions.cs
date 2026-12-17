@@ -73,7 +73,7 @@ internal static class CombatMissions
     {
         ref CombatEntry e = ref sim.CombatData.At(kind, i);
         if (store.Status[i] == MissionStatus.Init) { store.Status[i] = MissionStatus.Waiting; e.RetargetTick = 0; }
-        int weapon = sim.WeaponOf(kind, i);
+        int weapon = e.AttackTarget.Id.IsNone ? -1 : sim.AttackWeaponFor(kind, i, e.AttackTarget);   // PT-9: primary, else the slot that can hit it
         if (weapon < 0 || !sim.IsValidTarget(store.Player[i], e.AttackTarget))
         {
             e.AttackTarget = default;
@@ -206,6 +206,7 @@ internal static class CombatMissions
             return;
         }
         if (dist < w.MinRange) return;
+        if (weapon != sim.WeaponOf(kind, i)) return;   // PT-9: an extra slot is hull-fixed and fires itself (RunSecondaryWeapons); here we only closed in
         if (sim.Aim(store, kind, i, tp) && e.ReloadTicks == 0) sim.Fire(kind, i, weapon, target, tp);
     }
 }

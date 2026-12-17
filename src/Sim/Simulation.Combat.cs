@@ -514,8 +514,8 @@ public sealed partial class Simulation
             {
                 var target = new ActorRef((ActorKind)((c.Arg >> 8) & 0xFF), c.Target);
                 if (kind == ActorKind.Vehicle) TryCarrierLaunch(c.Player, i, target);   // M7-09: Simulation.Carrier.cs
-                if (WeaponOf(kind, i) < 0 || target.Kind > ActorKind.Building || !IsValidTarget(c.Player, target)) return;
-                if (!WeaponCanTarget(RulesOf(c.Player).Weapons[WeaponOf(kind, i)], target.Kind, target.Id.Index)) return;   // M3-05
+                if (target.Kind > ActorKind.Building || !IsValidTarget(c.Player, target)) return;
+                if (AttackWeaponFor(kind, i, target) < 0) return;   // M3-05 / PT-9: any weapon of the unit that can hit the target
                 e.AttackTarget = target;
                 Queue(store!, i, MissionKind.Attack, default, c.Target);
                 break;
