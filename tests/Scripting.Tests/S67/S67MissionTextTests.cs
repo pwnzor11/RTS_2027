@@ -108,4 +108,16 @@ public sealed class S67MissionTextTests
         int first = script.IndexOf("if not state.reserve then ReserveWave() end", StringComparison.Ordinal);
         Assert.True(first > second && second > 0, "the second-post branch must send the first reserve before its own line");
     }
+
+    [Fact]
+    public void Dir_08b_sighted_line_describes_a_timer_not_a_sighting_and_the_garrison_is_not_counted()   // PT-124, PT-125
+    {
+        // Sighted() fires on a timer (Pick 3000..2200 ticks). The garrison size varies by tier, so the text says "a garrison".
+        Assert.DoesNotContain("sighted", Text("dir_08b", "d8b.sighted"));
+        Assert.DoesNotContain("Ten conscripts", Text("dir_08b", "d8b.radio.sighted"));
+        Assert.Contains("A garrison", Text("dir_08b", "d8b.radio.sighted"));
+        string briefing = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "dir_08b", "briefing.md"));
+        Assert.DoesNotContain("TEN CONSCRIPTS", briefing);
+        Assert.Contains("A GARRISON", briefing);
+    }
 }
