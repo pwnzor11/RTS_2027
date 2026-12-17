@@ -72,4 +72,12 @@ public sealed class S67MissionTextTests
         string briefing = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "auth_10", "briefing.md"));
         Assert.DoesNotContain("GOES IN PERSON", briefing);
     }
+
+    [Fact]
+    public void Auth_07_Dray_names_the_culvert_only_while_the_log_is_still_there()   // PT-120
+    {
+        // The script guards the culvert line on state.logged, so a log recovered before Dray is found is not described as hidden.
+        string script = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "auth_07", "mission.lua"));
+        Assert.Contains("if not state.logged then Dialogue.Say(DRAY, DRAY, \"a7.radio.log\") end", script);
+    }
 }
