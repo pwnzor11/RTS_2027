@@ -54,4 +54,13 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("Riflemen", Text("auth_01", "a1.radio.raid1"));
         Assert.Contains("Raiders on the east road", Text("auth_01", "a1.radio.raid1"));
     }
+
+    [Fact]
+    public void Auth_12_dark_vents_line_does_not_invite_the_player_to_walk_past_nests_the_win_needs()   // PT-118
+    {
+        // The win is every one of the six nests destroyed (Trigger.OnDestroyed for n1..n6).
+        string dark = Text("auth_12", "a12.radio.dark");
+        Assert.DoesNotContain("Walk past", dark);
+        Assert.Contains("Break them all", dark);
+    }
 }
