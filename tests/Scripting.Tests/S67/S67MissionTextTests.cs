@@ -99,4 +99,13 @@ public sealed class S67MissionTextTests
         int complete = script.IndexOf("Objective.Complete(\"vent\")", StringComparison.Ordinal);
         Assert.True(reveal > 0 && reveal < complete, "the vent objective must be revealed before it is completed");
     }
+
+    [Fact]
+    public void Dir_02_first_reserve_is_announced_before_the_second_at_tiers_4_and_5()   // PT-123
+    {
+        string script = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "dir_02", "mission.lua"));
+        int second = script.IndexOf("if state.postsDown == 2 and Mission.Difficulty() >= 4", StringComparison.Ordinal);
+        int first = script.IndexOf("if not state.reserve then ReserveWave() end", StringComparison.Ordinal);
+        Assert.True(first > second && second > 0, "the second-post branch must send the first reserve before its own line");
+    }
 }
