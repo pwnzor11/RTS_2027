@@ -54,27 +54,36 @@ public static class SpectatorTable
 
     /// <summary>Compact one-line form for the top strip.</summary>
     public static string Compact(SpectatorRow r) =>
-        $"P{r.Player + 1}{Tag(r)} {r.Faction} T{r.Tier}  ${r.Cash + r.Stored}  +{r.IncomePerMinute}/m  army {r.ArmyValue}  bld {r.Structures}  K{r.Stats.Kills}/L{r.Stats.UnitsLost}"
+        $"P{r.Player + 1}{Tag(r)} {r.Faction} T{r.Tier}  ${r.Cash + r.Stored}  +{r.IncomePerMinute}/m  army {r.ArmyValue}  bld {r.Structures}  K{r.Stats.Kills}/L{LostAll(r.Stats)}"
         + (r.Defeated ? "  OUT" : "");
 
+    /// <summary>
+    /// S67 PT-97: BUILT, LOST and KILLS all count units and structures (KILLS always counted both), so the three columns are on one basis.
+    /// The headers say so ("ALL").
+    /// </summary>
+    public static int BuiltAll(PlayerStats s) => s.UnitsBuilt + s.StructuresBuilt;
+
+    /// <summary>Units and structures lost (see <see cref="BuiltAll"/>).</summary>
+    public static int LostAll(PlayerStats s) => s.UnitsLost + s.StructuresLost;
+
     /// <summary>Header for <see cref="Detail"/> and <see cref="Final"/>.</summary>
-    public const string DetailHeader = "PLAYER  FACTION    TIER  CASH  INCOME/M  ARMY  BASE   POWER  BUILT  LOST  KILLS  UPG";
+    public const string DetailHeader = "PLAYER  FACTION    TIER  CASH  INCOME/M  ARMY  BASE   POWER  ALL BUILT  ALL LOST  ALL KILLS  UPG";
 
     /// <summary>Detail line (Tab): every column of the design table.</summary>
     public static string Detail(SpectatorRow r) =>
         $"{"P" + (r.Player + 1) + Tag(r),-7} {r.Faction,-10} {r.Tier,-5} {r.Cash + r.Stored,-5} {r.IncomePerMinute,-9} {r.ArmyValue,-5} {r.Structures,-7} "
-        + $"{r.PowerOut}/{r.PowerUse,-4} {r.Stats.UnitsBuilt,-6} {r.Stats.UnitsLost,-5} {r.Stats.Kills,-6} {r.Upgrades}"
+        + $"{r.PowerOut}/{r.PowerUse,-4} {BuiltAll(r.Stats),-9} {LostAll(r.Stats),-8} {r.Stats.Kills,-9} {r.Upgrades}"
         + (r.Defeated ? "  OUT" : "");
 
     private static string[] DetailCells(SpectatorRow r) => new[]
     {
         "P" + (r.Player + 1) + Tag(r), r.Faction.ToString(), r.Tier.ToString(), (r.Cash + r.Stored).ToString(), r.IncomePerMinute.ToString(),
-        r.ArmyValue.ToString(), r.Structures.ToString(), $"{r.PowerOut}/{r.PowerUse}", r.Stats.UnitsBuilt.ToString(), r.Stats.UnitsLost.ToString(),
+        r.ArmyValue.ToString(), r.Structures.ToString(), $"{r.PowerOut}/{r.PowerUse}", BuiltAll(r.Stats).ToString(), LostAll(r.Stats).ToString(),
         r.Stats.Kills.ToString(), r.Upgrades.ToString(), r.Defeated ? "OUT" : "",
     };
 
     private static readonly string[] HeaderCells =
-        { "PLAYER", "FACTION", "TIER", "CASH", "INCOME/M", "ARMY", "BASE", "POWER", "BUILT", "LOST", "KILLS", "UPG", "" };
+        { "PLAYER", "FACTION", "TIER", "CASH", "INCOME/M", "ARMY", "BASE", "POWER", "ALL BUILT", "ALL LOST", "ALL KILLS", "UPG", "" };
 
     /// <summary>
     /// S18 UXG-10: the final table with its columns lined up in a proportional font. Each cell is followed by as many spaces as bring the
