@@ -37,8 +37,8 @@ function OnInit()
   -- The built-in AI holds the anchorage at the chosen tier; the script adds the scramble after the shot and the patrol.
   AI.SetTier(1, Mission.Difficulty())
   AI.Defend(1, "beach")
-  -- S67 (D-427): the fleet's starting cash follows the tier (800 is the tier 4 design value): 0, 200, 400, 800, 1200.
-  Player.AddCash(1, Pick({ -800, -600, -400, 0, 400 }))
+  -- S67 (D-427): the fleet's starting cash follows the tier (800 is the tier 4 design value): 0, 0, 200, 800, 1200.
+  Player.AddCash(1, Pick({ -800, -800, -600, 0, 400 }))
   Trigger.Every(100, FleetPurse)
   ReinforceBeach()
 
@@ -81,15 +81,15 @@ function Marines(n, scouts)
   return types
 end
 
--- Extra marines at the anchorage by tier: 0,2,5,10,30.
+-- Extra marines at the anchorage by tier: 0,1,3,10,15 (S67 D-427 eased tiers 2-3).
 function ReinforceBeach()
-  local n = Pick({ 0, 2, 5, 10, 15 })
+  local n = Pick({ 0, 1, 3, 10, 15 })
   if n > 0 then Actor.CreateGroup(Marines(n, 0), 1, { x = 47, y = 76 }, { formation = "line" }) end
 end
 
 -- S67 (D-427): at tiers 1-3 the fleet's yard cannot bank more than a small purse, so its army at the anchorage stays small (tier 4-5: no limit).
 function FleetPurse()
-  local cap = Pick({ 0, 150, 300, 100000, 100000 })
+  local cap = Pick({ 0, 0, 0, 100000, 100000 })
   local cash = Player.Cash(1)
   if cash > cap then Player.AddCash(1, cap - cash) end
 end
@@ -117,7 +117,7 @@ function DriftFired(player, building, cell)
     Camera.Focus("anchor", 120)
     Trigger.AfterDelay(DARK_WINDOW, DarkOver)
     -- The fleet scrambles a reserve to the anchorage out on the plain (counts follow the tier).
-    local n = Pick({ 0, 2, 4, 8, 12 })
+    local n = Pick({ 0, 1, 3, 8, 12 })
     if n > 0 then
       Reinforce.Zone(1, Marines(n, Pick({ 0, 0, 0, 1, 2 })), "landing", Map.Center("anchor"))
       Media.MessageKey("l12.scramble")
