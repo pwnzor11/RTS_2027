@@ -35,7 +35,7 @@ public sealed class MissionGame
         Ai = ai;
         _rulesHash = rulesHash;
         _aiTier = aiTier;
-        ai?.SetMissionHooks(new MissionAiHooks(host, MissionAiHooks.LoadTiers(rulesDir)));   // M8-06: AI.* script hooks (read-only, D-051)
+        MissionAi.AttachHooks(ai, host, rulesDir);   // M8-06: AI.* script hooks (read-only, D-051)
     }
 
     private readonly ulong _rulesHash;
@@ -138,17 +138,7 @@ public sealed class MissionGame
     {
         string dataDir = Path.GetFullPath(Path.Combine(rulesDir, ".."));
         MissionSession session = MissionSession.Create(dataDir, missionId, adjustDef);
-        AiDriver? driver = null;
-        foreach (byte slot in session.AiSlots)
-        {
-            DifficultyProfile profile = LoadProfile(rulesDir, aiTier);
-            string aiId = SkirmishGame.ChooseAiId();
-            if (!AiRegistry.TryCreate(aiId, profile, out IAiPlayer? ai))
-                throw new InvalidOperationException($"AI '{aiId}' is not registered");
-            driver ??= new AiDriver(aiSeed ?? session.Def.Seed);
-            driver.Add(slot, ai, profile);
-        }
-
+        AiDriver? driver = MissionAi.Create(session, rulesDir, aiTier, SkirmishGame.ChooseAiId(), aiSeed);
         return new MissionGame(session, driver, rulesDir, aiTier);
     }
 
@@ -172,12 +162,5 @@ public sealed class MissionGame
         game.Host.SetDifficulty(tier);
         if (choices.Count > 0) game.Host.SetCampaignChoices(choices);
         return game;
-    }
-
-    /// <exception cref="RulesException">data/ai/difficulty.toml is missing or invalid (the message names the file and key).</exception>
-    private static DifficultyProfile LoadProfile(string rulesDir, int tier)
-    {
-        IReadOnlyList<DifficultyProfile> all = DifficultyLoader.Load(DifficultyLoader.PathBesideRules(rulesDir));
-        return all[Math.Clamp(tier, 1, all.Count) - 1];
     }
 }

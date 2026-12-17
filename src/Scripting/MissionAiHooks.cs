@@ -2,10 +2,9 @@
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using Rts.AI;
 using Rts.Data;
-using Rts.Scripting;
 using Rts.Sim.Core;
 
-namespace Rts.Game.Sandbox;
+namespace Rts.Scripting;
 
 /// <summary>
 /// M8-06: adapts the mission host's hashed <see cref="AiHookState"/> to the AI's <see cref="IMissionAiHooks"/> (src/AI cannot see src/Scripting).
