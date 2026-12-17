@@ -91,21 +91,21 @@ function RaidOne()
   Media.MessageKey("e11.raid1")
   Dialogue.Say(SPEAKER, SPEAKER, "e11.radio.raid1")
   Camera.Focus("anchorage", 120)
-  Raid(Pick({ 4, 5, 5, 4, 5 }), Pick({ 0, 0, 1, 1, 1 }), AIR_EDGE)
+  Raid(Pick({ 4, 5, 5, 5, 8 }), Pick({ 0, 0, 1, 1, 1 }), AIR_EDGE)
 end
 
 function RaidTwo()
   if state.phase ~= "loading" then return end
   Media.MessageKey("e11.raid2")
   Dialogue.Say(ALDERSEY, ALDERSEY, "e11.radio.raid2")
-  Raid(Pick({ 4, 5, 6, 5, 6 }), Pick({ 0, 0, 1, 1, 2 }), AIR_EDGE_2)
+  Raid(Pick({ 4, 5, 6, 6, 9 }), Pick({ 0, 0, 1, 1, 2 }), AIR_EDGE_2)
 end
 
 function RaidThree()
   if state.phase ~= "loading" then return end
   Media.MessageKey("e11.raid3")
   Dialogue.Say(SPEAKER, SPEAKER, "e11.radio.raid3")
-  Raid(Pick({ 5, 6, 7, 6, 7 }), Pick({ 0, 0, 1, 2, 2 }), AIR_EDGE)
+  Raid(Pick({ 5, 6, 7, 7, 11 }), Pick({ 0, 0, 1, 2, 2 }), AIR_EDGE)
 end
 
 -- Tiers 4-5: one more flight in the last minutes before the tankers sail.
