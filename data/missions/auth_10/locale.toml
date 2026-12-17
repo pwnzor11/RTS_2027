@@ -2,7 +2,7 @@
 # Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
 "a10.start" = "Clear the Tern Point railhead before the salvage barge leaves."
 "a10.radio.pell" = "Teletype, Administrator Pell. The coast road is open and still bleeding. The railhead is the wound. Please close it."
-"a10.radio.start" = "Wrenfield. I am going in with you, Commander. Raise what you need on the beach, then we take the sidings one camp at a time."
+"a10.radio.start" = "Wrenfield. I am on the radio, Commander. Raise what you need on the beach, then we take the sidings one camp at a time."
 "a10.howitzer" = "The first howitzer is ready."
 "a10.radio.howitzer" = "A howitzer. Their camps do not move and neither does the barge. Put the gun where it can see them."
 "a10.airfield" = "The airfield is standing."

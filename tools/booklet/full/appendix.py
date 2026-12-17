@@ -58,8 +58,13 @@ def key_label(name):
     return KEYNAME_MAP.get(name, name)
 
 
+def _unescape_cs(text):
+    """The text of a C# string literal as written: \\ is one backslash, \" is a quote."""
+    return re.sub(r'\\(.)', r'\1', text)
+
+
 def _keyname_map():
-    return {k: v for k, v in KEYNAME_RE.findall(KN_SRC.read_text(encoding='utf-8'))}
+    return {k: _unescape_cs(v) for k, v in KEYNAME_RE.findall(KN_SRC.read_text(encoding='utf-8'))}
 
 
 KEYNAME_MAP = _keyname_map()

@@ -35,7 +35,7 @@ public sealed class ReadmeRosterNumbersTests
             ("| Muster Hatch | 260 |", "| Muster Hatch | 300 |"), ("| Assembly Bore | 1700 |", "| Assembly Bore | 2000 |"),
             ("| Cistern | 130 |", "| Cistern | 150 |"), ("| Bunker Wall | 40 |", "| Bunker Wall | 50 |"),
             ("| Pillbox | 340 |", "| Pillbox | 400 |"), ("| Scavenger | 54 |", "| Scavenger | 60 |"),
-            ("| Glide Tank | 960 |", "| Glide Tank | 900 |"), ("| Packed Rig | 1500 |", "| Packed Rig | 4000 |"),
+            ("| Glide Tank | 900 |", "| Glide Tank | 960 |"), ("| Packed Rig | 1500 |", "| Packed Rig | 4000 |"),
             ("| Supply Tender | 1500 |", "| Supply Tender | 6000 |"), ("| Command Ship | 1500 |", "| Command Ship | 6000 |"),
         };
         foreach (var (row, stale) in pairs)

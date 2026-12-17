@@ -44,7 +44,10 @@ public static class HowToPlayContent
             "In a skirmish, a player with no buildings who cannot build again is beaten after two minutes. A countdown shows while that clock runs.",
             "Everything starts from the Construction Yard. Buildings need power: keep your Power Plants ahead of what you build.",
             "Ashfall is the only resource. Refineries turn it into credits; credits pay for everything else.",
-            "The Authority is a slow, heavy surface army. The Directorate hides its base underground and swarms.",
+            "The Continental Reconstruction Authority is a slow, heavy surface army.",
+            "The Directorate of the Interior hides its base underground and swarms.",
+            "The Left Behind are mobile caravans that pack up, move and raid.",
+            "The Overseas Expedition lands from the sea, with naval power and air.",
         }),
         new GuidePage("Selecting", GuideArt.Selecting, new[]
         {
@@ -73,7 +76,7 @@ public static class HowToPlayContent
         new GuidePage("Harvesting ashfall", GuideArt.Harvesting, new[]
         {
             "Build an Ashfall Refinery. A Scraper comes with it and drives out to the nearest ashfall field on its own.",
-            "The Scraper scoops ash, carries it back to an Ashfall Refinery or Silo and unloads; credits rise as it does.",
+            "The Scraper scoops ash, carries it back to a refinery and unloads; credits rise as it does.",
             "More Scrapers mean faster income, but ash fields run thin. Pitchblende pits are rare and rich.",
             "Ash harms unprotected infantry: keep them out of the thick of it, or inside vehicles.",
             "Guard your Scrapers. The enemy hunts them first.",

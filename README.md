@@ -212,7 +212,7 @@ armour, faster vehicles, longer sight, quicker charging. Each faction has six to
 ### Supply caps
 
 The army size is capped. Every unit costs 1, 2 or 3 supply by price band (up to 400 credits, up to 900, above), and
-each faction's main base building adds 20 and its supply building (the Authority's Ration Hall, the Directorate's Bunk Gallery, the Expedition's Provision Store) adds 10, up to a ceiling of 200.
+each faction's main base building adds 20 and its supply building (the Authority's Ration Hall and the Directorate's Bunk Gallery) adds 10. The Expedition's Provision Store adds 10 while a shipment has stocked it recently, and 5 when it is not stocked. The total stops at a ceiling of 200.
 
 ### Veterancy
 
@@ -367,14 +367,14 @@ Upgrades: Blackout Canisters, Fervour, Hot Cores, Lead Lining, Mass Conscription
 | Gleaner | 600 | 1 | Ash harvester |
 | Salvage Hauler | 500 | 1 | Wreck collector |
 | Dune Buggy | 300 | 1 | Fast scout |
-| Harpoon Wagon | 700 | 2 | Anti-armour (the tether comes later) |
+| Harpoon Wagon | 700 | 2 | Anti-armour, with a tether |
 | Organ | 800 | 2 | Rocket-rack artillery |
 | Tow Truck | 600 | 2 | Transport and rig-tow |
 | Dust Sail | 600 | 2 | Wind-rigged screen |
 | Rolling Fort | 1400 | 3 | The caravans' heavy |
 | Rotor | 1000 | 3 | Autogyro gunship |
 | Kite | 500 | 3 | One-use glider bomber |
-| Packed Rig | 1500 | 1 | A rig in transit |
+| Packed Rig | 1500 | 1 | Not built: the start-kit form of a rig |
 
 | Structures | Role |
 |---|---|
@@ -402,28 +402,28 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 
 | Units | Cost | Tier | Role |
 |---|---|---|---|
-| Marine | 150 | 1 | Landing infantry |
+| Marine | 130 | 1 | Landing infantry |
 | Pioneer | 200 | 1 | Field engineer |
-| Combat Diver | 250 | 1 | Saboteur (swimming comes later) |
+| Combat Diver | 250 | 1 | Saboteur that swims |
 | Pathfinder | 350 | 2 | Shore spotter |
 | Ironbound Trooper | 900 | 3 | Powered-suit heavy infantry |
 | Hover Skimmer | 500 | 1 | Amphibious harvester |
 | Hoverlander | 450 | 1 | Amphibious personnel carrier |
 | Survey Hover | 250 | 1 | Fast reconnaissance craft |
-| Glide Tank | 960 | 2 | Hover medium armour |
+| Glide Tank | 900 | 2 | Hover medium armour |
 | Sparker | 600 | 2 | Hover anti-air carrier |
 | Mender | 550 | 2 | Field repair hover |
 | Grapeshot | 650 | 2 | Hover anti-infantry |
 | Barrage Lander | 1100 | 3 | Tracked rocket artillery |
 | Patrol Launch | 300 | 1 | Light scout boat |
 | Landing Craft | 500 | 1 | Beachable transport |
-| Supply Tender | 1500 | 1 | Convoy freighter |
+| Supply Tender | 1500 | 1 | Not built: spawned by home shipments |
 | Destroyer | 900 | 2 | Gun warship that detects submarines |
 | Missile Submarine | 1100 | 2 | Silent striker |
-| Minelayer | 500 | 2 | Unarmed sea hull (mines come later) |
+| Minelayer | 500 | 2 | Unarmed sea hull that lays mines |
 | Cruiser | 1700 | 3 | Bombardment ship |
 | Carrier | 2200 | 3 | Floating airbase |
-| Command Ship | 1500 | 1 | Expedition flagship |
+| Command Ship | 1500 | 1 | Not built: the start unit, deployed ashore |
 | Gyro Scout | 350 | 2 | Rotary scout |
 | Skyhook | 700 | 2 | VTOL troop transport |
 | Jet Fighter | 1000 | 2 | Air superiority fighter |
@@ -461,7 +461,7 @@ Upgrades: Sonar Nets, Hardened Hulls, Vacuum Cores, Composite Armour, Guided She
 
 | Mode | What it is |
 |---|---|
-| Campaign | A tutorial plus four campaigns of four missions each (Authority, Directorate, Left Behind, Expedition), with briefings, radio lines, objectives and an ending for each faction. Later missions unlock more of the tech tree. |
+| Campaign | A tutorial plus one campaign for each faction (Authority, Directorate, Left Behind, Expedition): 12 missions each, and two of them have an alternative mission. Each has briefings, radio lines, objectives and an ending. Later missions unlock more of the tech tree. |
 | Skirmish | Any faction against 1 to 3 others, on a generated or hand-made map. Per slot: kind, faction, AI tier, commander, team and colour. Map, biome, size, seed and ocean edge are set on the same screen. |
 | Spectate | Watch AI against AI, or LLM commander against LLM commander, with speed 1x to 8x and a detail panel. |
 | Replays | Every match records; replays play back and can be verified for determinism. |
@@ -534,12 +534,6 @@ the campaigns (premises only, no spoilers).
 The generator scripts are in `tools/booklet/full` (`python3 tools/booklet/full/book.py` rebuilds it), and the plan is
 [`docs/design/19_field_manual.md`](docs/design/19_field_manual.md).
 
----|---|
-| ![Field Manual cover](docs/field_manual/img/page01_cover.png) | ![Field Manual inside page](docs/field_manual/img/page04_vehicles.png) |
-
-The full manual (about 108 pages, with a chapter for each faction) is milestone M14. The generator scripts are in
-`tools/booklet`, and the plan is [`docs/design/19_field_manual.md`](docs/design/19_field_manual.md).
-
 ---
 
 ## Still to come
@@ -551,14 +545,6 @@ The full manual (about 108 pages, with a chapter for each faction) is milestone 
 | Final acceptance and play-test of the Expedition | M7 |
 | A measured run of the LLM commander with a real model | M5 |
 | A slow, dedicated art pass over every unit and building | after the game is finished |
-
----|---|
-| Audit fixes (pathing, rigs, shipments, wording, quality of life such as game speed, idle alerts, stances) | M13, in progress |
-| The full Field Manual and a quick-reference card | M14 |
-| Finishing the AI difficulty ladder balance and making map layout 2 (zones and lanes) the default | M4 and M12 |
-| Final acceptance and play-test of the Expedition, and the owner review of the later campaign acts and voiced radio lines | M7 and M8 |
-| LAN multiplayer: host-star lockstep, 2 to 4 humans plus AI | M9 |
-| Polish: art pass, music, balance, installer | M10 |
 
 ---
 

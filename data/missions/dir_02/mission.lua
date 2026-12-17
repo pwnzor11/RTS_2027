@@ -68,6 +68,7 @@ function PostDown()
   end
   -- tiers 4-5: a second reserve answers the second post, out of the same road (s46 D-330: tier 5 five -> four riflemen)
   if state.postsDown == 2 and Mission.Difficulty() >= 4 and not state.done then
+    if not state.reserve then ReserveWave() end   -- the first reserve is announced before the second, even when the second post falls first
     local types = {}
     for i = 1, (Mission.Difficulty() >= 5 and 4 or 3) do types[i] = "auth_rifleman" end
     types[#types + 1] = "auth_jeep"

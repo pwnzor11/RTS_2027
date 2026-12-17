@@ -346,7 +346,7 @@ Pull first: `git pull --ff-only origin main` then `git lfs pull` (new sprites). 
 - **Maps:** generated maps have blocking props (tree/wreck/barrier clusters) that ground units path around; an old skirmish save on a generated map
   shows "This save was made with an older map generator and can't be loaded." Tools: `dotnet run --project src\Tools -- map report <map or seed>`,
   `map render --png`.
-- **Missions:** auth_02 (The Junction) at tier 1 vs tier 5: small late raids vs about three times larger raids with Ashthrowers and Sappers.
+- **Missions:** auth_02 (The Junction) at tier 1 vs tier 5: 14 raiders in all at tier 1, 38 at tier 4 and 59 at tier 5 (about 1.5 times tier 4), with Ash Throwers and Sappers in the later waves.
 - **AI:** fewer endless stalemates in skirmish (siege mode: the AI gathers, brings artillery, hits factories first). Laptop repeat (optional):
   `powershell -ExecutionPolicy Bypass -File tools\measure\run_s15_series.ps1` after deleting balance_runs\s15\*.md, compare with
   docs/balance/s15_laptop_series.md.
@@ -457,7 +457,7 @@ Back up `%APPDATA%\RTS_2027` first: old development saves and replays may not lo
 - **auth_01 tier 3:** the second raid has no jeep (from tier 4 it does).
 - **auth_03 tier 5:** the shore garrison that answers your landing is about 13 units, not 24; the tide countdown is unchanged (9000).
 - **dir_04 tier 5:** the third wave has no tank. **exp_03 tier 5:** two bombers at ~3:10, three more from the south-west sea at ~5:20 (no message).
-- **lb_03 tier 5:** the Authority column arrives at ~3:35 with 7 riflemen, 3 jeeps and 2 tanks; the start force begins just west of the ash patch.
+- **lb_03 tier 5:** the Authority column arrives at about 3:00 with 9 riflemen, 3 jeeps and 2 tanks; the start force begins just west of the ash patch.
 - **lb_01 idle:** leave the mission running untouched: the start force shoots the passing convoy and the mission waits for you to deploy (no loss).
 - **Art:** every unit and building has a sprite (Authority bomber, carrier, howitzer, Directorate dirigible, ruins...): no grey placeholder boxes.
 
