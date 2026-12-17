@@ -135,6 +135,8 @@ internal static class CombatMissions
                 e.ScanTick = sim.Tick + AttackMoveScanTicks;
                 e.RetargetTick = 0;
             }
+            else if (e.AttackTarget.Kind == ActorKind.Building && sim.Tick >= e.ScanTick)
+                PreferMobileTarget(sim, ref e, owner, store.Position[i], kind, i, sim.RulesOf(store.Player[i]).Weapons[weapon], stance, AttackMoveScanTicks);
             if (!e.AttackTarget.Id.IsNone)
             {
                 Engage(sim, store, kind, i, weapon, e.AttackTarget);
@@ -173,6 +175,23 @@ internal static class CombatMissions
         if (stance == UnitStance.Aggressive)
             return sim.AcquireTarget(owner, pos, w, sim.SightOf(kind, i) * SimConstants.LeptonsPerCell, mobilesOnlyBeyondRange: true);
         return sim.AcquireTarget(owner, pos, w);
+    }
+
+    /// <summary>
+    /// PT-46: a unit that holds an enemy building as its target (the nearest thing in range when it was chosen) looked up never again, so a
+    /// squad shelling a power plant stood and died to riflemen that outranged it. On each scan of an attack-moving unit a building target gives way to an armed mobile enemy
+    /// that can reach the unit (the same search as <see cref="AcquireFor"/>, buildings and harmless units left out); with none, the building stays.
+    /// </summary>
+    private static void PreferMobileTarget(Simulation sim, ref CombatEntry e, byte owner, LeptonCoord pos, ActorKind kind, int i, WeaponType w, UnitStance stance, int scanTicks)
+    {
+        e.ScanTick = sim.Tick + scanTicks;
+        int melee = AcquireReach(sim, kind, i, w);
+        ActorRef mobile = melee > 0 ? sim.AcquireTarget(owner, pos, w, melee, threatsOnly: true)
+            : stance == UnitStance.Aggressive ? sim.AcquireTarget(owner, pos, w, sim.SightOf(kind, i) * SimConstants.LeptonsPerCell, mobilesOnlyBeyondRange: true, threatsOnly: true)
+            : sim.AcquireTarget(owner, pos, w, threatsOnly: true);
+        if (mobile.Id.IsNone) return;
+        e.AttackTarget = mobile;
+        e.RetargetTick = 0;
     }
 
     /// <summary>Weapons with a reach of one cell or less are melee (M13-11 item 19): their owner acquires anything in sight and closes in.
