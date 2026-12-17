@@ -120,4 +120,13 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("TEN CONSCRIPTS", briefing);
         Assert.Contains("A GARRISON", briefing);
     }
+
+    [Fact]
+    public void Exp_11b_fourth_flight_is_not_called_the_last_one_because_flights_two_and_three_come_later()   // PT-126
+    {
+        // RaidFour starts at 5400 ticks (tiers 4-5); RaidTwo and RaidThree start at 6600 and 6900.
+        Assert.DoesNotContain("A last flight", Text("exp_11b", "e11b.raid4"));
+        Assert.DoesNotContain("A last flight", Text("exp_11b", "e11b.radio.raid4"));
+        Assert.Contains("One more flight", Text("exp_11b", "e11b.raid4"));
+    }
 }
