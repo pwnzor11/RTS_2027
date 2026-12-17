@@ -84,7 +84,7 @@ public sealed record MissionSetupData(string Faction, string MissionId, ulong Sc
         if (tier is < 1 or > 5) throw new ArgumentOutOfRangeException(nameof(tier), "tier must be 1..5");
         string folder = MissionLoader.FolderOf(dataDir, missionId);
         MissionDef def = MissionLoader.Load(folder);
-        IReadOnlyList<string> allow = CampaignService.AllowListFor(def, progress);
+        IReadOnlyList<string> allow = CampaignService.AllowListFor(def, CampaignService.CampaignTechAtStart(dataDir, missionId, def.Faction, progress));   // PT-77
         MissionDef started = CampaignService.WithAllowList(def, allow);
         IReadOnlyList<string>? tech = started.Players.FirstOrDefault(p => p.Role == "human")?.Tech;
         ulong hash = new MissionHost(def, File.ReadAllText(Path.Combine(folder, def.ScriptFile))).SourceHash;
