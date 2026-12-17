@@ -42,8 +42,10 @@ files are kept, and LAN setup.
 - The installer and the .exe are unsigned, so Windows SmartScreen warns when you run them.
 - LAN play has been tested between machines on a home network. The Windows Firewall prompt and Wi-Fi play are still
   being checked by the owner.
-- Balance is frozen for 1.0. Some faction and map pairings are uneven. The low AI tiers of The Left Behind and the lower
-  AI tiers of the Overseas Expedition are the most uneven.
+- Balance: the standard AI tier (3) is even across factions and maps (23 of 24 pairings within 35-65 %; Authority against The Left Behind
+  on Ash Plains is just under). The other tiers are less even: The Left Behind's tier 3 beats its own tiers 4 and 5, tier 5 differs a lot
+  between factions (the Directorate loses most games to the Expedition there), and about a third of Authority against Directorate AI games
+  end in a draw at the time limit.
 - Unit voices are in: units answer when you select them and when you order a move or an attack (Settings > Unit voices turns them off). The radio voices in the campaign are in too.
 - Saves and replays from development builds before 1.0 do not load in 1.0.
 

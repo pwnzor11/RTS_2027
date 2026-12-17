@@ -267,7 +267,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 ## 8. Balance follow-ups (8 rows)
 | id | what | where parked | evidence still not done | size | owner? |
 |---|---|---|---|---|---|
-| B-01 | 24-row 35-65 % goal "stays as later work" | D-310 | Ash Auth v Dir 23.6 %, Rust Auth v LB 75.1 % (docs/balance/s42_balance.md) | L | yes (new decision to unfreeze) |
+| B-01 | 24-row 35-65 % goal "stays as later work" | D-310 | Ash Auth v Dir 23.6 %, Rust Auth v LB 75.1 % (docs/balance/s42_balance.md) | L | yes (new decision to unfreeze) | s66: shipped table re-measured, 24 of 24 in band; 23 of 24 after A-11 (D-416); new rows B-09/B-10 below |
 | ~~B-02~~ | ~~Per-map causes: Auth v Dir Ash 13 %, Dir v LB Rust 20 %, Dir v Exp Glass 18 % (s39 numbers)~~ folded into B-01 s61 (D-395) | M13-37, Q-87 (c) "24 per-map rows later" | ROADMAP M13-37 "Still open" | L | yes (done; s65 T-08) |
 | ~~B-03~~ | ~~Late-game draws 15.4 % (Glass Coast ore exhaustion), income freezes~~ done s60: reseed on every 24 000 ticks (D-391) | M13-23, M13-40 | s38 "no change" | M | yes (done; s65 T-08) |
 | ~~B-04~~ | ~~M7-14 acceptance: Expedition AI never wins at tier 1 v Authority; §6 bullet 1 — s61: AI wins 6-27 % per map at tier 1 v the Authority; no data lever helps; code work (D-394)~~ done s62 (D-396): navy-free order at tiers 1-2, v the Authority T1 27 %, T2 60 %; costs: Left Behind rows, Expedition 3 v 2 41 % | ROADMAP M7-14 `[ ]` | s38 note | M | yes (done; s65 T-08) |
@@ -290,3 +290,5 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~O-09~~ | ~~Pick briefing style (telegram vs plain)~~ done s61: tut_01 is a telegram too (D-395) | D-284 | open | S | yes (done; s65 T-08) |
 | ~~O-10~~ | ~~Hand-set par times per mission (D-289 alternative)~~ closed s61: computed pars kept (D-395) | D-240 | deferred to play | S | yes (done; s65 T-08) |
 | ~~O-11~~ | ~~Delete branches integ-s40/41/42~~ done: integ-s40/41/42 no longer on GitHub (checked s61) | HANDOFF | open | S | yes (done; s65 T-08) |
+| B-09 | Left Behind ladder at tiers 4-5: tier 3 beats tier 4 (67 %) and tier 5 loses to tier 4 (77 %); needs a code lever (LeftBehindTactics tier caps) | s66_session.md §5 | found s66, not fixed | M | no |
+| B-10 | Tier-5 pairings across factions never tuned (Directorate v Expedition about 20 %, Authority v Left Behind 78 %); draws up to 34 % for Authority v Directorate | s66_session.md §5 | found s66, not fixed | L | yes (is tier 5 balance a goal?) |
