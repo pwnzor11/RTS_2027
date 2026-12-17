@@ -82,10 +82,11 @@ internal sealed class PlacementSearch
         _cands.Sort((a, b) => a.Score != b.Score ? a.Score.CompareTo(b.Score) : a.Centre != b.Centre ? a.Centre.CompareTo(b.Centre)
             : a.Y != b.Y ? flipY * a.Y.CompareTo(b.Y) : flipX * a.X.CompareTo(b.X));
 
-        // s66 A-11: the Expedition keeps the spacing rule it had (one cell or more, then lanes only, then anything). Its base grows inside the
-        // landing area, and with either gap-free rule it stopped at 7 buildings and never got its Anchorage or Shipyard (ExpeditionAiTests).
+        // s66 A-11: the Expedition never prefers a touching site. Its second tier is the rule from before s66 (one free cell or more): with
+        // touching sites preferred its base stopped at 7 buildings and it never got its Anchorage or Shipyard (ExpeditionAiTests). It
+        // still tries two free cells first, like the others.
         bool legacy = bt.Faction == Faction.Expedition;
-        for (int tier = legacy ? 1 : 0; tier <= 3; tier++)
+        for (int tier = 0; tier <= 3; tier++)
             foreach (var (_, _, x, y) in _cands)
             {
                 var foot = new Rect(x, y, x + w - 1, y + h - 1);
