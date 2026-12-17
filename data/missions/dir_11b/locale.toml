@@ -8,6 +8,11 @@
 "d11b.radio.convoy1" = "The first convoy is on the water, Commander, heavy and slow. Let it come to you."
 "d11b.radio.convoy2" = "The second convoy is in the lane. The first has taught them nothing."
 "d11b.radio.convoy3" = "The last convoy, Commander. After this the dredge will have nowhere to send what it lifts."
+"d11b.board" = "Sappers are boarding a tanker. Hold the shallows."
+"d11b.taken" = "A tanker is boarded and stopped. It counts as sunk."
+"d11b.radio.board" = "Sappers in the shallows and a tanker in the lane, Commander. Hold the ground and keep the destroyers off them."
+"d11b.radio.taken" = "The tanker is dead in the water, Commander. Its crew went over the side. Count it with the sunk."
+"d11b.radio.lund_taken" = "Lund. If it is held and not burnt, the Works would like to see what is in the tanks."
 "d11b.sunk" = "A tanker is sunk."
 "d11b.away" = "A tanker has reached the east exit."
 "d11b.farms" = "Both tank farms are burning."
@@ -19,5 +24,6 @@
 
 # Objective and timer labels (the HUD shows the locale text when a label is a key)
 "d11b.obj.sink" = "Sink two thirds of the loaded tankers before they reach the east exit"
+"d11b.obj.take" = "Optional: take a tanker with sappers from the west-shore shallows"
 "d11b.obj.farms" = "Destroy both tank farms at the beachhead"
 "d11b.timer.convoy" = "First convoy"

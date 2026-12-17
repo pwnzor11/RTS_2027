@@ -1,7 +1,10 @@
 -- Directorate 11b: Tanker Run (schema 2, S53 C-03 alternative B of the dir_11 slot, design 22 section 3.2). Commissar Thrall gives the order; Dr. Perpetua Lund asks on the radio what the fuel is for.
 -- Shape: raid. The dredge works is left to work. Three convoys of loaded tankers leave the beachhead's tank farms and sail east along the south shore; the shift raises a force on the
 -- shore west of the beachhead and sinks at least two thirds of them before they reach the east exit (zone far_sea). Pressure is escorts, garrison and the AI tier by unit count only (D-061).
--- PENDING Q-C03-1: "destroy or capture" - a tanker (exp_supply_tender) cannot be boarded by any Directorate unit, so only sinking is offered.
+-- Optional capture (Q-C03-1, scripted; no new sim rule): the API cannot change an owner or remove an actor, so a "boarded" tanker is halted in the lane and marked taken. Three or more sappers
+-- of the shift standing in the west-shore shallows (zone pier) while a loaded tanker is in the sea zone beside them (pier_sea) and no destroyer is within ESCORT_RANGE cells of that tanker
+-- board it once BOARD_TICKS polls in a row hold (one fixed duration, D-061: tiers change unit counts only). If the party is thinned out, the tanker sails out of the zone or an escort closes, the count starts again.
+-- A taken tanker counts toward the quota like a sunk one (state.taken) and completes the bonus objective "take"; sinking stays the faster and surer way, taking costs sappers standing in range of the lane.
 -- Rules of this sandbox: integers only, callbacks are TOP-LEVEL named functions, script data lives in the global `state`.
 
 local THRALL = "leader_dir_thrall"
@@ -10,6 +13,9 @@ local LANE_WEST = { x = 8, y = 95 }      -- the sea edge the convoys come from
 local WAYPOINTS = { { x = 24, y = 91 }, { x = 44, y = 91 }, { x = 66, y = 91 }, { x = 87, y = 92 } }   -- the lane along the shore, the last is the east exit
 local FIRST_CONVOY = 2400
 local CONVOY_GAP = 3600
+local BOARD_TICKS = 300                 -- fifteen seconds at 20 ticks a second: the boarding party must hold the shallows this long
+local BOARD_SAPPERS = 3                 -- sappers needed in zone pier
+local ESCORT_RANGE = 9                  -- a destroyer this close (cells, either axis) to the tanker stops the boarding
 local EXIT_X = 82                        -- a tanker east of this column has got away (zone far_sea)
 
 function OnInit()
@@ -22,10 +28,16 @@ function OnInit()
   state.away = 0
   state.convoys = 0
   state.farms = false
+  state.taken = 0
+  state.boarding = ""      -- tag of the tanker being boarded ("" = none)
+  state.hold = 0           -- ticks the boarding has held
+  state.escorts = {}       -- destroyer tags of the convoys (iteration is by index)
   state.total = 3 * Pick({ 3, 3, 3, 4, 4 })
   state.quota = Pick({ 6, 6, 6, 8, 8 })   -- two thirds of the tankers
 
   Objective.Add("sink", "d11b.obj.sink", true)
+  Objective.Add("take", "d11b.obj.take", false)
+  Objective.SetTarget("take", "pier")
   Objective.AddHidden("farms", "d11b.obj.farms", false)
   Objective.SetTarget("sink", "west_shore")
   Objective.SetTarget("farms", "tank1")
@@ -106,6 +118,7 @@ function Convoy(n)
     for i, tag in pairs(Reinforce.Naval(1, escorts, LANE_WEST, WAYPOINTS[1])) do
       state.ships[tag] = 1
       state.shiplist[#state.shiplist + 1] = tag
+      state.escorts[#state.escorts + 1] = tag
     end
   end
   Camera.Focus("lane_west", 100)
@@ -151,6 +164,63 @@ function SailOn()
   end
 end
 
+-- Boarding (see the header): true if this tanker is in the sea zone beside the pier and no destroyer is near it.
+function Boardable(tag)
+  if state.tags[tag] ~= "sailing" or not Actor.Alive(tag) then return false end
+  local c = Actor.Cell(tag)
+  local z = Map.Zone("pier_sea")
+  if c.x < z.x0 or c.x > z.x1 or c.y < z.y0 or c.y > z.y1 then return false end
+  for i, e in ipairs(state.escorts) do
+    if Actor.Alive(e) then
+      local ec = Actor.Cell(e)
+      if math.abs(ec.x - c.x) <= ESCORT_RANGE and math.abs(ec.y - c.y) <= ESCORT_RANGE then return false end
+    end
+  end
+  return true
+end
+
+function CheckBoarding()
+  if Actor.CountInZone("pier", 0, "dir_sapper") < BOARD_SAPPERS then
+    state.boarding = ""
+    state.hold = 0
+    return
+  end
+  if state.boarding ~= "" and not Boardable(state.boarding) then
+    state.boarding = ""
+    state.hold = 0
+  end
+  if state.boarding == "" then
+    for i, tag in ipairs(state.order) do
+      if state.boarding == "" and Boardable(tag) then
+        state.boarding = tag
+        state.hold = 0
+        Media.MessageKey("d11b.board")
+        Dialogue.Say(THRALL, THRALL, "d11b.radio.board")
+      end
+    end
+    return
+  end
+  state.hold = state.hold + 20
+  if state.hold >= BOARD_TICKS then Take(state.boarding) end
+end
+
+-- The tanker is boarded: halted where it lies, no longer sailing, counted like a sunk one.
+function Take(tag)
+  state.tags[tag] = "taken"
+  state.ships[tag] = #WAYPOINTS
+  Actor.Order(tag, "move", Actor.Cell(tag))
+  state.taken = state.taken + 1
+  state.boarding = ""
+  state.hold = 0
+  Media.MessageKey("d11b.taken")
+  Dialogue.Say(THRALL, THRALL, "d11b.radio.taken")
+  if Objective.Status("take") == "active" then
+    Objective.Complete("take")
+    Objective.ClearTarget("take")
+    Dialogue.Say(LUND, LUND, "d11b.radio.lund_taken")
+  end
+end
+
 -- One poll: sort every tanker into sunk or away, then the objective checks and the end checks.
 function Poll()
   if state.done then return end
@@ -168,13 +238,14 @@ function Poll()
       end
     end
   end
+  CheckBoarding()
   if not state.farms and not Actor.Alive("tank1") and not Actor.Alive("tank2") then
     state.farms = true
     Objective.Reveal("farms")
     Objective.Complete("farms")
     Media.MessageKey("d11b.farms")
   end
-  if state.sunk >= state.quota then
+  if state.sunk + state.taken >= state.quota then
     Win()
   elseif state.total - state.away < state.quota then
     Lose("d11b.lost.away")

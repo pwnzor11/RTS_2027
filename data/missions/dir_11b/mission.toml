@@ -6,7 +6,7 @@
 #   - Escorts (destroyers) sail with the convoys from tier 3; the beachhead's garrison and a few shore guns watch the middle shore. The beachhead's AI plays at the chosen tier and stays home.
 #   - Hidden bonus: both tank farms of the beachhead destroyed (the fuel at rest).
 # Tiers 1-5 scale escorts, garrison and the AI tier by unit count only (Pick tables, D-061); every Reinforce squad <= 32 units. No par_seconds: the mission ends when the convoys have passed (D-289).
-# "Capture" is not offered: a tanker cannot be boarded in this ruleset (PENDING Q-C03-1 in mission.lua). Zones are inclusive cell rectangles [x0, y0, x1, y1]. Pre-placed actors are placed before tick 0 (setup log).
+# Optional capture (Q-C03-1, scripted in mission.lua): sappers holding the west-shore shallows (zone pier) can board a tanker passing in the sea zone beside it (pier_sea); bonus objective "take". Zones are inclusive cell rectangles [x0, y0, x1, y1]. Pre-placed actors are placed before tick 0 (setup log).
 
 [mission]
 choice_label = "Let it dredge and raid the tankers."
@@ -73,6 +73,13 @@ rect = [38, 86, 56, 89]
 # The sea lanes of the convoys: the west shore the shift raids from, the beachhead's own shore, and the east exit a tanker must reach to get away.
 [zones.west_shore]
 rect = [10, 84, 31, 89]
+
+# The shallows of the west shore (foot passable, beside the lane) and the sea beside them: sappers standing in pier can board a tanker sailing in pier_sea.
+[zones.pier]
+rect = [16, 89, 30, 90]
+
+[zones.pier_sea]
+rect = [14, 91, 34, 93]
 
 [zones.lane_west]
 rect = [4, 91, 16, 94]
