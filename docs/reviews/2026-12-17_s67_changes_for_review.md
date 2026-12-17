@@ -10,7 +10,7 @@ with the mission AI on (D-420); tiers 4-5 are only measured.
 |---|---|---|---|
 | Building on or covering a refinery dock or factory exit | allowed | refused: "Blocks a refinery dock" / "Blocks a factory exit" / "Its dock would be blocked" / "Its exit would be blocked" | PT-6 |
 | A unit with two weapons | used the first weapon even when it could not hit | uses any weapon that can hit the target | PT-9 |
-| Giving the same attack-move order again | restarted the fight (units dropped their target); results depended on how often you clicked | ignored if the units are already attack-moving to that spot | PT-89 |
+| Giving the same attack-move order again | restarted the fight (units dropped their target); results depended on how often you clicked | ignored only while a unit is already fighting a live mobile target on the way to that spot; a unit with no target, a building target, or that is blocked or stuck still restarts | PT-89 |
 | Attack-move toward a building | kept shooting the building while armed units shot back | switches to an armed mobile threat in range | PT-46 |
 | Ash Sower and Ash Thrower radiation resistance | 600 per mille | 1000 (immune) | PT-10, D-424 |
 | Your units standing in your own fallout | no warning | alert "Your units are in your own fallout" | PT-53 |
@@ -31,7 +31,7 @@ with the mission AI on (D-420); tiers 4-5 are only measured.
 
 | Mission | Change | Visible? |
 |---|---|---|
-| drill_raid (Drill: Raid) | the squad is two jeeps, two riflemen and two rocketeers (was four riflemen); rifles barely scratch buildings, so the old drill was only won by luck of click timing | yes |
+| drill_raid (Drill: Raid) | the squad is two jeeps and four rocketeers (were four riflemen); rifles barely scratch buildings, so the old drill was only won by luck of click timing | yes |
 | tut_01 | the yard cannot be sold ("This building cannot be sold in this mission."); lesson 6 completes once you have stored credits; the camp is defended | yes |
 | dir_04 | a command-post kill by anything but the Device after the Device is charged now loses | yes |
 | dir_11 | the beachhead AI plays at the easiest AI level at tiers 1-3 (was tier = difficulty) and starts with 0 cash at tiers 1-3 (was 1500); 3 free pillboxes by the shaft at tiers 1-3, none at 4-5 | yes |

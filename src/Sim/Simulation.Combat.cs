@@ -548,8 +548,9 @@ public sealed partial class Simulation
                 // mission, which dropped the acquired target and the scan/chase timers, so a player (or the walk bot) who repeats the order every
                 // few seconds got a different fight depending on the phase of the repeat. A new destination, or a unit that has arrived (Guard), still re-orders.
                 if ((store!.NextMission[i] == MissionKind.AttackMove && store.NextCell[i] == c.Cell)
-                    || (store.NextMission[i] == MissionKind.None && store.Mission[i] == MissionKind.AttackMove && e.GuardPoint == c.Cell))
-                    return;
+                    || (store.NextMission[i] == MissionKind.None && store.Mission[i] == MissionKind.AttackMove && e.GuardPoint == c.Cell
+                        && IsValidAutoTarget(c.Player, e.AttackTarget) && e.AttackTarget.Kind != ActorKind.Building && store.BlockedTicks[i] == 0 && store.StuckCount[i] == 0))
+                    return;   // only while it holds a live target (fighting or chasing it); a unit with none, or one blocked or stuck chasing it, is restarted by the repeat
                 e.GuardPoint = c.Cell; e.GuardPending = true; e.AttackTarget = default;
                 Queue(store!, i, MissionKind.AttackMove, c.Cell, default);
                 break;
