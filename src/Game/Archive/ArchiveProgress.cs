@@ -54,9 +54,9 @@ public sealed class ArchiveProgress
     public bool IsUnlocked(ArchiveUnlock rule) => rule.Kind switch
     {
         ArchiveUnlockKind.Open => true,
-        ArchiveUnlockKind.Campaign => _missions.Contains(rule.Arg),
-        ArchiveUnlockKind.Encounter => _encounters.Contains(rule.Arg),
-        ArchiveUnlockKind.Research => _research.Contains(rule.Arg),
+        ArchiveUnlockKind.Campaign => rule.Ids.Any(_missions.Contains),
+        ArchiveUnlockKind.Encounter => rule.Ids.Any(_encounters.Contains),
+        ArchiveUnlockKind.Research => rule.Ids.Any(_research.Contains),
         _ => false,
     };
 
