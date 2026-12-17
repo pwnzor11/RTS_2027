@@ -129,4 +129,14 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("A last flight", Text("exp_11b", "e11b.radio.raid4"));
         Assert.Contains("One more flight", Text("exp_11b", "e11b.raid4"));
     }
+
+    [Fact]
+    public void Exp_02_win_line_says_the_dock_stands_only_while_an_Anchorage_does()   // PT-127
+    {
+        Assert.Contains("dock stands", Text("exp_02", "e2.win"));
+        Assert.DoesNotContain("dock stands", Text("exp_02", "e2.win.gone"));
+        string script = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "exp_02", "mission.lua"));
+        Assert.Contains("Actor.Count(0, \"exp_anchorage\") >= 1", script);
+        Assert.Contains("\"e2.win.gone\"", script);
+    }
 }
