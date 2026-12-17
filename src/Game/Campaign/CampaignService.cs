@@ -55,7 +55,29 @@ public sealed class CampaignService
     public bool IsCoop => _coop;
 
     /// <summary>Loads a faction's progress from disk (empty when missing or unreadable).</summary>
-    public CampaignProgress Progress(string faction) => CampaignProgress.Load(faction, ProgressPath(faction));
+    public CampaignProgress Progress(string faction)
+    {
+        CampaignProgress p = CampaignProgress.Load(faction, ProgressPath(faction));
+        return File.Exists(CampaignDef.PathOf(_dataDir, faction)) ? DropUnknownChoices(Campaign(faction), p) : p;
+    }
+
+    /// <summary>
+    /// S67 PT-83: a <c>[choice]</c> entry that names no option of its slot is dropped with a warning. Kept, it would mark both options of the
+    /// slot as not taken and lock the slot for good.
+    /// </summary>
+    private static CampaignProgress DropUnknownChoices(CampaignDef def, CampaignProgress p)
+    {
+        if (p.Choices is not { Count: > 0 } choices) return p;
+        var kept = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (KeyValuePair<string, string> kv in choices)
+        {
+            CampaignMission? slot = def.Missions.FirstOrDefault(m => m.Id == kv.Key && m.Alternative != null);
+            if (slot != null && (kv.Value == slot.Id || kv.Value == slot.Alternative)) kept[kv.Key] = kv.Value;
+            else Console.Error.WriteLine($"campaign: {def.Faction} choice '{kv.Key}' names '{kv.Value}', which is not an option of that slot; the entry was dropped");
+        }
+
+        return kept.Count == choices.Count ? p : p with { Choices = kept };
+    }
 
     /// <summary>Every completed mission id over all factions' progress files.</summary>
     public IReadOnlyList<string> CompletedAnywhere() =>
