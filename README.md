@@ -402,7 +402,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 
 | Units | Cost | Tier | Role |
 |---|---|---|---|
-| Marine | 150 | 1 | Landing infantry |
+| Marine | 130 | 1 | Landing infantry |
 | Pioneer | 200 | 1 | Field engineer |
 | Combat Diver | 250 | 1 | Saboteur (swimming comes later) |
 | Pathfinder | 350 | 2 | Shore spotter |
@@ -410,7 +410,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 | Hover Skimmer | 500 | 1 | Amphibious harvester |
 | Hoverlander | 450 | 1 | Amphibious personnel carrier |
 | Survey Hover | 250 | 1 | Fast reconnaissance craft |
-| Glide Tank | 960 | 2 | Hover medium armour |
+| Glide Tank | 900 | 2 | Hover medium armour |
 | Sparker | 600 | 2 | Hover anti-air carrier |
 | Mender | 550 | 2 | Field repair hover |
 | Grapeshot | 650 | 2 | Hover anti-infantry |
