@@ -95,9 +95,10 @@ public sealed class LeftBehindMission01Tests
 
         // 3. take position on the road before the convoy leaves the depot, then chase until the scrapers and the relief are down.
         bot.RunUntil(() => m.Sim.Tick >= 2300, 2300, 10);
-        bot.OrderAll(CommandKind.AttackMove, new CellCoord(34, 16));
+        // S67: the crossing is held further west (was 34,16): with the D-419 held convoy the scrapers outran a squad that only saw them at 4-6 cells.
+        bot.OrderAll(CommandKind.AttackMove, new CellCoord(28, 13));
         Assert.True(bot.RunUntil(() => m.Host.Timers.Count == 0, 4500, 10), bot.Diagnostics());
-        var crossing = new CellCoord(34, 16);
+        var crossing = new CellCoord(28, 13);
         for (int t = 0; t < TickLimit && !m.Sim.GameOver; t += 100)
         {
             // hold the crossing for the scrapers; once they are down, attack-move onto the nearest soldier left of the convoy or relief.
