@@ -107,6 +107,7 @@ end
 function VentDown()
   if state.over then return end
   if Objective.Status("vent") == "active" then
+    Objective.Reveal("vent")   -- a vent killed before the device was seen is shown as done, not as a hidden objective
     Objective.Complete("vent")
     Media.MessageKey("a4.vent.down")
     -- The vent fed the Device: its charge slows, so the scripted moment moves out by 1500 ticks (S19 MIS-11).

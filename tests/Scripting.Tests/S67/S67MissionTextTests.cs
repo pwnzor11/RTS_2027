@@ -90,4 +90,13 @@ public sealed class S67MissionTextTests
         Assert.Contains("Trigger.AfterDelay(1200, ReleaseHeld)", script);
         Assert.DoesNotContain("NorthEdge())\n", script.Replace("Raid(types, NorthEdge())", ""));
     }
+
+    [Fact]
+    public void Auth_04_vent_objective_is_revealed_before_it_completes()   // PT-122
+    {
+        string script = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "auth_04", "mission.lua"));
+        int reveal = script.IndexOf("Objective.Reveal(\"vent\")   -- a vent", StringComparison.Ordinal);
+        int complete = script.IndexOf("Objective.Complete(\"vent\")", StringComparison.Ordinal);
+        Assert.True(reveal > 0 && reveal < complete, "the vent objective must be revealed before it is completed");
+    }
 }
