@@ -40,7 +40,7 @@ end
 
 -- Tier 4 and 5 add riflemen to the battery itself. Unit count only.
 function BatteryExtras()
-  local n = Pick({ 0, 0, 0, 2, 4 })
+  local n = Pick({ 0, 0, 0, 2, 3 })
   for i = 1, n do
     Actor.Create("auth_rifleman", 1, { x = 34 + i * 2, y = 43 })
   end

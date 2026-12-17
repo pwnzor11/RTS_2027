@@ -89,9 +89,9 @@ end
 -- the shift's guards: a squad on each head and a small one on the hoist
 function Guards()
   for i, tag in ipairs(HEAD_TAGS) do
-    Actor.CreateGroup(Squad(Pick({ 2, 2, 4, 7, 20 }), Pick({ 0, 0, 1, 2, 7 }), Pick({ 0, 0, 0, 1, 5 })), 1, Actor.Cell(tag))
+    Actor.CreateGroup(Squad(Pick({ 2, 2, 4, 7, 11 }), Pick({ 0, 0, 1, 2, 3 }), Pick({ 0, 0, 0, 1, 2 })), 1, Actor.Cell(tag))
   end
-  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 5, 20 }), Pick({ 0, 0, 1, 2, 7 }), Pick({ 0, 0, 0, 1, 5 })), 1, Actor.Cell("hoist"))
+  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 5, 8 }), Pick({ 0, 0, 1, 2, 3 }), Pick({ 0, 0, 0, 1, 2 })), 1, Actor.Cell("hoist"))
 end
 
 function OpenHeads()
@@ -124,25 +124,25 @@ end
 function Wave1()
   WaveCall(1)
   if state.over or state.starving then return end
-  SendBreakout(Pick({ 3, 4, 6, 10, 22 }), Pick({ 0, 0, 1, 3, 6 }), Pick({ 0, 0, 0, 1, 4 }))
+  SendBreakout(Pick({ 3, 4, 6, 10, 15 }), Pick({ 0, 0, 1, 3, 5 }), Pick({ 0, 0, 0, 1, 2 }))
 end
 
 function Wave2()
   WaveCall(2)
   if state.over or state.starving then return end
-  SendBreakout(Pick({ 4, 5, 7, 12, 21 }), Pick({ 0, 1, 1, 3, 7 }), Pick({ 0, 0, 1, 2, 4 }))
+  SendBreakout(Pick({ 4, 5, 7, 12, 18 }), Pick({ 0, 1, 1, 3, 5 }), Pick({ 0, 0, 1, 2, 3 }))
 end
 
 function Wave3()
   WaveCall(3)
   if state.over or state.starving then return end
-  SendBreakout(Pick({ 4, 6, 8, 14, 21 }), Pick({ 0, 1, 2, 4, 7 }), Pick({ 0, 0, 1, 2, 4 }))
+  SendBreakout(Pick({ 4, 6, 8, 14, 21 }), Pick({ 0, 1, 2, 4, 6 }), Pick({ 0, 0, 1, 2, 3 }))
 end
 
 function Wave4()
   WaveCall(4)
   if state.over or state.starving then return end
-  SendBreakout(Pick({ 5, 6, 9, 14, 20 }), Pick({ 1, 1, 2, 4, 7 }), Pick({ 0, 0, 1, 2, 5 }))
+  SendBreakout(Pick({ 5, 6, 9, 14, 20 }), Pick({ 1, 1, 2, 4, 6 }), Pick({ 0, 0, 1, 2, 3 }))
 end
 
 -- a mole squad surfaces in the open ground between the yard and the shaft ground, then goes for the yard
@@ -154,14 +154,14 @@ function MolesFirst()
   if state.over then return end
   Media.MessageKey("a8b.moles1")
   Dialogue.Say(SPEAKER, SPEAKER, "a8b.radio.moles1")
-  Surface("mole_a", Pick({ 2, 3, 5, 9, 16 }), Pick({ 0, 0, 1, 3, 5 }), Pick({ 0, 0, 1, 2, 4 }))
+  Surface("mole_a", Pick({ 2, 3, 5, 9, 14 }), Pick({ 0, 0, 1, 3, 5 }), Pick({ 0, 0, 1, 2, 3 }))
 end
 
 function MolesSecond()
   if state.over then return end
   Media.MessageKey("a8b.moles2")
   Dialogue.Say(SPEAKER, SPEAKER, "a8b.radio.moles2")
-  Surface("mole_b", Pick({ 3, 4, 6, 10, 16 }), Pick({ 0, 1, 1, 3, 5 }), Pick({ 0, 0, 1, 2, 4 }))
+  Surface("mole_b", Pick({ 3, 4, 6, 10, 15 }), Pick({ 0, 1, 1, 3, 5 }), Pick({ 0, 0, 1, 2, 3 }))
 end
 
 -- the last gasp of a starving shift: one more surfacing behind the column when the final head is sealed

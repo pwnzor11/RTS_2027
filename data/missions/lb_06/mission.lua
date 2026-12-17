@@ -29,7 +29,7 @@ function OnInit()
   Player.KeepAlive(1, true)
 
   -- the picket at the east end of the train guards the engine car
-  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 9 }), Pick({ 0, 0, 0, 1, 3 }), Pick({ 0, 0, 1, 1, 3 })), 1, { x = 60, y = 32 })
+  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 8 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 1, 1, 2 })), 1, { x = 60, y = 32 })
 
   Mission.Timer("crews", CREWS_DELAY, CrewsArrive, "lb6.timer.crews")
   Trigger.AfterDelay(900, Hint)

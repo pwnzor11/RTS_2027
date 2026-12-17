@@ -114,7 +114,7 @@ function Convoy(n)
   local escorts = {}
   local extra = 0
   if n == 3 then extra = Pick({ 0, 0, 0, 1, 2 }) end
-  for i = 1, Pick({ 0, 0, 1, 1, 3 }) + extra do escorts[#escorts + 1] = "exp_destroyer" end
+  for i = 1, Pick({ 0, 0, 1, 1, 2 }) + extra do escorts[#escorts + 1] = "exp_destroyer" end
   if #escorts > 0 then
     for i, tag in pairs(Reinforce.Naval(1, escorts, LANE_WEST, WAYPOINTS[1])) do
       state.ships[tag] = 1

@@ -71,16 +71,16 @@ end
 
 -- the infantry guarding each battery
 function Guards()
-  Actor.CreateGroup(Squad(Pick({ 2, 3, 5, 9, 20 }), Pick({ 0, 0, 1, 3, 8 }), Pick({ 0, 0, 0, 1, 4 })), 1, Map.Center("batt_w"))
-  Actor.CreateGroup(Squad(Pick({ 2, 3, 6, 10, 20 }), Pick({ 0, 1, 2, 3, 8 }), Pick({ 0, 0, 1, 2, 4 })), 1, Map.Center("batt_c"))
-  Actor.CreateGroup(Squad(Pick({ 2, 3, 5, 9, 20 }), Pick({ 0, 0, 1, 3, 8 }), Pick({ 0, 0, 0, 1, 4 })), 1, Map.Center("batt_e"))
+  Actor.CreateGroup(Squad(Pick({ 2, 3, 5, 9, 14 }), Pick({ 0, 0, 1, 3, 5 }), Pick({ 0, 0, 0, 1, 2 })), 1, Map.Center("batt_w"))
+  Actor.CreateGroup(Squad(Pick({ 2, 3, 6, 10, 15 }), Pick({ 0, 1, 2, 3, 5 }), Pick({ 0, 0, 1, 2, 3 })), 1, Map.Center("batt_c"))
+  Actor.CreateGroup(Squad(Pick({ 2, 3, 5, 9, 14 }), Pick({ 0, 0, 1, 3, 5 }), Pick({ 0, 0, 0, 1, 2 })), 1, Map.Center("batt_e"))
 end
 
 -- a relief squad: surfaces at a land zone and goes for the middle of the approach
 function Relief(zone, key)
   if state.over then return end
   Media.MessageKey(key)
-  Reinforce.Zone(1, Squad(Pick({ 3, 4, 8, 12, 20 }), Pick({ 0, 1, 2, 4, 8 }), Pick({ 0, 0, 1, 2, 4 })), zone, Map.Center("approach"))
+  Reinforce.Zone(1, Squad(Pick({ 3, 4, 8, 12, 18 }), Pick({ 0, 1, 2, 4, 6 }), Pick({ 0, 0, 1, 2, 3 })), zone, Map.Center("approach"))
   if not state.thrall then
     state.thrall = true
     Dialogue.Say(THRALL, THRALL, "a11b.radio.thrall")
@@ -107,7 +107,7 @@ function Down(i)
     if not state.third then
       state.third = true
       Media.MessageKey("a11b.relay.third")
-      Reinforce.Zone(1, Squad(Pick({ 2, 3, 6, 10, 20 }), Pick({ 0, 0, 2, 3, 8 }), Pick({ 0, 0, 1, 2, 4 })), "spawn_w", Map.Center("approach"))
+      Reinforce.Zone(1, Squad(Pick({ 2, 3, 6, 10, 15 }), Pick({ 0, 0, 2, 3, 5 }), Pick({ 0, 0, 1, 2, 3 })), "spawn_w", Map.Center("approach"))
     end
   elseif state.ndone == 2 then
     Media.MessageKey("a11b.battery")

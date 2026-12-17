@@ -36,7 +36,7 @@ function OnInit()
     Actor.Create("dir_agitprop", 1, { x = 73 + ((i - 1) % 3) * 2, y = 11 + ((i - 1) - (i - 1) % 3) * 2 / 3 }, "crawler" .. i)
     Actor.Order("crawler" .. i, "move", rigs)
   end
-  state.escort = Pick({ 2, 3, 5, 14, 24 })
+  state.escort = Pick({ 2, 3, 5, 14, 21 })
   for i = 1, state.escort do
     local t = "dir_conscript"
     if i % 3 == 0 then t = "dir_ashthrower" end

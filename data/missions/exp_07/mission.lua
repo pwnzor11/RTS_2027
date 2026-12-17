@@ -57,7 +57,7 @@ function NestExtras()
     Actor.Create("dir_rocket_truck", 2, { x = 9, y = mid[i] })
   end
   local guns = { 23, 32, 22 }
-  local g = Pick({ 0, 0, 0, 1, 3 })
+  local g = Pick({ 0, 0, 0, 1, 2 })
   for i = 1, g do
     Actor.Create("auth_howitzer", 1, { x = 9, y = guns[i] })
   end

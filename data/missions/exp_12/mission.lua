@@ -52,7 +52,7 @@ end
 
 -- Tiers 3-5 add riflemen of the Directorate to the beach itself. Unit count only.
 function GarrisonExtras()
-  local n = Pick({ 0, 0, 2, 6, 16 })
+  local n = Pick({ 0, 0, 2, 6, 9 })
   for i = 1, n do
     Actor.Create("dir_conscript", 1, { x = 40 + i * 2, y = 86 })
   end
@@ -203,19 +203,19 @@ function WaveOne()
   Media.MessageKey("e12.wave1")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.wave1")
   Camera.Focus("road_n", 120)
-  Wave(Pick({ 4, 4, 5, 8, 20 }))
+  Wave(Pick({ 4, 4, 5, 8, 12 }))
 end
 
 function WaveTwo()
   if state.phase == "done" then return end
   Media.MessageKey("e12.wave2")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.wave2")
-  Wave(Pick({ 5, 6, 7, 11, 27 }))
+  Wave(Pick({ 5, 6, 7, 11, 17 }))
   Trigger.AfterDelay(1500, WaveThree)
 end
 
 function WaveThree()
   if state.phase == "done" then return end
   Media.MessageKey("e12.wave3")
-  Wave(Pick({ 4, 5, 6, 10, 23 }))
+  Wave(Pick({ 4, 5, 6, 10, 15 }))
 end

@@ -135,7 +135,7 @@ function RaidFour()
   if state.phase == "done" then return end
   Media.MessageKey("e11b.raid4")
   Dialogue.Say(SPEAKER, SPEAKER, "e11b.radio.raid4")
-  Raid(Pick({ 0, 0, 0, 2, 10 }), 0, AIR_EDGE_2, "anchorage")
+  Raid(Pick({ 0, 0, 0, 2, 3 }), 0, AIR_EDGE_2, "anchorage")
 end
 
 -- The clock ends: the homeward half casts off and sails for the open sea off the south-east corner.

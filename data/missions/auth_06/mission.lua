@@ -89,7 +89,7 @@ function RaidSouth()
   if state.over then return end
   Media.MessageKey("a6.raid2")
   Dialogue.Say(SPEAKER, SPEAKER, "a6.radio.raid2")
-  Reinforce.Zone(1, Squad(Pick({ 4, 5, 7, 9, 12 }), Pick({ 0, 1, 2, 2, 4 }), Pick({ 0, 0, 1, 1, 2 })), "spawn_s", Map.Center("home_sw"))
+  Reinforce.Zone(1, Squad(Pick({ 4, 5, 7, 9, 12 }), Pick({ 0, 1, 2, 2, 3 }), Pick({ 0, 0, 1, 1, 2 })), "spawn_s", Map.Center("home_sw"))
   -- the army that was defending the town goes for the yard once, then goes home to defend again
   AI.Wave(1, "shift", "home_sw")
 end
