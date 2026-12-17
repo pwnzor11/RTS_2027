@@ -91,9 +91,9 @@ public sealed partial class Simulation
     private void CollectAuraSources(List<AuraSource> sources, ActorKind kind)
     {
         MobileStore store = StoreOf(kind)!;
-        for (int i = 1; i < store.Capacity; i++)
+        for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
         {
-            if (!store.Slots.IsIndexAlive(i) || store.Health[i] <= 0 || _tunnels.LayerOf(kind, i) != ActorLayer.Surface) continue;
+            if (store.Health[i] <= 0 || _tunnels.LayerOf(kind, i) != ActorLayer.Surface) continue;
             int radius, rof, speed, tow = 0, repair;
             bool engineer;
             IReadOnlyList<string> targets;

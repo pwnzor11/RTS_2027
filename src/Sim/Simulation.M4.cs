@@ -34,8 +34,8 @@ public sealed partial class Simulation
     {
         if (!_buildings.Slots.IsAlive(building)) return 0;
         int n = 0;
-        for (int i = 1; i < _infantry.Capacity; i++)
-            if (_infantry.Slots.IsIndexAlive(i) && _tunnels.InfantryLayer[i] == ActorLayer.Garrisoned && _tunnels.InfantryCarrier[i] == building) n++;
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
+            if (_tunnels.InfantryLayer[i] == ActorLayer.Garrisoned && _tunnels.InfantryCarrier[i] == building) n++;
         return n;
     }
 

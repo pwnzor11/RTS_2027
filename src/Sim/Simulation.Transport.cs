@@ -29,8 +29,8 @@ public sealed partial class Simulation
     private int InfantryAboard(EntityId transport)
     {
         int n = 0;
-        for (int i = 1; i < _infantry.Capacity; i++)
-            if (_infantry.Slots.IsIndexAlive(i) && _tunnels.InfantryLayer[i] == ActorLayer.Passenger && _tunnels.InfantryCarrier[i] == transport) n++;
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
+            if (_tunnels.InfantryLayer[i] == ActorLayer.Passenger && _tunnels.InfantryCarrier[i] == transport) n++;
         return n;
     }
 
@@ -85,9 +85,9 @@ public sealed partial class Simulation
     private void SyncPassengers()
     {
         SyncVehiclePassengers();   // M7-04b
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _tunnels.InfantryLayer[i] != ActorLayer.Passenger) continue;
+            if (_tunnels.InfantryLayer[i] != ActorLayer.Passenger) continue;
             EntityId carrier = _tunnels.InfantryCarrier[i];
             if (!_units.Slots.IsAlive(carrier)) { _tunnels.InfantryLayer[i] = ActorLayer.Surface; _tunnels.InfantryCarrier[i] = default; continue; }
             Occupancy.Release(this, ActorKind.Infantry, _infantry, i);   // a stray order may have reserved a cell
@@ -104,9 +104,9 @@ public sealed partial class Simulation
         int v = c.Subject.Index;
         if (_tunnels.VehicleLayer[v] != ActorLayer.Surface || _units.Health[v] <= 0) return;
         CellCoord at = _units.Position[v].ToCell();
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _tunnels.InfantryLayer[i] != ActorLayer.Passenger || _tunnels.InfantryCarrier[i] != c.Subject) continue;
+            if (_tunnels.InfantryLayer[i] != ActorLayer.Passenger || _tunnels.InfantryCarrier[i] != c.Subject) continue;
             if (!FindUnloadCell(at, out CellCoord cell, out int slot)) return;   // no room: the rest stay aboard
             _tunnels.InfantryLayer[i] = ActorLayer.Surface;
             _tunnels.InfantryCarrier[i] = default;
@@ -144,9 +144,9 @@ public sealed partial class Simulation
     private void OnTransportDying(int vehicleIndex)
     {
         EntityId transport = _units.Slots.IdOf(vehicleIndex);
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _tunnels.InfantryLayer[i] != ActorLayer.Passenger || _tunnels.InfantryCarrier[i] != transport) continue;
+            if (_tunnels.InfantryLayer[i] != ActorLayer.Passenger || _tunnels.InfantryCarrier[i] != transport) continue;
             RemoveMobileQuietly(ActorKind.Infantry, i);
         }
         LoseVehiclePassengers(transport);   // M7-04b

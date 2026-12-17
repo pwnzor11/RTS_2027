@@ -100,14 +100,14 @@ public sealed partial class Simulation
     private bool FieldHeld(byte p)
     {
         SimRules rules = RulesOf(p);
-        for (int b = 1; b < _buildings.Capacity; b++)
+        for (int b = _buildings.Slots.NextAlive(1); b < _buildings.Capacity; b = _buildings.Slots.NextAlive(b + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(b) || _buildings.Player[b] != p || _buildings.Health[b] <= 0) continue;
+            if (_buildings.Player[b] != p || _buildings.Health[b] <= 0) continue;
             if (!rules.Buildings[_buildings.TypeIndex[b]].Refinery) continue;
             CellCoord at = _buildings.Cell[b];
-            for (int v = 1; v < _units.Capacity; v++)
+            for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
             {
-                if (!_units.Slots.IsIndexAlive(v) || _units.Player[v] != p || _units.Health[v] <= 0) continue;
+                if (_units.Player[v] != p || _units.Health[v] <= 0) continue;
                 if (rules.Vehicles[_units.TypeIndex[v]].HarvestCapacity <= 0) continue;
                 MissionKind m = _units.Mission[v];
                 if (m != MissionKind.Harvest && m != MissionKind.Return) continue;

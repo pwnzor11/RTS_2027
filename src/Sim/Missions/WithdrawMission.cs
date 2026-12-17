@@ -24,9 +24,9 @@ internal static class WithdrawMission
         int best = -1, bestD = int.MaxValue;
         CellCoord goal = cur;
         var b = sim.Buildings;
-        for (int s = 1; s < b.Capacity; s++)
+        for (int s = b.Slots.NextAlive(1); s < b.Capacity; s = b.Slots.NextAlive(s + 1))
         {
-            if (!b.Slots.IsIndexAlive(s) || b.Player[s] != player || b.Health[s] <= 0) continue;
+            if (b.Player[s] != player || b.Health[s] <= 0) continue;
             var bt = sim.RulesOf(player).Buildings[b.TypeIndex[s]];
             CellCoord tl = b.Cell[s];
             int dx = Math.Max(Math.Max(tl.X - cur.X, cur.X - (tl.X + bt.FootprintW - 1)), 0);

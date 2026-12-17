@@ -66,9 +66,9 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             MobileStore store = kind == ActorKind.Vehicle ? _units : _infantry;
-            for (int i = 1; i < store.Capacity; i++)
+            for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
             {
-                if (!store.Slots.IsIndexAlive(i) || store.Health[i] <= 0) continue;
+                if (store.Health[i] <= 0) continue;
                 // ASSUMED (M3-05): underground actors (tunnel, burrowed, passenger) take no radiation damage; buildings take none.
                 if (IsUnderground(kind, i) || ActorLayers.IsCarried(_tunnels.LayerOf(kind, i))) continue;   // D-311: garrisons are shielded too
                 int level = _ground.RadiationAt(store.Position[i].ToCell());
@@ -106,10 +106,12 @@ public sealed partial class Simulation
             SlotArray slots = SlotsOf(kind);
             // M-28b: mobile kinds only matter within one cell (the result is a yes/no, so the order of the visits is free anyway).
             bool indexed = TryLiveCandidates(kind, cell, 1, out ReadOnlySpan<int> cand);
-            int visits = indexed ? cand.Length : slots.Capacity - 1;
-            for (int c = 0; c < visits; c++)
+            int cap = slots.Capacity;
+            int c = -1, i = 0;   // M-28 (s66): the full walk visits live slots only (a free slot failed the first test anyway)
+            while (true)
             {
-                int i = indexed ? cand[c] : c + 1;
+                if (indexed) { if (++c >= cand.Length) break; i = cand[c]; }
+                else { i = slots.NextAlive(i + 1); if (i >= cap) break; }
                 if (!slots.IsIndexAlive(i) || !IsFriendly(viewer, PlayerAt(kind, i))) continue;
                 int d = LeptonMath.ChebyshevCells(cell, VisionCellOf(kind, i));
                 if (d <= 1) return true;
@@ -167,9 +169,9 @@ public sealed partial class Simulation
     private void LayBlackoutTrails()
     {
         if (!_useTickPos) return;
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
         {
-            if (!_units.Slots.IsIndexAlive(i) || _units.Health[i] <= 0 || i >= _tickPosVeh.Length || _units.Position[i] == _tickPosVeh[i]) continue;
+            if (_units.Health[i] <= 0 || i >= _tickPosVeh.Length || _units.Position[i] == _tickPosVeh[i]) continue;
             int ticks = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]].DropsBlackoutTicks;
             if (ticks <= 0 || _tunnels.LayerOf(ActorKind.Vehicle, i) != ActorLayer.Surface) continue;
             CellCoord cell = _units.Position[i].ToCell();
@@ -226,10 +228,12 @@ public sealed partial class Simulation
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
             bool indexed = TryLiveCandidates(kind, cell, 1, out ReadOnlySpan<int> cand);   // M-28b, as in CanSeeThroughBlackout
-            int visits = indexed ? cand.Length : slots.Capacity - 1;
-            for (int c = 0; c < visits; c++)
+            int cap = slots.Capacity;
+            int c = -1, i = 0;   // M-28 (s66): the full walk visits live slots only (a free slot failed the first test anyway)
+            while (true)
             {
-                int i = indexed ? cand[c] : c + 1;
+                if (indexed) { if (++c >= cand.Length) break; i = cand[c]; }
+                else { i = slots.NextAlive(i + 1); if (i >= cap) break; }
                 if (!slots.IsIndexAlive(i) || !IsFriendly(viewer, PlayerAt(kind, i))) continue;
                 int d = LeptonMath.ChebyshevCells(cell, VisionCellOf(kind, i));
                 if (d <= 1) return true;
@@ -275,8 +279,8 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
-            for (int i = 1; i < slots.Capacity; i++)
-                if (slots.IsIndexAlive(i) && (SeismicRadiusOf(kind, i) > 0 || JamRadiusOf(kind, i) > 0)) _emitters.Add((kind, i));
+            for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))
+                if ((SeismicRadiusOf(kind, i) > 0 || JamRadiusOf(kind, i) > 0)) _emitters.Add((kind, i));
         }
         _emittersDirty = false;
     }
@@ -315,9 +319,9 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
-            for (int i = 1; i < slots.Capacity; i++)
+            for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))
             {
-                if (!slots.IsIndexAlive(i) || !IsFriendly(viewer, PlayerAt(kind, i))) continue;
+                if (!IsFriendly(viewer, PlayerAt(kind, i))) continue;
                 int rad = SeismicRadiusOf(kind, i);
                 if (rad > 0 && LeptonMath.ChebyshevCells(cell, VisionCellOf(kind, i)) <= rad) return true;
             }
@@ -331,9 +335,9 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
-            for (int i = 1; i < slots.Capacity; i++)
+            for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))
             {
-                if (!slots.IsIndexAlive(i) || RelationOf(viewer, PlayerAt(kind, i)) != Relation.Enemy || IsUnpowered(kind, i)) continue;
+                if (RelationOf(viewer, PlayerAt(kind, i)) != Relation.Enemy || IsUnpowered(kind, i)) continue;
                 int rad = JamRadiusOf(kind, i);
                 if (rad > 0 && LeptonMath.ChebyshevCells(cell, VisionCellOf(kind, i)) <= rad) return true;
             }

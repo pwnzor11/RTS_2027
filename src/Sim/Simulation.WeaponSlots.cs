@@ -33,9 +33,9 @@ public sealed partial class Simulation
 
     private void RunSecondaryWeapons()
     {
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
         {
-            if (!_units.Slots.IsIndexAlive(i) || _units.Health[i] <= 0) continue;
+            if (_units.Health[i] <= 0) continue;
             SimRules r = RulesOf(_units.Player[i]);
             VehicleType vt = r.Vehicles[_units.TypeIndex[i]];
             if (vt.SecondaryWeapon < 0 && vt.TertiaryWeapon < 0) continue;

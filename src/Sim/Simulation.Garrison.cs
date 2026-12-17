@@ -228,9 +228,9 @@ public sealed partial class Simulation
     {
         EntityId building = _buildings.Slots.IdOf(b);
         int ejected = 0;
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _tunnels.InfantryLayer[i] != ActorLayer.Garrisoned || _tunnels.InfantryCarrier[i] != building) continue;
+            if (_tunnels.InfantryLayer[i] != ActorLayer.Garrisoned || _tunnels.InfantryCarrier[i] != building) continue;
             if (!FindGarrisonExitCell(b, out CellCoord cell, out int slot))
             {
                 if (loseRest) { RemoveMobileQuietly(ActorKind.Infantry, i); continue; }

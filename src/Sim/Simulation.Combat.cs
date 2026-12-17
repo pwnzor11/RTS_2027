@@ -107,7 +107,10 @@ public sealed partial class Simulation
         MobileStore store = kind == ActorKind.Vehicle ? _units : _infantry;
         if (!_spatialBuilt[k]) return BuildSpatial(kind, store);
         SpatialIndex idx = _spatial[k]!;
-        return idx.BuiltSerial == store.Slots.AllocSerial ? idx : null;
+        // M-28 (s66): a spawn since the build is re-indexed from the same start-of-tick snapshot instead of falling back to the full
+        // walk. The walk reads exactly that snapshot (CombatPositionAt) for every live slot, new ones included, so the rebuilt grid
+        // still holds every slot the walk could accept, in the same ascending order.
+        return idx.BuiltSerial == store.Slots.AllocSerial ? idx : BuildSpatial(kind, store);
     }
 
     private SpatialIndex BuildSpatial(ActorKind kind, MobileStore store)
@@ -231,7 +234,7 @@ public sealed partial class Simulation
                 continue;
             }
             int cap = slots.Capacity;
-            for (int i = 1; i < cap; i++)
+            for (int i = slots.NextAlive(1); i < cap; i = slots.NextAlive(i + 1))   // M-28 (s66): ConsiderTarget skips a free slot first thing
                 ConsiderTarget(player, kind, slots, i, from, w, minD2, kindMaxD2, ref best, ref bestD, ref bestHp);
         }
         return best;
@@ -364,8 +367,8 @@ public sealed partial class Simulation
             // is this building). Slot order; the summed result does not depend on it.
             EntityId bid = _buildings.Slots.IdOf(i);
             int share = Math.Max(1, (int)((long)d * wh.GarrisonDamagePercent / 100));
-            for (int s = 1; s < _infantry.Capacity; s++)
-                if (_infantry.Slots.IsIndexAlive(s) && _infantry.Health[s] > 0 && _tunnels.InfantryLayer[s] == ActorLayer.Garrisoned && _tunnels.InfantryCarrier[s] == bid)
+            for (int s = _infantry.Slots.NextAlive(1); s < _infantry.Capacity; s = _infantry.Slots.NextAlive(s + 1))
+                if (_infantry.Health[s] > 0 && _tunnels.InfantryLayer[s] == ActorLayer.Garrisoned && _tunnels.InfantryCarrier[s] == bid)
                     QueueHit(new ActorRef(ActorKind.Infantry, _infantry.Slots.IdOf(s)), share, source, shooter, whIndex);
         }
     }
@@ -454,10 +457,12 @@ public sealed partial class Simulation
             // M-28b: mobile kinds visit only the slots near the impact (live positions, ascending slot order = the order of the full walk);
             // nothing in this loop moves, spawns or frees an actor (Hurt only queues the hit), so the candidate list cannot go stale inside it.
             bool indexed = TryLiveCandidates(kind, ic, radius, out ReadOnlySpan<int> cand);
-            int visits = indexed ? cand.Length : cap - 1;
-            for (int c = 0; c < visits; c++)
+            // M-28 (s66): the full walk (buildings) visits live slots only; every free slot hit the first test below and was skipped.
+            int c = -1, i = 0;
+            while (true)
             {
-                int i = indexed ? cand[c] : c + 1;
+                if (indexed) { if (++c >= cand.Length) break; i = cand[c]; }
+                else { i = slots.NextAlive(i + 1); if (i >= cap) break; }
                 if (!slots.IsIndexAlive(i) || HealthAt(kind, i) <= 0) continue;
                 if (kind != ActorKind.Building)
                 {
@@ -549,7 +554,8 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
-            for (int i = 1; i < slots.Capacity; i++)
+            // M-28 (s66): live slots only; a free slot's entry is all-default (see OnCombatActorRemoving), so its countdowns are 0 already.
+            for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))
             {
                 ref CombatEntry e = ref _combat.At(kind, i);
                 if (e.ReloadTicks > 0) e.ReloadTicks--;
@@ -565,9 +571,8 @@ public sealed partial class Simulation
 
     private void RunBuildingCombat()
     {
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i)) continue;
             ref CombatEntry e = ref _combat.At(ActorKind.Building, i);
             ushort gen = _buildings.Slots.GenerationOf(i);
             if (e.Generation != gen) { e = default; e.Generation = gen; }
@@ -596,9 +601,8 @@ public sealed partial class Simulation
     private void RunProjectiles()
     {
         ProjectileStore p = _projectiles;
-        for (int i = 1; i < p.Capacity; i++)
+        for (int i = p.Slots.NextAlive(1); i < p.Capacity; i = p.Slots.NextAlive(i + 1))
         {
-            if (!p.Slots.IsIndexAlive(i)) continue;
             LeptonCoord pos = p.Position[i], dest = p.TargetPos[i];
             long dx = dest.X - pos.X, dy = dest.Y - pos.Y;
             long remaining = LeptonMath.ISqrt((ulong)(dx * dx + dy * dy));
@@ -625,16 +629,21 @@ public sealed partial class Simulation
     private void OnCombatActorRemoving(ActorKind kind, int index)
     {
         var dead = new ActorRef(kind, IdAt(kind, index));
+        // M-28 (s66): live slots only. A free slot's CombatEntry is all-default (every removal path ends here and resets it, and
+        // nothing writes the entry of a free slot; Sim.Tests DeadSlotInvariantTests checks it every tick), and a free projectile slot's
+        // Target is cleared by ProjectileStore.Free / Read, so no free slot can hold `dead` (a real id): skipping them changes nothing.
         for (int k = 0; k < LiveKinds; k++)
         {
+            SlotArray slots = SlotsOf((ActorKind)k);
             int cap = CapacityOf((ActorKind)k);
-            for (int i = 1; i < cap; i++)
+            for (int i = slots.NextAlive(1); i < cap; i = slots.NextAlive(i + 1))
             {
                 ref CombatEntry e = ref _combat.At((ActorKind)k, i);
                 if (e.AttackTarget == dead) e.AttackTarget = default;
             }
         }
-        for (int i = 1; i < _projectiles.Capacity; i++)
+        SlotArray ps = _projectiles.Slots;
+        for (int i = ps.NextAlive(1); i < _projectiles.Capacity; i = ps.NextAlive(i + 1))
             if (_projectiles.Target[i] == dead) _projectiles.Target[i] = default;
         _combat.At(kind, index) = default;
         _combat.ResetOrders(kind, index);   // S19 (M13-15): stance and waypoint queue die with the unit

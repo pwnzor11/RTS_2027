@@ -1071,6 +1071,9 @@ public static class AiCommands
                     Console.WriteLine($"seed {s} game {g + 1} (A in slot {(aInSlot0 ? 0 : 1)}, A at start {(aInSlot0 != swapSlots ? 0 : 1)}): {result} at tick {r.EndTick} (health A {r.ValueA}, B {r.ValueB}){adjNote}");
                     if (start == AiStartMode.Economy)
                         Console.WriteLine($"    A: {Stats(r.StatsA)} | B: {Stats(r.StatsB)}");
+                    // M-28 (s66): opt-in end-of-game state hash, to prove a sim speed-up changes nothing
+                    if (endSim is not null && Environment.GetEnvironmentVariable("RTS_MATCH_HASH") == "1")
+                        Console.WriteLine($"    end state: tick {endSim.Tick} hash 0x{endSim.ComputeStateHash():x16}");
                     if (expo || _income)
                         Console.WriteLine($"    income at 3/5/10 min (harvested + shipments): A {marks[0, 0]}/{marks[0, 1]}/{marks[0, 2]} | B {marks[1, 0]}/{marks[1, 1]}/{marks[1, 2]}");
                     if (expo)

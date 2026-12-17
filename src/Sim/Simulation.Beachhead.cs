@@ -46,9 +46,9 @@ public sealed partial class Simulation
         _beachhead.Clear(player);
         int w = Setup.Map.Width, h = Setup.Map.Height;
         ulong[] zone = _beachhead.Zone[player];
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (i == exclude || !_buildings.Slots.IsIndexAlive(i) || _buildings.Player[i] != player) continue;
+            if (i == exclude || _buildings.Player[i] != player) continue;
             BuildingType bt = BuildingTypeAt(i);
             if (!bt.BeachheadSource) continue;
             CellCoord tl = _buildings.Cell[i];
@@ -66,8 +66,8 @@ public sealed partial class Simulation
     /// <summary>True if the player owns a live building (any kind).</summary>
     private bool OwnsAnyBuilding(byte player)
     {
-        for (int i = 1; i < _buildings.Capacity; i++)
-            if (_buildings.Slots.IsIndexAlive(i) && _buildings.Player[i] == player) return true;
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+            if (_buildings.Player[i] == player) return true;
         return false;
     }
 

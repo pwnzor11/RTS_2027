@@ -28,9 +28,9 @@ public sealed partial class Simulation
 
     private void RunDrydockRepair()
     {
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _units.Health[v] <= 0 || _tunnels.VehicleLayer[v] != ActorLayer.Surface) continue;
+            if (_units.Health[v] <= 0 || _tunnels.VehicleLayer[v] != ActorLayer.Surface) continue;
             byte owner = _units.Player[v];
             VehicleType vt = RulesOf(owner).Vehicles[_units.TypeIndex[v]];
             if (vt.Locomotion != Locomotion.Naval || _units.Health[v] >= vt.MaxHealth || vt.MaxHealth <= 0) continue;
@@ -50,9 +50,9 @@ public sealed partial class Simulation
     {
         CellCoord c = _units.Position[v].ToCell();
         int best = 0;
-        for (int b = 1; b < _buildings.Capacity; b++)
+        for (int b = _buildings.Slots.NextAlive(1); b < _buildings.Capacity; b = _buildings.Slots.NextAlive(b + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(b) || _buildings.Health[b] <= 0 || _rigs.PackTicksLeft[b] != 0) continue;
+            if (_buildings.Health[b] <= 0 || _rigs.PackTicksLeft[b] != 0) continue;
             BuildingType bt = BuildingTypeAt(b);
             if (bt.ShipRepairPermille <= best || !IsFriendly(_buildings.Player[b], owner)) continue;
             CellCoord tl = _buildings.Cell[b];
@@ -65,17 +65,17 @@ public sealed partial class Simulation
 
     private void RunBayRepair()
     {
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _tunnels.InfantryLayer[i] != ActorLayer.Passenger || _infantry.Health[i] <= 0) continue;
+            if (_tunnels.InfantryLayer[i] != ActorLayer.Passenger || _infantry.Health[i] <= 0) continue;
             int rate = BayRate(_tunnels.InfantryCarrier[i]);
             if (rate <= 0) continue;
             int max = RulesOf(_infantry.Player[i]).Infantry[_infantry.TypeIndex[i]].MaxHealth;
             if (_infantry.Health[i] < max) _infantry.Health[i] = Math.Min(max, _infantry.Health[i] + Math.Max(1, (int)((long)max * rate / 1000)));
         }
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _tunnels.VehicleLayer[v] != ActorLayer.Passenger || _units.Health[v] <= 0) continue;
+            if (_tunnels.VehicleLayer[v] != ActorLayer.Passenger || _units.Health[v] <= 0) continue;
             int rate = BayRate(_tunnels.VehicleCarrier[v]);
             if (rate <= 0) continue;
             int max = RulesOf(_units.Player[v]).Vehicles[_units.TypeIndex[v]].MaxHealth;

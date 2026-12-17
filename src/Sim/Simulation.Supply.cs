@@ -82,25 +82,25 @@ public sealed partial class Simulation
         Array.Clear(_supplyUsed); Array.Clear(_supplyCap);
         SimRules rules = Setup.Rules;
         SupplyRules sr = SupplyRulesOf;
-        for (int i = 1; i < _units.Capacity; i++)
+        for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))
         {
-            if (!_units.Slots.IsIndexAlive(i)) continue;
+            // M-28 (s66): live slots only, same ascending order
             byte p = _units.Player[i];
             if (p >= n) continue;
             VehicleType vt = rules.Vehicles[_units.TypeIndex[i]];
             _supplyUsed[p] += sr.SupplyOf(vt.Cost, vt.Supply);
         }
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i)) continue;
+            // M-28 (s66): live slots only, same ascending order
             byte p = _infantry.Player[i];
             if (p >= n) continue;
             InfantryType it = rules.Infantry[_infantry.TypeIndex[i]];
             _supplyUsed[p] += sr.SupplyOf(it.Cost, it.Supply);
         }
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _rigs.PackTicksLeft[i] != 0) continue;   // a packing rig stops counting at once
+            if (_rigs.PackTicksLeft[i] != 0) continue;   // a packing rig stops counting at once
             byte p = _buildings.Player[i];
             if (p >= n) continue;
             BuildingType bt = rules.Buildings[_buildings.TypeIndex[i]];

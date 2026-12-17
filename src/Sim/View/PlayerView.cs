@@ -336,9 +336,9 @@ public readonly struct PlayerView
     private void AddMobiles(List<ViewActor> dest, MobileStore s, ActorKind kind, bool own)
     {
         SimRules rules = Rules;
-        for (int i = 1; i < s.Capacity; i++)
+        for (int i = s.Slots.NextAlive(1); i < s.Capacity; i = s.Slots.NextAlive(i + 1))
         {
-            if (!s.Slots.IsIndexAlive(i)) continue;
+            // M-28 (s66): live slots only, same ascending order
             byte owner = s.Player[i];
             if ((owner == Player) != own) continue;
             CellCoord cell = s.Position[i].ToCell();
@@ -376,9 +376,9 @@ public readonly struct PlayerView
     {
         SimRules rules = Rules;
         BuildingStore b = _sim.Buildings;
-        for (int i = 1; i < b.Capacity; i++)
+        for (int i = b.Slots.NextAlive(1); i < b.Capacity; i = b.Slots.NextAlive(i + 1))
         {
-            if (!b.Slots.IsIndexAlive(i)) continue;
+            // M-28 (s66): live slots only, same ascending order
             byte owner = b.Player[i];
             if ((owner == Player) != own) continue;
             BuildingType t = rules.Buildings[b.TypeIndex[i]];

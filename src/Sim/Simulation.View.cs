@@ -147,9 +147,9 @@ public sealed partial class Simulation
             var kind = (ActorKind)k;
             MobileStore? store = StoreOf(kind);
             if (store == null) continue;
-            for (int i = 1; i < store.Capacity; i++)
+            for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
             {
-                if (!store.Slots.IsIndexAlive(i) || !IsFriendly(owner, store.Player[i])) continue;
+                if (!IsFriendly(owner, store.Player[i])) continue;
                 CellCoord c = store.Position[i].ToCell();
                 if (c.X < tl.X || c.Y < tl.Y || c.X >= tl.X + bt.FootprintW || c.Y >= tl.Y + bt.FootprintH) continue;
                 if (IsUnderground(kind, i)) continue;

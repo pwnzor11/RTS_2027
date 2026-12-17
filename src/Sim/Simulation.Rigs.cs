@@ -85,8 +85,8 @@ public sealed partial class Simulation
             }
         for (int v = 1; v < _units.Capacity; v++)
             if (v != self && _units.Slots.IsIndexAlive(v) && InRect(_units.Position[v].ToCell(), x0, y0, w, h) && !IsAirUnit(ActorKind.Vehicle, v)) return false;
-        for (int n = 1; n < _infantry.Capacity; n++)
-            if (_infantry.Slots.IsIndexAlive(n) && InRect(_infantry.Position[n].ToCell(), x0, y0, w, h)) return false;
+        for (int n = _infantry.Slots.NextAlive(1); n < _infantry.Capacity; n = _infantry.Slots.NextAlive(n + 1))
+            if (InRect(_infantry.Position[n].ToCell(), x0, y0, w, h)) return false;
         if (RadiationDeniesBuilding(bt, topLeft)) return false;   // A43 SIMECON-03
         if (bt.Wall || bt.Gate) return true;
         return !SealsRegion(x0, y0, w, h);
@@ -102,16 +102,16 @@ public sealed partial class Simulation
     {
         bool rig = false;
         SimRules rules = RulesOf(player);
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _buildings.Player[i] != player || BuildingTypeAt(i).Produces != category) continue;
+            if (_buildings.Player[i] != player || BuildingTypeAt(i).Produces != category) continue;
             if (_rigs.PackTicksLeft[i] == 0) return false;
             rig = true;
         }
         if (rig) return true;
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _units.Player[v] != player || !_rigs.IsPackedRig(v)) continue;
+            if (_units.Player[v] != player || !_rigs.IsPackedRig(v)) continue;
             int from = _rigs.PackedFrom[v] - 1;
             if (from < rules.Buildings.Count && rules.Buildings[from].Produces == category) return true;
         }
@@ -124,18 +124,18 @@ public sealed partial class Simulation
     private bool RootRigDown(byte player, SimRules rules)
     {
         bool packing = false;
-        for (int i = 1; i < _buildings.Capacity; i++)
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (!_buildings.Slots.IsIndexAlive(i) || _buildings.Player[i] != player) continue;
+            if (_buildings.Player[i] != player) continue;
             BuildingType bt = BuildingTypeAt(i);
             if (bt.PacksInto < 0 || bt.Prerequisites.Count != 0) continue;
             if (_rigs.PackTicksLeft[i] == 0) return false;
             packing = true;
         }
         if (packing) return true;
-        for (int v = 1; v < _units.Capacity; v++)
+        for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))
         {
-            if (!_units.Slots.IsIndexAlive(v) || _units.Player[v] != player || !_rigs.IsPackedRig(v)) continue;
+            if (_units.Player[v] != player || !_rigs.IsPackedRig(v)) continue;
             int from = _rigs.PackedFrom[v] - 1;
             if (from < rules.Buildings.Count && rules.Buildings[from].PacksInto >= 0 && rules.Buildings[from].Prerequisites.Count == 0) return true;
         }

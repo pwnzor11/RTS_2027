@@ -128,9 +128,9 @@ public sealed partial class Simulation
         {
             var kind = (ActorKind)k;
             SlotArray slots = SlotsOf(kind);
-            for (int i = 1; i < slots.Capacity; i++)
+            for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))   // M-28 (s66): live slots only, same order
             {
-                if ((Tick + i) % vr.HealIntervalTicks != 0 || !slots.IsIndexAlive(i)) continue;
+                if ((Tick + i) % vr.HealIntervalTicks != 0) continue;
                 int hp = HealthAt(kind, i);
                 if (hp <= 0) continue;
                 int rank = RankOf(kind, i);

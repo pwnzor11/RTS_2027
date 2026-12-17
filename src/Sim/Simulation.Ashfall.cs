@@ -17,9 +17,9 @@ public sealed partial class Simulation
     {
         RadiationRules rr = Setup.Rules.Radiation;
         if (rr.AshfallDamage <= 0 || rr.AshfallIntervalTicks <= 0 || Tick % rr.AshfallIntervalTicks != 0) return;
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _infantry.Health[i] <= 0) continue;
+            if (_infantry.Health[i] <= 0) continue;
             if (IsUnderground(ActorKind.Infantry, i) || ActorLayers.IsCarried(_tunnels.LayerOf(ActorKind.Infantry, i))) continue;
             OverlayKind field = _map.OverlayAt(_infantry.Position[i].ToCell());
             if (field != OverlayKind.Ashfall && field != OverlayKind.Pitchblende) continue;
@@ -51,9 +51,9 @@ public sealed partial class Simulation
     {
         RadiationRules rr = Setup.Rules.Radiation;
         if (rr.AshfallDamage <= 0 || rr.AshfallIntervalTicks <= 0 || Tick % rr.AshfallIntervalTicks != rr.AshfallIntervalTicks / 2) return;
-        for (int i = 1; i < _infantry.Capacity; i++)
+        for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
         {
-            if (!_infantry.Slots.IsIndexAlive(i) || _infantry.Health[i] <= 0) continue;
+            if (_infantry.Health[i] <= 0) continue;
             CellCoord cell = _infantry.Position[i].ToCell();
             if (!OverlayKinds.IsResource(_map.OverlayAt(cell))) continue;
             if (_infantry.Mission[i] is not (MissionKind.Guard or MissionKind.None) || _infantry.NextMission[i] != MissionKind.None) continue;
