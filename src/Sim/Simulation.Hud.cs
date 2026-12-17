@@ -26,6 +26,7 @@ public sealed partial class Simulation
             BuildableUpgrades = BuildableUpgradeList(player),
             Superweapons = SuperweaponViews(player),   // M3-13
             Supply = SupplyViewFor(player),            // SUP-1
+            NoRebuildSecondsLeft = NoRebuildSecondsLeft(player),   // PT-47
         };
     }
 

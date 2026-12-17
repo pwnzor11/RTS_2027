@@ -18,6 +18,7 @@ public sealed class AlertDeriver
 
     private readonly Func<UnitView, bool> _isHarvester;
     private readonly Func<byte, bool> _isEnemy;
+    private bool _noRebuildRunning;   // PT-47: latched while the no-rebuild clock runs, so its alert is raised once per run of the clock
     private bool _storageFull;   // S66 U-13: latched once "Storage full" is raised; re-armed below 90 percent of the cap
 
     /// <summary>
@@ -44,6 +45,7 @@ public sealed class AlertDeriver
         if (Has(AudioEventKind.UpgradeComplete)) alerts.Add(new GameAlert(AlertKind.UpgradeComplete, tick));    // M13-15 (the sound already exists)
         if (Has(AudioEventKind.LowFunds)) alerts.Add(new GameAlert(AlertKind.ProductionBlocked, tick));         // M13-15: the stalled-queue event
         DeriveStorage(f.CurrentHud, tick, alerts);
+        DeriveWarnings(f.CurrentHud, tick, alerts);
         if (!stepped) return;
 
         IReadOnlyList<FxEvent> fx = cur.FxEvents ?? Array.Empty<FxEvent>();
@@ -149,6 +151,20 @@ public sealed class AlertDeriver
         {
             _storageFull = false;
         }
+    }
+
+    /// <summary>
+    /// PT-47 / PT-8: "No way to rebuild" once when the no-rebuild clock starts (re-armed when it stops).
+    /// </summary>
+    private void DeriveWarnings(PlayerHud? hud, int tick, List<GameAlert> alerts)
+    {
+        if (hud is null) return;
+        if (hud.NoRebuildSecondsLeft > 0 && !hud.Defeated)
+        {
+            if (!_noRebuildRunning) alerts.Add(new GameAlert(AlertKind.NoRebuildClock, tick));
+            _noRebuildRunning = true;
+        }
+        else _noRebuildRunning = false;
     }
 
     private static bool NearOwnBuilding(SimSnapshot s, byte me, LeptonCoord p)

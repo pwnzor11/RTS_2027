@@ -37,4 +37,6 @@ public enum AlertKind
     EnemySpotted,
     /// <summary>S66 U-13: the stored credits reached the storage cap (once, until they fall below 90 percent).</summary>
     StorageFull,
+    /// <summary>PT-47 / PT-8 (D-426, D-423): the no-rebuild clock started: the player has nothing that can build again and loses in 2 minutes.</summary>
+    NoRebuildClock,
 }

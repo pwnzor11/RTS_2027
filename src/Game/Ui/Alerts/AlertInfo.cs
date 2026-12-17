@@ -38,6 +38,7 @@ public static class AlertInfo
         AlertKind.HarvesterIdle => UiText.Get(UiText.AlertHarvesterIdle),
         AlertKind.EnemySpotted => "Enemy spotted",
         AlertKind.StorageFull => "Storage full",
+        AlertKind.NoRebuildClock => "No way to rebuild: you lose in 2 minutes",
         _ => kind.ToString(),
     };
 
@@ -45,7 +46,8 @@ public static class AlertInfo
     public static AlertTone Tone(AlertKind kind) => kind switch
     {
         AlertKind.BaseUnderAttack or AlertKind.UnitUnderAttack or AlertKind.HarvesterUnderAttack or AlertKind.BuildingLost or AlertKind.UnitLost => AlertTone.Danger,
-        AlertKind.LowPower or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.HarvesterIdle or AlertKind.EnemySpotted or AlertKind.StorageFull => AlertTone.Warning,
+        AlertKind.LowPower or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.HarvesterIdle or AlertKind.EnemySpotted or AlertKind.StorageFull
+            or AlertKind.NoRebuildClock => AlertTone.Warning,
         _ => AlertTone.Good,
     };
 
@@ -56,7 +58,7 @@ public static class AlertInfo
     public static bool PerArea(AlertKind kind) => kind switch
     {
         AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower or AlertKind.StorageFull
-            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked => false,
+            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.NoRebuildClock => false,
         _ => true,
     };
 
@@ -64,13 +66,13 @@ public static class AlertInfo
     public static bool InJumpList(AlertKind kind) => kind switch
     {
         AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower or AlertKind.StorageFull
-            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked => false,
+            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.NoRebuildClock => false,
         _ => true,
     };
 
     /// <summary>Whether a merged line shows "x3" (not for a state like low power).</summary>
     public static bool ShowsCount(AlertKind kind) => kind != AlertKind.LowPower && kind != AlertKind.ProductionIdle && kind != AlertKind.ProductionBlocked
-        && kind != AlertKind.StorageFull;
+        && kind != AlertKind.StorageFull && kind != AlertKind.NoRebuildClock;
 
     /// <summary>Minimum sim ticks between two counted occurrences of the same alert in the same area (the rate limit).</summary>
     public static int IntervalTicks(AlertKind kind) => kind switch

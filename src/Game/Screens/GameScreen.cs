@@ -2648,6 +2648,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
             lines.Add(EconomyReadout.Line(_income.IncomePerMinute(Me), _harvestersWorking, _harvestersTotal));   // QOL-04
         if (_sim is not null && _s.Settings.ShowMatchClock) lines.Add(MatchClock.Format(snapshot.Tick));   // QOL-18: elapsed game time
         if (_sim is not null && !_spectatorMode && _s.Settings.ShowKillLine) lines.Add(KillLine.Format(_sim.Sim.StatsOf(Me)));   // S58 U-13: Settings > More play options > Kills line
+        if (_sim is not null && !_spectatorMode && _skirmishMode && _sim.Sim.NoRebuildSecondsLeft(Me) is > 0 and int clock)
+            lines.Add(UiText.Format(UiText.NoRebuildCountdown, "time", MatchClock.Format(clock * Rts.Sim.Core.SimConstants.TicksPerSecond)));   // PT-47 (D-426)
         if (_sim is { Paused: true }) lines.Add(debugMode ? "PAUSED (. = step)" : "PAUSED");
         if (_sim is { Paused: true } && _pausedOrders.Count > 0) lines.Add(QolText.OrdersHeld(_pausedOrders.Count));   // A43-QOL-08
         else if (SpeedAllowed && _sim is { } speedSim && speedSim.SpeedPercent != GameSpeed.Normal)
