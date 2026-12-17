@@ -433,4 +433,4 @@ Art pass, music/SFX, balance, installer.
 - [x] M18-08 A-10 LLM commander rerun on the 1.0 candidate, closed (D-413)
 - [x] M18-09 V-07 generated sound effects confirmed CC0 (D-413)
 - [x] M18-10 Balance pass (D-415..D-417, docs/balance/s66_session.md): tier-3 table 23 of 24 rows in band on the final build; Left Behind tier 1 and Directorate tiers 4-5 repaired; unit numbers unchanged; open: Left Behind tiers 4-5, tier 5 across factions, draws, layout 2
-- [ ] M18-11 Tag `v1.0.0-rc1`, lead (D-405)
+- [x] M18-11 Tag `v1.0.0-rc1` on the s66 merge commit (D-405); `v1.0.0` after the owner checks

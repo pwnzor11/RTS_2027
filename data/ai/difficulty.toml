@@ -345,9 +345,9 @@ build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_
 # S66 (D-415, assumed - confirm): three ladder repairs for skirmish (generator maps), as matchup tables so campaign missions keep the faction tier rows.
 # (1) Left Behind tier 1 lost every AI game (0-12 % against each faction): its bags grow with tier-2 types once the Lookout stands and the Lookout
 #     is built 5th. Tier 1 v Authority 0 -> 20-34 %, v Directorate 1 -> 30-33 %, v Expedition 8-12 -> 45-47 % (64 and 32 games, Rust Belt, Glass Coast).
-# (2) Left Behind tier 2 expands from tick 6000 so it stays ahead of the new tier 1: 2 v 1 62-78 %, 3 v 2 64-67 % (9000 lost 2 v 1 on Glass Coast).
+# (2) Left Behind tier 2 expands from tick 6000 so it stays ahead of the new tier 1: 2 v 1 62-77 %, 3 v 2 64-66 % (9000 lost 2 v 1 on Glass Coast).
 # (3) Directorate tiers 4-5 lost to its own tier 3 (4 v 3 17 %, 5 v 3 54 %): respond_to_attacks off, as for the Authority (D-287) and the Expedition
-#     (D-291). 4 v 3 80 %, 5 v 3 87 %, 5 v 4 74 %; tier 4 v Authority 9 -> 44 %, v Left Behind 17 -> 56 %. docs/balance/s66_session.md.
+#     (D-291). 4 v 3 82 %, 5 v 3 85 %, 5 v 4 75 %; tier 4 v Authority 9 -> 44 %, v Left Behind 17 -> 56 %. docs/balance/s66_session.md.
 [matchup.layout1.left_behind.authority.tier1]
 grow_bags = 1
 build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_lookout", "lb_dynamo_rig", "lb_spike_nest"]

@@ -4,7 +4,7 @@ Spot a problem while playing, leave a note without leaving the game, and let Cla
 
 1. **Run a Debug build:** `dotnet run --project src/Game -c Debug` (or F5 in Visual Studio). Release builds, CI and the shipped game do not
    contain this feature at all (the code is not compiled outside Debug; a Release test guards it).
-2. **Press Pause/Break (or Scroll Lock)** on any screen. The game takes a screenshot first, then opens a small window with a thumbnail and a text
+2. **Press Ctrl+F1 (or Pause/Break, or Scroll Lock)** on any screen. The game takes a screenshot first, then opens a small window with a thumbnail and a text
    box (Backquote is already the game's "cycle subtype" key, so it is not used). Type a short note (500 characters at most; it may be empty).
 3. **Enter or the Send button** saves the note; **Esc** closes the window without saving. While it is open the game is paused (in a LAN match it
    keeps running) and takes no input. The window title confirms "dev note saved".
