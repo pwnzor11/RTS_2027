@@ -318,12 +318,54 @@ public sealed class ControlsScreen : IScreen
         string hint = message.Length > 0 ? message : "Up/Down select   Enter or click: rebind   Left or right-click: second key   Wheel: scroll   Esc: back";
         if (maxScroll > 0 && _scroll < maxScroll && message.Length == 0) hint = "More below.  " + hint;
         int room = back.X - panel.X - 2 * pad;
-        while (BitmapFont.Measure(hint, scale) > room && hint.LastIndexOf("   ", StringComparison.Ordinal) is var cut and > 0) hint = hint[..cut];
+        // S67 PT-101: long text wraps inside the panel (up to two lines, beside the Back button) instead of running past its edge.
+        IReadOnlyList<string> hintLines = HintLines(hint, room, text => BitmapFont.Measure(text, scale));
         Color hintColour = _rebind.State == RebindSession.Phase.Conflict ? WarnColour : message.Length > 0 ? KeyColour : HintColour;
-        BitmapFont.Draw(sb, _s.Pixel, hint, new Vector2(panel.X + pad, panel.Bottom - pad - line + scale), hintColour, scale);
+        for (int i = 0; i < hintLines.Count; i++)
+        {
+            int rowFromBottom = hintLines.Count - 1 - i;
+            BitmapFont.Draw(sb, _s.Pixel, hintLines[i], new Vector2(panel.X + pad, panel.Bottom - pad - line + scale - rowFromBottom * line), hintColour, scale);
+        }
         Shapes.Fill(sb, _s.Pixel, back, SelectColour);
         Shapes.Outline(sb, _s.Pixel, back, BorderColour);
         BitmapFont.Draw(sb, _s.Pixel, "Back", new Vector2(back.X + 3 * scale, back.Y + scale), TextColour, scale);
+    }
+
+    /// <summary>Most lines the hint area at the foot of the panel holds (see <see cref="Layout"/>).</summary>
+    public const int HintLineLimit = 2;
+
+    /// <summary>
+    /// Word-wraps the foot-of-panel hint into rows no wider than <paramref name="room"/> as <paramref name="measure"/> sees them,
+    /// at most <see cref="HintLineLimit"/> rows. Breaks at spaces; a word wider than a row is cut where it no longer fits.
+    /// </summary>
+    public static IReadOnlyList<string> HintLines(string text, int room, Func<string, int> measure)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentNullException.ThrowIfNull(measure);
+        var rows = new List<string>();
+        string rest = text.Trim();
+        while (rest.Length > 0 && rows.Count < HintLineLimit)
+        {
+            if (measure(rest) <= room)
+            {
+                rows.Add(rest);
+                rest = string.Empty;
+                break;
+            }
+            int take = 0;
+            int lastSpace = -1;
+            for (int n = 1; n <= rest.Length && measure(rest[..n]) <= room; n++)
+            {
+                take = n;
+                if (rest[n - 1] == ' ') lastSpace = n;
+            }
+            if (take == 0) take = 1;   // a single glyph wider than the room is still shown rather than lost
+            int cut = lastSpace > 0 && lastSpace < take ? lastSpace : take;
+            rows.Add(rest[..cut].TrimEnd());
+            rest = rest[cut..].TrimStart();
+        }
+        if (rows.Count == 0) rows.Add(string.Empty);
+        return rows;
     }
 
     /// <summary>The scrollbar track rectangle at the right edge of the list.</summary>
@@ -375,7 +417,7 @@ public sealed class ControlsScreen : IScreen
         int height = vp.Height - 4 * scale;
         panel = new Rectangle((vp.Width - width) / 2, (vp.Height - height) / 2, width, height);
         int top = panel.Y + pad + line + scale;
-        int bottom = panel.Bottom - pad - line - scale;
+        int bottom = panel.Bottom - pad - (HintLineLimit + 1) * line - scale;   // S67 PT-101: room for the wrapped hint above the Back row
         list = new Rectangle(panel.X + pad, top, width - 2 * pad - 5 * scale, Math.Max(line * 3, bottom - top));
         int backW = BitmapFont.Measure("Back", scale) + 8 * scale;
         back = new Rectangle(panel.Right - pad - backW, panel.Bottom - pad - line, backW, line);
