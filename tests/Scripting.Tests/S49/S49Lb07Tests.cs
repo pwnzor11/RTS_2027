@@ -98,13 +98,13 @@ public sealed class S49Lb07Tests
     }
 
     [Fact]
-    public void Voice_lines_are_text_only_and_do_not_error()
+    public void Voice_lines_have_voice_files_and_do_not_error()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         new MissionBot(m).Idle(900);
         Assert.NotEmpty(m.Host.Dialogue);
         Assert.Contains(m.Host.Dialogue, d => d.Key == "l7.radio.wren");
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.All(m.Host.Dialogue, d => Assert.DoesNotContain("[", d.Text));   // every key resolves to text
         Assert.Empty(m.Host.Errors);
     }
