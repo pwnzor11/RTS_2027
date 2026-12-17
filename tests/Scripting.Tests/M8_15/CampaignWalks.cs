@@ -2075,19 +2075,23 @@ internal static partial class CampaignWalks
     /// </summary>
     private static void Dir11(MissionBot bot)
     {
-        var hold = new CellCoord(46, 70);
+        var hold = new CellCoord(52, 68);   // S67: east of the muster hatch (a hold on its exit blocks new units), short of the beachhead outposts
         var targets = new[] { new CellCoord(47, 80), new CellCoord(42, 79), new CellCoord(42, 86), new CellCoord(55, 83) };   // depot, billet, hover yard, dredge works
+        // S67: the shaft's supply (20) caps the shift at about 20 bodies, so a player raises bunk galleries (+10 each) first
+        var pad = new List<CellCoord>();
+        for (int y = 61; y <= 69; y++) for (int x = 34; x <= 40; x++) pad.Add(new CellCoord(x, y));
+        for (int i = 0; i < 3; i++) bot.BuildAndPlace("dir_bunk_gallery", pad, 1500);
         for (int guard = 0; guard < 13000 && !bot.Sim.GameOver; guard++)
         {
             if (guard % 200 == 0 && bot.Cash > 300)
             {   // the queues hold only a few items: keep topping them up
-                for (int i = 0; i < 5; i++) bot.Train("dir_conscript");
-                for (int i = 0; i < 2; i++) bot.Train("dir_ashthrower");
+                for (int i = 0; i < 4; i++) bot.Train("dir_ashthrower");   // S67: flame units first; the conscripts alone cannot stop the glide tanks
+                for (int i = 0; i < 3; i++) bot.Train("dir_conscript");
                 if (guard % 400 == 0) bot.Train("dir_sapper");
             }
             // gather first, then push on the beachhead in turns: depot, yard, works
             if (guard % 100 == 0)
-                bot.OrderAll(CommandKind.AttackMove, guard < 2500 ? hold : targets[((guard - 2500) / 600) % targets.Length]);
+                bot.OrderAll(CommandKind.AttackMove, guard < 3600 ? hold : targets[((guard - 3600) / 600) % targets.Length]);
             bot.Idle();
             if (bot.Host.Outcome == MissionOutcome.Won) break;
         }
