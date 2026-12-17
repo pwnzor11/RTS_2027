@@ -461,7 +461,7 @@ Upgrades: Sonar Nets, Hardened Hulls, Vacuum Cores, Composite Armour, Guided She
 
 | Mode | What it is |
 |---|---|
-| Campaign | A tutorial plus four campaigns of four missions each (Authority, Directorate, Left Behind, Expedition), with briefings, radio lines, objectives and an ending for each faction. Later missions unlock more of the tech tree. |
+| Campaign | A tutorial plus one campaign for each faction (Authority, Directorate, Left Behind, Expedition): 12 missions each, and two of them have an alternative mission. Each has briefings, radio lines, objectives and an ending. Later missions unlock more of the tech tree. |
 | Skirmish | Any faction against 1 to 3 others, on a generated or hand-made map. Per slot: kind, faction, AI tier, commander, team and colour. Map, biome, size, seed and ocean edge are set on the same screen. |
 | Spectate | Watch AI against AI, or LLM commander against LLM commander, with speed 1x to 8x and a detail panel. |
 | Replays | Every match records; replays play back and can be verified for determinism. |
