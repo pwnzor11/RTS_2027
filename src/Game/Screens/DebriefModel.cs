@@ -73,7 +73,7 @@ public sealed class DebriefModel
         int ot = list.Count(o => !o.Primary), od = list.Count(o => !o.Primary && o.Status == ObjectiveStatus.Completed);
         List<string> tech = after.TechSet.Where(t => !before.TechSet.Contains(t)).ToList();
         List<string> archive = before.IsCompleted(missionId) ? new List<string>()
-            : catalog.Entries.Where(e => e.Unlock.Kind == ArchiveUnlockKind.Campaign && e.Unlock.Arg == missionId).Select(e => e.Title).ToList();
+            : catalog.Entries.Where(e => e.Unlock.Kind == ArchiveUnlockKind.Campaign && e.Unlock.Names(missionId)).Select(e => e.Title).ToList();
         return new DebriefModel(title, ticks / SimConstants.TicksPerSecond, pd, pt, od, ot, tech, archive, tier, finalMission)
         {
             NewMedals = newMedals ?? Array.Empty<string>(),

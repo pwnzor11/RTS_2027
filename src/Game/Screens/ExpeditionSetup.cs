@@ -44,7 +44,7 @@ public static class ExpeditionSetup
         int at = settings.Slots.ToList().FindIndex(s => s.Kind != SlotKind.Closed && s.Faction == Faction.Expedition);
         if (at < 0) return null;
         if (mapMeta is null || mapMeta.Landing.Count > 0) return null;
-        return $"Slot {at + 1}: the Overseas Expedition needs a map with a landing coast.";
+        return $"Slot {at + 1}: the Expedition needs a landing coast.";   // PT-100: short enough to read whole in the setup row
     }
 
     /// <summary>The metadata of a hand-made map file, or null when it cannot be read.</summary>

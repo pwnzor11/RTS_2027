@@ -165,6 +165,17 @@ public sealed class CampaignFilesTests : IDisposable
         Assert.Single(e.SlidesFor(p.WithWin("exp_04", 3, Array.Empty<string>())));
     }
 
+    [Fact]
+    public void A_tier_gated_slide_left_out_is_reported_to_the_ending_screen()   // S67 PT-79
+    {
+        EndingDef e = EndingDef.Parse(
+            "[ending]\nfaction = \"expedition\"\n[[slides]]\nimage = \"i0\"\nkey = \"k0\"\n" +
+            "[[slides]]\nimage = \"i1\"\nkey = \"k1\"\ncondition = { kind = \"difficulty_min\", mission = \"exp_04\", value = 3 }\n" +
+            "[text]\nk0 = \"a\"\nk1 = \"b\"\n");
+        Assert.True(new Rts.Game.Screens.EndingModel(e, CampaignProgress.New("expedition")).SkippedForTier);
+        Assert.False(new Rts.Game.Screens.EndingModel(e, CampaignProgress.New("expedition").WithWin("exp_04", 3, Array.Empty<string>())).SkippedForTier);
+    }
+
     [Theory]
     [InlineData("[ending]\nfaction = \"authority\"\n")]                                                                      // no slides
     [InlineData("[ending]\nfaction = \"authority\"\n[[slides]]\nimage = \"i\"\nkey = \"k\"\n")]                                // key without text

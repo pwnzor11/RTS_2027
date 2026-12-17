@@ -58,6 +58,15 @@ public sealed class SpectatorUiTests
     }
 
     [Fact]
+    public void Built_and_lost_count_structures_as_well_as_units()   // S67 PT-97
+    {
+        var stats = new Rts.Sim.Core.PlayerStats(4, 2, 3, 5, 7, 0, 0);
+        Assert.Equal(7, SpectatorTable.BuiltAll(stats));
+        Assert.Equal(7, SpectatorTable.LostAll(stats));
+        Assert.Contains("ALL LOST", SpectatorTable.DetailHeader);
+    }
+
+    [Fact]
     public void Compact_and_final_lines_name_every_player()
     {
         SimHost host = RunningHost(100);

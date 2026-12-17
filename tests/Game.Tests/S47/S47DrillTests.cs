@@ -78,7 +78,7 @@ public sealed class S47DrillTests : IDisposable
         PlayerProfile p = PlayerProfile.Load(ProfilePath);
         Assert.True(p.Missions["auth_01"].Completed);
         DrillEntry hold = DrillCatalog.Load(DataDir, p).Single(e => e.Id == "drill_hold");
-        Assert.Equal("Silver  2:00", DrillText.Best(hold.Record));
+        Assert.Equal("Silver  2 lost", DrillText.Best(hold.Record, hold.Def));   // S67 PT-93: a losses drill shows its losses, not the time
         Assert.Contains("Silver", hold.Label, StringComparison.Ordinal);
     }
 

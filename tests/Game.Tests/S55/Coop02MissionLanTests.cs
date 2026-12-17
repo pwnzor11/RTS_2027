@@ -34,12 +34,12 @@ public class Coop02MissionLanTests
         CampaignProgress empty = CampaignProgress.New("authority");
         using var h = new Coop02Harness("auth_01", 3, full, lossPercent: 5);
 
-        // the host's record lifts auth_tank; an empty record (a guest that never played) would not
+        // S67 PT-77: auth_01 is won in the host's record, so its replay starts with the tech it had on first play (not the record's later tech)
         MissionDef def = MissionLoader.Load(MissionLoader.FolderOf(Coop02Harness.DataDir, "auth_01"));
-        Assert.Contains("auth_tank", CampaignService.AllowListFor(def, full));
-        Assert.DoesNotContain("auth_tank", CampaignService.AllowListFor(def, empty));
-        Assert.Contains("auth_tank", h.Guest.MissionSetup!.StartTech!);
-        Assert.True(Allowed(h.Guest.Source.Sim, 0, "auth_tank"));
+        IReadOnlyList<string> hostStart = CampaignService.AllowListFor(def, CampaignService.CampaignTechAtStart(Coop02Harness.DataDir, "auth_01", "authority", full));
+        Assert.DoesNotContain("auth_tank", hostStart);
+        Assert.Equal(hostStart, h.Guest.MissionSetup!.StartTech!);
+        Assert.False(Allowed(h.Guest.Source.Sim, 0, "auth_tank"));
         Assert.Equal(new[] { "auth_08b" }, h.Guest.MissionScript!.CampaignChoices);
 
         // a guest building from its own empty progress would start a different game
@@ -137,7 +137,7 @@ public class Coop02MissionLanTests
         h.RunUntil(() => h.Guest.ResyncCount == 1 && !h.Host.Paused && !h.Guest.Paused);
         Assert.Null(h.Guest.DesyncTick);
         Assert.NotSame(before, h.Guest.MissionScript);   // the script host was rebuilt from the save
-        Assert.True(Allowed(h.Guest.Source.Sim, 0, "auth_tank"));   // the granted tech came back with the "mission" part
+        Assert.Equal(Allowed(h.Host.Source.Sim, 0, "auth_tank"), Allowed(h.Guest.Source.Sim, 0, "auth_tank"));   // the guest's tech came back with the "mission" part, as the host's (S67 PT-77)
         int mismatches = h.Host.HashMismatches;
         int compared = h.Host.HashesCompared;
         int resyncTick = h.Host.Tick;

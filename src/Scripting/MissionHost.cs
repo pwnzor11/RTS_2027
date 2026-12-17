@@ -44,6 +44,8 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     private const int ChoicesFormatVersion = 6;
     /// <summary>S67 (D-419): version 6 plus the actors the script released from the "script's own" rule (see <see cref="IsHeld"/>). Written only once something was released.</summary>
     private const int ReleasedFormatVersion = 7;
+    /// <summary>S67 PT-72: version 7 plus the dialogue queue and the cursor that says which line is on screen. Written only while the queue or the cursor is in use.</summary>
+    private const int DialogueFormatVersion = 8;
 
     private readonly string _source;
     private readonly Script _script;
@@ -82,7 +84,9 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     private string[] _choices = Array.Empty<string>();
 
     // Outputs for the game layer: not state, not hashed, not saved (plan 3.7).
+    // PT-72: the queue and the line cursor are saved (version-8 tail); the text is resolved from the locale file on load.
     private readonly List<MissionDialogue> _dialogue = new();
+    private readonly DialogueCursor _cursor = new();
     private MissionCameraHint _cameraHint = default;
 
     // Diagnostics, not state.
@@ -155,8 +159,11 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     /// <summary>Visible countdown timers (M8-03), in creation order.</summary>
     public IReadOnlyList<MissionTimer> Timers => _timers;
 
-    /// <summary>Dialogue lines queued by the script, oldest first (output, M8-05).</summary>
+    /// <summary>Dialogue lines queued by the script, oldest first (M8-05; saved since S67 PT-72).</summary>
     public IReadOnlyList<MissionDialogue> Dialogue => _dialogue;
+
+    /// <summary>The dialogue line on screen, or null. Decided once per tick by the host (S67 PT-72), so a loaded game resumes it.</summary>
+    public MissionDialogue? CurrentDialogue => DialogueCursor.CurrentOf(_dialogue, _cursor.ShownSeq);
 
     /// <summary>The latest camera hint (output, M8-05); <see cref="MissionCameraHint.Seq"/> 0 = none.</summary>
     public MissionCameraHint CameraHint => _cameraHint;
@@ -256,6 +263,7 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
         }
 
         RunArrivals(sim);   // M8-04: queued Reinforce.Delayed / Reinforce.Transport work
+        _cursor.Advance(_dialogue, tick);   // S67 PT-72: which queued line is on screen
         TrackActorTargets(sim);   // M11-30: tag targets remember the last cell their actor was seen on
 
         int count = _triggers.Count;   // triggers added by callbacks start next tick
@@ -396,13 +404,14 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     internal void WriteState(BinaryWriter w)
     {
         // Each version appends to the one before, and each is written only when its state is in use, so older layouts keep their bytes.
-        bool v7 = _released.Count > 0;                          // S67 D-419 released actors
+        bool v8 = _dialogue.Count > 0 || _cursor.NextSeq > 0 || _dialogueSeq > 0;   // S67 PT-72 dialogue queue
+        bool v7 = v8 || _released.Count > 0;                    // S67 D-419 released actors
         bool v6 = v7 || _choices.Length > 0;                    // S54 C-03 campaign choices
         bool v5 = v6 || HasObjectiveTarget();                   // M11-05 objective targets
         bool v4 = v5 || _arrivals.Count > 0;                    // M8-04 arrivals
         bool v3 = v4 || _difficulty != DefaultDifficulty;       // M8-03 difficulty tier
         bool v2 = v3 || HasVersion2State();
-        w.Write(v7 ? ReleasedFormatVersion : v6 ? ChoicesFormatVersion : v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
+        w.Write(v8 ? DialogueFormatVersion : v7 ? ReleasedFormatVersion : v6 ? ChoicesFormatVersion : v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
         w.Write(SourceHash);
         w.Write(_initDone); w.Write(_halted); w.Write((byte)_outcome);
         w.Write(_rng); w.Write(_counter); w.Write(_messageSeq);
@@ -442,6 +451,12 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
         if (v5) foreach (MissionObjective o in _objectives) { w.Write((byte)o.Target.Kind); w.Write(o.Target.Name ?? ""); w.Write(o.Target.X); w.Write(o.Target.Y); }   // ---- version 5 tail (M11-05) ----
         if (v6) { w.Write(_choices.Length); foreach (string c in _choices) w.Write(c); }   // ---- version 6 tail (S54 C-03) ----
         if (v7) { w.Write(_released.Count); foreach (ulong k in _released) w.Write(k); }   // ---- version 7 tail (S67 D-419) ----
+        if (v8)   // ---- version 8 tail (S67 PT-72): the queue, its numbering and the line on screen ----
+        {
+            w.Write(_dialogueSeq); w.Write(_cursor.NextSeq); w.Write(_cursor.ShownSeq); w.Write(_cursor.Until);
+            w.Write(_dialogue.Count);
+            foreach (MissionDialogue d in _dialogue) { w.Write(d.Seq); w.Write(d.Tick); w.Write(d.Speaker); w.Write(d.Portrait); w.Write(d.Key); w.Write(d.Voice); }
+        }
     }
 
     private bool HasObjectiveTarget()
@@ -462,7 +477,7 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     internal void ReadState(BinaryReader r)
     {
         int version = r.ReadInt32();
-        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion or ChoicesFormatVersion or ReleasedFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
+        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion or ChoicesFormatVersion or ReleasedFormatVersion or DialogueFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
         if (r.ReadUInt64() != SourceHash) throw new InvalidDataException("mission state: the save was made with a different mission script");
         _initDone = r.ReadBoolean(); _halted = r.ReadBoolean(); _outcome = (MissionOutcome)r.ReadByte();
         _rng = r.ReadUInt64(); _counter = r.ReadInt32(); _messageSeq = r.ReadInt32();
@@ -502,6 +517,9 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
         _difficulty = DefaultDifficulty;
         _choices = Array.Empty<string>();
         _released.Clear();
+        _dialogue.Clear();
+        _dialogueSeq = 0;
+        _cursor.Restore(0, 0, 0);
         RebuildHeld();
         if (version < FormatVersion) return;
         for (int n = r.ReadInt32(), i = 0; i < n; i++) _timers.Add(new MissionTimer(r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadString(), r.ReadBoolean()));
@@ -523,6 +541,19 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
         {
             for (int n = r.ReadInt32(), i = 0; i < n; i++) _released.Add(r.ReadUInt64());
             RebuildHeld();   // S67 D-419
+        }
+        if (version >= DialogueFormatVersion)
+        {
+            _dialogueSeq = r.ReadInt32();
+            int next = r.ReadInt32(), shown = r.ReadInt32(), until = r.ReadInt32();
+            _dialogue.Clear();
+            for (int n = r.ReadInt32(), i = 0; i < n; i++)
+            {
+                int seq = r.ReadInt32(), tick = r.ReadInt32();
+                string speaker = r.ReadString(), portrait = r.ReadString(), key = r.ReadString(), voice = r.ReadString();
+                _dialogue.Add(new MissionDialogue(seq, tick, speaker, portrait, key, Def.Locale.Resolve(key), voice));   // PT-72: text from the locale file
+            }
+            _cursor.Restore(next, shown, until);
         }
     }
 }

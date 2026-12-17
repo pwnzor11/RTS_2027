@@ -162,7 +162,7 @@ public sealed class KeyBindingsTests
     [Fact]
     public void Key_names_are_readable()
     {
-        Assert.Equal(".", KeyNames.Of(Keys.OemPeriod));
+        Assert.Equal("Period", KeyNames.Of(Keys.OemPeriod));   // S67 PT-106
         Assert.Equal("1", KeyNames.Of(Keys.D1));
         Assert.Equal("Home", KeyNames.Of(Keys.Home));
     }

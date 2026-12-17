@@ -148,8 +148,8 @@ public sealed class GraphsScreen : IScreen
         {
             int gy = plot.Bottom - g * plot.Height / 4;
             if (g > 0 && g < 4) Shapes.Fill(sb, px, new Rectangle(plot.X, gy, plot.Width, 1), new Color(40, 46, 60));
-            string text = ((long)top * g / 4).ToString();
-            BitmapFont.Draw(sb, px, text, new Vector2(plot.X - 6 - BitmapFont.Measure(text, u), gy - lh / 2), new Color(190, 195, 205), u);
+            string? text = GraphGeometry.AxisLabel(top, g);   // PT-105: whole steps only
+            if (text is not null) BitmapFont.Draw(sb, px, text, new Vector2(plot.X - 6 - BitmapFont.Measure(text, u), gy - lh / 2), new Color(190, 195, 205), u);
         }
 
         string start = GraphGeometry.ClockText(_timeline.Ticks[0]), end = GraphGeometry.ClockText(_timeline.Ticks[^1]);

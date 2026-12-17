@@ -13,14 +13,16 @@ public static class LobbyText
     public static string MapLabel(LobbyMap map)
     {
         if (map.Generated is { } g) return $"Generated {MapPicker.BiomeName(g.Biome)} {MapPicker.SizeName(g.Size)} seed {g.Seed}" + (g.Stamps ? " with stamps" : "");   // M12-13b: guests see the host's choice
-        string name = DisplayNamesOrPlain(MapPicker.LabelOf(map.File ?? "?"));
+        // PT-87: the map's display name from the table ("rustbelt_m2" is "Rustbelt"); a map not in the table reads as words.
+        string raw = MapPicker.LabelOf(map.File ?? "?");
+        string name = Rts.Game.Ui.DisplayNames.Map(raw) is var shown && shown != raw ? shown : DisplayNamesOrPlain(raw);
         return map.IsCustom ? name + " (yours)" : name;
     }
 
     private static string DisplayNamesOrPlain(string name) => name.Replace('_', ' ');
 
     /// <summary>One slot row: "1 Alice (host) Authority T1 ready", "2 Open", "3 AI Veteran Directorate T2", "4 Closed".</summary>
-    public static string SlotLine(LobbySlotState s, int index, IReadOnlyList<string> tierNames, bool isLocal)
+    public static string SlotLine(LobbySlotState s, int index, IReadOnlyList<string> tierNames, bool isLocal, bool coIsLocal = false)
     {
         string head = (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + " ";
         string faction = SkirmishSetupScreen.FactionName(s.Slot.Faction);
@@ -32,7 +34,7 @@ public static class LobbyText
             case SlotKind.Human:
                 string who = s.Name + (s.Peer == 0 ? " (host)" : "") + (isLocal ? " (you)" : "");
                 string state = s.Peer == 0 ? "" : s.Ready ? " ready" : " not ready";
-                string co = s.HasCo ? $" + {s.CoName}{(s.CoReady ? " ready" : " not ready")}" : "";   // C-04-01: "+ co-commander name"
+                string co = s.HasCo ? $" + {s.CoName}{(coIsLocal ? " (you)" : "")}{(s.CoReady ? " ready" : " not ready")}" : "";   // C-04-01: "+ co-commander name"
                 return $"{head}{who}{co} {faction} {team}{state}";
             default:
                 string tier = tierNames[Math.Clamp(s.Slot.AiTier, 1, tierNames.Count) - 1];
@@ -41,12 +43,20 @@ public static class LobbyText
     }
 
     /// <summary>
+    /// PT-85: the lobby line for a player who left: "Player 2 left.". A leave reason is added only when it says something new
+    /// ("left" and "removed" are the wire's own words for those, so they are not repeated in brackets).
+    /// </summary>
+    public static string LeftLine(string name, string reason) =>
+        string.IsNullOrEmpty(reason) || reason is "left" or "removed" ? $"{name} left." : $"{name} left ({reason}).";
+
+    /// <summary>
     /// C-04-03: the one human slot of a co-op lobby: "Commander Hana (host) (you) + Lieutenant Ivo". The co-commander shows only once joined.
     /// </summary>
-    public static string CoopSlotLine(LobbySlotState s, bool isLocal)
+    public static string CoopSlotLine(LobbySlotState s, bool isLocal, bool coIsLocal = false)
     {
+        // PT-84: "(you)" marks only this machine's own row: the host's name for the host, the lieutenant's name for a joiner in the slot.
         string head = $"Commander {s.Name} (host)" + (isLocal ? " (you)" : "");
-        return s.HasCo ? $"{head} + Lieutenant {s.CoName}" : head + " + Lieutenant: nobody yet";
+        return s.HasCo ? $"{head} + Lieutenant {s.CoName}" + (coIsLocal ? " (you)" : "") : head + " + Lieutenant: nobody yet";
     }
 
     /// <summary>C-04-01: "Shared slots: on" or "Shared slots: off" (the host's co-op switch).</summary>

@@ -870,6 +870,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
             UiUnit tableScale = _s.UiScale;
             IReadOnlyList<string>? table = _sim is null ? null
                 : SpectatorTable.Final(SpectatorTable.Collect(_sim.Sim, _income), line => BitmapFont.Measure(line, tableScale));
+            // S67 PT-104: a lost mission says why it was lost, not the skirmish score table
+            if (_missionGame is { } lostMission && !lostMission.LocalWon) table = MissionDefeatText.Lines(lostMission.Host.Objectives, lostMission.Host.Messages);
             // S59 U-13: after a skirmish defeat against a tier above the lowest, the table ends with a "try an easier tier" line
             table = EasierTierHint.Lines(table, _skirmishMode && !_spectatorMode && _mission is null && _lan is null && Skirmish is not null && _s.Settings.EasierTierTip   // S60 Q-s59-2: setting, off by default
                 && EasierTierHint.Shown(GameOverHeadline() == "Defeat", Skirmish.AiTier));

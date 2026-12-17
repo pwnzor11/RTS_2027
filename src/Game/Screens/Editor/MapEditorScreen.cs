@@ -9,6 +9,7 @@ using Rts.Game.Input;
 using Rts.Game.Menu;
 using Rts.Game.Render;
 using Rts.Game.Ui;
+using Rts.Game.Ui.Fonts;
 using Rts.Sim.Core;
 using Rts.Sim.Map;
 using Rts.Sim.Rules;
@@ -182,17 +183,15 @@ public sealed class MapEditorScreen : IScreen
     private void HandleIssues(InputFrame input, EditorLayout layout, UiUnit scale)
     {
         if (!layout.Issues.Contains(_mouse)) return;
-        int rowH = EditorLayout.RowHeight(scale);
-        int firstY = layout.Issues.Y + EditorLayout.HeaderHeight(scale);
-        int visible = Math.Max(1, (layout.Issues.Bottom - firstY) / rowH);
-        if (input.WheelDelta != 0) { _issueScroll = Math.Clamp(_issueScroll - Math.Sign(input.WheelDelta), 0, Math.Max(0, _report.Rows.Count - visible)); input.ConsumeWheel(); }
+        if (input.WheelDelta != 0) { _issueScroll = Math.Clamp(_issueScroll - Math.Sign(input.WheelDelta), 0, Math.Max(0, _report.Rows.Count - 1)); input.ConsumeWheel(); }
         if (input.LeftPressed)
         {
-            int row = (_mouse.Y - firstY) / rowH + _issueScroll;
-            if (_mouse.Y >= firstY && row >= 0 && row < _report.Rows.Count)
+            foreach (var (row, rect, _) in IssueRows(layout, scale))
             {
+                if (!rect.Contains(_mouse)) continue;
                 _selectedIssue = row;
                 if (_report.Rows[row].Cell is { } c) CentreOn(c.X, c.Y, layout);
+                break;
             }
             input.ConsumeLeft();
         }
@@ -332,7 +331,7 @@ public sealed class MapEditorScreen : IScreen
         foreach (int size in BrushShape.Sizes) { int sz = size; tools.Add(size.ToString(), _session.BrushSize == sz, () => _session.BrushSize = sz); }
         tools.NewLine();
         tools.Label("Symmetry");
-        string[] symNames = ["None", "Rot2", "Rot4", "Mirror X", "Mirror Y", "Mirror diag"];
+        string[] symNames = SymmetryLabels;
         for (int i = 0; i < symNames.Length; i++)
         {
             var sym = (MapSymmetry)i;
@@ -343,6 +342,9 @@ public sealed class MapEditorScreen : IScreen
         _buttons = top.Buttons.Concat(tools.Buttons).ToList();
         _labels = tools.Labels;
     }
+
+    /// <summary>The symmetry button captions, in <see cref="MapSymmetry"/> order. S67 PT-102: short enough for the 62-pixel tool column at 1280x720.</summary>
+    public static readonly string[] SymmetryLabels = ["None", "Rot2", "Rot4", "Mirror X", "Mirror Y", "Diagonal"];
 
     private static readonly OverlayKind[] PropKinds = [OverlayKind.Tree, OverlayKind.Wreck, OverlayKind.Block, OverlayKind.Pylon, OverlayKind.Snag];
 
@@ -376,8 +378,12 @@ public sealed class MapEditorScreen : IScreen
         Say("New map " + doc.Name);
     }));
 
-    private void RenameMap() => _s.Screens.Push(new TextPromptScreen(_s, "Map name", _session.Document.Name, name =>
+    /// <summary>The name a typed map name is stored under: the same safe form the map's file name takes (S67 PT-109).</summary>
+    public static string StoredMapName(string typed) => MapFolders.FileStem(typed);
+
+    private void RenameMap() => _s.Screens.Push(new TextPromptScreen(_s, "Map name", _session.Document.Name, typed =>
     {
+        string name = StoredMapName(typed);
         _session.Document.Name = name;
         _session.MarkChanged();
         Say("Named " + name);
@@ -480,17 +486,44 @@ public sealed class MapEditorScreen : IScreen
         int room = r.Width - scale * 4;
         string header = TextWrap.Ellipsize("Validation: " + _report.Summary, room, t => BitmapFont.Measure(t, scale));
         BitmapFont.Draw(sb, px, header, new Vector2(r.X + scale * 2, r.Y + scale * 2), _report.ErrorCount > 0 ? ErrorColour : Text, scale);
-        int rowH = EditorLayout.RowHeight(scale), y = r.Y + EditorLayout.HeaderHeight(scale);
-        for (int i = _issueScroll; i < _report.Rows.Count && y + rowH <= r.Bottom; i++, y += rowH)
+        int lineH = BitmapFont.LineHeight(scale, FontWeight.Regular);
+        foreach (var (i, rect, lines) in IssueRows(layout, scale))
         {
             ValidationRow row = _report.Rows[i];
-            var rect = new Rectangle(r.X + 1, y, r.Width - 2, rowH);
             if (i == _selectedIssue) Shapes.Fill(sb, px, rect, BtnActive);
             else if (rect.Contains(_mouse)) Shapes.Fill(sb, px, rect, BtnHover);
-            string t = TextWrap.Ellipsize(row.Text, room, m => BitmapFont.Measure(m, scale));
-            BitmapFont.Draw(sb, px, t, new Vector2(r.X + scale * 2, y + scale), row.Severity == MapIssueSeverity.Error ? ErrorColour : WarnColour, scale);
+            Color colour = row.Severity == MapIssueSeverity.Error ? ErrorColour : WarnColour;
+            // S67 PT-102: the message wraps onto as many lines as it needs instead of being cut with an ellipsis.
+            for (int k = 0; k < lines.Count; k++)
+                BitmapFont.Draw(sb, px, lines[k], new Vector2(r.X + scale * 2, rect.Y + scale + k * lineH), colour, scale);
         }
     }
+
+    /// <summary>Most wrapped lines one validation message takes.</summary>
+    private const int MaxIssueLines = 6;
+
+    /// <summary>
+    /// The validation rows that fit under the header, from the scroll position. A row is as tall as its wrapped message;
+    /// drawing and clicks both use this so they agree.
+    /// </summary>
+    private List<(int Index, Rectangle Rect, IReadOnlyList<string> Lines)> IssueRows(EditorLayout layout, UiUnit scale)
+    {
+        var result = new List<(int Index, Rectangle Rect, IReadOnlyList<string> Lines)>();
+        Rectangle r = layout.Issues;
+        int room = r.Width - scale * 4;
+        int rowH = EditorLayout.RowHeight(scale), lineH = BitmapFont.LineHeight(scale, FontWeight.Regular);
+        int y = r.Y + EditorLayout.HeaderHeight(scale);
+        for (int i = _issueScroll; i < _report.Rows.Count; i++)
+        {
+            IReadOnlyList<string> lines = TextWrap.Wrap(_report.Rows[i].Text, room, m => BitmapFont.Measure(m, scale)).Take(MaxIssueLines).ToList();
+            int height = rowH + (lines.Count - 1) * lineH;
+            if (y + height > r.Bottom) break;
+            result.Add((i, new Rectangle(r.X + 1, y, r.Width - 2, height), lines));
+            y += height;
+        }
+        return result;
+    }
+
 
     private void DrawMap(SpriteBatch sb, EditorLayout layout, UiUnit scale)
     {

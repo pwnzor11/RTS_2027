@@ -47,6 +47,31 @@ public sealed class SaveHeaderTests
     }
 
     [Fact]
+    public void A_local_player_out_of_range_is_refused_with_a_clear_message()   // S67 PT-73
+    {
+        byte[] bytes = Write(Sample() with { LocalPlayer = 9 });
+        var e = Assert.Throws<SaveLoadException>(() => GameSaveFile.ReadHeader(new MemoryStream(bytes)));
+        Assert.Contains("the local player is 9", e.Message);
+    }
+
+    [Fact]
+    public void A_negative_tick_is_refused_with_a_clear_message()   // S67 PT-73
+    {
+        byte[] bytes = Write(Sample() with { Tick = -5 });
+        var e = Assert.Throws<SaveLoadException>(() => GameSaveFile.ReadHeader(new MemoryStream(bytes)));
+        Assert.Contains("the tick is -5", e.Message);
+    }
+
+    [Fact]
+    public void The_load_list_names_the_tier_not_the_ai_id()   // S67 PT-86
+    {
+        GameSaveHeader h = Sample() with { Ai = new[] { new SavedAi(1, "recruit", 2, Faction.Authority, 77) } };
+        string line = GameSaveFile.ReadHeader(new MemoryStream(Write(h))).Describe();
+        Assert.Contains("vs Regular (tier 2)", line);
+        Assert.DoesNotContain("recruit", line);
+    }
+
+    [Fact]
     public void A_newer_header_version_is_refused_with_a_clear_message()
     {
         byte[] bytes = Write(Sample());
