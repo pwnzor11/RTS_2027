@@ -85,10 +85,15 @@ public sealed class DirectorateMission04Tests
         Assert.NotEqual(MissionOutcome.Won, m.Host.Outcome);
     }
 
+    /// <summary>
+    /// D-420: tiers 1-4 must be winnable by a simple player; tier 5 is measured only. dir_04's tier-5 wave one is 11 riflemen against 4 at
+    /// tier 4 (a cliff D-421 caps), so a plain walk loses there at tick 1467 and that is not a bug in the mission.
+    /// </summary>
     [Theory]
     [InlineData(1)]
+    [InlineData(2)]
     [InlineData(3)]
-    [InlineData(5)]
+    [InlineData(4)]
     public void A_simple_player_can_win(int tier)
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, "dir_04");
