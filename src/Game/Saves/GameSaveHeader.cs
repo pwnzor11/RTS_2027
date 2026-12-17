@@ -80,8 +80,26 @@ public sealed record GameSaveHeader
         double minutes = Tick / (double)SimConstants.TicksPerSecond / 60.0;
         string time = FormattableString.Invariant($"{minutes:0.0} min");
         if (Mode == SaveMode.Mission) return $"Mission: {Rts.Game.Ui.DisplayNames.Mission(MissionId)}, {time}";
-        string ai = Ai.Count > 0 ? $", vs {Ai[0].AiId} tier {Ai[0].Tier}" : "";
+        string ai = Ai.Count > 0 ? $", vs {TierName(Ai[0].Tier)} (tier {Ai[0].Tier})" : "";   // PT-86: the tier's name, not the AI id
         return $"Skirmish on {Rts.Game.Ui.DisplayNames.Map(MapName)}{ai}, {time}";
+    }
+
+    /// <summary>
+    /// S67 PT-86: the name of a difficulty tier as the lobby shows it ("Regular"), read from data/ai/difficulty.toml beside the rules. Falls
+    /// back to "Tier n" when the file is not there.
+    /// </summary>
+    public static string TierName(int tier)
+    {
+        string fallback = $"Tier {tier}";
+        try
+        {
+            string? rules = RulesLocator.FindRulesDir(AppContext.BaseDirectory);
+            if (rules is null) return fallback;
+            foreach (DifficultyProfile profile in DifficultyLoader.Load(DifficultyLoader.PathBesideRules(rules)))
+                if (profile.Tier == tier && profile.Id.Length > 0) return char.ToUpperInvariant(profile.Id[0]) + profile.Id[1..];
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { }
+        return fallback;
     }
 
     /// <summary>Writes the header body (without the file envelope).</summary>
