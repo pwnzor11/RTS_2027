@@ -13,4 +13,6 @@ public static class SimConstants
     public const int MaxMapCells = 128;
     /// <summary>M4-17 (D-173): ticks without a production structure, founder or harvester after which a skirmish player is defeated (2 minutes).</summary>
     public const int NoRebuildDefeatTicks = TicksPerSecond * 120;
+    /// <summary>PT-8 (D-423): an Expedition Command Ship still at sea counts as a base (a rebuild lifeline) only for the first 5 minutes of a game (6000 ticks).</summary>
+    public const int CommandShipBaseTicks = TicksPerSecond * 300;
 }

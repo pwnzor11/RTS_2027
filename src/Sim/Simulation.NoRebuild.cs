@@ -74,9 +74,25 @@ public sealed partial class Simulation
                 int into = UnpackTypeOf(v);   // a packed rig founds the type it was packed from
                 if (into >= 0 && into < bld.Length && bld[into]) return true;
             }
-            else if (veh[t]) return true;
+            else if (veh[t] && !(Tick >= SimConstants.CommandShipBaseTicks && IsSeaFounder(_units.Player[v], t))) return true;   // PT-8 (D-423): an unlanded Command Ship is a lifeline for 5 minutes only
         }
         return false;
+    }
+
+    /// <summary>PT-8 (D-423): a founder that sails (the Expedition Command Ship): it lands later, but a ship that never lands is no base after 5 minutes.</summary>
+    private bool IsSeaFounder(byte owner, int vehicleType)
+    {
+        VehicleType vt = RulesOf(owner).Vehicles[vehicleType];
+        return vt.Locomotion == Locomotion.Naval && vt.DeploysInto >= 0;
+    }
+
+    /// <summary>PT-47 (D-426): whole seconds left on the player's no-rebuild clock while it runs (it is above 0 only then), else 0. Read-only view data.</summary>
+    public int NoRebuildSecondsLeft(byte player)
+    {
+        if (!Setup.NoRebuildDefeat || _players.Defeated[player]) return 0;
+        int ticks = _production.NoRebuildTicks[player];
+        if (ticks <= 0) return 0;
+        return Math.Max(1, (SimConstants.NoRebuildDefeatTicks - ticks + SimConstants.TicksPerSecond - 1) / SimConstants.TicksPerSecond);
     }
 
     /// <summary>Per tick, after the old defeat rule: advances or resets each live player's clock and defeats at the limit.</summary>
