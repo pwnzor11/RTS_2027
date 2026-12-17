@@ -4,7 +4,7 @@
 -- (the Plotting Room and the two Sonar Pickets) and so blind it before the counter-landing. Hidden bonus: all three eyes down while the dark holds.
 -- Rules of this sandbox: integers only, callbacks are TOP-LEVEL named functions, script data lives in the global `state`.
 -- Text: radio and messages come from locale.toml. Objective and timer labels are locale keys.
--- Pressure scales with Mission.Difficulty() (tier 1..5) by unit count and AI tier only; cash and vision never change (D-061).
+-- Pressure scales with Mission.Difficulty() (tier 1..5) by unit count and AI tier; S67 (D-427) also tiers the fleet's cash and purse (tiers 1-3 only).
 
 local SPEAKER = "leader_lb_calloway_ross"
 local TINDALL = "leader_lb_tindall"
@@ -37,6 +37,9 @@ function OnInit()
   -- The built-in AI holds the anchorage at the chosen tier; the script adds the scramble after the shot and the patrol.
   AI.SetTier(1, Mission.Difficulty())
   AI.Defend(1, "beach")
+  -- S67 (D-427): the fleet's starting cash follows the tier (800 is the tier 4 design value): 0, 200, 400, 800, 1200.
+  Player.AddCash(1, Pick({ -800, -600, -400, 0, 400 }))
+  Trigger.Every(100, FleetPurse)
   ReinforceBeach()
 
   Actor.CreateGroup(StartForce(), 0, { x = 46, y = 24 }, { formation = "box" })
@@ -82,6 +85,13 @@ end
 function ReinforceBeach()
   local n = Pick({ 0, 2, 5, 10, 15 })
   if n > 0 then Actor.CreateGroup(Marines(n, 0), 1, { x = 47, y = 76 }, { formation = "line" }) end
+end
+
+-- S67 (D-427): at tiers 1-3 the fleet's yard cannot bank more than a small purse, so its army at the anchorage stays small (tier 4-5: no limit).
+function FleetPurse()
+  local cap = Pick({ 0, 150, 300, 100000, 100000 })
+  local cash = Player.Cash(1)
+  if cash > cap then Player.AddCash(1, cap - cash) end
 end
 
 function HintRadio()
