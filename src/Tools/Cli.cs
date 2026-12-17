@@ -24,12 +24,24 @@ public static class Cli
           Tools validate [--rules <dir>]
           Tools run --ticks <n> --seed <s> [--rules <dir>] [--units <k>]
           Tools map new --size <n> --seed <s> --out <path>
+          Tools map gen --biome rust_belt|glass_coast|mountains|ash_plains --size s|m|l --players 2|3|4 --seed <s> --out <path>
+                        [--ocean n|e|s|w letters] [--layout 1|2] [--stamps] [--ascii]
+          Tools map validate <path> [--rules-dir <dir>]
           Tools map info <path>
+          Tools map stamp --base <map> --plan <plan.toml> --out <map>
+          Tools map econ [--biome b] [--size s|m|l] [--layout n] [--seed n] [--ocean nesw]
+          Tools map ascii <path>
+          Tools map report <path> | <gen options>
+          Tools map render <path> | <gen options> --png <out.png> [--scale <px per cell>]
           Tools match [--map <path>] [--ticks <n>] [--seed <s>] [--record <file>]
           Tools replay verify <file> [--rules <dir>] [--map <path>]
           Tools replay info <file>
           Tools ai match --a <aiId>[:<tier>] --b <aiId>[:<tier>] | ai matrix --ai <aiId> [--tiers 1-5]
           Tools lan soak [--players 2..4] [--ticks <n>] [--latency-ms <a>] [--jitter-ms <b>] [--seed <s>]
+          Tools lan host [--players 2..4] [--port 47270] [--ticks <n>] [--seed <s>] [--tier 1..5] [--delay 2|3|4] [--bind <ip>] [--wait-s 300]
+                         [--advertise] [--discovery-port 47271]
+          Tools lan join (--host <ip>[:port] | --discover) [--players n] [--ticks n] [--seed n] [--tier 1..5] [--delay 2|3|4] [--wait-s 300]
+                         [--discovery-port 47271]
           Tools help
 
         --rules defaults to the nearest data/rules found walking up from the current directory.
