@@ -510,7 +510,7 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
                 if (entry.Locked)
                 {
                     _tooltip = CameoTooltip.Head(_source.Rules, entry.Option.Category, entry.Option.TypeIndex, entry.Option.Cost, Blurbs);
-                    _tooltip.Add(TierGrouping.NeedsText(entry));
+                    _tooltip.Add(TierGrouping.NeedsText(entry, IdOf(entry.Option)));
                     HoveredArchiveId = IdOf(entry.Option);   // QOL-19
                 }
                 else
