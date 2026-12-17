@@ -759,7 +759,7 @@ Pull main first (your folder was on eda0f0e3, two sessions behind), then rebuild
   - **Drill: Build order:** build a Refinery, a War Factory and two Scrapers (the Refinery brings one). Gold 120 s, Silver 165 s, Bronze 240 s.
   - **Drill: Hold the line:** hold the east gate of the yard against three waves with five riflemen, a tank, a turret and 2400 credits. Medal by units
     plus structures lost: Gold 4 or fewer, Silver 6, Bronze 9.
-  - **Drill: Raid:** wreck two power plants and a silo with two jeeps and four riflemen before the alarm timer ends. Gold 95 s, Silver 130 s,
+  - **Drill: Raid:** wreck two power plants and a silo with two jeeps, two riflemen and two rocketeers (S67; was four riflemen) before the alarm timer ends. Gold 95 s, Silver 130 s,
     Bronze 190 s; and keep at least 5 (Gold), 4 (Silver), 3 (Bronze) of the 6 units.
 - **QoL, 15 items (U-13; picks in docs/reviews/2026-11-26_s47_qol_pick.md).** Settings rows are on the new Settings > "Play options" screen:
   1. Sidebar follows selection (setting "Sidebar follows selection", on): select a Barracks, the sidebar shows Infantry; a War Factory, Vehicles.
