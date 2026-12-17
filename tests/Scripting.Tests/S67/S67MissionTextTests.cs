@@ -46,4 +46,12 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("Their patrols will come up", Text("auth_05", "a5.radio.hatch1"));
         Assert.Contains("may come up", Text("auth_05", "a5.radio.hatch1"));
     }
+
+    [Fact]
+    public void Auth_01_raiders_are_not_called_riflemen_because_the_script_fields_Authority_units()   // PT-117
+    {
+        // RaidOne and RaidTwo spawn auth_rifleman for player 1 (Authority). The Directorate has no such type, so the text says raiders.
+        Assert.DoesNotContain("Riflemen", Text("auth_01", "a1.radio.raid1"));
+        Assert.Contains("Raiders on the east road", Text("auth_01", "a1.radio.raid1"));
+    }
 }
