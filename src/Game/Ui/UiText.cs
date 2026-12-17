@@ -108,6 +108,12 @@ public static class UiText
     /// <summary>M13-15: the idle-factory button. Placeholders: <c>{count}</c>, <c>{key}</c>.</summary>
     public const string IdleFactoryButton = "ui.idle.factory_button";
 
+    /// <summary>S66 U-13: the idle-army button (Settings > More play options). Placeholder: <c>{count}</c>.</summary>
+    public const string IdleArmyButton = "ui.idle.army_button";
+
+    /// <summary>S66 U-13: toast when the idle-army button finds none.</summary>
+    public const string NoIdleArmy = "ui.idle.no_army";
+
     /// <summary>M13-15: toast when the idle-harvester key finds none.</summary>
     public const string NoIdleHarvester = "ui.idle.no_harvester";
 
@@ -304,6 +310,8 @@ public static class UiText
         [IdleFactoryButton] = "IDLE FACTORY {count} ({key})",
         [NoIdleHarvester] = "No idle harvester",
         [NoIdleFactory] = "No idle factory",
+        [IdleArmyButton] = "IDLE ARMY {count}",
+        [NoIdleArmy] = "No idle combat unit",
         [RepeatHint] = "{key}+click: repeat production",
         [RepeatOnHint] = "Repeating: {key}+click to stop, right click to cancel",
         [RepeatMarker] = "LOOP",

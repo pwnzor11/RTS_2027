@@ -67,6 +67,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private readonly RectRegion _beaconRegion = new(Rectangle.Empty);
     private readonly RectRegion _idleHarvesterRegion = new(Rectangle.Empty);   // M13-15: idle harvester / idle factory buttons
     private readonly RectRegion _idleFactoryRegion = new(Rectangle.Empty);
+    private readonly RectRegion _idleArmyRegion = new(Rectangle.Empty);   // S66 U-13: idle combat units (Settings > More play options)
+    private readonly List<ViewActor> _idleArmy = new();
+    private EntityId _lastIdleArmy;
     private UnpackPlacement? _unpack;         // M6-09: the unpack footprint follows the cursor
     private readonly Selection _selection = new();
     private readonly OrderController? _orders; // null with --demo
@@ -563,6 +566,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (_superweapon.Buttons.Count > 0 && input.LeftPressed) ClickSuperweaponButton(input);
         if (input.LeftPressed && _idleHarvesterRegion.HitTest(input.MousePosition)) { JumpToIdleHarvester(); input.ConsumeLeft(); }   // M13-15
         else if (input.LeftPressed && _idleFactoryRegion.HitTest(input.MousePosition)) { JumpToIdleFactory(); input.ConsumeLeft(); }
+        else if (input.LeftPressed && _idleArmyRegion.HitTest(input.MousePosition)) { JumpToIdleArmy(); input.ConsumeLeft(); }   // S66 U-13
         if (_specPanel is not null && _spec is not null && input.LeftPressed)
         {
             int row = _specPanel.RowAt(input.MousePosition, _s.UiScale);
@@ -579,6 +583,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             input.ConsumeMouseOver(_beaconRegion);
             input.ConsumeMouseOver(_idleHarvesterRegion);
             input.ConsumeMouseOver(_idleFactoryRegion);
+            input.ConsumeMouseOver(_idleArmyRegion);
             input.ConsumeMouseOver(_hudRegion);
             if (_card is not null) input.ConsumeMouseOver(_card);   // M11-04: clicks on the card never reach the map
             if (_mission is not null) input.ConsumeMouseOver(_mission.ObjectivesRegion);
@@ -908,7 +913,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         _card.SellArmed = _sellConfirm.IsArmed(_selectedBuilding, _nowMs);   // D-205
         if (!_card.Visible || !input.LeftPressed || _dragStart is not null) return;
         // GAMEUI-01: the corner map buttons are drawn over the card at large UI scales, so they get the click where they overlap.
-        Rectangle[] over = { _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds };
+        Rectangle[] over = { _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds, _idleArmyRegion.Bounds };
         Rts.Game.Ui.Card.CardAction action = _card.Click(input.MousePosition, input.IsDown(Keys.LeftShift) || input.IsDown(Keys.RightShift), over);
         if (!action.Consumed) return;
         input.ConsumeLeft();
@@ -1016,6 +1021,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
         _idleFactories.Clear();
         _idleHarvesterRegion.Bounds = Rectangle.Empty;
         _idleFactoryRegion.Bounds = Rectangle.Empty;
+        _idleArmyRegion.Bounds = Rectangle.Empty;
+        _idleArmy.Clear();
         _harvestersTotal = _harvestersWorking = 0;
         if (_sim is null || !_skirmishMode || _spectatorMode || _gameOverShown) return;
         _sim.Sim.ViewFor(Me).CopyOwn(_ownScratch);
@@ -1024,12 +1031,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
         foreach (ViewActor a in _ownScratch) if (IdleFinder.IsHarvester(a, _sim.Rules)) _harvestersTotal++;   // QOL-04
         _harvestersWorking = Math.Max(0, _harvestersTotal - _idleHarvesters.Count);
         IdleFinder.Factories(_ownScratch, _sim.Rules, hud, _idleFactories);
+        if (_s.Settings.IdleArmyButton) IdleFinder.Army(_ownScratch, _sim.Rules, _idleArmy);   // S66 U-13: off by default
         _idleAlerts.Clear();
         _idleWatch.Observe(_source.Current.Tick, _ownScratch, _sim.Rules, hud, _idleAlerts);
         foreach (GameAlert a in _idleAlerts) if (!Rts.Game.Ui.Alerts.AlertMix.Active.IsMuted(Rts.Game.Ui.Alerts.AlertMix.CategoryOf(a.Kind))) _alerts.Log.Add(a);   // QOL-12
 
         if (_idleHarvesters.Count > 0) _idleHarvesterRegion.Bounds = IdleButtonRect(0, IdleHarvesterCaption());
         if (_idleFactories.Count > 0) _idleFactoryRegion.Bounds = IdleButtonRect(1, IdleFactoryCaption());
+        if (_idleArmy.Count > 0) _idleArmyRegion.Bounds = IdleButtonRect(2, IdleArmyCaption());   // S66 U-13
         if (typing) return;
         if (input.ConsumePressed(GameAction.IdleHarvester)) JumpToIdleHarvester();
         if (input.ConsumePressed(GameAction.IdleFactory)) JumpToIdleFactory();
@@ -1037,6 +1046,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
 
     private string IdleHarvesterCaption() => UiText.Format(UiText.IdleHarvesterButton, "count", _idleHarvesters.Count.ToString(System.Globalization.CultureInfo.InvariantCulture))
         .Replace("{key}", KeyNames.Of(GameKeys.Active.Get(GameAction.IdleHarvester)), StringComparison.Ordinal);
+
+    private string IdleArmyCaption() => UiText.Format(UiText.IdleArmyButton, "count", _idleArmy.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));   // S66 U-13
 
     private string IdleFactoryCaption() => UiText.Format(UiText.IdleFactoryButton, "count", _idleFactories.Count.ToString(System.Globalization.CultureInfo.InvariantCulture))
         .Replace("{key}", KeyNames.Of(GameKeys.Active.Get(GameAction.IdleFactory)), StringComparison.Ordinal);
@@ -1063,6 +1074,21 @@ public sealed class GameScreen : IScreen, IFocusPausable
         ClearBuildingSelection();
         _selection.Replace(new[] { new UnitKey(h.Kind, h.Id) });
         CentreCameraOn(Camera.CentreOf(h.Cell));
+    }
+
+    // S66 U-13: the next idle combat unit (slot order, wrapping), selected and centred like the idle harvester.
+    private void JumpToIdleArmy()
+    {
+        if (_sim is null || IdleFinder.Next(_idleArmy, _lastIdleArmy) is not { } u)
+        {
+            _toast.Show(UiText.Get(UiText.NoIdleArmy), _nowMs);
+            return;
+        }
+
+        _lastIdleArmy = u.Id;
+        ClearBuildingSelection();
+        _selection.Replace(new[] { new UnitKey(u.Kind, u.Id) });
+        CentreCameraOn(Camera.CentreOf(u.Cell));
     }
 
     private void JumpToIdleFactory()
@@ -1105,6 +1131,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         var scale = _s.UiScale;
         if (_idleHarvesters.Count > 0) DrawIdleButton(sb, _idleHarvesterRegion.Bounds, IdleHarvesterCaption(), scale);
         if (_idleFactories.Count > 0) DrawIdleButton(sb, _idleFactoryRegion.Bounds, IdleFactoryCaption(), scale);
+        if (_idleArmy.Count > 0) DrawIdleButton(sb, _idleArmyRegion.Bounds, IdleArmyCaption(), scale);   // S66 U-13
     }
 
     private void DrawIdleButton(SpriteBatch sb, Rectangle r, string caption, UiUnit scale)
@@ -2748,7 +2775,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         {
             Rectangle mapView = _sidebar?.Layout.MapView ?? new Rectangle(0, 0, _s.Viewport.Width, _s.Viewport.Height);
             Rectangle banner = _mission is null ? Rectangle.Empty : new Rectangle(_mission.ObjectivesRegion.Bounds.X, _mission.ObjectivesRegion.Bounds.Y, _mission.ObjectivesRegion.Bounds.Width, _mission.ObjectivesRegion.Bounds.Height + 48);
-            _alerts.DrawStack(sb, _s.Pixel, mapView, scale, snapshot.Tick, new[] { banner, _hudRegion.Bounds, _swRegion.Bounds, _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds, _specRegion.Bounds });
+            _alerts.DrawStack(sb, _s.Pixel, mapView, scale, snapshot.Tick, new[] { banner, _hudRegion.Bounds, _swRegion.Bounds, _upgradeRegion.Bounds, _packRegion.Bounds, _diveRegion.Bounds, _beaconRegion.Bounds, _idleHarvesterRegion.Bounds, _idleFactoryRegion.Bounds, _idleArmyRegion.Bounds, _specRegion.Bounds });
         }
     }
 }

@@ -82,6 +82,7 @@ public sealed class PlaySettingsScreen : IScreen
         // S66 U-13 wave 6
         ColourBlindRow(rows);
         Toggle(rows, "Hide the sidebar", st => st.HideSidebar, (st, v) => st with { HideSidebar = v });   // S66 U-13: the map takes the full width
+        Toggle(rows, "Idle army button", st => st.IdleArmyButton, (st, v) => st with { IdleArmyButton = v });   // S66 U-13: off by default
     }
 
     // S66 U-13: "Health bar colours: Standard" or "Colour-blind" (the same flip as a toggle, with its own words).
