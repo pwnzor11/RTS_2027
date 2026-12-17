@@ -55,9 +55,9 @@ Left Behind tier 1 (control -> shipped; Rust Belt 64 games in two blocks, Glass 
 | tier 1 v Expedition 1 | 8 -> 45 | 12 -> 47 |
 | 2 v 1 | 98 -> 77 | 88 -> 62 |
 | 3 v 2 | 78 -> 66 | 66 -> 64 |
-| tier 2 v Authority 2 | 27 -> 39 | 31 -> 39 |
-| tier 2 v Directorate 2 | 52 -> 69 | 64 -> 72 |
-| tier 2 v Expedition 2 | 36 -> 39 | 47 -> 38 (16 games) |
+| tier 2 v Authority 2 | 27 -> 49 | 31 -> 39 |
+| tier 2 v Directorate 2 | 52 -> 65 | 64 -> 72 |
+| tier 2 v Expedition 2 | 36 -> 42 (48 games) | 47 -> 38 (16 games) |
 Levers: tier 1 `grow_bags = 1` and the Lookout built 5th (the s63 L1t1 idea, which alone made tier 1 equal to tier 2: 2 v 1 50 %), plus tier 2
 `expansion_tick = 6000` to keep tier 2 ahead (9000 lost 2 v 1 on Glass Coast, 40.6). Cost: tier-2 Left Behind v Directorate is now about 70 %.
 `focus_fire` and `enemy_aware_mix` cannot be set in a tier override (the loader refuses them).
