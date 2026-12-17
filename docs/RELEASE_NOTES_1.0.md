@@ -36,7 +36,7 @@ files are kept, and LAN setup.
   being checked by the owner.
 - Balance is frozen for 1.0. Some faction and map pairings are uneven. The low AI tiers of The Left Behind and the lower
   AI tiers of the Overseas Expedition are the most uneven.
-- Unit voice barks are not in yet. The radio voices in the campaign are in.
+- Unit voices are in: units answer when you select them and when you order a move or an attack (Settings > Unit voices turns them off). The radio voices in the campaign are in too.
 - Saves and replays from development builds before 1.0 do not load in 1.0.
 
 ## Saves between versions

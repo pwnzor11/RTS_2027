@@ -16,6 +16,28 @@ public static class AudioBootstrap
     /// <summary>The director built by the last successful <see cref="Create"/>, or null (no audio device, or not created yet). Screens use it to <see cref="AudioDirector.Notify"/> UI sounds.</summary>
     public static AudioDirector? Director { get; private set; }
 
+    // V-01: loads data/audio/barks.toml and checks once which bark files exist (one log line); a bad or absent table means no barks, never a failure.
+    private static UnitBarks LoadBarks(string audioDir, IAudio audio, Settings settings)
+    {
+        BarkTable table;
+        try
+        {
+            table = BarkTable.Load(Path.Combine(audioDir, "barks.toml"));
+        }
+        catch (InvalidDataException e)
+        {
+            Console.Error.WriteLine($"audio: unit barks off: {e.Message}");
+            table = BarkTable.Empty;
+        }
+
+        var barks = new UnitBarks(table, rel => File.Exists(Path.Combine(audioDir, rel)), audio.PlayVoice, () => Environment.TickCount64)
+        {
+            Enabled = settings.UnitVoices,
+        };
+        Console.Error.WriteLine(barks.LoadSummary());
+        return barks;
+    }
+
     /// <summary>
     /// Creates the audio for <paramref name="game"/>. <paramref name="dataDir"/> is the data folder (holding audio/ and music/). Volumes
     /// come from <paramref name="settings"/>. Never throws.
@@ -34,8 +56,9 @@ public static class AudioBootstrap
                 AmbienceVolume = settings.AmbienceVolume,
             };
             var rng = new Random();
-            var director = new AudioDirector(bank, audio, rng, music: new MusicPlayer(audio, library, rng), ambience: new AmbiencePlayer(audio, bank));
-            game.Components.Add(new AudioComponent(game, director, screens, bank));
+            UnitBarks barks = LoadBarks(audioDir, audio, settings);
+            var director = new AudioDirector(bank, audio, rng, music: new MusicPlayer(audio, library, rng), ambience: new AmbiencePlayer(audio, bank), barks: barks);
+            game.Components.Add(new AudioComponent(game, director, screens, bank, barks));
             Director = director;
             return audio;
         }
@@ -58,6 +81,8 @@ public sealed class AudioComponent : GameComponent
     private readonly AudioDirector _director;
     private readonly ScreenStack _screens;
     private readonly SoundBank _bank;
+    private readonly UnitBarks? _barks;
+    private GameScreen? _gameScreen;
     private AudioRules? _rules;
     private string? _theater;
     private readonly List<int> _projectileWeapons = new();
@@ -71,9 +96,11 @@ public sealed class AudioComponent : GameComponent
     private readonly List<Rts.Game.Veterancy.RankKey> _promoted = new();
 
     /// <summary>Creates the component.</summary>
-    public AudioComponent(Microsoft.Xna.Framework.Game game, AudioDirector director, ScreenStack screens, SoundBank bank)
+    public AudioComponent(Microsoft.Xna.Framework.Game game, AudioDirector director, ScreenStack screens, SoundBank bank, UnitBarks? barks = null)
         : base(game)
     {
+        _barks = barks;
+        if (_barks is not null) _barks.Lead = BarkLead;
         _director = director;
         _screens = screens;
         _bank = bank;
@@ -83,9 +110,14 @@ public sealed class AudioComponent : GameComponent
     public override void Update(GameTime gameTime)
     {
         SimSnapshotSource? source = null;
+        _gameScreen = null;
         foreach (IScreen screen in _screens.Screens)
         {
-            if (screen is GameScreen { Sim: { } sim }) source = sim;
+            if (screen is GameScreen { Sim: { } sim } gs)
+            {
+                source = sim;
+                _gameScreen = gs;
+            }
         }
 
         if (!ReferenceEquals(source, _source))
@@ -135,6 +167,14 @@ public sealed class AudioComponent : GameComponent
         _director.UpdateMusic(dt, source is not null);
         _director.UpdateAmbience(dt, source is not null, _theater, source?.Current);
         base.Update(gameTime);
+    }
+
+    // V-01: the voice of the first selected unit of the local player (class and faction from the rules), or null.
+    private BarkVoice? BarkLead()
+    {
+        if (_rules is null || _gameScreen?.BarkLeadUnit() is not { } unit) return null;
+        AudioUnitInfo info = _rules.Unit(unit.Kind, unit.TypeIndex);
+        return BarkVoice.For(info.Class, info.Faction);
     }
 
     // S22: the weapon index of every live projectile, in the order SimHost lists their positions (slot order). Read-only.

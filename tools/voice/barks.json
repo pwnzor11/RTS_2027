@@ -1,0 +1,59 @@
+{
+  "_comment": "Kokoro voice per faction and bark set (V-01). 'radio' true = the light 300-3400 Hz radio band-pass (vehicle crews); false = clean (infantry). Voice ids differ from the campaign leaders in leaders.json.",
+  "authority": {
+    "infantry": {
+      "voice": "am_michael",
+      "speed": 1.1,
+      "radio": false,
+      "who": "clipped, flat citizen-soldier"
+    },
+    "vehicle": {
+      "voice": "af_nicole",
+      "speed": 1.05,
+      "radio": true,
+      "who": "calm convoy driver on the radio"
+    }
+  },
+  "directorate": {
+    "infantry": {
+      "voice": "bm_lewis",
+      "speed": 0.95,
+      "radio": false,
+      "who": "hushed, dutiful conscript"
+    },
+    "vehicle": {
+      "voice": "af_sarah",
+      "speed": 0.95,
+      "radio": true,
+      "who": "even, unhurried crew"
+    }
+  },
+  "left_behind": {
+    "infantry": {
+      "voice": "am_eric",
+      "speed": 1.05,
+      "radio": false,
+      "who": "rough caravan fighter"
+    },
+    "vehicle": {
+      "voice": "af_river",
+      "speed": 1.05,
+      "radio": true,
+      "who": "brisk rig driver"
+    }
+  },
+  "expedition": {
+    "infantry": {
+      "voice": "bm_daniel",
+      "speed": 0.95,
+      "radio": false,
+      "who": "polite, formal marine"
+    },
+    "vehicle": {
+      "voice": "bf_lily",
+      "speed": 0.95,
+      "radio": true,
+      "who": "precise ship's crew"
+    }
+  }
+}

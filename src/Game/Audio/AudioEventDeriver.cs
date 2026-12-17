@@ -18,6 +18,9 @@ namespace Rts.Game.Audio;
 /// </summary>
 public sealed class AudioEventDeriver
 {
+    /// <summary>V-01: true when the player order that raised the last <see cref="AudioEventKind.MoveAck"/> was an attack (Attack or AttackMove), false for any other ackable order.</summary>
+    public bool LastAckWasAttack { get; private set; }
+
     // ASSUMED (M3-09): a splash of at least this many cells sounds as a large explosion.
     private const int LargeSplashCells = 3;
     // ASSUMED (M3-09): a health drop within this many cells of a detonation is its splash, not a small-arms hit.
@@ -269,11 +272,16 @@ public sealed class AudioEventDeriver
         // The player's own new orders.
         var present = new HashSet<(byte, ushort)>();
         bool ack = false;
+        LastAckWasAttack = false;
         foreach (Command c in f.Pending)
         {
             if (c.Player != me) continue;
             present.Add((c.Player, c.Sequence));
-            if (_seenOrders.Add((c.Player, c.Sequence)) && IsAckable(c.Kind)) ack = true;
+            if (_seenOrders.Add((c.Player, c.Sequence)) && IsAckable(c.Kind))
+            {
+                ack = true;
+                if (c.Kind is CommandKind.Attack or CommandKind.AttackMove) LastAckWasAttack = true;   // V-01: the unit voice says an attack line, not a move line
+            }
         }
 
         _seenOrders.RemoveWhere(k => !present.Contains(k));
