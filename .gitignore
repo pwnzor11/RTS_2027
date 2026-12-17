@@ -5,7 +5,9 @@ obj/
 TestResults/
 /scratch/
 /art/pilot/work/
-/.claude/
+/.claude/*
+!/.claude/commands/
+/.devnotes/*.png
 replays/
 # Build and publish output, saves, logs and local machine files (E-4)
 publish/
