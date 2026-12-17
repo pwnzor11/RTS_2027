@@ -41,6 +41,13 @@ public static class LobbyText
     }
 
     /// <summary>
+    /// PT-85: the lobby line for a player who left: "Player 2 left.". A leave reason is added only when it says something new
+    /// ("left" and "removed" are the wire's own words for those, so they are not repeated in brackets).
+    /// </summary>
+    public static string LeftLine(string name, string reason) =>
+        string.IsNullOrEmpty(reason) || reason is "left" or "removed" ? $"{name} left." : $"{name} left ({reason}).";
+
+    /// <summary>
     /// C-04-03: the one human slot of a co-op lobby: "Commander Hana (host) (you) + Lieutenant Ivo". The co-commander shows only once joined.
     /// </summary>
     public static string CoopSlotLine(LobbySlotState s, bool isLocal, bool coIsLocal = false)

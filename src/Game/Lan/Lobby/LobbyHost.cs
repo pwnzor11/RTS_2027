@@ -241,7 +241,7 @@ public sealed class LobbyHost
         }
 
         if (name is null) return;
-        AddLine($"{name} left" + (string.IsNullOrEmpty(reason) ? "." : $" ({reason})."));
+        AddLine(LobbyText.LeftLine(name, reason));
         Changed();
     }
 
