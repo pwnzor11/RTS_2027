@@ -12,7 +12,7 @@ namespace Rts.Game.Render;
 /// <summary>
 /// Health bars above the sprites. Shown when the unit is damaged or selected (buildings: only when damaged), or on everything with the "Always" setting (F4). The bar
 /// sits above the top edge of the unit's or building's sprite frame, so it clears the artwork. Green above half health,
-/// yellow above a quarter, red below. Ghosts have no bar: their health is stale.
+/// yellow above a quarter, red below (the colour-blind ramp is in <see cref="HealthBarPalette"/>). Ghosts have no bar: their health is stale.
 /// </summary>
 public static class HealthBars
 {
@@ -24,9 +24,6 @@ public static class HealthBars
     private const int BarHeightPx = 4;
     private const int GapPx = 8;
     private static readonly Color Back = new(0, 0, 0, 200);
-    private static readonly Color Green = new(0x3C, 0xC8, 0x50);
-    private static readonly Color Yellow = new(0xE8, 0xC0, 0x30);
-    private static readonly Color Red = new(0xD0, 0x30, 0x30);
 
     /// <summary>
     /// F4: whether a bar is drawn. With <paramref name="always"/> every living thing has one; otherwise only a selected or damaged one does.
@@ -40,7 +37,8 @@ public static class HealthBars
     /// <param name="camera">View.</param>
     /// <param name="sprites">Sprite resolver, to find each sprite's frame top.</param>
     /// <param name="ranks">VET-5: veterancy rank per listed unit (null = none). Ranked units get their pips beside the bar, even when the bar is hidden.</param>
-    public static void Draw(SpriteBatch batch, Texture2D pixel, SceneFrame frame, Camera camera, SpriteResolver sprites, IReadOnlyDictionary<RankKey, int>? ranks = null, bool always = false)
+    /// <param name="colourBlind">S66 U-13: the colour-blind ramp with notches (Settings > Health bar colours). False = today's green, yellow, red.</param>
+    public static void Draw(SpriteBatch batch, Texture2D pixel, SceneFrame frame, Camera camera, SpriteResolver sprites, IReadOnlyDictionary<RankKey, int>? ranks = null, bool always = false, bool colourBlind = false)
     {
         if (frame.Rules is null) return;
         float zoom = camera.Zoom;
@@ -62,7 +60,7 @@ public static class HealthBars
             int width = (int)MathF.Round((vehicle ? VehicleWidthPx : InfantryWidthPx * UnitRenderer.InfantryExtraScale) * zoom);   // D-184: infantry bars follow the larger infantry
             int barH = vehicle ? height : Math.Max(2, (int)MathF.Round(InfantryBarHeightPx * zoom));
             var r = new Rectangle((int)origin.X - width / 2, (int)MathF.Round(top.Y) - gap - barH, width, barH);
-            if (showBar) Bar(batch, pixel, r, view.Health, max);
+            if (showBar) Bar(batch, pixel, r, view.Health, max, colourBlind);
             RankPips.Draw(batch, pixel, r, rank, zoom);
             if (frame.Groups?.GroupOf(UnitKey.Of(view)) is > 0 and int group && (showBar || rank > 0)) DrawGroupNumber(batch, pixel, r, group, zoom);   // M11-10c
         }
@@ -82,7 +80,7 @@ public static class HealthBars
                 sprites.ForBuilding(frame.Rules, building).Manifest, zoom);
             int width = foot.Width * 3 / 4;
             var r = new Rectangle(foot.Center.X - width / 2, (int)MathF.Round(frameTop.Y) - gap - height, width, height);
-            Bar(batch, pixel, r, building.Health, max);
+            Bar(batch, pixel, r, building.Health, max, colourBlind);
         }
     }
 
@@ -95,13 +93,13 @@ public static class HealthBars
         Ui.BitmapFont.Draw(batch, pixel, text, new Vector2(bar.Right + 3, bar.Y + (bar.Height - h) / 2f), new Color(0xD8, 0xC8, 0x8A, 220), fs, Ui.Fonts.FontWeight.Bold);
     }
 
-    private static void Bar(SpriteBatch batch, Texture2D pixel, Rectangle r, int health, int max)
+    private static void Bar(SpriteBatch batch, Texture2D pixel, Rectangle r, int health, int max, bool colourBlind)
     {
         float fraction = max <= 0 ? 0f : Math.Clamp(health / (float)max, 0f, 1f);
         Shapes.Fill(batch, pixel, r, Back);
         int filled = (int)MathF.Round(r.Width * fraction);
-        if (filled <= 0) return;
-        Color colour = fraction > 0.5f ? Green : fraction > 0.25f ? Yellow : Red;
-        Shapes.Fill(batch, pixel, new Rectangle(r.X, r.Y, filled, r.Height), colour);
+        if (filled > 0) Shapes.Fill(batch, pixel, new Rectangle(r.X, r.Y, filled, r.Height), HealthBarPalette.FillFor(colourBlind, fraction));
+        foreach (int offset in HealthBarPalette.NotchOffsets(colourBlind, r.Width))   // S66 U-13: the 50 and 25 percent marks
+            if (offset > 0 && offset < r.Width) Shapes.Fill(batch, pixel, new Rectangle(r.X + offset, r.Y, 1, r.Height), HealthBarPalette.Notch);
     }
 }

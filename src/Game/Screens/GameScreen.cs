@@ -841,6 +841,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         var frame = new SceneFrame(snapshot, _renderUnits, projectiles, _sim?.Sim, _sim?.Rules, _overlays, _selection, DragRectangle(), _groups);
 
         _s.Scene.HealthBarsAlways = HealthBarHold.Always(_s.Settings.HealthBarsAlways, _healthHeld);   // S58 U-13: Alt + H shows every bar while held
+        _s.Scene.HealthBarsColourBlind = _s.Settings.ColourBlindHealthBars;   // S66 U-13
         _s.Scene.LargerInfantry = _s.Settings.LargerInfantry;   // D-184
         _s.Scene.WeatherEnabled = _s.Settings.Weather;   // M10-12
         _s.Scene.ShakeEnabled = _s.Settings.ScreenShake;   // M10-14

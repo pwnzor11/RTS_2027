@@ -26,6 +26,9 @@ public sealed class SceneRenderer : IDisposable
     /// <summary>F4: draw health bars on everything (the "Health bars: Always" setting); the game screen sets it each frame.</summary>
     public bool HealthBarsAlways { get; set; }
 
+    /// <summary>S66 U-13: the colour-blind health bar ramp with notches (Settings > Health bar colours); the game screen sets it each frame.</summary>
+    public bool HealthBarsColourBlind { get; set; }
+
     /// <summary>D-184 pilot: draw infantry 1.25 times larger (the "Larger infantry" setting); the game screen sets it each frame.</summary>
     public bool LargerInfantry
     {
@@ -278,7 +281,7 @@ public sealed class SceneRenderer : IDisposable
             _ranksDirty = false;
         }
         if (!ReduceFlashes) PromotionFlash.Draw(batch, pixel, frame.Units, camera, _promotions, snapshot.Tick);   // QOL-20
-        HealthBars.Draw(batch, pixel, frame, camera, _sprites, _rankMap, HealthBarsAlways);
+        HealthBars.Draw(batch, pixel, frame, camera, _sprites, _rankMap, HealthBarsAlways, HealthBarsColourBlind);
         NoPowerOverlay.Draw(batch, pixel, frame, camera);   // D-170: blinking marker over a building stopped for lack of power
         if (frame.DragRect is Rectangle box) Shapes.Outline(batch, pixel, box, DragColour);
     }
