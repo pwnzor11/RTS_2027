@@ -5,7 +5,7 @@
 
 Rules (first match wins; paths are relative to data/):
   music/**                                   -> ace-step-1.5      (tools/audio/export_music.py)
-  audio/voice/**                             -> kokoro-82m        (tools/voice/kokoro_batch.py)
+  audio/voice/**                             -> kokoro-82m        (tools/voice/kokoro_batch.py; --barks for audio/voice/barks/**)
   audio/sfx/<id>.wav, <id> is a job in       -> stable-audio-open-1.0 (tools/audio/sfx/make_sfx.py)
     tools/audio/sfx/sfx_jobs.toml
   audio/sfx/<id>.wav, <id> is a [sound.<id>] -> sfxr              (tools/audio/sfxr.py)
@@ -64,6 +64,8 @@ def classify(rel: str, jobs: set[str], presets: set[str]) -> tuple[str, str]:
     stem = Path(rel).stem
     if parts[0] == "music":
         return "ace-step-1.5", "ACE-Step 1.5 take exported by tools/audio/export_music.py"
+    if parts[:3] == ["audio", "voice", "barks"]:
+        return "kokoro-82m", "unit bark: text in data/audio/barks.toml, voice per faction and crew in tools/voice/barks.json"
     if parts[:2] == ["audio", "voice"]:
         return "kokoro-82m", "preset voice per leader in tools/voice/leaders.json"
     if parts[:2] == ["audio", "sfx"]:

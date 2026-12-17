@@ -211,4 +211,40 @@ public sealed class UnitBarkTests
         Assert.True(Settings.Parse("version = 2\n").UnitVoices);   // a file from before V-01
         Assert.Contains("unit_voices = true", Settings.Default.ToToml());
     }
+
+    [Fact]
+    public void The_generator_dry_run_lists_all_72_files_without_a_model()
+    {
+        string? python = null;
+        foreach (string exe in new[] { "python3", "python" })
+        {
+            try
+            {
+                var probe = new System.Diagnostics.ProcessStartInfo(exe, "-I -c \"import sys; assert sys.version_info >= (3, 11)\"") { RedirectStandardOutput = true, RedirectStandardError = true };
+                using System.Diagnostics.Process? p = System.Diagnostics.Process.Start(probe);
+                if (p!.WaitForExit(20000) && p.ExitCode == 0)
+                {
+                    python = exe;
+                    break;
+                }
+            }
+            catch (System.ComponentModel.Win32Exception)
+            {
+                // not installed under this name
+            }
+        }
+
+        if (python is null) { Assert.False(!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("CI")), "Python 3.11+ is required on CI for this test"); return; }
+        string script = Path.Combine(RepoRoot(), "tools", "voice", "kokoro_batch.py");
+        var psi = new System.Diagnostics.ProcessStartInfo(python, $"-I \"{script}\" --barks --dry-run") { RedirectStandardOutput = true, RedirectStandardError = true };
+        using System.Diagnostics.Process proc = System.Diagnostics.Process.Start(psi)!;
+        string output = proc.StandardOutput.ReadToEnd();
+        proc.StandardError.ReadToEnd();
+        Assert.True(proc.WaitForExit(60000));
+        Assert.Equal(0, proc.ExitCode);
+        Assert.Contains("done: 72 bark files in scope", output);
+        int listed = output.Split('\n').Count(l => l.StartsWith("would make data/audio/voice/barks/", StringComparison.Ordinal));
+        int existing = Table().Lines.Count(l => File.Exists(Path.Combine(AudioDir(), l.File)));
+        Assert.Equal(72 - existing, listed);   // none exist yet: 72 listed; after generation: 0 listed
+    }
 }
