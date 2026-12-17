@@ -80,4 +80,14 @@ public sealed class S67MissionTextTests
         string script = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "auth_07", "mission.lua"));
         Assert.Contains("if not state.logged then Dialogue.Say(DRAY, DRAY, \"a7.radio.log\") end", script);
     }
+
+    [Fact]
+    public void Auth_02_north_raids_are_held_after_the_listening_mast_falls()   // PT-121
+    {
+        // The line "The raiders are blind on the north road" is made true: north raids go through NorthRaid, which holds them 1200 ticks (60 s) once state.mastDown is set.
+        string script = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "auth_02", "mission.lua"));
+        Assert.Contains("state.mastDown = true", script);
+        Assert.Contains("Trigger.AfterDelay(1200, ReleaseHeld)", script);
+        Assert.DoesNotContain("NorthEdge())\n", script.Replace("Raid(types, NorthEdge())", ""));
+    }
 }
