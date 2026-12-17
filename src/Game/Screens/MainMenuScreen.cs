@@ -129,6 +129,8 @@ public sealed class MainMenuScreen : IScreen
                 Ui.BitmapFont.Draw(sb, _s.Pixel, UpdateCheck.NoticeText(plainUpdate), new Vector2(8, 8), new Color(0xE8, 0xA8, 0x28), _s.UiScale);
             for (int i = 0; i < _campaignNotices.Count; i++)   // U-08
                 Ui.BitmapFont.Draw(sb, _s.Pixel, _campaignNotices[i], new Vector2(8, 32 + 24 * i), new Color(0xE8, 0xA8, 0x28), _s.UiScale);
+            if (_s.AudioWatch?.Missing == true)   // U-13 (S66): one line, above the campaign notices
+                Ui.BitmapFont.Draw(sb, _s.Pixel, Rts.Game.Audio.AudioDeviceWatch.NoticeText, new Vector2(8, 32 + 24 * _campaignNotices.Count), new Color(0xE8, 0xA8, 0x28), _s.UiScale);
             return;
         }
 
@@ -144,14 +146,17 @@ public sealed class MainMenuScreen : IScreen
                 unit, new Rgba(0xE8, 0xA8, 0x28)));
         }
 
-        if (_campaignNotices.Count > 0)
+        int noticeCount = _campaignNotices.Count + (_s.AudioWatch?.Missing == true ? 1 : 0);   // U-13 (S66): the sound line counts too
+        if (noticeCount > 0)
         {
-            // U-08: one amber line per warning, stacked above the update line.
+            // U-08: one amber line per warning, stacked above the update line. U-13 (S66): the no-sound line is the last one.
             Ui.UiUnit unit = _lobby.Layout.Scale;
             int line = Ui.BitmapFont.LineHeight(unit, Ui.Fonts.FontWeight.Regular);
             float baseY = LobbyMenuView.FooterTop(unit, vp.Height) - line - 2 * unit;
-            for (int i = 0; i < _campaignNotices.Count; i++)
-                _ops.Add(DrawOp.Text(_campaignNotices[i], _lobby.Layout.TitleX + 5 * unit, baseY - (_campaignNotices.Count - i) * line,
+            var texts = new List<string>(_campaignNotices);
+            if (_s.AudioWatch?.Missing == true) texts.Add(Rts.Game.Audio.AudioDeviceWatch.NoticeText);
+            for (int i = 0; i < texts.Count; i++)
+                _ops.Add(DrawOp.Text(texts[i], _lobby.Layout.TitleX + 5 * unit, baseY - (texts.Count - i) * line,
                     unit, new Rgba(0xE8, 0xA8, 0x28)));
         }
 

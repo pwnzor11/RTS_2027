@@ -54,6 +54,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
     private bool _sizeDirty;                  // U-07: a resized window that is not yet written to settings.toml
     private TimeSpan _sizeChangedAt;
     private TimeSpan _elapsed;
+    private AudioDeviceWatch? _audioWatch;   // U-13 (S66): the no-sound-device notice and its retries
 
     /// <summary>
     /// Creates the window. With <paramref name="demo"/> it opens the fabricated demo source instead of the sim. With
@@ -89,6 +90,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         IsMouseVisible = true;
         Window.TextInput += (_, e) => _typed.Add(e.Character);
         Window.ClientSizeChanged += (_, _) => RememberWindowSize();   // U-07: the size the player leaves the window at is kept
+        Activated += (_, _) => _audioWatch?.FocusRegained();   // U-13 (S66): a focus change retries a missing sound device
 
         IsFixedTimeStep = true;
         TargetElapsedTime = TimeSpan.FromTicks(PlayChoices.FrameTicks(_settings.FrameRateLimit)); // 60 Hz draw unless Settings > Play options > Frame rate limit says otherwise
@@ -123,6 +125,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         }
         IAudio audio = AudioBootstrap.Create(this, _dataDir, _settings, _screens);
         AudioSettings.Apply(audio, _settings);
+        _audioWatch = new AudioDeviceWatch(audio is NullAudio, ProbeAudioDevice);   // U-13 (S66): no device at start shows the notice
         _services = new GameServices(GraphicsDevice, _pixel, scene, _rulesDir, audio, _settings, _screens, Exit)
         {
             LegacyEmptySandbox = _empty,
@@ -130,6 +133,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
             ApplyDisplay = ApplyDisplay,
             WindowActive = () => IsActive,
             ClientSize = () => new Point(Window.ClientBounds.Width, Window.ClientBounds.Height),
+            AudioWatch = _audioWatch,
         };
         // The animated menu background (M3-16). It is optional: if it cannot be built the menus use a plain colour.
         try
@@ -148,6 +152,21 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         {
             _screens.Push(new MainMenuScreen(_services));
             FirstRunOffer.Show(_services, new SaveCatalog(SaveCatalog.DefaultRoot).Newest() is not null);   // QOL-13: once, for a new player
+        }
+    }
+
+    // U-13 (S66): opening the sound device again. True when SoundEffect can use it; the game keeps its silent backend until a restart.
+    private static bool ProbeAudioDevice()
+    {
+        try
+        {
+            _ = Microsoft.Xna.Framework.Audio.SoundEffect.MasterVolume;
+            Console.Error.WriteLine("audio: sound device found on retry; restart the game to hear sound");
+            return true;
+        }
+        catch (Exception e) when (e is Microsoft.Xna.Framework.Audio.NoAudioHardwareException or InvalidOperationException)
+        {
+            return false;
         }
     }
 
@@ -199,6 +218,7 @@ public sealed class RtsGame : Microsoft.Xna.Framework.Game
         }
 
         if (_sizeDirty && _elapsed - _sizeChangedAt >= TimeSpan.FromSeconds(1)) SaveWindowSize();
+        _audioWatch?.Update((float)gameTime.ElapsedGameTime.TotalSeconds, !_screens.Screens.Any(s => s is GameScreen));   // U-13 (S66): menus retry every 30 s
 
         KeyboardState keys = Keyboard.GetState();
         MouseState mouse = Mouse.GetState();
