@@ -60,7 +60,7 @@ public sealed class LobbyExpeditionTests : IDisposable
         Assert.True(host.CanStart(out string? why), why);
         Expedition(host);
         Assert.False(host.CanStart(out why));
-        Assert.Equal("Slot 2: the Overseas Expedition needs a map with a landing coast.", why);
+        Assert.Equal("Slot 2: the Expedition needs a landing coast.", why);
         Assert.Null(host.Start(out string? startWhy));
         Assert.Equal(why, startWhy);
     }
@@ -82,7 +82,7 @@ public sealed class LobbyExpeditionTests : IDisposable
         LobbyHost host = Host(new LobbyMap("mine.map.toml", hash, null), withRulesDir: false);
         Expedition(host);
         Assert.False(host.CanStart(out string? why));
-        Assert.Equal("Slot 2: the Overseas Expedition needs a map with a landing coast.", why);
+        Assert.Equal("Slot 2: the Expedition needs a landing coast.", why);
     }
 
     [Fact]
