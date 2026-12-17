@@ -1320,15 +1320,20 @@ internal static partial class CampaignWalks
         Need(bot.Done("fuel"), bot, "fuel");
 
         bool pushed = false;
+        int clearTicks = 0;
         for (int guard = 0; bot.Sim.Tick < limit && !bot.Sim.GameOver; guard++)
         {
             if (guard % 60 == 0) bot.Sim.Shipments.LastArrivalTick[0] = bot.Sim.Tick;   // M-10: stands in for the convoy that keeps the stores stocked (no Anchorage here)
             if (guard % 40 == 0) bot.Train(bot.Count("exp_glide_tank") < 12 || bot.Count("exp_marine") >= 12 ? "exp_glide_tank" : "exp_marine");
             if (guard % 60 == 0)
             {
-                if (bot.Done("hold") && bot.Count("exp_glide_tank") >= 10) pushed = true;
+                if (!pushed && bot.Done("hold") && bot.Count("exp_glide_tank") >= 10) pushed = true;
                 CellCoord? near = ExpeditionMissionTestKit.EnemyNear(bot.Sim, depot, 20);
-                ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, pushed ? target : near ?? hold);
+                // S67: once the redoubt's field army is down the force goes on to the Shaft and then the Device (an attack-move stops where nothing is in range).
+                bool fieldClear = pushed && ExpeditionMissionTestKit.EnemyNear(bot.Sim, new CellCoord(48, 14), 16) is null;
+                if (fieldClear) clearTicks += 60; else clearTicks = 0;
+                CellCoord pushTarget = clearTicks > 1500 ? new CellCoord(50, 11) : clearTicks > 600 ? new CellCoord(45, 14) : target;
+                ExpeditionMissionTestKit.OrderLand(bot.Sim, CommandKind.AttackMove, pushed ? pushTarget : near ?? hold);
             }
             else bot.Idle();
         }
