@@ -5,6 +5,7 @@ using Rts.Data;
 using Rts.Game.Saves;
 using Rts.Scripting;
 using Rts.Sim;
+using Rts.Sim.Core;
 using Rts.Sim.Map;
 using Rts.Sim.Replay;
 
@@ -55,6 +56,9 @@ public sealed class MissionGame
 
     /// <summary>The simulation.</summary>
     public Simulation Sim { get; }
+
+    /// <summary>PT-90: the mission's command rule for <see cref="Rts.Game.Host.SimHost.Veto"/>: a sale of a building the mission keeps (sell = false) is refused.</summary>
+    public bool Permits(Command command) => command.Kind != CommandKind.Sell || Host.SellAllowed(command.Subject);
 
     /// <summary>The map.</summary>
     public MapData Map { get; }

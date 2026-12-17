@@ -51,6 +51,7 @@ type = "auth_conyard"
 player = 0
 cell = [3, 3]
 tag = "yard"
+sell = false   # PT-90: the lesson needs the yard; selling it would end the game with no base
 
 [[actors]]
 type = "auth_rifleman"

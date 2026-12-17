@@ -72,7 +72,8 @@ public static class MissionLoader
                 var c = (TomlArray)t["cell"];
                 actors.Add(new MissionActor(Str(t, "type"), Int(t, "player"),
                     new CellCoord((int)Convert.ToInt64(c[0], CultureInfo.InvariantCulture), (int)Convert.ToInt64(c[1], CultureInfo.InvariantCulture)),
-                    t.ContainsKey("tag") ? Str(t, "tag") : ""));
+                    t.ContainsKey("tag") ? Str(t, "tag") : "",
+                    !(t.ContainsKey("sell") && t["sell"] is false)));   // PT-90: sell = false keeps the player from selling it
             }
         }
 

@@ -135,7 +135,31 @@ public sealed class CampaignService
             throw new InvalidOperationException($"mission '{missionId}' is locked in the {faction} campaign");
         if (state == CampaignMissionState.NotTaken)
             throw new InvalidOperationException($"mission '{missionId}' was not taken in the {faction} campaign (the other option of its choice was won)");
+        return Build(rulesDir, faction, missionId, difficulty, progress);
+    }
 
+    /// <summary>
+    /// PT-5: sets up a campaign mission whose choice option was not taken (the other option of its slot was won since the save). It plays
+    /// exactly as <see cref="Start"/> does, but its result is not recorded: <see cref="IsUntaken"/> is true for it, and
+    /// <see cref="RecordWin"/> refuses it. Throws like <see cref="Start"/> when the faction is locked or the mission is not an untaken option.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The faction is locked, or the mission is not an untaken option of its campaign.</exception>
+    public CampaignStart StartUnrecorded(string rulesDir, string faction, string missionId, int difficulty)
+    {
+        if (difficulty is < 1 or > 5) throw new ArgumentOutOfRangeException(nameof(difficulty), "difficulty must be 1..5");
+        if (!IsFactionOpen(faction)) throw new InvalidOperationException($"the {faction} campaign is not open yet");
+        CampaignProgress progress = Progress(faction);
+        if (!IsUntaken(faction, missionId))
+            throw new InvalidOperationException($"mission '{missionId}' is not an untaken option in the {faction} campaign");
+        return Build(rulesDir, faction, missionId, difficulty, progress);
+    }
+
+    /// <summary>PT-5: true when the mission is the not-taken other option of a choice slot (<see cref="CampaignMissionState.NotTaken"/>).</summary>
+    public bool IsUntaken(string faction, string missionId) =>
+        StateOf(faction, missionId, Progress(faction)) == CampaignMissionState.NotTaken;
+
+    private CampaignStart Build(string rulesDir, string faction, string missionId, int difficulty, CampaignProgress progress)
+    {
         MissionDef def = MissionLoader.Load(MissionLoader.FolderOf(_dataDir, missionId));
         IReadOnlyList<string> allow = AllowListFor(def, progress);
         MissionGame game = MissionGame.Create(rulesDir, missionId, difficulty, d => WithAllowList(d, allow));
