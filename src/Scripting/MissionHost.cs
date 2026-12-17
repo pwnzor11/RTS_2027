@@ -20,7 +20,7 @@ namespace Rts.Scripting;
 /// which is saved and hashed. Errors in callbacks are collected in <see cref="Errors"/>; they are deterministic and never stop the sim.
 /// </para>
 /// </summary>
-public sealed partial class MissionHost : ISimExtension
+public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
 {
     // ASSUMED (M3-12): one script callback (or the main chunk) may run at most this many Lua instructions; past that it is a script error.
     /// <summary>Lua instructions one script callback may run before it is stopped with an error (M3-12).</summary>
@@ -42,6 +42,8 @@ public sealed partial class MissionHost : ISimExtension
     private const int TargetsFormatVersion = 5;
     /// <summary>S54 C-03 (D-359): version 5 plus the campaign choices (sorted won mission ids). Written only when some choice is set.</summary>
     private const int ChoicesFormatVersion = 6;
+    /// <summary>S67 (D-419): version 6 plus the actors the script released from the "script's own" rule (see <see cref="IsHeld"/>). Written only once something was released.</summary>
+    private const int ReleasedFormatVersion = 7;
 
     private readonly string _source;
     private readonly Script _script;
@@ -62,6 +64,10 @@ public sealed partial class MissionHost : ISimExtension
     private int _counter;
     private int _messageSeq;
     private readonly List<KeyValuePair<string, ActorRef>> _tags = new();
+    // S67 (D-419): an actor the script placed or tagged is "held" (the built-in AI never sells it or orders it) until the script releases it.
+    // _released is the saved part (sorted keys); _held is derived from _tags minus _released and rebuilt on load.
+    private readonly HashSet<ulong> _held = new();
+    private readonly List<ulong> _released = new();
     private readonly List<TriggerRecord> _triggers = new();
     private readonly List<MissionObjective> _objectives = new();
     private readonly List<MissionMessage> _messages = new();
@@ -141,6 +147,35 @@ public sealed partial class MissionHost : ISimExtension
     public MissionCameraHint CameraHint => _cameraHint;
 
     /// <summary>What the script asked the built-in AI of this player to do (D-051: read by the AI on its next decision, never written by it).</summary>
+    /// <inheritdoc />
+    public bool IsScriptOnly(byte player) => player < Def.Players.Count && Def.Players[player].Role == "neutral";
+
+    /// <summary>S67 (D-419): the key of an actor in the held set.</summary>
+    internal static ulong HeldKey(ActorKind kind, EntityId id) => ((ulong)(byte)kind << 32) | ((ulong)id.Index << 16) | id.Generation;
+
+    /// <summary>S67 (D-419): true while the script owns the actor: it was placed by mission.toml, Actor.Create, Actor.CreateGroup or Reinforce (or tagged),
+    /// and <c>AI.Release</c> has not handed it over. The built-in AI never sells a held building and never orders a held unit. Read-only; saved through
+    /// the tags and the released list.</summary>
+    public bool IsHeld(ActorKind kind, EntityId id) => _held.Count > 0 && _held.Contains(HeldKey(kind, id));
+
+    private void RebuildHeld()
+    {
+        _held.Clear();
+        foreach (var t in _tags) _held.Add(HeldKey(t.Value.Kind, t.Value.Id));
+        foreach (ulong k in _released) _held.Remove(k);
+    }
+
+    /// <summary>Hands the actor behind <paramref name="tag"/> to the AI. False when the tag is unknown or already released.</summary>
+    private bool ReleaseTag(string tag)
+    {
+        if (!TryTag(tag, out ActorRef r)) return false;
+        ulong key = HeldKey(r.Kind, r.Id);
+        if (!_held.Remove(key)) return false;
+        int at = _released.BinarySearch(key);
+        if (at < 0) _released.Insert(~at, key);
+        return true;
+    }
+
     public AiHookState AiHookOf(int player) => player >= 0 && player < _aiHooks.Length ? _aiHooks[player] : AiHookState.None;
 
     /// <summary>Display text for an objective or timer label: the locale text when the label is a key in the mission's locale, else the label
@@ -346,12 +381,13 @@ public sealed partial class MissionHost : ISimExtension
     internal void WriteState(BinaryWriter w)
     {
         // Each version appends to the one before, and each is written only when its state is in use, so older layouts keep their bytes.
-        bool v6 = _choices.Length > 0;                          // S54 C-03 campaign choices
+        bool v7 = _released.Count > 0;                          // S67 D-419 released actors
+        bool v6 = v7 || _choices.Length > 0;                    // S54 C-03 campaign choices
         bool v5 = v6 || HasObjectiveTarget();                   // M11-05 objective targets
         bool v4 = v5 || _arrivals.Count > 0;                    // M8-04 arrivals
         bool v3 = v4 || _difficulty != DefaultDifficulty;       // M8-03 difficulty tier
         bool v2 = v3 || HasVersion2State();
-        w.Write(v6 ? ChoicesFormatVersion : v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
+        w.Write(v7 ? ReleasedFormatVersion : v6 ? ChoicesFormatVersion : v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
         w.Write(SourceHash);
         w.Write(_initDone); w.Write(_halted); w.Write((byte)_outcome);
         w.Write(_rng); w.Write(_counter); w.Write(_messageSeq);
@@ -390,6 +426,7 @@ public sealed partial class MissionHost : ISimExtension
         if (v4) WriteArrivals(w);       // ---- version 4 tail (M8-04) ----
         if (v5) foreach (MissionObjective o in _objectives) { w.Write((byte)o.Target.Kind); w.Write(o.Target.Name ?? ""); w.Write(o.Target.X); w.Write(o.Target.Y); }   // ---- version 5 tail (M11-05) ----
         if (v6) { w.Write(_choices.Length); foreach (string c in _choices) w.Write(c); }   // ---- version 6 tail (S54 C-03) ----
+        if (v7) { w.Write(_released.Count); foreach (ulong k in _released) w.Write(k); }   // ---- version 7 tail (S67 D-419) ----
     }
 
     private bool HasObjectiveTarget()
@@ -410,7 +447,7 @@ public sealed partial class MissionHost : ISimExtension
     internal void ReadState(BinaryReader r)
     {
         int version = r.ReadInt32();
-        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion or ChoicesFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
+        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion or ChoicesFormatVersion or ReleasedFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
         if (r.ReadUInt64() != SourceHash) throw new InvalidDataException("mission state: the save was made with a different mission script");
         _initDone = r.ReadBoolean(); _halted = r.ReadBoolean(); _outcome = (MissionOutcome)r.ReadByte();
         _rng = r.ReadUInt64(); _counter = r.ReadInt32(); _messageSeq = r.ReadInt32();
@@ -449,6 +486,8 @@ public sealed partial class MissionHost : ISimExtension
         Array.Fill(_aiHooks, AiHookState.None);
         _difficulty = DefaultDifficulty;
         _choices = Array.Empty<string>();
+        _released.Clear();
+        RebuildHeld();
         if (version < FormatVersion) return;
         for (int n = r.ReadInt32(), i = 0; i < n; i++) _timers.Add(new MissionTimer(r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadString(), r.ReadBoolean()));
         for (int i = 0; i < _objectives.Count; i++) _objectives[i] = _objectives[i] with { Hidden = r.ReadBoolean() };
@@ -464,6 +503,11 @@ public sealed partial class MissionHost : ISimExtension
             var list = new string[r.ReadInt32()];
             for (int i = 0; i < list.Length; i++) list[i] = r.ReadString();
             _choices = list;   // S54 C-03
+        }
+        if (version >= ReleasedFormatVersion)
+        {
+            for (int n = r.ReadInt32(), i = 0; i < n; i++) _released.Add(r.ReadUInt64());
+            RebuildHeld();   // S67 D-419
         }
     }
 }

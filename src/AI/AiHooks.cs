@@ -14,8 +14,12 @@ namespace Rts.AI;
 /// <param name="WaveSeq">Counts AI.Wave calls; the AI launches one scripted wave each time this rises above what it served.</param>
 /// <param name="WaveId">Script-chosen id of the latest scripted wave (informational).</param>
 /// <param name="WaveCell">Centre cell the latest scripted wave attacks, or null.</param>
-public readonly record struct AiHooks(CellCoord? AttackCell, CellCoord? DefendCell, int Tier, int WaveSeq, string WaveId, CellCoord? WaveCell)
+/// <param name="Held">S67 (D-419): which actors belong to the mission script (the AI never sells or orders them), or null when there is no script.</param>
+public readonly record struct AiHooks(CellCoord? AttackCell, CellCoord? DefendCell, int Tier, int WaveSeq, string WaveId, CellCoord? WaveCell, IHeldActors? Held = null)
 {
     /// <summary>No hooks set.</summary>
     public static AiHooks None { get; } = new(null, null, 0, 0, "", null);
+
+    /// <summary>True when the mission script owns the actor (S67, D-419).</summary>
+    public bool IsHeld(ActorKind kind, EntityId id) => Held is not null && Held.IsHeld(kind, id);
 }

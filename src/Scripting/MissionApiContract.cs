@@ -49,6 +49,7 @@ public static class MissionApiContract
         Add(ApiStatus.Implemented, "M8-04", "Reinforce.Zone", "Reinforce.Transport", "Reinforce.Delayed", "Reinforce.Naval", "Reinforce.Rig", "Actor.CreateGroup");
         Add(ApiStatus.Implemented, "M8-05", "Dialogue.Say", "Dialogue.Clear", "Camera.Focus", "Media.MessageKey");
         Add(ApiStatus.Implemented, "M8-06", "AI.Attack", "AI.Defend", "AI.SetTier", "AI.Wave", "AI.Clear");
+        Add(ApiStatus.Implemented, "S67", "AI.Release", "AI.ReleaseAll");
         Add(ApiStatus.Implemented, "M8-17", "Player.Funds");
         Add(ApiStatus.Implemented, "M11-05", "Objective.SetTarget", "Objective.ClearTarget");
         Add(ApiStatus.Implemented, "S19", "Actor.Charged", "Actor.DelayCharge", "Actor.CountPacked");
