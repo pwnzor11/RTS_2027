@@ -367,7 +367,7 @@ Upgrades: Blackout Canisters, Fervour, Hot Cores, Lead Lining, Mass Conscription
 | Gleaner | 600 | 1 | Ash harvester |
 | Salvage Hauler | 500 | 1 | Wreck collector |
 | Dune Buggy | 300 | 1 | Fast scout |
-| Harpoon Wagon | 700 | 2 | Anti-armour (the tether comes later) |
+| Harpoon Wagon | 700 | 2 | Anti-armour, with a tether |
 | Organ | 800 | 2 | Rocket-rack artillery |
 | Tow Truck | 600 | 2 | Transport and rig-tow |
 | Dust Sail | 600 | 2 | Wind-rigged screen |
@@ -404,7 +404,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 |---|---|---|---|
 | Marine | 130 | 1 | Landing infantry |
 | Pioneer | 200 | 1 | Field engineer |
-| Combat Diver | 250 | 1 | Saboteur (swimming comes later) |
+| Combat Diver | 250 | 1 | Saboteur that swims |
 | Pathfinder | 350 | 2 | Shore spotter |
 | Ironbound Trooper | 900 | 3 | Powered-suit heavy infantry |
 | Hover Skimmer | 500 | 1 | Amphibious harvester |
@@ -420,7 +420,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 | Supply Tender | 1500 | 1 | Convoy freighter |
 | Destroyer | 900 | 2 | Gun warship that detects submarines |
 | Missile Submarine | 1100 | 2 | Silent striker |
-| Minelayer | 500 | 2 | Unarmed sea hull (mines come later) |
+| Minelayer | 500 | 2 | Unarmed sea hull that lays mines |
 | Cruiser | 1700 | 3 | Bombardment ship |
 | Carrier | 2200 | 3 | Floating airbase |
 | Command Ship | 1500 | 1 | Expedition flagship |
