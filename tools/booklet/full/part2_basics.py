@@ -344,7 +344,7 @@ def p11():
 <h3>From the menus</h3>
 <ul>
 <li><b>Continue</b> on the main menu resumes the most recent save. It is greyed out when there is none.</li>
-<li><b>Campaign</b> and <b>Skirmish</b> each offer New and Load.</li>
+<li><b>Campaign</b> lists the tutorial, each faction's campaign and Load game. <b>Skirmish</b> offers New Skirmish and Load Skirmish.</li>
 <li><b>Replays</b> lists saved replays.</li>
 </ul>
 <h3>Things to know</h3>
