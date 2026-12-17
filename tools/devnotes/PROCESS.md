@@ -1,6 +1,6 @@
 # Processing developer notes (agent procedure)
 
-The owner plays a Debug build, presses Pause/Break (or Scroll Lock), types a note, and the game saves `.devnotes/<stamp>.json`
+The owner plays a Debug build, presses Ctrl+F1 (or Pause/Break, or Scroll Lock), types a note, and the game saves `.devnotes/<stamp>.json`
 (+ a `.png`, git-ignored) at the repo root. Your job: turn each new note into one small, separately revertable fix.
 
 Read `docs/00_START_HERE.md` first and obey its hard rules. In particular:
