@@ -10,8 +10,9 @@ namespace Rts.AI.Recruit;
 /// Deterministic structure placement for the Recruit AI: candidates are every top-left cell within SearchRadius of the
 /// yard, ordered by distance (turrets: by distance to the map centre, i.e. the front), then by distance to the map centre, then (y, x) in an order mirrored for a yard past the centre. A candidate must pass
 /// <see cref="PlayerView.CanPlace"/> (terrain, occupancy, region sealing and the build radius: the AI never re-implements
-/// those rules). Three tiers of extra care are tried in turn: (0) a one-cell gap to every other building and the lanes kept
-/// free, (1) lanes only, (2) anything legal. Lanes = the cells in front of every factory/barracks exit and refinery dock
+/// those rules). Four tiers of extra care are tried in turn: (0) a gap of two or more cells to every other building and the lanes kept
+/// free, (1) no one-cell gap (A-11: a gap of exactly one cell between two of the AI's own buildings is a 1-wide corridor where units
+/// and harvesters meet head-on and jam; touching is fine) and the lanes kept free, (2) lanes only, (3) anything legal. Lanes = the cells in front of every factory/barracks exit and refinery dock
 /// (3 wide, 4 deep) so units and harvesters can always get out.
 /// </summary>
 internal sealed class PlacementSearch
@@ -81,13 +82,14 @@ internal sealed class PlacementSearch
         _cands.Sort((a, b) => a.Score != b.Score ? a.Score.CompareTo(b.Score) : a.Centre != b.Centre ? a.Centre.CompareTo(b.Centre)
             : a.Y != b.Y ? flipY * a.Y.CompareTo(b.Y) : flipX * a.X.CompareTo(b.X));
 
-        for (int tier = 0; tier <= 2; tier++)
+        for (int tier = 0; tier <= 3; tier++)
             foreach (var (_, _, x, y) in _cands)
             {
                 var foot = new Rect(x, y, x + w - 1, y + h - 1);
                 if (OnMouth(foot)) continue;   // D-157: a structure on a refinery dock cell or factory exit starves the economy for good
-                if (tier <= 1 && !LanesOk(view, bt, foot, x, y)) continue;
+                if (tier <= 2 && !LanesOk(view, bt, foot, x, y)) continue;
                 if (tier == 0 && !GapOk(foot)) continue;
+                if (tier == 1 && !NoOneWideGap(foot)) continue;
                 if (!view.CanPlace(type, new CellCoord(x, y))) continue;
                 cell = new CellCoord(x, y);
                 return true;
@@ -139,9 +141,22 @@ internal sealed class PlacementSearch
 
     private bool GapOk(Rect foot)
     {
-        Rect grown = foot.Grow(1);
+        Rect grown = foot.Grow(2);   // A-11: a gap of 2+ cells (was Grow(1): a one-cell gap, i.e. the 1-wide corridor)
         foreach (Rect b in _blocks)
             if (grown.Intersects(b)) return false;
+        return true;
+    }
+
+    /// <summary>A-11: false when the footprint would sit exactly one cell from another building of ours with the two facing each other along
+    /// that axis (their extents overlap on the other axis): the cells between would be a 1-wide corridor. Integer only.</summary>
+    private bool NoOneWideGap(Rect foot)
+    {
+        foreach (Rect b in _blocks)
+        {
+            bool overlapY = foot.Y0 <= b.Y1 && b.Y0 <= foot.Y1, overlapX = foot.X0 <= b.X1 && b.X0 <= foot.X1;
+            if (overlapY && (b.X0 - foot.X1 == 2 || foot.X0 - b.X1 == 2)) return false;
+            if (overlapX && (b.Y0 - foot.Y1 == 2 || foot.Y0 - b.Y1 == 2)) return false;
+        }
         return true;
     }
 

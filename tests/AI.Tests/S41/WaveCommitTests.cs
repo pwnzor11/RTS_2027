@@ -112,9 +112,10 @@ public sealed class WaveCommitTests
         // s46 Q-93 (D-330) re-pin: the new unit numbers move this pinned game: 3804 / 1 / 4154896936043175216 -> 3608 / 1 / 10915361902707505256
         // s47 B-01 (D-339) re-pin: Authority infantry ash resist 600 moves this pinned game: 3608 / 1 / 10915361902707505256 -> 3952 / 1 / 11445056935743785833
         // s56 A-09 re-pin (new "build_plan" state part moves the hash only; end tick and winner unchanged): 11445056935743785833 -> 16001276918329994846
-        Assert.Equal(3952, r.EndTick);
+        // s66 A-11 re-pin (AI base sites leave no 1-wide gaps, so every placement moves): 3952 / 1 / 16001276918329994846 -> 4248 / 1 / 12246051494078583506
+        Assert.Equal(4248, r.EndTick);
         Assert.Equal(1, r.Winner);
-        Assert.Equal(16001276918329994846UL, r.FinalHash);
+        Assert.Equal(12246051494078583506UL, r.FinalHash);
     }
 
     // (b) reinforce on: a unit idle at the rally when the call-up falls due joins the roster
