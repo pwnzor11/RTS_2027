@@ -41,6 +41,7 @@ public static class HowToPlayContent
         new GuidePage("The basics", GuideArt.Base, new[]
         {
             "Build a base, gather ashfall, raise an army and destroy everything the enemy has.",
+            "In a skirmish, a player with no buildings who cannot build again is beaten after two minutes. A countdown shows while that clock runs.",
             "Everything starts from the Construction Yard. Buildings need power: keep your Power Plants ahead of what you build.",
             "Ashfall is the only resource. Refineries turn it into credits; credits pay for everything else.",
             "The Authority is a slow, heavy surface army. The Directorate hides its base underground and swarms.",

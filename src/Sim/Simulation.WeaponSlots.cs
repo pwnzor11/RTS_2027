@@ -31,6 +31,27 @@ public sealed partial class Simulation
     /// <summary>Weapon index of slot 1 (secondary) or 2 (tertiary) of a vehicle type, or -1.</summary>
     internal static int ExtraWeaponOf(VehicleType vt, int slot) => slot == 1 ? vt.SecondaryWeapon : vt.TertiaryWeapon;
 
+    /// <summary>
+    /// PT-9: the weapon an Attack order on <paramref name="target"/> uses: the primary when it can hit the target, else the first extra slot
+    /// (secondary, then tertiary) that can, else -1. The extra slots fire themselves (RunSecondaryWeapons); the Attack mission only closes
+    /// to the chosen weapon's range.
+    /// </summary>
+    internal int AttackWeaponFor(ActorKind kind, int i, ActorRef target)
+    {
+        SimRules r = RulesOf(PlayerAt(kind, i));
+        if (r.Weapons == null || target.Kind > ActorKind.Building) return -1;
+        int primary = WeaponOf(kind, i);
+        if (primary >= 0 && WeaponCanTarget(r.Weapons[primary], target.Kind, target.Id.Index)) return primary;
+        if (kind != ActorKind.Vehicle) return -1;
+        VehicleType vt = r.Vehicles[_units.TypeIndex[i]];
+        for (int slot = 1; slot <= 2; slot++)
+        {
+            int w = ExtraWeaponOf(vt, slot);
+            if (w >= 0 && w < r.Weapons.Count && WeaponCanTarget(r.Weapons[w], target.Kind, target.Id.Index)) return w;
+        }
+        return -1;
+    }
+
     private void RunSecondaryWeapons()
     {
         for (int i = _units.Slots.NextAlive(1); i < _units.Capacity; i = _units.Slots.NextAlive(i + 1))

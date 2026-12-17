@@ -140,6 +140,8 @@ public static class UiText
 
     /// <summary>S57 U-13 (modern F3): the bank reminder toast ({credits} is the amount).</summary>
     public const string BankReminderToast = "ui.bank.toast";
+    /// <summary>PT-47 (D-426): the HUD line while the no-rebuild clock runs.</summary>
+    public const string NoRebuildCountdown = "ui.norebuild.countdown";
 
     /// <summary>S58 U-13: toast of the edge-scroll key. Placeholder: <c>{state}</c> (on / off).</summary>
     public const string EdgeScrollToast = "ui.edge.toast";
@@ -319,6 +321,7 @@ public static class UiText
         [WeakVs] = "Weak vs: {classes}",
         [RangeRingsToast] = "Weapon range rings {state}",
         [BankReminderToast] = "{credits} credits unspent",
+        [NoRebuildCountdown] = "NO WAY TO REBUILD: you lose in {time}",
         [EdgeScrollToast] = "Edge scroll {state}",
         [OrderLinesToast] = "Order lines {state}",
         [AlertHistoryTitle] = "Recent alerts",

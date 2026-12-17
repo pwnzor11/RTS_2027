@@ -12,8 +12,8 @@ namespace Rts.Sim.Tests.S44;
 /// "ship" (gun + depth charge + AA, sonar), "sub", "boat", "jet", "hunter" (depth charge only), "stealth" (ground gun), "booster" (fire-rate aura).</summary>
 public sealed class SecondWeaponTests
 {
-    private const int Ship = 0, Sub = 1, Boat = 2, Jet = 3, Hunter = 4, Stealth = 5, Booster = 6, Dummy = 7, W = 40, H = 30;
-    private const int Shell = 0, Charge = 1, Aa = 2, Gun = 3;
+    private const int Ship = 0, Sub = 1, Boat = 2, Jet = 3, Hunter = 4, Stealth = 5, Booster = 6, Dummy = 7, Launch = 8, MSub = 9, W = 40, H = 30;
+    private const int Shell = 0, Charge = 1, Aa = 2, Gun = 3, Torp = 4;
     private ushort _seq;
 
     private static TerrainTable Terrain()
@@ -48,14 +48,17 @@ public sealed class SecondWeaponTests
             ScriptedGame.Vehicle("stealth", 40, 1000) with { PrimaryWeapon = Gun, Stealth = true },
             ScriptedGame.Vehicle("booster", 40, 1000) with { AuraRadius = 8, AuraRofPermille = 500, AuraTargets = new[] { "class:vehicle" } },
             ScriptedGame.Vehicle("dummy", 40, 100000),
+            Naval("launch", Charge) with { SecondaryWeapon = secondSlots ? Gun : -1 },   // PT-9: Patrol Launch (depth charge, deck gun)
+            Naval("msub", Gun) with { Submerges = true, SonarRadius = 8, SecondaryWeapon = secondSlots ? Torp : -1 },   // PT-9: Missile Sub (missile, torpedo)
         };
         WeaponType Weapon(string id, WeaponTargets t) => new(id, 10, 6 * 256, 0, 10, 0, 0) { Targets = t };
         var weapons = new[]
         {
             Weapon("shell", WeaponTargets.Naval), Weapon("charge", WeaponTargets.Submerged), Weapon("aa", WeaponTargets.Air), Weapon("gun", WeaponTargets.Ground),
+            Weapon("torp", WeaponTargets.NavalAndSubmerged),
         };
         var warheads = new[] { new WarheadType("w", new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, 0, false) };
-        SimRules rules = ScriptedGame.RulesWith(vehicles, Array.Empty<InfantryType>()) with { Weapons = weapons, Warheads = warheads, Terrain = Terrain() };
+        SimRules rules = ScriptedGame.RulesWith(vehicles, new[] { ScriptedGame.Infantry("inf", 9, 1000) }) with { Weapons = weapons, Warheads = warheads, Terrain = Terrain() };
         return new SimSetup(7, map, 2, rules, 0xABCDUL) { AllowDebug = true };
     }
 
@@ -239,5 +242,72 @@ public sealed class SecondWeaponTests
             Assert.Equal(0, s.Effects.VehicleStill[stealth.Index]);
         }
         Assert.True(shots >= 2);
+    }
+
+    // ---- PT-9: a direct Attack order is accepted when only a secondary or tertiary weapon can hit the target ----
+
+    private Command AttackCmd(Simulation s, EntityId who, EntityId target, ActorKind targetKind = ActorKind.Vehicle) =>
+        new(s.Tick, 0, ++_seq, CommandKind.Attack, who, target, default, (int)ActorKind.Vehicle | ((int)targetKind << 8));
+
+    [Fact]
+    public void Attack_Destroyer_OnDivedSubmarine_ClosesAndDepthChargesIt()
+    {
+        var s = new Simulation(Setup());
+        EntityId ship = s.SpawnVehicle(0, Ship, new CellCoord(10, 10));
+        EntityId sub = s.SpawnVehicle(1, Sub, new CellCoord(18, 10));   // 8 cells: sonar sees it, the 6 cell depth charge does not reach it yet
+        s.Step(new[] { Cmd(s, CommandKind.Deploy, sub, 1) });
+        Assert.True(s.Naval.Submerged[sub.Index]);
+        s.Step(new[] { AttackCmd(s, ship, sub) });
+        Assert.Equal(sub, s.CombatData.At(ActorKind.Vehicle, ship.Index).AttackTarget.Id);
+        Run(s, 80);
+        Assert.True(Hp(s, sub) < 1000, "the Destroyer closed in and its depth charge hit the dived sub");
+    }
+
+    [Fact]
+    public void Attack_Destroyer_OnAircraft_ClosesAndFiresItsAntiAirMount()
+    {
+        var s = new Simulation(Setup());
+        EntityId ship = s.SpawnVehicle(0, Ship, new CellCoord(10, 10));
+        EntityId jet = s.SpawnVehicle(1, Jet, new CellCoord(10, 3));   // 7 cells: out of the 6 cell AA range
+        s.Step(new[] { AttackCmd(s, ship, jet) });
+        Assert.Equal(jet, s.CombatData.At(ActorKind.Vehicle, ship.Index).AttackTarget.Id);
+        Run(s, 60);
+        Assert.True(Hp(s, jet) < 1000);
+    }
+
+    [Fact]
+    public void Attack_PatrolLaunch_OnInfantryOnTheBeach_ClosesAndUsesItsDeckGun()
+    {
+        var s = new Simulation(Setup());
+        EntityId launch = s.SpawnVehicle(0, Launch, new CellCoord(20, 10));
+        EntityId inf = s.SpawnInfantry(1, 0, new CellCoord(31, 10));   // 11 cells away on the beach (land from x = 30)
+        s.Step(new[] { AttackCmd(s, launch, inf, ActorKind.Infantry) });
+        Assert.Equal(inf, s.CombatData.At(ActorKind.Vehicle, launch.Index).AttackTarget.Id);
+        Run(s, 120);
+        Assert.True(s.Infantry.Health[inf.Index] < 1000);
+    }
+
+    [Fact]
+    public void Attack_MissileSub_OnSubmarine_ClosesAndUsesItsTorpedo()
+    {
+        var s = new Simulation(Setup());
+        EntityId msub = s.SpawnVehicle(0, MSub, new CellCoord(10, 10));
+        EntityId sub = s.SpawnVehicle(1, Sub, new CellCoord(17, 10));
+        s.Step(new[] { Cmd(s, CommandKind.Deploy, sub, 1) });
+        Assert.True(s.Naval.Submerged[sub.Index]);
+        s.Step(new[] { AttackCmd(s, msub, sub) });
+        Assert.Equal(sub, s.CombatData.At(ActorKind.Vehicle, msub.Index).AttackTarget.Id);
+        Run(s, 100);
+        Assert.True(Hp(s, sub) < 1000);
+    }
+
+    [Fact]
+    public void Attack_OnTargetNoWeaponCanHit_IsStillRefused()
+    {
+        var s = new Simulation(Setup(secondSlots: false));
+        EntityId ship = s.SpawnVehicle(0, Ship, new CellCoord(10, 10));
+        EntityId jet = s.SpawnVehicle(1, Jet, new CellCoord(10, 7));
+        s.Step(new[] { AttackCmd(s, ship, jet) });
+        Assert.True(s.CombatData.At(ActorKind.Vehicle, ship.Index).AttackTarget.Id.IsNone);
     }
 }

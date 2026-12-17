@@ -52,7 +52,7 @@ sight = 4  # ASSUMED (M3-07)
 primary_weapon = "dir_ash_spray"
 cost = 200  # ASSUMED (M3-07)
 prerequisites = ["dir_muster_hatch"]
-rad_resist_permille = 600
+rad_resist_permille = 1000  # PT-10 (D-424): lead aprons, immune to its own and every other radiation
 
 [dir_sapper]
 tier = 2
