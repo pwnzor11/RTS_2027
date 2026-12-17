@@ -50,12 +50,12 @@ public sealed class S48Lb06Tests
     }
 
     [Fact]
-    public void Voice_lines_are_text_only_and_do_not_error()
+    public void Voice_lines_have_voice_files_and_do_not_error()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         new MissionBot(m).Idle(5);
         Assert.NotEmpty(m.Host.Dialogue);
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.All(m.Host.Dialogue, d => Assert.DoesNotContain("[", d.Text));
         Assert.Empty(m.Host.Errors);
     }

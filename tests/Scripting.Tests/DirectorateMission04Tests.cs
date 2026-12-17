@@ -55,10 +55,45 @@ public sealed class DirectorateMission04Tests
         Assert.Empty(m.Def.Next);   // the finale has no next mission
     }
 
+    /// <summary>PT-1: a shot in the gap before the script's own charge timer (tick 3050) counts; the old script lost at tick 3000.</summary>
+    [Fact]
+    public void A_shot_before_the_charge_timer_wins()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, "dir_04");
+        m.Host.SetDifficulty(2);
+        var bot = new MissionBot(m);
+        bot.Idle(3000);
+        bot.Send(CommandKind.Special, Device(bot.Sim), Ridge, 0);
+        bot.Idle(200);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Won, m.Host.Outcome);
+    }
+
+    /// <summary>PT-40: the command post killed by the player's own units after the charge is a loss, not a Sunrise win.</summary>
+    [Fact]
+    public void Command_post_killed_by_units_after_the_charge_is_not_a_sunrise_win()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, "dir_04");
+        m.Host.SetDifficulty(2);
+        var bot = new MissionBot(m);
+        bot.Idle(3100);
+        for (int i = 0; i < 6; i++) bot.Train("dir_conscript");
+        bot.Idle(200);
+        bot.OrderAll(CommandKind.AttackMove, Ridge);
+        bot.Idle(5000);
+        Assert.Empty(m.Host.Errors);
+        Assert.NotEqual(MissionOutcome.Won, m.Host.Outcome);
+    }
+
+    /// <summary>
+    /// D-420: tiers 1-4 must be winnable by a simple player; tier 5 is measured only. dir_04's tier-5 wave one is 11 riflemen against 4 at
+    /// tier 4 (a cliff D-421 caps), so a plain walk loses there at tick 1467 and that is not a bug in the mission.
+    /// </summary>
     [Theory]
     [InlineData(1)]
+    [InlineData(2)]
     [InlineData(3)]
-    [InlineData(5)]
+    [InlineData(4)]
     public void A_simple_player_can_win(int tier)
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, "dir_04");

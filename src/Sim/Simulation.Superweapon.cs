@@ -73,6 +73,7 @@ public sealed partial class Simulation
             return;
         }
         int radius = SuperweaponBlastRadius;
+        RememberOwnBlast(c.Player, c.Cell, radius);   // PT-53 (D-424): so the owner can be warned about standing in their own fallout
         int contaminate = wh.Contaminate > 0 ? wh.Contaminate : SuperweaponRadiation;
         int blackout = wh.BlackoutTicks > 0 ? wh.BlackoutTicks : SuperweaponBlackoutTicks;
 
@@ -106,6 +107,44 @@ public sealed partial class Simulation
         _fx.Add(new FxEvent(FxKind.Detonation, impact, radius, WarheadIndexOf(wh, c.Player)));   // S31
         _fx.Add(new FxEvent(FxKind.Superweapon, impact, radius));
         _effects.BuildingCharge[b] = 0;
+    }
+
+    // PT-53 (D-424): where each player's own radiation blasts landed, newest last. View data for the "your units are in your own fallout"
+    // warning only: never hashed or saved (a loaded game forgets old blasts, so it loses the warning, never the radiation).
+    private readonly List<(byte Owner, CellCoord Cell, int Radius)> _ownBlasts = new();
+
+    private void RememberOwnBlast(byte owner, CellCoord cell, int radius)
+    {
+        if (_ownBlasts.Count >= 16) _ownBlasts.RemoveAt(0);
+        _ownBlasts.Add((owner, cell, radius));
+    }
+
+    /// <summary>PT-53 (D-424): how many of the player's units that radiation can hurt stand on a hot cell inside a blast the player fired. 0 when none.</summary>
+    internal int OwnFalloutUnits(byte player)
+    {
+        bool any = false;
+        foreach (var b in _ownBlasts) if (b.Owner == player) { any = true; break; }
+        if (!any) return 0;
+        RadiationRules rr = RulesOf(player).Radiation;
+        int count = 0;
+        for (int k = 0; k < 2; k++)
+        {
+            var kind = (ActorKind)k;
+            MobileStore store = kind == ActorKind.Vehicle ? _units : _infantry;
+            for (int i = store.Slots.NextAlive(1); i < store.Capacity; i = store.Slots.NextAlive(i + 1))
+            {
+                if (store.Player[i] != player || store.Health[i] <= 0) continue;
+                if (IsUnderground(kind, i) || ActorLayers.IsCarried(_tunnels.LayerOf(kind, i))) continue;
+                CellCoord cell = store.Position[i].ToCell();
+                if (_ground.RadiationAt(cell) < rr.DamageThreshold) continue;
+                SimRules r = RulesOf(player);
+                int resist = kind == ActorKind.Vehicle ? r.Vehicles[store.TypeIndex[i]].RadResistPermille : r.Infantry[store.TypeIndex[i]].RadResistPermille;
+                if (resist >= 1000) continue;
+                foreach (var b in _ownBlasts)
+                    if (b.Owner == player && LeptonMath.ChebyshevCells(b.Cell, cell) <= b.Radius) { count++; break; }
+            }
+        }
+        return count;
     }
 
     private void StartSalvo(byte owner, int building, CellCoord target)

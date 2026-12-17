@@ -3,6 +3,7 @@
 using Rts.Scripting.Tests.M8_15;
 using Rts.Sim;
 using Rts.Sim.Core;
+using Rts.Sim.Rules;
 
 namespace Rts.Scripting.Tests.S49;
 
@@ -30,6 +31,41 @@ public sealed class S49Exp09Tests
         Assert.Contains(m.Host.Timers, t => t.Id == "window");
         Assert.True(m.Sim.Players.KeepAlive[1]);
         Assert.True(m.Sim.Players.KeepAlive[2]);
+    }
+
+    /// <summary>D-422 (S67): the lift needs the escort. The Skyhooks alone (the Gunships and Jets lost at the start) cannot carry twelve home at tiers 1-3.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void A_lift_without_the_gunships_and_jets_does_not_win_at_tiers_1_to_3(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        Simulation s = m.Sim;
+        int gun = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_gunship", v => v.Id);
+        int jet = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_jet", v => v.Id);
+        int killed = 0;
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && (s.Units.TypeIndex[i] == gun || s.Units.TypeIndex[i] == jet)) { s.Units.Health[i] = 0; killed++; }
+        Assert.Equal(6, killed);   // four Gunships and two Jets
+        WalkResult r = CampaignWalks.Play(Mission, tier, m);
+        Assert.Empty(r.Errors);
+        Assert.False(r.Won, r.Diagnostics);
+    }
+
+    /// <summary>D-422 (S67): an idle player does not win exp_09 at tiers 1-3 (nothing flies by itself; the weather window closes).</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void An_idle_player_does_not_win_at_tiers_1_to_3(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(tier);
+        var bot = new MissionBot(m);
+        bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 6000, every: 20);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
     }
 
     [Fact]
@@ -61,12 +97,12 @@ public sealed class S49Exp09Tests
     }
 
     [Fact]
-    public void Voice_lines_are_text_only_and_do_not_error()
+    public void Voice_lines_have_voice_files_and_do_not_error()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         new MissionBot(m).Idle(5);
         Assert.NotEmpty(m.Host.Dialogue);
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.All(m.Host.Dialogue, d => Assert.DoesNotContain("[", d.Text));   // every key resolves to text
         Assert.Empty(m.Host.Errors);
     }
@@ -120,6 +156,26 @@ public sealed class S49Exp09Tests
         Assert.True(bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 200, every: 5), bot.Diagnostics());
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
         Assert.Contains(m.Host.Messages, x => x.Text.Contains("stranded group"));
+    }
+
+    /// <summary>PT-25: the pocket objective waits for a Skyhook; the stranded pioneers stand in the pocket from tick 0.</summary>
+    [Fact]
+    public void The_pocket_objective_completes_when_a_skyhook_gets_there_not_at_the_start()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        var bot = new MissionBot(m);
+        bot.Idle(60);
+        Assert.False(bot.Done("reach"), bot.Diagnostics());
+
+        Simulation s = m.Sim;
+        int type = SimRules.IndexOf(s.Setup.Rules.Vehicles, "exp_skyhook", x => x.Id);
+        EntityId hook = default;
+        for (int i = 1; i < s.Units.Capacity && hook == default; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == type) hook = s.Units.Slots.IdOf(i);
+        Assert.NotEqual(default, hook);
+        bot.Send(CommandKind.Move, hook, new CellCoord(71, 58), (int)ActorKind.Vehicle);
+        Assert.True(bot.RunUntil(() => bot.Done("reach"), 6000, every: 10), bot.Diagnostics());
+        Assert.Empty(m.Host.Errors);
     }
 
     [Theory]

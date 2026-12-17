@@ -500,7 +500,11 @@ public sealed partial class Simulation
     /// must not split any region of Tracked-passable, building-free cells into more pieces than before. No adjacency,
     /// prerequisite or cost checks in M1.
     /// </summary>
-    public PlacementResult CanPlace(byte player, int buildingType, CellCoord topLeft)
+    public PlacementResult CanPlace(byte player, int buildingType, CellCoord topLeft) => CanPlace(player, buildingType, topLeft, true);
+
+    /// <param name="checkMouths">PT-6: false only for authored setup placement (<see cref="PlaceBuilding"/>): a few shipped missions
+    /// pre-place a factory against another factory's exit, and the exit then falls back to the nearest free cell.</param>
+    private PlacementResult CanPlace(byte player, int buildingType, CellCoord topLeft, bool checkMouths)
     {
         if (buildingType < 0 || buildingType >= BuildingTypeCount) throw new ArgumentOutOfRangeException(nameof(buildingType));
         BuildingType bt = Setup.Rules.Buildings[buildingType];
@@ -517,8 +521,45 @@ public sealed partial class Simulation
         for (int i = _infantry.Slots.NextAlive(1); i < _infantry.Capacity; i = _infantry.Slots.NextAlive(i + 1))
             if (InRect(_infantry.Position[i].ToCell(), x0, y0, w, h)) return PlacementResult.Blocked;
         if (BuildingStoreFull) return PlacementResult.StoreFull;   // M13-07: nothing can be placed, deployed or surfaced into a full store
+        if (checkMouths)
+        {
+            PlacementResult mouth = CheckMouths(bt, x0, y0);   // PT-6 (D-157): never on a dock or factory exit, never with ours under a building
+            if (mouth != PlacementResult.Ok) return mouth;
+        }
         if (bt.Wall || bt.Gate) return PlacementResult.Ok;   // M3-04: wall and gate pieces are exempt from the gap rule (D-076)
         return SealsRegion(x0, y0, w, h) ? PlacementResult.SealsRegion : PlacementResult.Ok;
+    }
+
+    /// <summary>
+    /// PT-6 (D-157): a refinery dock or a factory exit is one fixed cell (turned by <see cref="OrientedOffset"/>). A footprint may not cover
+    /// an existing building's dock or exit (every player, walls and gates too), and a new refinery or factory may not have its own dock or
+    /// exit already under a building: harvesters and units would wait for ever.
+    /// </summary>
+    private PlacementResult CheckMouths(BuildingType bt, int x0, int y0)
+    {
+        for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
+        {
+            BuildingType t = RulesOf(_buildings.Player[i]).Buildings[_buildings.TypeIndex[i]];
+            CellCoord tl = _buildings.Cell[i];
+            if (t.Refinery && MouthInRect(t, t.Dock, tl, x0, y0, bt.FootprintW, bt.FootprintH)) return PlacementResult.OnDock;
+            if (t.Produces != null && MouthInRect(t, t.Exit, tl, x0, y0, bt.FootprintW, bt.FootprintH)) return PlacementResult.OnExit;
+        }
+        if (bt.Refinery && MouthUnderBuilding(bt, bt.Dock, x0, y0)) return PlacementResult.DockCovered;
+        if (bt.Produces != null && MouthUnderBuilding(bt, bt.Exit, x0, y0)) return PlacementResult.ExitCovered;
+        return PlacementResult.Ok;
+    }
+
+    private bool MouthInRect(BuildingType t, CellCoord rel, CellCoord tl, int x0, int y0, int w, int h)
+    {
+        CellCoord o = OrientedOffset(rel, t.FootprintW, t.FootprintH, tl);
+        return InRect(new CellCoord(tl.X + o.X, tl.Y + o.Y), x0, y0, w, h);
+    }
+
+    private bool MouthUnderBuilding(BuildingType bt, CellCoord rel, int x0, int y0)
+    {
+        CellCoord o = OrientedOffset(rel, bt.FootprintW, bt.FootprintH, new CellCoord(x0, y0));
+        var c = new CellCoord(x0 + o.X, y0 + o.Y);
+        return c.X >= 0 && c.Y >= 0 && c.X < Setup.Map.Width && c.Y < Setup.Map.Height && !_map.BuildingAt(c).IsNone;
     }
 
     /// <summary>M13-07: true when the building store (slot 0 is reserved; walls and gates share it) has no free slot.</summary>
@@ -640,7 +681,7 @@ public sealed partial class Simulation
     public EntityId PlaceBuilding(byte player, int buildingType, CellCoord topLeft)
     {
         RequireSetupPhase();
-        if (CanPlace(player, buildingType, topLeft) != PlacementResult.Ok) return EntityId.None;
+        if (CanPlace(player, buildingType, topLeft, false) != PlacementResult.Ok) return EntityId.None;
         BuildingType bt = Setup.Rules.Buildings[buildingType];
         EntityId id = _buildings.Add(player, buildingType, topLeft, RulesOf(player).Buildings[buildingType].MaxHealth);   // M4-14
         if (id.IsNone) return id;

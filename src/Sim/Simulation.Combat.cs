@@ -211,7 +211,7 @@ public sealed partial class Simulation
     /// <paramref name="from"/> lies in the weapon's [MinRange, Range] (or [MinRange, <paramref name="searchRange"/>] when that is larger). Returns a ref with Id.IsNone if there is none.
     /// S21 (D-219): with <paramref name="mobilesOnlyBeyondRange"/> the larger search range applies to vehicles and infantry only; buildings
     /// are still taken only inside the weapon's own range (an Aggressive unit engages hostile units in sight, not every turret in sight).</summary>
-    internal ActorRef AcquireTarget(byte player, LeptonCoord from, WeaponType w, int searchRange = 0, bool mobilesOnlyBeyondRange = false)
+    internal ActorRef AcquireTarget(byte player, LeptonCoord from, WeaponType w, int searchRange = 0, bool mobilesOnlyBeyondRange = false, bool threatsOnly = false)
     {
         ActorRef best = default;
         long bestD = long.MaxValue;
@@ -222,6 +222,7 @@ public sealed partial class Simulation
         for (int k = 0; k < LiveKinds; k++)
         {
             var kind = (ActorKind)k;
+            if (threatsOnly && kind == ActorKind.Building) continue;   // PT-46: look for an armed mobile enemy that can reach us only
             long kindMaxD2 = mobilesOnlyBeyondRange && kind == ActorKind.Building ? Math.Min(maxD2, rangeD2) : maxD2;
             SlotArray slots = SlotsOf(kind);
             SpatialIndex? grid = SpatialFor(kind);
@@ -230,19 +231,19 @@ public sealed partial class Simulation
                 // M-28: only slots in the buckets the search square touches, in ascending slot order (the order of the full walk).
                 ReadOnlySpan<int> cand = grid.Query(from, (int)Math.Min(int.MaxValue / 2, (long)reach));
                 for (int c = 0; c < cand.Length; c++)
-                    ConsiderTarget(player, kind, slots, cand[c], from, w, minD2, kindMaxD2, ref best, ref bestD, ref bestHp);
+                    ConsiderTarget(player, kind, slots, cand[c], from, w, minD2, kindMaxD2, ref best, ref bestD, ref bestHp, threatsOnly);
                 continue;
             }
             int cap = slots.Capacity;
             for (int i = slots.NextAlive(1); i < cap; i = slots.NextAlive(i + 1))   // M-28 (s66): ConsiderTarget skips a free slot first thing
-                ConsiderTarget(player, kind, slots, i, from, w, minD2, kindMaxD2, ref best, ref bestD, ref bestHp);
+                ConsiderTarget(player, kind, slots, i, from, w, minD2, kindMaxD2, ref best, ref bestD, ref bestHp, threatsOnly);
         }
         return best;
     }
 
     // One candidate of AcquireTarget's walk (the body of the old loop, unchanged).
     private void ConsiderTarget(byte player, ActorKind kind, SlotArray slots, int i, LeptonCoord from, WeaponType w, long minD2, long kindMaxD2,
-        ref ActorRef best, ref long bestD, ref int bestHp)
+        ref ActorRef best, ref long bestD, ref int bestHp, bool threatsOnly = false)
     {
         if (!slots.IsIndexAlive(i) || RelationOf(player, PlayerAt(kind, i)) != Relation.Enemy || HealthAt(kind, i) <= 0) return;
         LeptonCoord pt;
@@ -250,6 +251,7 @@ public sealed partial class Simulation
         else pt = CombatPositionAt(kind, i);
         long d = LeptonMath.DistanceSquared(from, pt);
         if (d > bestD || d > kindMaxD2 || d < minD2) return;
+        if (threatsOnly && !CanReach(kind, i, d)) return;   // PT-46: an unarmed unit, or one whose weapon does not reach us, is no reason to drop a target
         // Equal distance: the weaker target (lower health) first, then kind and slot order. Health is the same for a
         // mirrored pair of targets, slot order is not.
         int hp = HealthAt(kind, i);
@@ -257,6 +259,15 @@ public sealed partial class Simulation
         if (!IsTargetVisible(player, kind, i)) return;
         if (IsUntargetableBy(player, kind, i) || !WeaponCanTarget(w, kind, i)) return;   // M3-05
         bestD = d; bestHp = hp; best = new ActorRef(kind, slots.IdOf(i));
+    }
+
+    /// <summary>PT-46: true when the mobile actor has a weapon whose range covers <paramref name="distSquared"/> (it can shoot a unit at that distance).</summary>
+    private bool CanReach(ActorKind kind, int i, long distSquared)
+    {
+        int w = WeaponOf(kind, i);
+        if (w < 0) return false;
+        long range = RulesOf(PlayerAt(kind, i)).Weapons[w].Range;
+        return distSquared <= range * range;
     }
 
     // ---- aiming and firing --------------------------------------------------------------------
@@ -514,8 +525,8 @@ public sealed partial class Simulation
             {
                 var target = new ActorRef((ActorKind)((c.Arg >> 8) & 0xFF), c.Target);
                 if (kind == ActorKind.Vehicle) TryCarrierLaunch(c.Player, i, target);   // M7-09: Simulation.Carrier.cs
-                if (WeaponOf(kind, i) < 0 || target.Kind > ActorKind.Building || !IsValidTarget(c.Player, target)) return;
-                if (!WeaponCanTarget(RulesOf(c.Player).Weapons[WeaponOf(kind, i)], target.Kind, target.Id.Index)) return;   // M3-05
+                if (target.Kind > ActorKind.Building || !IsValidTarget(c.Player, target)) return;
+                if (AttackWeaponFor(kind, i, target) < 0) return;   // M3-05 / PT-9: any weapon of the unit that can hit the target
                 e.AttackTarget = target;
                 Queue(store!, i, MissionKind.Attack, default, c.Target);
                 break;
@@ -533,6 +544,13 @@ public sealed partial class Simulation
             }
             case CommandKind.AttackMove:
                 if (!InMap(c.Cell)) return;
+                // S67 (PT-89): the same attack-move again (to the cell the unit is already marching to) changes nothing. It used to restart the
+                // mission, which dropped the acquired target and the scan/chase timers, so a player (or the walk bot) who repeats the order every
+                // few seconds got a different fight depending on the phase of the repeat. A new destination, or a unit that has arrived (Guard), still re-orders.
+                if ((store!.NextMission[i] == MissionKind.AttackMove && store.NextCell[i] == c.Cell)
+                    || (store.NextMission[i] == MissionKind.None && store.Mission[i] == MissionKind.AttackMove && e.GuardPoint == c.Cell
+                        && IsValidAutoTarget(c.Player, e.AttackTarget) && e.AttackTarget.Kind != ActorKind.Building && store.BlockedTicks[i] == 0 && store.StuckCount[i] == 0))
+                    return;   // only while it holds a live target (fighting or chasing it); a unit with none, or one blocked or stuck chasing it, is restarted by the repeat
                 e.GuardPoint = c.Cell; e.GuardPending = true; e.AttackTarget = default;
                 Queue(store!, i, MissionKind.AttackMove, c.Cell, default);
                 break;

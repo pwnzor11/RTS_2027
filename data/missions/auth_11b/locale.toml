@@ -26,3 +26,13 @@
 "a11b.obj.e" = "Break the east battery"
 "a11b.obj.cache" = "Recover the launch-site drawings by the tenement"
 "a11b.timer.closing" = "Approach closes"
+
+[voice]
+"a11b.radio.start" = "voice/leader_auth_wrenfield/a11b.radio.start.ogg"
+"a11b.radio.dray" = "voice/leader_auth_dray/a11b.radio.dray.ogg"
+"a11b.radio.thrall" = "voice/leader_dir_thrall/a11b.radio.thrall.ogg"
+"a11b.radio.first" = "voice/leader_auth_wrenfield/a11b.radio.first.ogg"
+"a11b.radio.second" = "voice/leader_auth_wrenfield/a11b.radio.second.ogg"
+"a11b.radio.win" = "voice/leader_auth_wrenfield/a11b.radio.win.ogg"
+"a11b.radio.cache" = "voice/leader_auth_dray/a11b.radio.cache.ogg"
+"a11b.radio.closed" = "voice/leader_dir_thrall/a11b.radio.closed.ogg"

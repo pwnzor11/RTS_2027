@@ -187,7 +187,7 @@ function CoastAlarm()
   if state.done then return end
   Media.MessageKey("d9.alarm")
   Dialogue.Say(SPEAKER, SPEAKER, "d9.radio.alarm")
-  Reinforce.Zone(1, Troops(Pick({ 1, 2, 2, 5, 9 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 0, 0, 1 })), "spawn_e", Map.Center("home"))
+  Reinforce.Zone(1, Troops(Pick({ 1, 2, 2, 5, 8 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 0, 0, 1 })), "spawn_e", Map.Center("home"))
   Camera.Focus("relay_c", 120)
 end
 

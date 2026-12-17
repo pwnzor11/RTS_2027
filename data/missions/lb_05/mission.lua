@@ -41,6 +41,8 @@ function OnInit()
   Player.KeepAlive(1, true)
   AI.SetTier(1, Mission.Difficulty())
   AI.Defend(1, "well")
+  -- S67 (D-427): the well's starting cash follows the tier (800 is the tier 4 design value): 0, 300, 600, 800, 1200.
+  Player.AddCash(1, Pick({ -800, -500, -200, 0, 400 }))
   Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 6, 8 }), 0, Pick({ 0, 0, 1, 2, 2 })), 1, { x = 11, y = 42 }, { formation = "box" })
   state.outTags = Actor.CreateGroup(Squad(Pick({ 3, 4, 5, 7, 9 }), Pick({ 0, 0, 1, 2, 3 }), 0), 2, { x = 18, y = 23 }, { formation = "box", tagPrefix = "hold" })
 

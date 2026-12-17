@@ -28,3 +28,17 @@
 "l7.obj.fuel" = "Take or destroy every fuel truck in the column"
 "l7.obj.envoy" = "Let the envoy carrier leave the map alive"
 "l7.timer.line" = "The column reaches the west line"
+
+[voice]
+"l7.radio.start" = "voice/leader_lb_calloway_ross/l7.radio.start.ogg"
+"l7.radio.tindall" = "voice/leader_lb_tindall/l7.radio.tindall.ogg"
+"l7.radio.column" = "voice/leader_lb_calloway_ross/l7.radio.column.ogg"
+"l7.radio.wren" = "voice/leader_auth_wrenfield/l7.radio.wren.ogg"
+"l7.radio.trucks" = "voice/leader_lb_calloway_ross/l7.radio.trucks.ogg"
+"l7.radio.rear" = "voice/leader_lb_calloway_ross/l7.radio.rear.ogg"
+"l7.radio.hint" = "voice/leader_lb_calloway_ross/l7.radio.hint.ogg"
+"l7.radio.fuel" = "voice/leader_lb_calloway_ross/l7.radio.fuel.ogg"
+"l7.radio.letgo" = "voice/leader_lb_tindall/l7.radio.letgo.ogg"
+"l7.radio.envoyout" = "voice/leader_lb_tindall/l7.radio.envoyout.ogg"
+"l7.radio.envoylost" = "voice/leader_lb_tindall/l7.radio.envoylost.ogg"
+"l7.radio.win" = "voice/leader_lb_calloway_ross/l7.radio.win.ogg"

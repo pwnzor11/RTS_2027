@@ -19,4 +19,7 @@ public interface IMissionAiHooks
     /// <summary>S65 (D-403): false until the mission script has run OnInit (it runs inside the first Step, after the tick-0 AI collect).
     /// While false the driver holds the AI's first decision, so hooks set in OnInit apply from the AI's very first decision.</summary>
     bool Ready => true;
+
+    /// <summary>S67 (D-419): the script-owned actors, or null when this host has none (no actor is held).</summary>
+    IHeldActors? Held => null;
 }

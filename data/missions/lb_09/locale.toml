@@ -24,3 +24,12 @@
 "l9.obj.rigs" = "Keep the stranded rigs from being registered"
 "l9.obj.retune" = "Retune the broken crawler with a Tinker and bring it home intact"
 "l9.timer.air" = "Crawlers on the air at the rigs"
+
+[voice]
+"l9.radio.start" = "voice/leader_lb_calloway_ross/l9.radio.start.ogg"
+"l9.radio.hint" = "voice/leader_lb_calloway_ross/l9.radio.hint.ogg"
+"l9.radio.half" = "voice/leader_lb_calloway_ross/l9.radio.half.ogg"
+"l9.radio.close" = "voice/leader_lb_calloway_ross/l9.radio.close.ogg"
+"l9.radio.bonus" = "voice/leader_lb_calloway_ross/l9.radio.bonus.ogg"
+"l9.radio.win" = "voice/leader_lb_calloway_ross/l9.radio.win.ogg"
+"l9.radio.retune" = "voice/leader_lb_calloway_ross/l9.radio.retune.ogg"

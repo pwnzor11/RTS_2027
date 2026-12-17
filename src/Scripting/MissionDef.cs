@@ -20,7 +20,8 @@ public sealed record MissionPlayer(int Slot, string Name, string Role, byte Team
 /// <param name="Player">Owner slot.</param>
 /// <param name="Cell">Cell (top-left for buildings).</param>
 /// <param name="Tag">Script tag, or empty.</param>
-public sealed record MissionActor(string Type, int Player, CellCoord Cell, string Tag);
+/// <param name="Sellable">PT-90: false (<c>sell = false</c>) when the player may not sell this building in the mission.</param>
+public sealed record MissionActor(string Type, int Player, CellCoord Cell, string Tag, bool Sellable = true);
 
 /// <summary>An inclusive rectangle of cells (<c>[zones.name]</c> rect = [x0, y0, x1, y1]).</summary>
 public readonly record struct MissionZone(int X0, int Y0, int X1, int Y1)

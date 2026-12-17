@@ -179,7 +179,7 @@ internal sealed class EconomyRescue
 
     /// <summary>Sells the structure with the dearest refund that is not needed (yard, refinery, factory, last power plant, an occupied
     /// garrison; with <paramref name="keepProduction"/> also the barracks and any producer). False when there is none.</summary>
-    private bool SellOne(RecruitKnowledge k, ICommandSink sink, RecruitFaction faction, bool keepProduction)
+    internal bool SellOne(RecruitKnowledge k, ICommandSink sink, RecruitFaction faction, bool keepProduction)
     {
         SimRules rules = k.Rules;
         int powerPlants = 0;
@@ -191,6 +191,7 @@ internal sealed class EconomyRescue
         {
             BuildingType bt = rules.Buildings[b.TypeIndex];
             if (entering && bt.Entrance != TunnelSize.None) continue;   // s23 D-235 (B3): units still walk to a hatch; selling it strands them (d13: 10 conscripts, 10 000 ticks)
+            if (bt.SuperweaponChargeTicks > 0 || k.IsHeld(b)) continue;   // S67 (D-419): never sell a superweapon or a building the mission script owns
             if (bt.Id == faction.YardId || bt.Id == faction.RefineryId || bt.Id == faction.FactoryId || bt.Wall || bt.Gate) continue;
             if (keepProduction && (bt.Produces != null || bt.Id == faction.BarracksId || bt.PrimaryWeapon >= 0)) continue;
             if (bt.Power > 0 && powerPlants <= 1) continue;

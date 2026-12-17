@@ -34,3 +34,17 @@
 "a6.obj.spur" = "Put two scrapers on the pitchblende spur"
 "a6.obj.elevator" = "Leave the old grain elevator standing"
 "a6.timer.train" = "Grain train"
+
+[voice]
+"a6.radio.pell" = "voice/leader_auth_pell/a6.radio.pell.ogg"
+"a6.radio.start" = "voice/leader_auth_wrenfield/a6.radio.start.ogg"
+"a6.radio.raid1" = "voice/leader_auth_wrenfield/a6.radio.raid1.ogg"
+"a6.radio.raid2" = "voice/leader_auth_wrenfield/a6.radio.raid2.ogg"
+"a6.radio.sortie" = "voice/leader_auth_wrenfield/a6.radio.sortie.ogg"
+"a6.radio.tank" = "voice/leader_auth_wrenfield/a6.radio.tank.ogg"
+"a6.radio.hall" = "voice/leader_auth_wrenfield/a6.radio.hall.ogg"
+"a6.radio.spur" = "voice/leader_auth_pell/a6.radio.spur.ogg"
+"a6.radio.elevator" = "voice/leader_auth_pell/a6.radio.elevator.ogg"
+"a6.radio.half" = "voice/leader_auth_wrenfield/a6.radio.half.ogg"
+"a6.radio.grain" = "voice/leader_auth_pell/a6.radio.grain.ogg"
+"a6.radio.win" = "voice/leader_auth_wrenfield/a6.radio.win.ogg"

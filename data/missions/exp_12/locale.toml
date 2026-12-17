@@ -38,3 +38,17 @@
 "e12.timer.col1" = "Directorate column"
 "e12.timer.ship2" = "Marine shipment"
 "e12.timer.hold" = "Hold the beachhead"
+
+[voice]
+"e12.radio.start" = "voice/leader_exp_strand/e12.radio.start.ogg"
+"e12.radio.guns" = "voice/leader_exp_strand/e12.radio.guns.ogg"
+"e12.radio.hhour" = "voice/leader_exp_strand/e12.radio.hhour.ogg"
+"e12.radio.garrison" = "voice/leader_exp_strand/e12.radio.garrison.ogg"
+"e12.radio.landed" = "voice/leader_exp_strand/e12.radio.landed.ogg"
+"e12.radio.ship2" = "voice/leader_exp_strand/e12.radio.ship2.ogg"
+"e12.radio.beachhead" = "voice/leader_exp_strand/e12.radio.beachhead.ogg"
+"e12.radio.held" = "voice/leader_exp_strand/e12.radio.held.ogg"
+"e12.radio.quarter" = "voice/leader_exp_strand/e12.radio.quarter.ogg"
+"e12.radio.win" = "voice/leader_exp_strand/e12.radio.win.ogg"
+"e12.radio.wave1" = "voice/leader_exp_strand/e12.radio.wave1.ogg"
+"e12.radio.wave2" = "voice/leader_exp_strand/e12.radio.wave2.ogg"

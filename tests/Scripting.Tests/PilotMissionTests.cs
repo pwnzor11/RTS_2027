@@ -86,6 +86,34 @@ public sealed class PilotMissionTests
         Assert.True(m.Host.Outcome == MissionOutcome.Won, diag);
     }
 
+    /// <summary>PT-34: at tiers 4-5 the raiders can stop the scrapers without a fight. With no armed unit left, the survey is lost, not stuck.</summary>
+    [Fact]
+    public void With_no_armed_unit_left_the_survey_ends_once_the_raiders_arrive()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, "auth_01");
+        m.Host.SetDifficulty(5);
+        var bot = new Bot(m);
+        Simulation sim = m.Sim;
+        var site = new CellCoord(56, 6);
+        for (int guard = 0; guard < 9000 && !m.Host.Objectives.Any(o => o.Id == "hold"); guard++)
+        {
+            if (guard % 100 == 0) bot.OrderAll(CommandKind.AttackMove, site);
+            bot.Idle();
+        }
+        Assert.Contains(m.Host.Objectives, o => o.Id == "hold");
+
+        var rules = sim.Setup.Rules;
+        int jeep = SimRules.IndexOf(rules.Vehicles, "auth_jeep", v => v.Id);
+        for (int i = 1; i < sim.Infantry.Capacity; i++)
+            if (sim.Infantry.Slots.IsIndexAlive(i) && sim.Infantry.Player[i] == 0) sim.Infantry.Health[i] = 0;
+        for (int i = 1; i < sim.Units.Capacity; i++)
+            if (sim.Units.Slots.IsIndexAlive(i) && sim.Units.Player[i] == 0 && sim.Units.TypeIndex[i] == jeep) sim.Units.Health[i] = 0;
+        for (int guard = 0; guard < 6000 && m.Host.Outcome == MissionOutcome.None; guard++) bot.Idle();
+
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+    }
+
     private static (MissionSession M, string Diag) Play(int tier)
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, "auth_01");

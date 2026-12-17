@@ -276,6 +276,7 @@ public sealed partial class MissionHost
         if (id.IsNone) throw new InvalidOperationException(kind == ActorKind.Building ? "cannot place " + typeId + " at (" + cell.X + "," + cell.Y + ")" : "no room for another " + typeId);
         tag ??= NewTag();
         _tags.Add(new(tag, new ActorRef(kind, id)));
+        _held.Add(HeldKey(kind, id));   // S67 D-419: what the script places is the script's until AI.Release
         return tag;
     }
 

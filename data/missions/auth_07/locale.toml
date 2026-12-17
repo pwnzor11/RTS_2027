@@ -29,3 +29,16 @@
 "a7.obj.log" = "Recover Dray's reactor log from the culvert"
 "a7.timer.rendezvous" = "Rendezvous"
 "a7.timer.alert" = "Shaft Four misses him"
+
+[voice]
+"a7.radio.pell" = "voice/leader_auth_pell/a7.radio.pell.ogg"
+"a7.radio.start" = "voice/leader_auth_wrenfield/a7.radio.start.ogg"
+"a7.radio.dray" = "voice/leader_auth_dray/a7.radio.dray.ogg"
+"a7.radio.found" = "voice/leader_auth_wrenfield/a7.radio.found.ogg"
+"a7.radio.log" = "voice/leader_auth_dray/a7.radio.log.ogg"
+"a7.radio.thrall" = "voice/leader_dir_thrall/a7.radio.thrall.ogg"
+"a7.radio.alert" = "voice/leader_auth_wrenfield/a7.radio.alert.ogg"
+"a7.radio.hunt1" = "voice/leader_auth_wrenfield/a7.radio.hunt1.ogg"
+"a7.radio.hunt2" = "voice/leader_auth_wrenfield/a7.radio.hunt2.ogg"
+"a7.radio.win" = "voice/leader_auth_wrenfield/a7.radio.win.ogg"
+"a7.radio.thanks" = "voice/leader_auth_dray/a7.radio.thanks.ogg"

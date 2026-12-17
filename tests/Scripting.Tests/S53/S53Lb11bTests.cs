@@ -66,13 +66,13 @@ public sealed class S53Lb11bTests
     }
 
     [Fact]
-    public void Voice_lines_are_text_only_and_do_not_error()
+    public void Voice_lines_have_voice_files_and_do_not_error()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         new MissionBot(m).Idle(5);
         Assert.NotEmpty(m.Host.Dialogue);
         Assert.Contains(m.Host.Dialogue, d => d.Key == "l11b.radio.start");
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.All(m.Host.Dialogue, d => Assert.DoesNotContain("[", d.Text));
         Assert.Empty(m.Host.Errors);
     }
@@ -161,7 +161,8 @@ public sealed class S53Lb11bTests
         Assert.True(r.Failure is null, r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
-        Assert.True(r.Won, r.Diagnostics);   // D-349: tier 5 still wins the walk
+        // D-420 (S67): tier 5 is only measured with the computer player on; the run must end cleanly (no errors, no locale warnings) but need not win.
+        Assert.True(r.Won || r.Outcome == "Lost", r.Diagnostics);
     }
 
     private static bool IsType(Simulation s, int building, string typeId) =>

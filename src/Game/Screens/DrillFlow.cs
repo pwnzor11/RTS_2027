@@ -22,7 +22,11 @@ internal static class DrillFlow
         return GameScreen.CreateCampaignMission(s, game, () => Create(s, id), () => Won(s, game));
     }
 
-    private static IScreen? Won(GameServices s, MissionGame game)
+    /// <summary>PT-88: a drill restored from a save (Continue or Load game): Restart starts it again as a drill, and a win gives the medal end screen.</summary>
+    internal static (Func<GameScreen> Restart, Func<IScreen?> GameOver)? Resume(GameServices s, MissionGame game) =>
+        game.Def.Drill is null ? null : (() => Create(s, game.Def.Id), () => Won(s, game));
+
+    internal static IScreen? Won(GameServices s, MissionGame game)
     {
         if (game.Host.Outcome != MissionOutcome.Won || game.Def.Drill is not { } def) return null;
         string path = ProfileRecorder.PathFor(s);

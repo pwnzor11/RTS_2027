@@ -52,6 +52,8 @@ public sealed class ApiContractTests
         ("AI.SetTier", "1, 3", "1, 6"),
         ("AI.Wave", "1, 'w1', 'z'", "1, 'w 1', 'z'"),
         ("AI.Clear", "1", "0"),
+        ("AI.Release", "{}", "'no_such_tag_or_prefix'"),   // S67 D-419
+        ("AI.ReleaseAll", "1", "0"),
         ("Player.Funds", "0", "99"),
         ("Player.TrackSalvage", "0", "99"),
         ("Player.Salvaged", "0", "99"),

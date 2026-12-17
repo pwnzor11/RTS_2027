@@ -233,4 +233,50 @@ public class PlacementTests
         var names = NewSim(8, 8).StateParts.Select(p => p.Name).ToList();
         Assert.Equal(names.IndexOf("infantry") + 1, names.IndexOf("buildings"));
     }
+
+    // PT-6 (D-157): a building on a refinery dock or factory exit, or a refinery with its dock covered, is refused for every player.
+    private static Simulation DockSim()
+    {
+        var map = MapData.CreateFlat(20, 20);
+        BuildingType[] b =
+        {
+            ScriptedGame.Building("refinery", 3, 3, 500) with { Refinery = true, Dock = new CellCoord(1, 3) },
+            ScriptedGame.Building("pad", 1, 1, 100),
+            ScriptedGame.Building("factory", 2, 2, 300) with { Produces = ProductionCategory.Vehicle, Exit = new CellCoord(0, 2) },
+        };
+        var rules = new SimRules(new[] { ScriptedGame.Vehicle("t", 20, 10) }, Array.Empty<InfantryType>(), b, Array.Empty<WeaponType>(),
+            Array.Empty<WarheadType>(), ScriptedGame.Terrain(), Array.Empty<EffectDef>());
+        return new Simulation(new SimSetup(1, map, 2, rules, 1UL) { AllowDebug = true });
+    }
+
+    [Fact]
+    public void BuildingOnRefineryDock_IsRefused_ForEveryPlayer()
+    {
+        var sim = DockSim();
+        Assert.False(sim.PlaceBuilding(0, 0, new CellCoord(2, 2)).IsNone);   // dock at (3,5)
+        foreach (byte p in new byte[] { 0, 1 })
+        {
+            Assert.Equal(PlacementResult.OnDock, sim.CanPlace(p, 1, new CellCoord(3, 5)));
+            Assert.Equal(PlacementResult.Ok, sim.CanPlace(p, 1, new CellCoord(4, 5)));
+        }
+        Assert.False(sim.PlaceBuilding(0, 1, new CellCoord(3, 5)).IsNone);   // authored setup placement is exempt
+        Assert.Equal(PlacementResult.Ok, sim.CanPlace(0, 1, new CellCoord(4, 5)));
+    }
+
+    [Fact]
+    public void BuildingOnFactoryExit_IsRefused()
+    {
+        var sim = DockSim();
+        Assert.False(sim.PlaceBuilding(0, 2, new CellCoord(2, 2)).IsNone);   // exit at (2,4)
+        Assert.Equal(PlacementResult.OnExit, sim.CanPlace(0, 1, new CellCoord(2, 4)));
+    }
+
+    [Fact]
+    public void RefineryWhoseDockIsUnderABuilding_IsRefused()
+    {
+        var sim = DockSim();
+        Assert.False(sim.PlaceBuilding(0, 1, new CellCoord(3, 5)).IsNone);
+        Assert.Equal(PlacementResult.DockCovered, sim.CanPlace(0, 0, new CellCoord(2, 2)));
+        Assert.Equal(PlacementResult.Ok, sim.CanPlace(0, 0, new CellCoord(8, 2)));
+    }
 }

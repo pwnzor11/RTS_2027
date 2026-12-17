@@ -42,7 +42,7 @@ end
 
 -- Tier 4 and 5 add riflemen to the garrison itself. Unit count only.
 function GarrisonExtras()
-  local extra = { 0, 0, 0, 2, 4 }
+  local extra = { 0, 0, 0, 2, 3 }
   local n = extra[Mission.Difficulty()]
   for i = 1, n do
     Actor.Create("auth_rifleman", 1, { x = 36 + i * 2, y = 30 })

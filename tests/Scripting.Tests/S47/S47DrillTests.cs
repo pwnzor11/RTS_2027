@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using Rts.Sim;
+using Rts.Scripting.Tests.M8_15;
 using Rts.Sim.Core;
 using Xunit.Abstractions;
 
@@ -61,25 +62,35 @@ public sealed class S47DrillTests
         Assert.Equal(DrillMedal.None, DrillScoring.Medal(lost, new DrillRun(1, 7, 9)));
     }
 
-    [Fact]
-    public void Build_order_win_path_reaches_a_medal()
+    public static IEnumerable<object[]> Tiers(string id) => AiWalkSupport.Rows(id);
+    public static IEnumerable<object[]> BuildTiers() => Tiers("drill_build");
+    public static IEnumerable<object[]> HoldTiers() => Tiers("drill_hold");
+    public static IEnumerable<object[]> RaidTiers() => Tiers("drill_raid");
+
+    // D-420 / PT-P4: the three win paths run at tiers 1-5 with the mission's computer player attached; tiers 4-5 are measured only.
+    [WalkTheory]
+    [MemberData(nameof(BuildTiers))]
+    public void Build_order_win_path_reaches_a_medal(string id, int tier) => AiWalkSupport.Walk(_out, id, tier, () => BuildOrder(id, tier));
+
+    private void BuildOrder(string id, int tier)
     {
-        MissionSession m = MissionSession.Create(TestData.DataDir, "drill_build");
-        var bot = new MissionBot(m);
+        (MissionSession m, MissionBot bot) = AiWalkSupport.Start(id, tier);
         CellCoord[] spots = Around(new CellCoord(3, 3), 9);
         Assert.True(bot.BuildAndPlace("auth_power", spots), bot.Diagnostics());
         Assert.True(bot.BuildAndPlace("auth_refinery", spots), bot.Diagnostics());
         Assert.True(bot.BuildAndPlace("auth_factory", spots), bot.Diagnostics());
         bot.Train("auth_scraper");
         Assert.True(bot.RunUntil(() => m.Host.Outcome == MissionOutcome.Won, 20000, 5), bot.Diagnostics());
-        Finish(m, "drill_build");
+        Finish(m, id);
     }
 
-    [Fact]
-    public void Hold_the_line_passive_defence_ends_at_bronze_or_fails()
+    [WalkTheory]
+    [MemberData(nameof(HoldTiers))]
+    public void Hold_the_line_passive_defence_ends_at_bronze_or_fails(string id, int tier) => AiWalkSupport.Walk(_out, id, tier, () => HoldPassive(id, tier));
+
+    private void HoldPassive(string id, int tier)
     {
-        MissionSession m = MissionSession.Create(TestData.DataDir, "drill_hold");
-        var bot = new MissionBot(m);
+        (MissionSession m, MissionBot bot) = AiWalkSupport.Start(id, tier);
         bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 20000, 20);
         _out.WriteLine("passive: " + Alive(m) + " " + DrillScoring.Measure(m.Sim, 0));
         if (m.Host.Outcome == MissionOutcome.Won)
@@ -88,11 +99,13 @@ public sealed class S47DrillTests
             Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
     }
 
-    [Fact]
-    public void Hold_the_line_active_defence_reaches_gold()
+    [WalkTheory]
+    [MemberData(nameof(HoldTiers))]
+    public void Hold_the_line_active_defence_reaches_gold(string id, int tier) => AiWalkSupport.Walk(_out, id, tier, () => HoldActive(id, tier));
+
+    private void HoldActive(string id, int tier)
     {
-        MissionSession m = MissionSession.Create(TestData.DataDir, "drill_hold");
-        var bot = new MissionBot(m);
+        (MissionSession m, MissionBot bot) = AiWalkSupport.Start(id, tier);
         // Active play: spend the cash on four turrets at the gate, then riflemen from the barracks.
         CellCoord[] spots = { new(21, 14), new(21, 22), new(20, 15), new(20, 21), new(19, 14), new(19, 22), new(22, 15), new(22, 21) };
         for (int k = 0; k < 4; k++) Assert.True(bot.BuildAndPlace("auth_turret", spots), bot.Diagnostics());
@@ -100,15 +113,17 @@ public sealed class S47DrillTests
         bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 20000, 20);
         _out.WriteLine($"active: tick {m.Sim.Tick} units lost {m.Sim.StatsOf(0).UnitsLost} structs lost {m.Sim.StatsOf(0).StructuresLost} turrets {bot.Count("auth_turret")} rifles {bot.Count("auth_rifleman")} cash {bot.Cash}");
         Assert.True(m.Host.Outcome == MissionOutcome.Won, bot.Diagnostics() + " " + Alive(m));
-        Finish(m, "drill_hold");
+        Finish(m, id);
         Assert.Equal(DrillMedal.Gold, DrillScoring.Medal(m.Def.Drill!, DrillScoring.Measure(m.Sim, 0)));
     }
 
-    [Fact]
-    public void Raid_win_path_reaches_a_medal()
+    [WalkTheory]
+    [MemberData(nameof(RaidTiers))]
+    public void Raid_win_path_reaches_a_medal(string id, int tier) => AiWalkSupport.Walk(_out, id, tier, () => Raid(id, tier));
+
+    private void Raid(string id, int tier)
     {
-        MissionSession m = MissionSession.Create(TestData.DataDir, "drill_raid");
-        var bot = new MissionBot(m);
+        (MissionSession m, MissionBot bot) = AiWalkSupport.Start(id, tier);
         for (int guard = 0; guard < 4000 && m.Host.Outcome == MissionOutcome.None; guard += 20)
         {
             bot.OrderAll(CommandKind.AttackMove, new CellCoord(27, 3));
@@ -116,7 +131,7 @@ public sealed class S47DrillTests
         }
 
         Assert.True(m.Host.Outcome == MissionOutcome.Won, bot.Diagnostics() + " " + Alive(m));
-        Finish(m, "drill_raid");
+        Finish(m, id);
     }
 
     private static string Alive(MissionSession m) =>

@@ -57,7 +57,7 @@ function NestExtras()
     Actor.Create("dir_rocket_truck", 2, { x = 9, y = mid[i] })
   end
   local guns = { 23, 32, 22 }
-  local g = Pick({ 0, 0, 0, 1, 3 })
+  local g = Pick({ 0, 0, 0, 1, 2 })
   for i = 1, g do
     Actor.Create("auth_howitzer", 1, { x = 9, y = guns[i] })
   end
@@ -100,10 +100,15 @@ function Squall()
   Fail("e7.lost.squall")
 end
 
--- Gate 1: the first tender abreast of the Directorate cliffs. A second destroyer and a launch come up from the south edge to join.
+-- D-422 (S67): a gate only counts when a warship is abreast with the tender (the convoy needs an escort: tenders sent north alone are not cleared).
+function Escorted(zone)
+  return Actor.CountInZone(zone, 0, "exp_destroyer") + Actor.CountInZone(zone, 0, "exp_launch") >= 1
+end
+
+-- Gate 1: the first tender abreast of the Directorate cliffs, with a warship beside it. A second destroyer and a launch come up from the south edge to join.
 function CheckCliffs()
   if state.cliffs then return end
-  if Actor.CountInZone("cliffs_gate", 0, "exp_supply_tender") >= 1 then
+  if Actor.CountInZone("cliffs_gate", 0, "exp_supply_tender") >= 1 and Escorted("cliffs_gate") then
     state.cliffs = true
     Objective.Complete("cliffs")
     Media.MessageKey("e7.cliffs")
@@ -116,10 +121,10 @@ function CheckCliffs()
   end
 end
 
--- Gate 2: the first tender abreast of the cape. The Authority net answers and a rocket crew column drives down to the shore.
+-- Gate 2: the first tender abreast of the cape, with a warship beside it. The Authority net answers and a rocket crew column drives down to the shore.
 function CheckCape()
   if state.cape or not state.cliffs then return end
-  if Actor.CountInZone("cape_gate", 0, "exp_supply_tender") >= 1 then
+  if Actor.CountInZone("cape_gate", 0, "exp_supply_tender") >= 1 and Escorted("cape_gate") then
     state.cape = true
     Objective.Complete("cape")
     Media.MessageKey("e7.cape")
@@ -153,7 +158,7 @@ end
 -- The harbour is made when every tender still afloat (at least three) lies inside the roads.
 function CheckHarbour(tenders)
   if Objective.Status("harbour") ~= "active" or not state.cape then return end
-  if Actor.CountInZone("harbour", 0, "exp_supply_tender") >= tenders then
+  if Actor.CountInZone("harbour", 0, "exp_supply_tender") >= tenders and Escorted("harbour") then
     Objective.Complete("harbour")
     Media.MessageKey("e7.harbour")
   end

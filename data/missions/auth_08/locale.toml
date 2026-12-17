@@ -30,3 +30,15 @@
 "a8.obj.yard" = "Keep the construction yard standing"
 "a8.obj.pump" = "Find the old pump house in the spoil"
 "a8.timer.shift" = "Shift change"
+
+[voice]
+"a8.radio.pell" = "voice/leader_auth_pell/a8.radio.pell.ogg"
+"a8.radio.start" = "voice/leader_auth_wrenfield/a8.radio.start.ogg"
+"a8.radio.moles1" = "voice/leader_auth_wrenfield/a8.radio.moles1.ogg"
+"a8.radio.moles2" = "voice/leader_auth_wrenfield/a8.radio.moles2.ogg"
+"a8.radio.moles3" = "voice/leader_auth_wrenfield/a8.radio.moles3.ogg"
+"a8.radio.light" = "voice/leader_auth_wrenfield/a8.radio.light.ogg"
+"a8.radio.mortar" = "voice/leader_auth_wrenfield/a8.radio.mortar.ogg"
+"a8.radio.ground" = "voice/leader_auth_wrenfield/a8.radio.ground.ogg"
+"a8.radio.pell2" = "voice/leader_auth_pell/a8.radio.pell2.ogg"
+"a8.radio.win" = "voice/leader_auth_wrenfield/a8.radio.win.ogg"

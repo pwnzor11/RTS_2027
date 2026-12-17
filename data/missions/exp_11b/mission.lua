@@ -113,7 +113,7 @@ function RaidOne()
   Media.MessageKey("e11b.raid1")
   Dialogue.Say(ALDERSEY, ALDERSEY, "e11b.radio.raid1")
   Camera.Focus("anchorage", 120)
-  Raid(Pick({ 2, 3, 4, 4, 4 }), Pick({ 0, 0, 1, 1, 1 }), AIR_EDGE, "anchorage")
+  Raid(Pick({ 4, 5, 6, 6, 9 }), Pick({ 0, 0, 1, 1, 2 }), AIR_EDGE, "anchorage")
 end
 
 function RaidTwo()
@@ -135,7 +135,7 @@ function RaidFour()
   if state.phase == "done" then return end
   Media.MessageKey("e11b.raid4")
   Dialogue.Say(SPEAKER, SPEAKER, "e11b.radio.raid4")
-  Raid(Pick({ 0, 0, 0, 2, 10 }), 0, AIR_EDGE_2, "anchorage")
+  Raid(Pick({ 0, 0, 0, 2, 3 }), 0, AIR_EDGE_2, "anchorage")
 end
 
 -- The clock ends: the homeward half casts off and sails for the open sea off the south-east corner.

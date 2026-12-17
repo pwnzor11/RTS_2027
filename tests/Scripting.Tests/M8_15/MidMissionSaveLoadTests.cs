@@ -32,7 +32,7 @@ public sealed class MidMissionSaveLoadTests
 
     private void Check(string id, int tier)
     {
-        WalkResult straight = WalkCache.Get(id, tier);
+        WalkResult straight = WalkCache.Get(id, tier, ai: false);   // D-420: no computer player here; a save of the script and sim state is what is compared
         // The resumed walk must end exactly like the uninterrupted one; a tier-5 walk may end either way (D-221), tiers 1-3 must win first.
         if (BalanceTableTests.MustWin(tier)) Assert.True(straight.Won, "the uninterrupted walk must win first: " + straight.Diagnostics);
         int saveAt = straight.Tick / 2;

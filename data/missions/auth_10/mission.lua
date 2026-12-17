@@ -78,7 +78,7 @@ end
 function Guards()
   local camps = { "camp_a", "camp_b", "camp_c" }
   for i, tag in ipairs(camps) do
-    Actor.CreateGroup(LbSquad(Pick({ 2, 2, 3, 6, 14 }), Pick({ 0, 1, 1, 4, 9 }), Pick({ 0, 0, 1, 3, 9 })), 2, Actor.Cell(tag))
+    Actor.CreateGroup(LbSquad(Pick({ 2, 2, 3, 6, 9 }), Pick({ 0, 1, 1, 4, 6 }), Pick({ 0, 0, 1, 3, 5 })), 2, Actor.Cell(tag))
   end
   local nests = {
     { { x = 57, y = 35 }, { x = 55, y = 35 }, { x = 59, y = 36 } },
@@ -91,7 +91,7 @@ function Guards()
     end
   end
   for i, tag in ipairs({ "salv_a", "salv_b" }) do
-    Actor.CreateGroup(DirSquad(Pick({ 2, 3, 4, 7, 23 }), Pick({ 0, 0, 1, 4, 9 }), 0), 1, Actor.Cell(tag))
+    Actor.CreateGroup(DirSquad(Pick({ 2, 3, 4, 7, 11 }), Pick({ 0, 0, 1, 4, 6 }), 0), 1, Actor.Cell(tag))
   end
   local spots = { { x = 51, y = 55 }, { x = 54, y = 51 }, { x = 54, y = 57 } }
   for i = 1, Pick({ 0, 1, 1, 2, 3 }) do
@@ -104,14 +104,14 @@ function RaidNorth()
   if state.over then return end
   Media.MessageKey("a10.raid1")
   Dialogue.Say(SPEAKER, SPEAKER, "a10.radio.raid1")
-  Reinforce.Zone(2, LbSquad(Pick({ 3, 4, 5, 9, 16 }), Pick({ 2, 2, 3, 6, 10 }), Pick({ 0, 0, 1, 3, 6 })), "spawn_n", Map.Center("home"))
+  Reinforce.Zone(2, LbSquad(Pick({ 3, 4, 5, 9, 14 }), Pick({ 2, 2, 3, 6, 9 }), Pick({ 0, 0, 1, 3, 5 })), "spawn_n", Map.Center("home"))
 end
 
 function RaidEast()
   if state.over then return end
   Media.MessageKey("a10.raid2")
   Dialogue.Say(SPEAKER, SPEAKER, "a10.radio.raid2")
-  Reinforce.Zone(1, DirSquad(Pick({ 4, 5, 7, 12, 18 }), Pick({ 0, 1, 2, 3, 6 }), Pick({ 0, 0, 1, 2, 4 })), "spawn_e", Map.Center("home"))
+  Reinforce.Zone(1, DirSquad(Pick({ 4, 5, 7, 12, 18 }), Pick({ 0, 1, 2, 3, 5 }), Pick({ 0, 0, 1, 2, 3 })), "spawn_e", Map.Center("home"))
 end
 
 -- tiers 4 and 5 only: a last band comes down the coast road behind the first (anti-armour heavy)
@@ -119,7 +119,7 @@ function RaidLast()
   if state.over then return end
   Media.MessageKey("a10.raid3")
   Dialogue.Say(SPEAKER, SPEAKER, "a10.radio.raid3")
-  Reinforce.Zone(2, LbSquad(Pick({ 0, 0, 0, 8, 12 }), Pick({ 0, 0, 0, 5, 8 }), Pick({ 0, 0, 0, 5, 9 })), "spawn_n", Map.Center("home"))
+  Reinforce.Zone(2, LbSquad(Pick({ 0, 0, 0, 8, 12 }), Pick({ 0, 0, 0, 5, 8 }), Pick({ 0, 0, 0, 5, 8 })), "spawn_n", Map.Center("home"))
 end
 
 -- when the first camp falls the bands call up a column from the east edge onto the railhead

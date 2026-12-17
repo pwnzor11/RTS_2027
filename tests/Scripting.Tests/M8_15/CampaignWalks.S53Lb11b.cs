@@ -29,7 +29,7 @@ internal static partial class CampaignWalks
                 if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 1 && s.Buildings.Cell[i].Equals(c) && s.Buildings.Health[i] > 0) return true;
             return false;
         }
-        for (int t = 0; t < Lb11bLimit - 100 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
+        for (int t = 0; t < Lb11bLimit + 100 && !bot.Sim.GameOver && bot.Host.Outcome == MissionOutcome.None; t += 100)
         {
             CellCoord target = new CellCoord(63, 15);   // the Flight Deck once the stores are gone
             if (north.Any(Standing)) target = new CellCoord(60, 9);

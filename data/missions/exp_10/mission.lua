@@ -34,7 +34,7 @@ function OnInit()
   -- the garrison stays a team for the whole mission (Player.KeepAlive, S47), whatever happens to its units
   Player.KeepAlive(1, true)
   -- the guard on the launch site and a picket on the dunes (counts follow the tier, D-061)
-  Actor.CreateGroup(Squad(Pick({ 3, 4, 6, 10, 16 }), Pick({ 0, 1, 2, 5, 9 }), Pick({ 0, 0, 0, 2, 4 })), 1, { x = 66, y = 69 })
+  Actor.CreateGroup(Squad(Pick({ 3, 4, 6, 10, 15 }), Pick({ 0, 1, 2, 5, 8 }), Pick({ 0, 0, 0, 2, 3 })), 1, { x = 66, y = 69 })
   Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 7, 11 }), Pick({ 0, 0, 1, 3, 5 }), 0), 1, { x = 61, y = 64 })
   Actor.CreateGroup(Squad(Pick({ 1, 2, 2, 3, 4 }), 0, 0), 1, { x = 54, y = 74 })
 
@@ -101,7 +101,7 @@ function HatchBlown()
   Objective.Complete("breach")
   Media.MessageKey("e10.open")
   Dialogue.Say(SPEAKER, SPEAKER, "e10.radio.open")
-  Reinforce.Zone(1, Squad(Pick({ 2, 3, 5, 9, 14 }), Pick({ 0, 1, 2, 4, 7 }), Pick({ 0, 0, 1, 2, 3 })), "reserve", Map.Center("depot_hall"))
+  Reinforce.Zone(1, Squad(Pick({ 2, 3, 5, 9, 14 }), Pick({ 0, 1, 2, 4, 6 }), Pick({ 0, 0, 1, 2, 3 })), "reserve", Map.Center("depot_hall"))
 end
 
 function WatchOne()
@@ -121,10 +121,11 @@ function Poll()
       Objective.Complete("stock")
       Media.MessageKey("e10.loaded")
       Dialogue.Say(SPEAKER, SPEAKER, "e10.radio.loaded")
-      Reinforce.Zone(1, Squad(Pick({ 2, 3, 4, 8, 12 }), Pick({ 0, 1, 1, 3, 6 }), Pick({ 0, 0, 1, 2, 3 })), "dunes_w", Map.Center("landing"))
+      Reinforce.Zone(1, Squad(Pick({ 2, 3, 4, 8, 12 }), Pick({ 0, 1, 1, 3, 5 }), Pick({ 0, 0, 1, 2, 3 })), "dunes_w", Map.Center("landing"))
     end
   end
-  if state.loaded and Actor.CountInZone("landing", 0) >= 3 then
+  -- the win needs at least three of the Ironbound that went up (seen off the beach) back on the beach (PT-23, PT-36)
+  if state.loaded and IronBack() >= 3 then
     state.over = true
     Objective.Complete("out")
     Media.MessageKey("e10.win")
@@ -132,6 +133,20 @@ function Poll()
     Mission.TimerCancel("launch")
     Mission.Win(0)
   end
+end
+
+-- Ironbound Troopers (tags iron1..iron4) that went up the dunes and are now back on the south beach. A trooper is marked as soon as it
+-- is seen off the beach, so the squad that never left does not count.
+function IronBack()
+  local back = 0
+  for i = 1, 4 do
+    local c = Actor.Cell("iron" .. i)
+    if c ~= nil then
+      if not InZone(c, "landing") then state["went" .. i] = true
+      elseif state["went" .. i] then back = back + 1 end
+    end
+  end
+  return back
 end
 
 function Fail(key)

@@ -25,3 +25,14 @@
 "e8.obj.listen" = "Bring the Survey Hover to the foot of the mast before it falls"
 "e8.timer.cells" = "Hover cells run dry"
 "e8.timer.relief" = "Directorate relief column"
+
+[voice]
+"e8.radio.start" = "voice/leader_exp_strand/e8.radio.start.ogg"
+"e8.radio.met" = "voice/leader_exp_strand/e8.radio.met.ogg"
+"e8.radio.plateau" = "voice/leader_exp_strand/e8.radio.plateau.ogg"
+"e8.radio.larkin" = "voice/leader_dir_larkin/e8.radio.larkin.ogg"
+"e8.radio.heard" = "voice/leader_exp_strand/e8.radio.heard.ogg"
+"e8.radio.relief" = "voice/leader_exp_strand/e8.radio.relief.ogg"
+"e8.radio.listened" = "voice/leader_exp_strand/e8.radio.listened.ogg"
+"e8.radio.larkin_end" = "voice/leader_dir_larkin/e8.radio.larkin_end.ogg"
+"e8.radio.win" = "voice/leader_exp_strand/e8.radio.win.ogg"

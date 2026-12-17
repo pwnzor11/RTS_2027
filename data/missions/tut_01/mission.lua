@@ -5,14 +5,10 @@
 --
 -- Steps: 1 move, 2 attack, 3 power, 4 barracks, 5 train, 6 harvest, 7 fight.
 
--- Funds the harvest lesson needs to see rise. A full Scraper load is worth harvest_capacity 20 x credits_pitchblende 300 = 6000, but a
--- lone Refinery stores only 1000 (the rest of a load is lost), so 1000 is the most one delivery can add. Re-check if those change.
-function LoadSize() return 1000 end
 
 function OnInit()
   state.step = 1
   state.riflemen = 0
-  state.low = nil
 
   Objective.Add("move", "Select your riflemen and move them to the marked ground", true)
   Objective.AddHidden("attack", "Attack the enemy power plant", true)
@@ -128,14 +124,12 @@ function CheckTrain()
   if Actor.Count(0, "auth_rifleman") > state.riflemen then Advance() end
 end
 
--- 6. Refinery up, then the free Scraper works the pitchblende patch and delivers: the player's Funds (cash + stored) must rise by at
--- least one Scraper load (LoadSize credits) above their lowest level since the refinery went up. Tracking the low-water mark means
--- spending money on other things in the meantime (more soldiers, say) does not hide the income.
+-- 6. Refinery up, then the free Scraper works the pitchblende patch and delivers. Stored credits (Funds minus Cash) are only ever
+-- added by a delivery, and a refinery that stands with stored credits in it has taken one. A refinery built earlier may already be full
+-- (its store is capped), so a rise from a low mark can never show; the stored credits themselves are the proof (PT-4).
 function CheckHarvest()
   if Actor.Count(0, "auth_refinery") < 1 then return end
-  local funds = Player.Funds(0)
-  if state.low == nil or funds < state.low then state.low = funds end
-  if funds - state.low >= LoadSize() then Advance() end
+  if Player.Funds(0) - Player.Cash(0) > 0 then Advance() end
 end
 
 -- 7. The camp is gone: its three riflemen and its power plant. Nothing keeps the enemy alive any more, so the sim ends the game the

@@ -66,27 +66,27 @@ end
 
 function WaveOne()
   Media.MessageKey("a2.wave1")
-  Raid(Squad(Pick({ 2, 3, 4, 6, 38 }), 0, 0), EastEdge())
+  Raid(Squad(Pick({ 2, 3, 4, 6, 9 }), 0, 0), EastEdge())
   Dialogue.Say(SPEAKER, SPEAKER, "a2.radio.wave1")
 end
 
 function WaveTwo()
   Media.MessageKey("a2.wave2")
   Dialogue.Say(SPEAKER, SPEAKER, "a2.radio.wave2")
-  Raid(Squad(Pick({ 3, 4, 5, 7, 42 }), Pick({ 0, 0, 1, 2, 15 }), 0), NorthEdge())
+  Raid(Squad(Pick({ 3, 4, 5, 7, 11 }), Pick({ 0, 0, 1, 2, 3 }), 0), NorthEdge())
 end
 
 function WaveThree()
   Media.MessageKey("a2.wave3")
   Dialogue.Say(SPEAKER, SPEAKER, "a2.radio.wave3")
-  Raid(Squad(Pick({ 2, 2, 3, 4, 21 }), Pick({ 1, 1, 1, 2, 8 }), 0), EastEdge())
-  Raid(Squad(Pick({ 2, 2, 3, 4, 21 }), Pick({ 0, 0, 1, 1, 8 }), 0), NorthEdge())
+  Raid(Squad(Pick({ 2, 2, 3, 4, 6 }), Pick({ 1, 1, 1, 2, 3 }), 0), EastEdge())
+  Raid(Squad(Pick({ 2, 2, 3, 4, 6 }), Pick({ 0, 0, 1, 1, 2 }), 0), NorthEdge())
 end
 
 function WaveFour()
   Media.MessageKey("a2.wave4")
   Dialogue.Say(SPEAKER, SPEAKER, "a2.radio.wave4")
-  Raid(Squad(Pick({ 3, 4, 5, 7, 42 }), Pick({ 1, 1, 2, 3, 17 }), Pick({ 0, 0, 1, 2, 15 })), EastEdge())
+  Raid(Squad(Pick({ 3, 4, 5, 7, 11 }), Pick({ 1, 1, 2, 3, 5 }), Pick({ 0, 0, 1, 2, 3 })), EastEdge())
 end
 
 function CheckFortify()

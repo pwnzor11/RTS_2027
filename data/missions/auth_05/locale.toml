@@ -25,3 +25,14 @@
 "a5.obj.pole" = "Pull down the loudspeaker pole"
 "a5.obj.log" = "Recover the hatch-keepers' logbook"
 "a5.timer.net" = "Name read out"
+
+[voice]
+"a5.radio.start" = "voice/leader_auth_wrenfield/a5.radio.start.ogg"
+"a5.radio.pole" = "voice/leader_auth_wrenfield/a5.radio.pole.ogg"
+"a5.radio.hatch1" = "voice/leader_auth_wrenfield/a5.radio.hatch1.ogg"
+"a5.radio.hatch2" = "voice/leader_auth_wrenfield/a5.radio.hatch2.ogg"
+"a5.radio.hatches" = "voice/leader_auth_wrenfield/a5.radio.hatches.ogg"
+"a5.radio.patrol" = "voice/leader_auth_wrenfield/a5.radio.patrol.ogg"
+"a5.radio.pole.down" = "voice/leader_auth_wrenfield/a5.radio.pole.down.ogg"
+"a5.radio.win" = "voice/leader_auth_wrenfield/a5.radio.win.ogg"
+"a5.radio.log" = "voice/leader_auth_wrenfield/a5.radio.log.ogg"

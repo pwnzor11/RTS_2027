@@ -56,22 +56,22 @@ player = 0
 cell = [18, 3]
 
 [[actors]]
-type = "auth_rifleman"
+type = "auth_rocketeer"
 player = 0
 cell = [16, 5]
 
 [[actors]]
-type = "auth_rifleman"
+type = "auth_rocketeer"
 player = 0
 cell = [17, 5]
 
 [[actors]]
-type = "auth_rifleman"
+type = "auth_rocketeer"
 player = 0
 cell = [18, 5]
 
 [[actors]]
-type = "auth_rifleman"
+type = "auth_rocketeer"
 player = 0
 cell = [19, 5]
 

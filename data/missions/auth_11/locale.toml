@@ -29,3 +29,15 @@
 "a11.timer.vault_c" = "Central vault armed"
 "a11.timer.vault_e" = "Eastern vault armed"
 "a11.timer.vault_w" = "Western vault armed"
+
+[voice]
+"a11.radio.start" = "voice/leader_auth_wrenfield/a11.radio.start.ogg"
+"a11.radio.dray" = "voice/leader_auth_dray/a11.radio.dray.ogg"
+"a11.radio.thrall" = "voice/leader_dir_thrall/a11.radio.thrall.ogg"
+"a11.radio.crew" = "voice/leader_auth_wrenfield/a11.radio.crew.ogg"
+"a11.radio.first" = "voice/leader_auth_wrenfield/a11.radio.first.ogg"
+"a11.radio.second" = "voice/leader_auth_dray/a11.radio.second.ogg"
+"a11.radio.third" = "voice/leader_auth_dray/a11.radio.third.ogg"
+"a11.radio.win" = "voice/leader_auth_wrenfield/a11.radio.win.ogg"
+"a11.radio.cache" = "voice/leader_auth_dray/a11.radio.cache.ogg"
+"a11.radio.armed" = "voice/leader_dir_thrall/a11.radio.armed.ogg"

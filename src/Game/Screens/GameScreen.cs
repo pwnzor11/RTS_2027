@@ -324,7 +324,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     /// Creates the game screen around a game restored from a save (M3-20): the same screen a new skirmish or mission gets, over the loaded
     /// simulation, with the AI re-attached and (mission) the script host restored. Restart starts the same skirmish or mission afresh.
     /// </summary>
-    public static GameScreen CreateFromSave(GameServices services, LoadedGame loaded)
+    public static GameScreen CreateFromSave(GameServices services, LoadedGame loaded, string? sourcePath = null)
     {
         // M5-10: brings back the save's LLM commanders. M9: a "continue against AI" save from a LAN match keeps the peer's own player.
         var sim = new SimSnapshotSource(loaded, services.Settings) { Local = loaded.Header.LocalPlayer };
@@ -332,7 +332,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
         {
             MissionGame game = MissionGame.FromSave(loaded);
             string id = loaded.Header.MissionId;
-            var campaign = loaded.Header.Coop ? Rts.Game.Lan.CoopFlow.Resume(services, game) : CampaignFlow.Resume(services, game);   // S18 MIS-02: a campaign mission keeps its campaign wiring; C-04-04: a co-op linked save records in the co-op file
+            // PT-88: a loaded drill keeps its medal end screen, best time and fixed tier (Restart starts it again as a drill).
+            var campaign = game.Def.Drill is not null ? DrillFlow.Resume(services, game)
+                : loaded.Header.Coop ? Rts.Game.Lan.CoopFlow.Resume(services, game) : CampaignFlow.Resume(services, game);   // S18 MIS-02: a campaign mission keeps its campaign wiring; C-04-04: a co-op linked save records in the co-op file
             var mission = new GameScreen(services, sim, null, campaign?.Restart ?? (() => CreateMission(services, id)), skirmishMode: true);
             mission._mission = new MissionOverlay(game.Host, Rts.Game.Ui.Objectives.ObjectiveGuidance.BriefingOf(game));
             mission.EndOnMission(game);
@@ -341,6 +343,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
             mission._groups.Restore(loaded.Header.ControlGroups);
             mission._sampler.Restore(loaded.Timeline);   // U-09
             mission._startCueDone = true;
+            mission.TrackLoadedAutosave(sourcePath);   // PT-92
+            if (!loaded.Header.Coop && CampaignFlow.IsUntakenSave(services, game)) mission.ShowNotice(CampaignFlow.UntakenNotice);   // PT-5
             return mission;
         }
 
@@ -355,6 +359,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         screen._groups.Restore(loaded.Header.ControlGroups);   // D-205
         screen._sampler.Restore(loaded.Timeline);   // U-09: the graphs keep their earlier samples
         screen._startCueDone = true;
+        screen.TrackLoadedAutosave(sourcePath);   // PT-92
         return screen;
     }
 
@@ -364,7 +369,45 @@ public sealed class GameScreen : IScreen, IFocusPausable
     {
         _missionGame = game;
         IsGameOver = () => game.IsOver;
+        if (_sim is not null) _sim.Host.Veto = game.Permits;   // PT-90: a mission may keep a building (sell = false)
     }
+
+    // PT-92: a finished game leaves no autosave for Continue to reopen from 0:00. Only the autosave files this game wrote or was loaded from
+    // are removed; manual saves and other games' autosaves are kept.
+    private readonly List<string> _autosaveFiles = new();
+
+    private void TrackLoadedAutosave(string? sourcePath)
+    {
+        if (sourcePath is not null && IsAutosaveFile(sourcePath)) _autosaveFiles.Add(sourcePath);
+    }
+
+    private static bool IsAutosaveFile(string path)
+    {
+        string name = Path.GetFileNameWithoutExtension(path);
+        for (int n = 1; n <= Autosave.SlotCount; n++) if (name == Autosave.SlotName(n)) return true;
+        return false;
+    }
+
+    private void RemoveFinishedAutosaves()
+    {
+        if (_lan is not null || _spectatorMode) return;
+        foreach (string path in _autosaveFiles)
+        {
+            try { if (File.Exists(path)) File.Delete(path); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { AppLog.Line("autosave not removed (" + path + "): " + e.Message); }
+        }
+        _autosaveFiles.Clear();
+    }
+
+    // PT-5: a notice that waits for the first frame of this screen (the toast needs the game clock).
+    private string? _pendingNotice;
+    private const int NoticeMs = 6000;
+
+    // PT-90: a mission may keep a building from being sold (sell = false on its [[actors]] entry).
+    private const string SellRefusedText = "This building cannot be sold in this mission.";
+
+    /// <summary>PT-5: shows a one-line notice on this game screen from its first frame.</summary>
+    public void ShowNotice(string text) => _pendingNotice = text;
 
     /// <summary>Creates the --demo screen: fabricated orbiting units, no simulation.</summary>
     public static GameScreen CreateDemo(GameServices services) =>
@@ -522,6 +565,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     public void Update(InputFrame input, GameTime t)
     {
         _nowMs = (long)t.TotalGameTime.TotalMilliseconds;   // M11-10c: clock for the double-tap rules
+        if (_pendingNotice is { } notice) { _pendingNotice = null; _toast.Show(notice, _nowMs, NoticeMs); }   // PT-5: shown from the first frame
         if (_lan is not null && !ReferenceEquals(_s.Screens.Top, this))
         {
             // M9: a menu is open over the match (LanCover); the match keeps running for everyone, but this screen takes no input
@@ -813,6 +857,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         if (!_gameOverShown && IsGameOver())
         {
             _gameOverShown = true;
+            RemoveFinishedAutosaves();   // PT-92: a finished game leaves no autosave for Continue to reopen
             if (_sim is not null) _sampler.Finish(_sim.Sim, _income);   // M10-17: the last point of the graphs
             if (_lan is null) RecordSkirmishResult();   // M10-19 (a LAN match is not a skirmish against the AI)
             if (_gameOverOverride?.Invoke() is { } replacement)
@@ -935,6 +980,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
                 _selection.Remove(action.Unit);
                 break;
             case Rts.Game.Ui.Card.CardActionKind.Sell when _sim is not null && !_selectedBuilding.IsNone:
+                if (_missionGame is not null && !_missionGame.Host.SellAllowed(_selectedBuilding)) { _toast.Show(SellRefusedText, _nowMs); break; }   // PT-90
                 if (_sellConfirm.Click(_selectedBuilding, _nowMs)) _sim.Host.Issue(SidebarCommands.Sell(Me, _selectedBuilding));   // D-205: the second click within 2 s sells
                 break;
             case Rts.Game.Ui.Card.CardActionKind.Repair when _sim is not null && !_selectedBuilding.IsNone:
@@ -1210,7 +1256,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         {
             _s.Screens.Pop();   // the confirmation list
             _s.Screens.Pop();   // this game (it saves its replay on exit, before the new one starts its own)
-            try { _s.Screens.Push(CreateFromSave(_s, loaded)); }
+            try { _s.Screens.Push(CreateFromSave(_s, loaded, entry.Path)); }
             catch (Exception e) when (ScreenGuard.IsDataError(e))
             {
                 if (_s.Screens.Count == 0) _s.Screens.Push(new MainMenuScreen(_s));
@@ -1222,12 +1268,14 @@ public sealed class GameScreen : IScreen, IFocusPausable
     // One autosave when a match starts and one per N minutes of play (the sim tick, so a paused game does not save), into 3 rotating slots.
     private void TickAutosave()
     {
-        if (_spectatorMode || _gameOverShown || _sim is null || SaveTarget() is not { } target) return;
+        if (_spectatorMode || _gameOverShown || _sim is null || _missionGame?.Def.Drill is not null || SaveTarget() is not { } target) return;   // PT-92: a drill does not autosave
         int tick = _sim.Sim.Tick;
         if (!Autosave.Due(tick, _lastAutosaveTick, Autosave.IntervalTicks(_s.Settings.AutosaveMinutes))) return;
         _lastAutosaveTick = tick;
-        string? error = target.Save(Autosave.NextSlot(target.Existing()));
+        string slot = Autosave.NextSlot(target.Existing());
+        string? error = target.Save(slot);
         if (error is not null) _toast.Show(UiText.Format(UiText.AutosaveFailed, "reason", error), _nowMs);
+        else _autosaveFiles.Add(SaveSlots.PathFor(new SaveCatalog(_s.SaveRoot ?? SaveCatalog.DefaultRoot), target.Kind, slot));   // PT-92
     }
 
     // D-205 (S18 UXG-09): once, at the start of a new match, an Expedition player (no building yet) gets the view centred on the Command Ship
@@ -2543,7 +2591,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         }
         _s.Screens.Post(() =>
         {
-            try { ReplaceSelf(CreateFromSave(_s, loaded)); }
+            try { ReplaceSelf(CreateFromSave(_s, loaded, null)); }
             catch (Exception e) when (ScreenGuard.IsDataError(e))
             {
                 _s.Screens.ReplaceAll(new MainMenuScreen(_s));
@@ -2648,6 +2696,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
             lines.Add(EconomyReadout.Line(_income.IncomePerMinute(Me), _harvestersWorking, _harvestersTotal));   // QOL-04
         if (_sim is not null && _s.Settings.ShowMatchClock) lines.Add(MatchClock.Format(snapshot.Tick));   // QOL-18: elapsed game time
         if (_sim is not null && !_spectatorMode && _s.Settings.ShowKillLine) lines.Add(KillLine.Format(_sim.Sim.StatsOf(Me)));   // S58 U-13: Settings > More play options > Kills line
+        if (_sim is not null && !_spectatorMode && _skirmishMode && _sim.Sim.NoRebuildSecondsLeft(Me) is > 0 and int clock)
+            lines.Add(UiText.Format(UiText.NoRebuildCountdown, "time", MatchClock.Format(clock * Rts.Sim.Core.SimConstants.TicksPerSecond)));   // PT-47 (D-426)
         if (_sim is { Paused: true }) lines.Add(debugMode ? "PAUSED (. = step)" : "PAUSED");
         if (_sim is { Paused: true } && _pausedOrders.Count > 0) lines.Add(QolText.OrdersHeld(_pausedOrders.Count));   // A43-QOL-08
         else if (SpeedAllowed && _sim is { } speedSim && speedSim.SpeedPercent != GameSpeed.Normal)

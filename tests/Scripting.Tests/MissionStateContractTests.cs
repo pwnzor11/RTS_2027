@@ -17,12 +17,13 @@ public sealed class MissionStateContractTests
     private static readonly string[] Hashed =
     {
         "_initDone", "_halted", "_outcome", "_rng", "_counter", "_messageSeq", "_tags", "_triggers", "_objectives", "_messages",
-        "_restricted", "_granted", "_timers", "_aiHooks", "_difficulty", "_arrivals", "_choices",
+        "_restricted", "_granted", "_timers", "_aiHooks", "_difficulty", "_arrivals", "_choices", "_released",
     };
 
     /// <summary>Instance fields that are deliberately not state, each with the reason.</summary>
     private static readonly Dictionary<string, string> NotHashed = new()
     {
+        ["_held"] = "S67 D-419: derived from _tags minus _released (rebuilt on load)",
         ["_source"] = "immutable script text; its hash is SourceHash, which is written",
         ["_script"] = "the interpreter; its only saved data is the state table, written by WriteState",
         ["_part"] = "the part adapter itself",

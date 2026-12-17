@@ -93,7 +93,7 @@ function MidAmbush()
   state.midHit = true
   Media.MessageKey("a3.mid")
   Dialogue.Say(SPEAKER, SPEAKER, "a3.radio.mid")
-  Reinforce.Zone(1, Squad("dir", Pick({ 4, 5, 8, 11, 14 }), Pick({ 1, 1, 3, 5, 6 }), Pick({ 0, 0, 1, 2, 4 })), "spawn_mid", Map.Center("mid"))
+  Reinforce.Zone(1, Squad("dir", Pick({ 4, 5, 8, 11, 14 }), Pick({ 1, 1, 3, 5, 6 }), Pick({ 0, 0, 1, 2, 3 })), "spawn_mid", Map.Center("mid"))
   Camera.Focus("mid", 100)
 end
 

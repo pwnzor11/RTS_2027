@@ -3,6 +3,7 @@
 using Rts.Data;
 using Rts.Game.Host;
 using Rts.Game.Sandbox;
+using Rts.Scripting;
 using Rts.Game.Saves;
 using Rts.Game.Screens;
 using Rts.Game.Tests.Saves;

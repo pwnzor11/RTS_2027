@@ -33,3 +33,18 @@
 "a10.obj.yard" = "Keep the construction yard standing"
 "a10.obj.ledger" = "Find the platform ledger"
 "a10.timer.barge" = "Salvage barge"
+
+[voice]
+"a10.radio.pell" = "voice/leader_auth_pell/a10.radio.pell.ogg"
+"a10.radio.start" = "voice/leader_auth_wrenfield/a10.radio.start.ogg"
+"a10.radio.raid1" = "voice/leader_auth_wrenfield/a10.radio.raid1.ogg"
+"a10.radio.raid2" = "voice/leader_auth_wrenfield/a10.radio.raid2.ogg"
+"a10.radio.raid3" = "voice/leader_auth_wrenfield/a10.radio.raid3.ogg"
+"a10.radio.sortie" = "voice/leader_auth_wrenfield/a10.radio.sortie.ogg"
+"a10.radio.howitzer" = "voice/leader_auth_wrenfield/a10.radio.howitzer.ogg"
+"a10.radio.airfield" = "voice/leader_auth_wrenfield/a10.radio.airfield.ogg"
+"a10.radio.camp1" = "voice/leader_auth_wrenfield/a10.radio.camp1.ogg"
+"a10.radio.office" = "voice/leader_auth_wrenfield/a10.radio.office.ogg"
+"a10.radio.ledger" = "voice/leader_auth_wrenfield/a10.radio.ledger.ogg"
+"a10.radio.pell.ledger" = "voice/leader_auth_pell/a10.radio.pell.ledger.ogg"
+"a10.radio.win" = "voice/leader_auth_wrenfield/a10.radio.win.ogg"

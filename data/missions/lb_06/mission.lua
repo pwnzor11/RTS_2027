@@ -3,7 +3,7 @@
 -- Sandbox rules: integers only, TOP-LEVEL named callbacks, data in the global `state`. Pressure follows Mission.Difficulty() by unit count only (D-061).
 
 local SPEAKER = "leader_lb_calloway_ross"
-local GOAL = 800           -- ash salvaged from the wrecks and banked (Q-100 c: Player.Salvaged counts wreck salvage only, so hauling from the ash fields never counts)
+local GOAL = 800           -- tier 4 value (S67 D-427: tiers 1-3 bank 500 / 550 / 800, tier 5 1200; see BankGoal); ash salvaged from the wrecks and banked (Q-100 c: Player.Salvaged counts wreck salvage only, so hauling from the ash fields never counts)
 local CREWS_DELAY = 5400   -- ticks until the recovery crews take the train back
 
 function OnInit()
@@ -13,7 +13,7 @@ function OnInit()
   state.opened = false
 
   Objective.Add("open", "lb6.obj.open", true)
-  Objective.Add("bank", "lb6.obj.bank", true)
+  Objective.Add("bank", Pick({ "lb6.obj.bank1", "lb6.obj.bank2", "lb6.obj.bank", "lb6.obj.bank", "lb6.obj.bank5" }), true)
   Objective.AddHidden("engine", "lb6.obj.engine", false)
   Objective.SetTarget("open", "train_wreck")
   Objective.SetTarget("bank", "yard")
@@ -29,7 +29,7 @@ function OnInit()
   Player.KeepAlive(1, true)
 
   -- the picket at the east end of the train guards the engine car
-  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 9 }), Pick({ 0, 0, 0, 1, 3 }), Pick({ 0, 0, 1, 1, 3 })), 1, { x = 60, y = 32 })
+  Actor.CreateGroup(Squad(Pick({ 2, 3, 4, 5, 8 }), Pick({ 0, 0, 0, 1, 2 }), Pick({ 0, 0, 1, 1, 2 })), 1, { x = 60, y = 32 })
 
   Mission.Timer("crews", CREWS_DELAY, CrewsArrive, "lb6.timer.crews")
   Trigger.AfterDelay(900, Hint)
@@ -56,6 +56,11 @@ function Squad(riflemen, rocketeers, jeeps)
   for i = 1, rocketeers do types[#types + 1] = "auth_rocketeer" end
   for i = 1, jeeps do types[#types + 1] = "auth_jeep" end
   return types
+end
+
+-- S67 (D-427): the ash to bank by tier: 500, 550, 800 (design), 800, 1200.
+function BankGoal()
+  return Pick({ 500, 550, GOAL, GOAL, 1200 })
 end
 
 function Hint()
@@ -95,7 +100,7 @@ function CheckBank()
     state.opened = true
     Objective.Complete("open")
   end
-  if Player.Salvaged(0) >= GOAL then
+  if Player.Salvaged(0) >= BankGoal() then
     state.over = true
     Objective.Complete("bank")
     Media.MessageKey("lb6.win")

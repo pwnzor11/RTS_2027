@@ -29,3 +29,16 @@
 "l11b.obj.tanks" = "Burn the two Tank Farms"
 "l11b.obj.deck" = "Break the Flight Deck as well"
 "l11b.timer.tender" = "The fleet's tender restocks the stores"
+
+[voice]
+"l11b.radio.start" = "voice/leader_lb_calloway_ross/l11b.radio.start.ogg"
+"l11b.radio.hint" = "voice/leader_lb_calloway_ross/l11b.radio.hint.ogg"
+"l11b.radio.kit" = "voice/leader_lb_calloway_ross/l11b.radio.kit.ogg"
+"l11b.radio.kell" = "voice/leader_exp_kell/l11b.radio.kell.ogg"
+"l11b.radio.sortie" = "voice/leader_lb_calloway_ross/l11b.radio.sortie.ogg"
+"l11b.radio.stores" = "voice/leader_lb_calloway_ross/l11b.radio.stores.ogg"
+"l11b.radio.tanks" = "voice/leader_lb_calloway_ross/l11b.radio.tanks.ogg"
+"l11b.radio.first" = "voice/leader_lb_calloway_ross/l11b.radio.first.ogg"
+"l11b.radio.deck" = "voice/leader_lb_calloway_ross/l11b.radio.deck.ogg"
+"l11b.radio.win" = "voice/leader_lb_calloway_ross/l11b.radio.win.ogg"
+"l11b.radio.kellwin" = "voice/leader_exp_kell/l11b.radio.kellwin.ogg"

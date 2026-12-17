@@ -27,3 +27,15 @@
 "d6.obj.camp" = "Clear the Authority survey camp east of the mill"
 "d6.obj.stakes" = "Pull the Authority survey stake at the pitch spur"
 "d6.timer.survey" = "Survey column"
+
+[voice]
+"d6.radio.start" = "voice/leader_dir_larkin/d6.radio.start.ogg"
+"d6.radio.lund" = "voice/leader_dir_lund/d6.radio.lund.ogg"
+"d6.radio.smelter" = "voice/leader_dir_lund/d6.radio.smelter.ogg"
+"d6.radio.stakes" = "voice/leader_dir_larkin/d6.radio.stakes.ogg"
+"d6.radio.bore" = "voice/leader_dir_lund/d6.radio.bore.ogg"
+"d6.radio.camp" = "voice/leader_dir_larkin/d6.radio.camp.ogg"
+"d6.radio.patrol" = "voice/leader_dir_larkin/d6.radio.patrol.ogg"
+"d6.radio.rail" = "voice/leader_dir_larkin/d6.radio.rail.ogg"
+"d6.radio.column" = "voice/leader_dir_larkin/d6.radio.column.ogg"
+"d6.radio.win" = "voice/leader_dir_larkin/d6.radio.win.ogg"

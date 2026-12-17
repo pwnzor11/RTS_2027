@@ -47,7 +47,8 @@ public sealed class S49Lb06Tests
         Assert.Null(r.Failure);
         Assert.Empty(r.Errors);
         Assert.True(r.Won, r.Diagnostics);
-        Assert.True(m.Sim.Players.SalvageIncome[0] >= 800, "salvaged " + m.Sim.Players.SalvageIncome[0]);
+        int goal = tier == 1 ? 500 : 800;   // S67 (D-427): BankGoal() is 500 / 550 / 800 / 800 / 1200 by tier
+        Assert.True(m.Sim.Players.SalvageIncome[0] >= goal, "salvaged " + m.Sim.Players.SalvageIncome[0]);
     }
 
     [Fact]

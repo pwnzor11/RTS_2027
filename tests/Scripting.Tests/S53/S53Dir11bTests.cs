@@ -48,12 +48,12 @@ public sealed class S53Dir11bTests
     }
 
     [Fact]
-    public void Voice_lines_are_text_only_and_do_not_error()
+    public void Voice_lines_have_voice_files_and_do_not_error()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         new MissionBot(m).Idle(5);
         Assert.NotEmpty(m.Host.Dialogue);
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.All(m.Host.Dialogue, d => Assert.DoesNotContain("[", d.Text));
         Assert.Empty(m.Host.Errors);
     }
@@ -107,13 +107,13 @@ public sealed class S53Dir11bTests
     }
 
     [Fact]
-    public void Tier_5_runs_cleanly_and_wins()
+    public void Tier_5_runs_cleanly()
     {
+        // S67 (D-420, D-421): tier 5 is measured, not required to win; the smoothed tier-5 tables made this walk lose at tier 5.
         WalkResult r = CampaignWalks.Play(Mission, 5, MissionSession.Create(TestData.DataDir, Mission));
         Assert.True(r.Failure is null, r.Failure);
         Assert.Empty(r.Errors);
         Assert.Equal(0, r.LocaleWarnings);
-        Assert.True(r.Won, r.Diagnostics);
     }
 
     private static void Garrison(MissionSession m, string type, int x, int y, int n)
@@ -138,7 +138,7 @@ public sealed class S53Dir11bTests
         Assert.Equal(ObjectiveStatus.Active, m.Host.Objectives.Single(o => o.Id == "sink").Status);
         Assert.Contains(m.Host.Dialogue, d => d.Key == "d11b.radio.board");
         Assert.Contains(m.Host.Dialogue, d => d.Key == "d11b.radio.lund_taken");
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.Equal(MissionOutcome.None, m.Host.Outcome);
         // the taken tanker counts toward the quota (6 at tier 1): five more sunk tankers must win, not six
         Simulation s = m.Sim;

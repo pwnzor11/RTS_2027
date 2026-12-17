@@ -16,11 +16,18 @@ internal static class CampaignFlow
     /// <summary>A campaign service on the player's profile.</summary>
     public static CampaignService Service(GameServices s) => new(DataDir(s));
 
-    /// <summary>Builds the game screen of a campaign mission: starts it through the service, and on a win records it and shows the debrief.</summary>
+    /// <summary>PT-5: the notice a mission gets when its choice option was not taken in this campaign (it plays, but the result is not recorded).</summary>
+    public const string UntakenNotice = "This option was not taken in your campaign. The result will not be recorded.";
+
+    /// <summary>Builds the game screen of a campaign mission: starts it through the service, and on a win records it and shows the debrief.
+    /// PT-5: an option that was not taken (the other option of its choice was won) plays unrecorded, with <see cref="UntakenNotice"/>.</summary>
     public static GameScreen CreateMission(GameServices s, CampaignService svc, string faction, string missionId, int tier)
     {
-        CampaignStart start = svc.Start(s.RulesDir, faction, missionId, tier);
-        return GameScreen.CreateCampaignMission(s, start.Game, () => CreateMission(s, svc, faction, missionId, tier), WinScreen(s, svc, faction, missionId, tier, start.Game));
+        bool untaken = svc.IsUntaken(faction, missionId);
+        CampaignStart start = untaken ? svc.StartUnrecorded(s.RulesDir, faction, missionId, tier) : svc.Start(s.RulesDir, faction, missionId, tier);
+        GameScreen screen = GameScreen.CreateCampaignMission(s, start.Game, () => CreateMission(s, svc, faction, missionId, tier), WinScreen(s, svc, faction, missionId, tier, start.Game));
+        if (untaken) screen.ShowNotice(UntakenNotice);
+        return screen;
     }
 
     /// <summary>The game-over hook of a campaign mission: on a win, records it and returns the debrief; on a loss, null (the normal Retry / Quit menu).</summary>
@@ -45,10 +52,15 @@ internal static class CampaignFlow
         CampaignProgress after;
         bool saved;
         bool otherOption = false;
+        bool untaken = !tolerateUnrecordable && svc.IsUntaken(faction, missionId);   // PT-5 (co-op keeps its own notice): a not-taken option plays unrecorded, with no notice after the debrief
         try
         {
-            after = svc.RecordWin(faction, missionId, tier);
-            saved = svc.LastWinSaved;   // S18 GS-05: a failed progress write is told after the debrief
+            if (untaken) { after = before; saved = true; }
+            else
+            {
+                after = svc.RecordWin(faction, missionId, tier);
+                saved = svc.LastWinSaved;   // S18 GS-05: a failed progress write is told after the debrief
+            }
         }
         catch (InvalidOperationException) when (tolerateUnrecordable)   // C-04-03: a guest's own co-op file may not list the host's mission or may have taken the other option
         {
@@ -57,7 +69,7 @@ internal static class CampaignFlow
             otherOption = svc.Campaign(faction).SlotOf(missionId) is { Alternative: not null } slot && before.ChoiceOf(slot.Id) is { } won && won != missionId;   // C-04-05
         }
 
-        bool final = MissionSelectModel.IsFinal(svc, faction, missionId);
+        bool final = !untaken && MissionSelectModel.IsFinal(svc, faction, missionId);
         IReadOnlyList<string> medals = Profile.ProfileRecorder.RecordMissionWin(profilePath, missionId, sim.Tick, sim.StatsOf(human).UnitsLost, def.ParSeconds);
         var model = DebriefModel.Build(def.Title, missionId, sim.Tick, host.Objectives, before, after, tier, final, catalog, medals);
         return new CampaignWinOutcome(model, final, saved, after, otherOption);
@@ -77,6 +89,13 @@ internal static class CampaignFlow
         if (svc.CampaignMissionOf(game.Host) is not { } link) return null;
         return (() => CreateMission(s, svc, link.Faction, link.MissionId, link.Tier), WinScreen(s, svc, link.Faction, link.MissionId, link.Tier, game));
     }
+
+    /// <summary>PT-5: true when a save of this campaign mission is an untaken option, so it loads with <see cref="UntakenNotice"/>.</summary>
+    public static bool IsUntakenSave(GameServices s, MissionGame game) =>
+        CampaignMissionOf(s, game) is { } link && Service(s).IsUntaken(link.Faction, link.MissionId);
+
+    private static CampaignMissionRef? CampaignMissionOf(GameServices s, MissionGame game) =>
+        game.Def.Id == TutorialId ? null : Service(s).CampaignMissionOf(game.Host);
 
     /// <summary>Folder name of the shared tutorial (M8-09) under data/missions. It is not part of any faction's campaign.</summary>
     public const string TutorialId = "tut_01";

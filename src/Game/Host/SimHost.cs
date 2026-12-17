@@ -136,6 +136,9 @@ public sealed class SimHost
     /// <summary>Number of commands <see cref="Issue"/> or <see cref="IssueOrder"/> refused while <see cref="Spectator"/> was set.</summary>
     public int RefusedCommands { get; private set; }
 
+    /// <summary>PT-90: a rule that may refuse a command before it is queued (a mission's sell = false). Null = every command is allowed.</summary>
+    public Func<Command, bool>? Veto { get; set; }
+
     /// <summary>True while paused. Pausing drops any partly accumulated time.</summary>
     public bool Paused
     {
@@ -237,6 +240,8 @@ public sealed class SimHost
             RefusedCommands++;
             return command;   // not queued, not recorded
         }
+
+        if (Veto is { } veto && !veto(command)) return command;   // PT-90: refused by the mission; not queued, not recorded
 
         if (Outbox is { } outbox)
         {

@@ -3,6 +3,7 @@
 using Rts.Scripting.Tests.M8_15;
 using Rts.Sim;
 using Rts.Sim.Core;
+using Rts.Sim.Rules;
 
 namespace Rts.Scripting.Tests.S49;
 
@@ -58,12 +59,12 @@ public sealed class S49Exp10Tests
     }
 
     [Fact]
-    public void Voice_lines_are_text_only_and_do_not_error()
+    public void Voice_lines_have_voice_files_and_do_not_error()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         new MissionBot(m).Idle(5);
         Assert.NotEmpty(m.Host.Dialogue);
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.All(m.Host.Dialogue, d => Assert.DoesNotContain("[", d.Text));   // every key resolves to text
         Assert.Empty(m.Host.Errors);
     }
@@ -101,6 +102,36 @@ public sealed class S49Exp10Tests
             if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0) s.Units.Health[i] = 0;
         Assert.True(bot.RunUntil(() => m.Host.Outcome != MissionOutcome.None, 400, every: 5), bot.Diagnostics());
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+        Assert.Empty(m.Host.Errors);
+    }
+
+    /// <summary>PT-23 / PT-36: the Ironbound that never leave the beach do not count; the stock alone does not win the launch.</summary>
+    [Fact]
+    public void Troopers_that_never_go_up_do_not_bring_the_party_home()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(1);
+        var bot = new MissionBot(m);
+        Simulation s = m.Sim;
+        int diver = SimRules.IndexOf(s.Setup.Rules.Infantry, "exp_diver", x => x.Id);
+        int wall = SimRules.IndexOf(s.Setup.Rules.Buildings, "auth_wall", x => x.Id);
+        EntityId hatch = default;
+        for (int i = 1; i < s.Buildings.Capacity; i++)
+            if (s.Buildings.Slots.IsIndexAlive(i) && s.Buildings.Player[i] == 1 && s.Buildings.TypeIndex[i] == wall && s.Buildings.Cell[i] == new CellCoord(68, 66))
+                hatch = s.Buildings.Slots.IdOf(i);
+        var divers = new List<EntityId>();
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+            if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0 && s.Infantry.TypeIndex[i] == diver) divers.Add(s.Infantry.Slots.IdOf(i));
+        Assert.NotEqual(default, hatch);
+        Assert.Equal(5, divers.Count);
+
+        bot.Step(divers.Select(d => new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Attack, d, hatch, new CellCoord(68, 66), (int)ActorKind.Infantry | ((int)ActorKind.Building << 8))).ToList());
+        Assert.True(bot.RunUntil(() => bot.Done("breach"), 6000, every: 10), bot.Diagnostics());
+        foreach (EntityId d in divers) bot.Send(CommandKind.Move, d, new CellCoord(68, 69), (int)ActorKind.Infantry);
+        Assert.True(bot.RunUntil(() => bot.Done("stock"), 6000, every: 10), bot.Diagnostics());
+
+        // the Ironbound stayed on the beach: the stock is out, but nobody who went up is back
+        Assert.False(bot.Done("out"), bot.Diagnostics());
         Assert.Empty(m.Host.Errors);
     }
 

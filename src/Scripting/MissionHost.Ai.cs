@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using MoonSharp.Interpreter;
+using Rts.Sim;
+using Rts.Sim.Core;
 
 namespace Rts.Scripting;
 
@@ -21,8 +23,52 @@ public sealed partial class MissionHost
                 string id = IdArg(a, 1, "wave id");
                 string z = ZoneName(a, 2);
                 _aiHooks[p] = _aiHooks[p] with { WaveSeq = _aiHooks[p].WaveSeq + 1, WaveId = id, WaveZone = z };
+                ReleaseOf(p, buildings: false);   // S67 D-419: a scripted wave is "the army the AI has": the script's units of that slot join it
+                return DynValue.Nil;
+            }),
+            ("Release", a =>
+            {
+                // S67 D-419: hands script-placed actors to the built-in AI. A tag, a tag prefix ("raid" releases raid1, raid2 ...) or a list of tags.
+                DynValue v = a[0];
+                if (v.Type == DataType.Table)
+                {
+                    for (int k = 1; k <= v.Table.Length; k++)
+                    {
+                        DynValue e = v.Table.Get(k);
+                        if (e.Type != DataType.String) throw Err("Release entries must be tag strings");
+                        if (!ReleaseTag(e.String) && !TryTag(e.String, out _)) throw Err("unknown actor tag '" + e.String + "'");
+                    }
+                    return DynValue.Nil;
+                }
+                string name = Str(a, 0);
+                if (TryTag(name, out _)) { ReleaseTag(name); return DynValue.Nil; }
+                bool any = false;
+                for (int i = 0; i < _tags.Count; i++)
+                    if (_tags[i].Key.StartsWith(name, StringComparison.Ordinal)) { any = true; ReleaseTag(_tags[i].Key); }
+                if (!any) throw Err("no actor tag or tag prefix '" + name + "'");
+                return DynValue.Nil;
+            }),
+            ("ReleaseAll", a =>
+            {
+                // S67 D-419: hands every script-placed actor of an AI slot (alive or not) to the AI.
+                ReleaseOf(AiPlayerArg(a, 0), buildings: true);
                 return DynValue.Nil;
             }),
             ("Clear", a => { int p = AiPlayerArg(a, 0); _aiHooks[p] = AiHookState.None with { WaveSeq = _aiHooks[p].WaveSeq }; return DynValue.Nil; }));
+    }
+
+    private void ReleaseOf(int player, bool buildings)
+    {
+        for (int i = 0; i < _tags.Count; i++)
+            if ((buildings || _tags[i].Value.Kind != ActorKind.Building) && OwnerOfTagged(_tags[i].Value) == player) ReleaseTag(_tags[i].Key);
+    }
+
+    /// <summary>The owner slot of a standing tagged actor, or -1 when it is gone.</summary>
+    private int OwnerOfTagged(ActorRef r)
+    {
+        Simulation sim = _sim!;
+        if (!sim.TryResolve(r)) return -1;
+        int i = r.Id.Index;
+        return r.Kind switch { ActorKind.Vehicle => sim.Units.Player[i], ActorKind.Infantry => sim.Infantry.Player[i], _ => sim.Buildings.Player[i] };
     }
 }

@@ -51,12 +51,12 @@ public sealed class S49Lb09Tests
     }
 
     [Fact]
-    public void Voice_lines_are_text_only_and_do_not_error()
+    public void Voice_lines_have_voice_files_and_do_not_error()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         new MissionBot(m).Idle(5);
         Assert.NotEmpty(m.Host.Dialogue);
-        Assert.All(m.Host.Dialogue, d => Assert.True(string.IsNullOrEmpty(d.Voice), d.Key));
+        VoiceLineAsserts.VoicedWithFiles(m.Host.Dialogue);
         Assert.All(m.Host.Dialogue, d => Assert.DoesNotContain("[", d.Text));
         Assert.Empty(m.Host.Errors);
     }
@@ -68,6 +68,23 @@ public sealed class S49Lb09Tests
         new MissionBot(m).RunUntil(() => m.Host.Outcome != MissionOutcome.None, 5000, every: 20);
         Assert.Empty(m.Host.Errors);
         Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+    }
+
+    /// <summary>PT-33: the shown clock ends about when the crawlers really reach the rigs (1220 to 1540 ticks unopposed), not at 3:30.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(3)]
+    [InlineData(5)]
+    public void The_shown_clock_matches_the_real_arrival_of_the_crawlers(int tier)
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
+        m.Host.SetDifficulty(tier);
+        new MissionBot(m).RunUntil(() => m.Host.Outcome != MissionOutcome.None, 5000, every: 20);
+        Assert.Equal(MissionOutcome.Lost, m.Host.Outcome);
+        int clockEnd = m.Host.Timers.Single(t => t.Id == "air").EndTick;
+        Assert.True(clockEnd <= 1600, $"clock ends at {clockEnd}");
+        Assert.True(m.Sim.Tick <= clockEnd, $"lost at {m.Sim.Tick}, clock {clockEnd}");
+        Assert.True(m.Sim.Tick >= 1000, $"lost at {m.Sim.Tick}");
     }
 
     [Fact]

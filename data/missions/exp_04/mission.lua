@@ -186,7 +186,7 @@ function Finale()
   local types = {}
   for i = 1, Pick({ 10, 12, 14, 22, 32 }) do types[#types + 1] = "dir_conscript" end
   for i = 1, Pick({ 3, 4, 5, 9, 14 }) do types[#types + 1] = "dir_ashthrower" end
-  for i = 1, Pick({ 2, 2, 3, 6, 10 }) do types[#types + 1] = "dir_sapper" end
+  for i = 1, Pick({ 2, 2, 3, 6, 9 }) do types[#types + 1] = "dir_sapper" end
   for i = 1, Pick({ 1, 1, 2, 4, 6 }) do types[#types + 1] = "dir_rocket_truck" end
   for i = 1, Pick({ 1, 1, 2, 3, 4 }) do types[#types + 1] = "dir_reactor_crawler" end
   -- The guard marches out in groups of 12, a second apart, so the gate has room to hold each group.
