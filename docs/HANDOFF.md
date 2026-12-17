@@ -1,28 +1,50 @@
-# Handoff: Session 66 — after version 1.0
-Last commit: `docs: Session 65 handoff` on integ-s65 (PR #152 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`
-(the bridge VM has no git-lfs; no LFS file changed in s65; the Field Manual PDFs are plain blobs).
-Where things stand: version 1.0.0, the game is called "40 Years After" (D-402; repo, paths and file names keep RTS_2027). Release candidate
-`v1.0.0-rc1` (see SESSION_LOG s65 for whether it was tagged and checked). Decisions up to D-404. OPEN_QUESTIONS: none.
+# Handoff: Session 67 — owner checks, then version 1.0.0
+Last commit: `docs: Session 66 handoff` on integ-s66 (PR #153 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`
+(the bridge VM has no git-lfs; s66 added 72 small ogg files as plain blobs, no LFS file changed).
+Where things stand: release candidate `v1.0.0-rc1` on main after s66 (see SESSION_LOG s66 for whether the tag and its release run went through).
+Session 66 resolved every parked item it could without the owner at the keyboard. Decisions up to D-417. OPEN_QUESTIONS: Q-s66-1..11, all
+"assumed — confirm" (the owner asked for a hands-off night and a list of assumptions in the morning).
 
-## Start here (session 66; shown to the user as the plan; nothing starts until they say go)
-1. If `v1.0.0` is not tagged yet: check the rc1 release (installer on Windows, USER_CHECKS session 65) and tag `v1.0.0` with the owner's go
-   (annotated tag, notes from docs/RELEASE_NOTES_1.0.md; release.yml builds and publishes it).
-2. Owner feedback from playing 1.0 first: bugs before anything else. Saves policy after 1.0 (D-404): a fix that changes the build makes
-   saves and replays of the old build refuse to load with a message; campaign progress carries over. Bump `<Version>` per release
-   (1.0.1 for fixes).
-3. Later, by choice: unit voice barks (V-01), balance work on the B-01 rows (needs the D-310 freeze lifted), Left Behind v Expedition unit
-   numbers (Q-s63-2 follow-up), layout 2 as default (A-06), the local-model commander rerun (A-10).
-**Owner-only, still open:** the human play-test of the Expedition (M7-14), co-op in two windows (M9-15), the Windows radio-voice log (M10-27)
-if a laptop check in s65 did not settle it (SESSION_LOG s65 says).
+## Start here (session 67; shown to the user as the plan; nothing starts until they say go)
+**Ask first (one round):** the eleven assumptions in OPEN_QUESTIONS (recommendation for each: keep).
+1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one
+   mission with sound on the rc1 build (send `%APPDATA%/RTS_2027/logs/rts_2027.log` if a radio line is silent). USER_CHECKS session 66 for the new features.
+2. Developer notes: the owner plays a Debug build, presses Ctrl+F1 on a problem, and runs `/process-new-notes` in Claude Code in the repo folder
+   (tools/devnotes/PROCESS.md). The window's drawing has never run in a real window: the first note is also its first test.
+3. Fix what the checks and notes turn up, then tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
+4. Later, by choice: B-09 Left Behind ladder at tiers 4-5 (code lever), B-10 tier-5 pairings and draws, layout 2 re-measure (A-06), the Directorate
+   siege knob and Left Behind v Expedition loss tables (rest of A-11), more QoL (needs sim commands), the two M-28 parts left out (D-409).
 
 ## Half-finished work
-- Nothing in code. Cluster outputs: /work/out/{sk65a,sk65x,ms65,hc65,sw65,mc65,mc65o} (scripts k3s-cluster `claude/rts/s65/`).
+- Nothing in code. Cluster outputs under /work/out/s66* , sw66, mc66 (scripts k3s-cluster `claude/rts/s66/`; not yet committed to k3s-cluster-code).
+- Unit bark voices were picked without anyone hearing them: swap ids in tools/voice/barks.json and rerun `kokoro_batch.py --barks --force`
+  (cluster job `barks66.sh`: python:3.12-slim, torch pinned to 2.6.0) if one sounds wrong.
 
 ## Waiting on the user
-- Delete branches on GitHub after the merge: integ-s65, wp/s65-tut (the session proxy refuses deletes).
-- queen stays cordoned for Tdarr.
+- The assumptions (above), the three owner checks, and listening to the barks.
+- Delete branches on GitHub (the session proxy refuses deletes): integ-s66, exp/s66-a11k (measurement only), integ-s65, wp/s65-tut.
+- Cluster: huntsman restarted twice under full load on 2026-12-16 (22:31 and 23:03, nothing in its log before either) and was cordoned at 23:34 by
+  someone else; left cordoned. queen stays cordoned for Tdarr. Check huntsman's power brick and fan before uncordoning.
 
 ## How to run this session
+- Session 66 lessons:
+  - **Measure the shipped build first.** The 128-game table of main showed all 24 tier-3 rows in band before any change; the real problems
+    were in the ladders (tier 1 and tiers 4-5), which the tier-3 table never shows. Run ladder and cross rows at tiers 1, 2, 4, 5 next to it.
+  - **Unit buffs move every tier:** three Left Behind unit packages each pushed tier 3 15-25 points out of band. Use tier-scoped AI data for a
+    tier problem, unit numbers only for a problem that shows at every tier.
+  - **An AI quality fix is a strength change:** gap-free base sites (A-11) made its user stronger; giving it to one faction moved its rows.
+    Screen a behaviour fix per faction against the same seeds before merging it, and run the full AI.Tests after EVERY merge of helper
+    branches (a helper reported 532/532 while three Expedition tests failed on its branch).
+  - **Tier keys in matchup tables keep the campaign out of a skirmish change** (`[matchup.layoutN.<f>.<enemy>.tierN]`; layout rows apply first,
+    biome rows on top). A local one-seed game proved the matchup form equal to the faction-tier form before the cluster run.
+  - **Skip finished pieces by name** (`[ -s $OUT/r/$NAME.c$CH.md ] && exit 0` in v66.sh): a list can then be cut, reordered and resubmitted
+    under the same job name. A job name cannot be reused while the old Job object exists (immutable): `kjob.py delete` first.
+  - A 400m-CPU pod fits beside four 800m pods on a Pi (API commander games ran this way); a 150m pod fits on a full prince.
+  - Kokoro on the cluster: pin `torch==2.6.0` (newer torch has no `torch.jit.script`), `mkdir -p data/missions` for a sparse checkout.
+  - The repo is public: Actions minutes are free; CI ran on every integ-s66 push (the "minutes used up" note in s65 was wrong or stale).
+  - The laptop bridge mounts folders as `Documents--RTS_2027` etc. once a second folder with the same name is connected.
+  - Session clock: `date -u` on the laptop bridge, not the sum of sleeps (the lead's estimate was off by three hours mid-session).
+
 - Session 65 lessons:
   - **Run missions with the real AI, not only the MissionBot:** the bot sweep (SeedSweep) has no AI driver, so the tutorial's tick-0 attack
     never showed. `Game.dll --mission-check <id> <ticks> [tier]` with an idle player across every mission (k3s-cluster `claude/rts/s65/mc65.sh`,

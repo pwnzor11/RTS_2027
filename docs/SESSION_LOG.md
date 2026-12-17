@@ -1098,3 +1098,22 @@ Actions minutes used up until the monthly reset).
 **Problems / notes:** the campaign sweep's MissionBot runs without the AI driver, so it could not see D-403's bug; the new mission-check job
 (mc65) covers missions with the real AI. GitHub Actions logs and caches are refused by the session proxy; read run logs in the built-in browser.
 **Next session should:** HANDOFF "Start here".
+
+## Session 66 · 2026-12-16/17 (hands-off night: developer notes, every parked item, balance pass; release candidate)
+**Outcome:** developer notes (Debug only: Ctrl+F1 note window, `.devnotes/`, `/process-new-notes`, D-406). Parked items closed: M-19 yard sell loop
+(D-407), A-11 gap-free AI base sites for the Authority and the Directorate (D-408, D-416), M-28 sim speed-up with identical results (D-409), V-01
+unit voice barks with 72 rendered files (D-410), Q-C03-1 tanker capture in dir_11b (D-411), U-13 wave 6 with six items (D-412), V-07 and the A-10
+commander rerun (D-413), M10-27 log read (D-414). Balance pass (docs/balance/s66_session.md): the shipped tier-3 table was already in band (24
+of 24 rows at 128 games); unit-number packages rejected; Left Behind tier 1 and Directorate tiers 4-5 repaired with skirmish-only tier tables
+(D-415); 23 of 24 rows in band on the final build; unit numbers unchanged, layout 2 stays off (D-417).
+Checks: full suites on Linux (Sim 2141, AI 536, Scripting 1548, Tools 173, Net 203, Llm 237; Game all but the 28 LFS-stub asset tests in the
+cloud clone), Windows CI green on integ-s66; campaign bot sweep 166 cases, none moved; every mission with the real AI and an idle player, 180
+pieces, no script error (one idle-player outcome moved: auth_04 tier 3 Won -> Lost, 147 of 180 end hashes unchanged); final data identical game
+for game to the measured variants (29 of 29 paired pieces).
+**Decisions:** D-405..D-417. **Questions:** Q-s66-1..11, all assumptions to confirm.
+**Helpers:** Sonnet: dev notes, unit audit, A-11, dir_11b, barks; Opus: M-28; Haiku: QoL wave 6, docs. Worktrees by hand.
+**Problems / notes:** the A-11 helper's branch broke three Expedition AI tests it reported as passing: found by the lead's full run after the merges,
+and it cost two cluster rounds (the first tables ran on a build with a crippled Expedition). huntsman restarted twice under load and was cordoned
+by someone else: the night ran on the Pis and prince. Two worker restarts of the session; no work lost. Not done: Left Behind ladder at
+tiers 4-5, tier-5 pairings, draws, layout 2 re-measure, the Glass Coast half of the Directorate tier 4-5 confirm (16 games a cell).
+**Next session should:** HANDOFF "Start here".
