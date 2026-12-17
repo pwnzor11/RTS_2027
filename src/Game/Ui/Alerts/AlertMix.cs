@@ -17,6 +17,8 @@ public enum AlertCategory
     Power,
     /// <summary>Superweapon ready or launched.</summary>
     Superweapon,
+    /// <summary>S66 U-13: storage full (appended last: the names are saved).</summary>
+    Storage,
 }
 
 /// <summary>
@@ -77,6 +79,7 @@ public sealed class AlertMix : IEquatable<AlertMix>
         AlertKind.BuildingLost or AlertKind.UnitLost => AlertCategory.Losses,
         AlertKind.LowPower => AlertCategory.Power,
         AlertKind.SuperweaponReady or AlertKind.SuperweaponLaunched => AlertCategory.Superweapon,
+        AlertKind.StorageFull => AlertCategory.Storage,
         _ => AlertCategory.Production,
     };
 
@@ -99,6 +102,7 @@ public sealed class AlertMix : IEquatable<AlertMix>
         AlertCategory.Losses => "losses",
         AlertCategory.Production => "production",
         AlertCategory.Power => "power",
+        AlertCategory.Storage => "storage",
         _ => "superweapon",
     };
 
@@ -109,6 +113,7 @@ public sealed class AlertMix : IEquatable<AlertMix>
         AlertCategory.Losses => "Losses",
         AlertCategory.Production => "Production",
         AlertCategory.Power => "Low power",
+        AlertCategory.Storage => "Storage full",
         _ => "Superweapons",
     };
 

@@ -35,4 +35,6 @@ public enum AlertKind
     HarvesterIdle,
     /// <summary>S47 cnc#33: an enemy unit came into view near one of your buildings.</summary>
     EnemySpotted,
+    /// <summary>S66 U-13: the stored credits reached the storage cap (once, until they fall below 90 percent).</summary>
+    StorageFull,
 }
