@@ -16,8 +16,8 @@ public sealed class MissionAiMoveTests
 {
     private const int Ticks = 1500;
 
-    /// <summary>State hash of auth_02 at tier 3 after 1500 ticks stepped by SimHost with the mission AI, taken before the move.</summary>
-    private const ulong GoldenAuth02Tier3 = 18396407955165354555UL;
+    /// <summary>State hash of auth_02 at tier 3 after 1500 ticks stepped by SimHost with the mission AI, taken before the move; re-pinned after the S67 sim and AI changes merged.</summary>
+    private const ulong GoldenAuth02Tier3 = 3273592771848514104UL;   // S67 re-pin: was 18396407955165354555 before D-419 (held actors) and PT-46 (attack-move target) merged
 
     private static ulong RunThroughSimHost(MissionGame game)
     {

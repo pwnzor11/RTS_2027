@@ -31,12 +31,6 @@ internal static partial class CampaignWalks
         ("dir_11", 2),
         ("dir_11", 3),
         ("exp_04", 3),
-        ("lb_05", 2),
-        ("lb_06", 1),
-        ("lb_06", 2),
-        ("lb_12", 1),
-        ("lb_12", 2),
-        ("lb_12", 3),
         ("drill_raid", 1),
         ("drill_raid", 3),
         // S67: cluster walk of 8d62a2e with RTS_WALKS_NOSKIP=1; everything else at tiers 1-3 wins
