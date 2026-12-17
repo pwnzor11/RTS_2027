@@ -20,7 +20,7 @@ public static class LobbyText
     private static string DisplayNamesOrPlain(string name) => name.Replace('_', ' ');
 
     /// <summary>One slot row: "1 Alice (host) Authority T1 ready", "2 Open", "3 AI Veteran Directorate T2", "4 Closed".</summary>
-    public static string SlotLine(LobbySlotState s, int index, IReadOnlyList<string> tierNames, bool isLocal)
+    public static string SlotLine(LobbySlotState s, int index, IReadOnlyList<string> tierNames, bool isLocal, bool coIsLocal = false)
     {
         string head = (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + " ";
         string faction = SkirmishSetupScreen.FactionName(s.Slot.Faction);
@@ -32,7 +32,7 @@ public static class LobbyText
             case SlotKind.Human:
                 string who = s.Name + (s.Peer == 0 ? " (host)" : "") + (isLocal ? " (you)" : "");
                 string state = s.Peer == 0 ? "" : s.Ready ? " ready" : " not ready";
-                string co = s.HasCo ? $" + {s.CoName}{(s.CoReady ? " ready" : " not ready")}" : "";   // C-04-01: "+ co-commander name"
+                string co = s.HasCo ? $" + {s.CoName}{(coIsLocal ? " (you)" : "")}{(s.CoReady ? " ready" : " not ready")}" : "";   // C-04-01: "+ co-commander name"
                 return $"{head}{who}{co} {faction} {team}{state}";
             default:
                 string tier = tierNames[Math.Clamp(s.Slot.AiTier, 1, tierNames.Count) - 1];
@@ -43,10 +43,11 @@ public static class LobbyText
     /// <summary>
     /// C-04-03: the one human slot of a co-op lobby: "Commander Hana (host) (you) + Lieutenant Ivo". The co-commander shows only once joined.
     /// </summary>
-    public static string CoopSlotLine(LobbySlotState s, bool isLocal)
+    public static string CoopSlotLine(LobbySlotState s, bool isLocal, bool coIsLocal = false)
     {
+        // PT-84: "(you)" marks only this machine's own row: the host's name for the host, the lieutenant's name for a joiner in the slot.
         string head = $"Commander {s.Name} (host)" + (isLocal ? " (you)" : "");
-        return s.HasCo ? $"{head} + Lieutenant {s.CoName}" : head + " + Lieutenant: nobody yet";
+        return s.HasCo ? $"{head} + Lieutenant {s.CoName}" + (coIsLocal ? " (you)" : "") : head + " + Lieutenant: nobody yet";
     }
 
     /// <summary>C-04-01: "Shared slots: on" or "Shared slots: off" (the host's co-op switch).</summary>

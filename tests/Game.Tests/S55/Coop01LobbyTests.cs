@@ -91,6 +91,10 @@ public sealed class Coop01LobbyTests
             Assert.Equal("Ann", host.CoName);
             Assert.True(ann.IsShared);
             Assert.Contains("+ Ann", LobbyText.SlotLine(host, 0, new[] { "T1", "T2", "T3", "T4" }, true));
+            // PT-84: the joiner (Ann) is the lieutenant: "(you)" follows her name and the host's name is not marked
+            string joinerView = LobbyText.SlotLine(host, 0, new[] { "T1", "T2", "T3", "T4" }, isLocal: false, coIsLocal: true);
+            Assert.Contains("+ Ann (you)", joinerView);
+            Assert.DoesNotContain("(host) (you)", joinerView);
 
             // both must be ready
             Assert.False(rig.Host.CanStart(out string? why));
