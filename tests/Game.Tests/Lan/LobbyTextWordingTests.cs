@@ -17,3 +17,14 @@ public sealed class LobbyTextWordingTests
         Assert.Equal(expected, LobbyText.LeftLine(name, reason));
     }
 }
+
+/// <summary>S67 PT-87: a LAN map is named through the display-name table.</summary>
+public sealed class LobbyMapLabelTests
+{
+    [Fact]
+    public void A_curated_map_shows_its_display_name_not_its_file_stem()
+    {
+        var map = new LobbyMap("rustbelt_m2.map.toml", 0, null);
+        Assert.Equal("Rustbelt", LobbyText.MapLabel(map));
+    }
+}

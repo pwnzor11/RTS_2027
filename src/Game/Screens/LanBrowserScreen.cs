@@ -134,8 +134,8 @@ public sealed class LanBrowserScreen : IScreen
             rows.Add(new(() => LobbyText.HostLine(h), () => { if (LobbyText.CanJoin(h)) Join(h.GameEndPoint); else _status = "That game cannot be joined now."; }));
         }
 
-        rows.Add(new(() => _spectator ? "Join as: spectator" : "Join as: player", () => _spectator = !_spectator, d => _spectator = !_spectator,
-            new MenuButton("Change", () => _spectator = !_spectator)) { WidthTexts = new[] { "Join as: spectator" } });
+        rows.Add(new(() => _spectator ? "Join as a spectator" : "Join as a player", () => _spectator = !_spectator, d => _spectator = !_spectator,
+            new MenuButton("Change", () => _spectator = !_spectator)) { WidthTexts = new[] { "Join as a spectator" } });
         _addressRow = rows.Count;
         rows.Add(new(() => $"Join by IP: {_address}_  (Enter joins)", JoinTyped) { WidthTexts = new[] { "Join by IP: 255.255.255.255:65535_  (Enter joins)" } });
         rows.Add(new(() => _status.Length > 0 ? _status : "Type an address like 192.168.1.20 or 192.168.1.20:47270") { Info = true });

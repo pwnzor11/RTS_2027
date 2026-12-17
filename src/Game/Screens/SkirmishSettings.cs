@@ -211,7 +211,7 @@ public sealed record SkirmishSettings(MapChoice Map, IReadOnlyList<SkirmishSlot>
             if (s.CreditsPreset < 0 || s.CreditsPreset >= SlotOptions.CreditsPresets.Count) errors.Add($"Slot {i + 1}: unknown starting credits.");
         }
         if (!Rules.IsValid) errors.Add("Superweapon limit is out of range.");
-        if (open < MinPlayers) errors.Add("At least two slots must be open.");
+        if (open < MinPlayers) errors.Add("Open at least two player slots.");   // PT-87
         if (humans > maxHumans) errors.Add(maxHumans == 1 ? "Only one slot can be Human." : $"At most {maxHumans} slots can be Human.");
         if (open >= MinPlayers && teams.Count < 2) errors.Add("All players are on one team: there is nobody to fight.");
         if ((Map.File is null) == (Map.Generated is null)) errors.Add("Choose a map.");
