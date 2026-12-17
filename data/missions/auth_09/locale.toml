@@ -29,3 +29,16 @@
 "a9.obj.m4" = "Survey marker four: the one on no map"
 "a9.obj.stand" = "Find Fenn's old theodolite stand on the south shore"
 "a9.timer.light" = "Light fails"
+
+[voice]
+"a9.radio.start" = "voice/leader_auth_wrenfield/a9.radio.start.ogg"
+"a9.radio.fenn.start" = "voice/leader_auth_fenn/a9.radio.fenn.start.ogg"
+"a9.radio.watch1" = "voice/leader_auth_wrenfield/a9.radio.watch1.ogg"
+"a9.radio.m1" = "voice/leader_auth_fenn/a9.radio.m1.ogg"
+"a9.radio.m2" = "voice/leader_auth_fenn/a9.radio.m2.ogg"
+"a9.radio.drift" = "voice/leader_lb_calloway_ross/a9.radio.drift.ogg"
+"a9.radio.m3" = "voice/leader_auth_fenn/a9.radio.m3.ogg"
+"a9.radio.m3.wren" = "voice/leader_auth_wrenfield/a9.radio.m3.wren.ogg"
+"a9.radio.m4" = "voice/leader_auth_fenn/a9.radio.m4.ogg"
+"a9.radio.win" = "voice/leader_auth_wrenfield/a9.radio.win.ogg"
+"a9.radio.stand" = "voice/leader_auth_fenn/a9.radio.stand.ogg"

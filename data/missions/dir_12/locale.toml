@@ -30,3 +30,15 @@
 "d12.obj.listen" = "Silence the tenancy listening post on the north-west spur"
 "d12.timer.dawn" = "Dawn shift change"
 "d12.timer.seal" = "Line sealed"
+
+[voice]
+"d12.radio.thrall" = "voice/leader_dir_thrall/d12.radio.thrall.ogg"
+"d12.radio.start" = "voice/leader_dir_larkin/d12.radio.start.ogg"
+"d12.radio.fenn" = "voice/leader_auth_fenn/d12.radio.fenn.ogg"
+"d12.radio.patrol" = "voice/leader_dir_larkin/d12.radio.patrol.ogg"
+"d12.radio.cross" = "voice/leader_dir_larkin/d12.radio.cross.ogg"
+"d12.radio.hatch" = "voice/leader_dir_larkin/d12.radio.hatch.ogg"
+"d12.radio.sortie" = "voice/leader_dir_larkin/d12.radio.sortie.ogg"
+"d12.radio.wave" = "voice/leader_dir_larkin/d12.radio.wave.ogg"
+"d12.radio.listen" = "voice/leader_dir_larkin/d12.radio.listen.ogg"
+"d12.radio.win" = "voice/leader_dir_larkin/d12.radio.win.ogg"

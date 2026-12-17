@@ -24,3 +24,13 @@
 "d8.obj.alive" = "Keep at least six of the twelve alive"
 "d8.obj.notebook" = "Silence the informants and recover their notebook"
 "d8.timer.order" = "Redistribution"
+
+[voice]
+"d8.radio.order" = "voice/leader_dir_larkin/d8.radio.order.ogg"
+"d8.radio.weather" = "voice/leader_dir_larkin/d8.radio.weather.ogg"
+"d8.radio.pass" = "voice/leader_dir_larkin/d8.radio.pass.ogg"
+"d8.radio.basin" = "voice/leader_dir_larkin/d8.radio.basin.ogg"
+"d8.radio.report" = "voice/leader_dir_thrall/d8.radio.report.ogg"
+"d8.radio.silenced" = "voice/leader_dir_larkin/d8.radio.silenced.ogg"
+"d8.radio.notebook" = "voice/leader_dir_larkin/d8.radio.notebook.ogg"
+"d8.radio.win" = "voice/leader_dir_larkin/d8.radio.win.ogg"

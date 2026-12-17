@@ -22,3 +22,10 @@
 "e7.obj.harbour" = "Bring at least three tenders into the roads"
 "e7.obj.guns" = "Silence the cape howitzers"
 "e7.timer.squall" = "Squall line"
+
+[voice]
+"e7.radio.start" = "voice/leader_exp_strand/e7.radio.start.ogg"
+"e7.radio.cliffs" = "voice/leader_exp_strand/e7.radio.cliffs.ogg"
+"e7.radio.wrenfield" = "voice/leader_auth_wrenfield/e7.radio.wrenfield.ogg"
+"e7.radio.guns" = "voice/leader_exp_strand/e7.radio.guns.ogg"
+"e7.radio.win" = "voice/leader_exp_strand/e7.radio.win.ogg"

@@ -33,3 +33,18 @@
 "l10.obj.west" = "Break the west bore's hatch on the beach road"
 "l10.obj.ledger" = "Find the platform ledger in the signal hut"
 "l10.timer.cores" = "The cores are cut loose"
+
+[voice]
+"l10.radio.start" = "voice/leader_lb_calloway_ross/l10.radio.start.ogg"
+"l10.radio.vane" = "voice/leader_lb_vane/l10.radio.vane.ogg"
+"l10.radio.hint" = "voice/leader_lb_calloway_ross/l10.radio.hint.ogg"
+"l10.radio.warnnorth" = "voice/leader_lb_calloway_ross/l10.radio.warnnorth.ogg"
+"l10.radio.warnwest" = "voice/leader_lb_calloway_ross/l10.radio.warnwest.ogg"
+"l10.radio.north" = "voice/leader_lb_calloway_ross/l10.radio.north.ogg"
+"l10.radio.west" = "voice/leader_lb_calloway_ross/l10.radio.west.ogg"
+"l10.radio.northdown" = "voice/leader_lb_calloway_ross/l10.radio.northdown.ogg"
+"l10.radio.westdown" = "voice/leader_lb_calloway_ross/l10.radio.westdown.ogg"
+"l10.radio.cores" = "voice/leader_lb_calloway_ross/l10.radio.cores.ogg"
+"l10.radio.ledger" = "voice/leader_lb_vane/l10.radio.ledger.ogg"
+"l10.radio.win" = "voice/leader_lb_calloway_ross/l10.radio.win.ogg"
+"l10.radio.winvane" = "voice/leader_lb_vane/l10.radio.winvane.ogg"

@@ -24,3 +24,14 @@
 "d11.obj.beach" = "Destroy the landing depot, the billet and the hover yard"
 "d11.obj.sams" = "Silence every SAM mount on the north edge of the beachhead"
 "d11.timer.fleet" = "Carrier group"
+
+[voice]
+"d11.radio.start" = "voice/leader_dir_thrall/d11.radio.start.ogg"
+"d11.radio.lund" = "voice/leader_dir_lund/d11.radio.lund.ogg"
+"d11.radio.thrall2" = "voice/leader_dir_thrall/d11.radio.thrall2.ogg"
+"d11.radio.sam" = "voice/leader_dir_thrall/d11.radio.sam.ogg"
+"d11.radio.ship" = "voice/leader_dir_thrall/d11.radio.ship.ogg"
+"d11.radio.dredge" = "voice/leader_dir_thrall/d11.radio.dredge.ogg"
+"d11.radio.beach" = "voice/leader_dir_thrall/d11.radio.beach.ogg"
+"d11.radio.fleet" = "voice/leader_dir_thrall/d11.radio.fleet.ogg"
+"d11.radio.win" = "voice/leader_dir_thrall/d11.radio.win.ogg"

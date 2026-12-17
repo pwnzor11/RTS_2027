@@ -29,3 +29,15 @@
 "l12.obj.eyes" = "Break the fleet's eyes: the Plotting Room and both Sonar Pickets"
 "l12.obj.dark" = "Break the eyes while the dust still holds"
 "l12.timer.fleet" = "The second relief wave reaches the coast"
+
+[voice]
+"l12.radio.start" = "voice/leader_lb_calloway_ross/l12.radio.start.ogg"
+"l12.radio.tindall" = "voice/leader_lb_tindall/l12.radio.tindall.ogg"
+"l12.radio.hint" = "voice/leader_lb_calloway_ross/l12.radio.hint.ogg"
+"l12.radio.shot" = "voice/leader_lb_calloway_ross/l12.radio.shot.ogg"
+"l12.radio.kell" = "voice/leader_exp_kell/l12.radio.kell.ogg"
+"l12.radio.wasted" = "voice/leader_lb_calloway_ross/l12.radio.wasted.ogg"
+"l12.radio.eyes" = "voice/leader_lb_calloway_ross/l12.radio.eyes.ogg"
+"l12.radio.dark" = "voice/leader_lb_tindall/l12.radio.dark.ogg"
+"l12.radio.patrol" = "voice/leader_lb_calloway_ross/l12.radio.patrol.ogg"
+"l12.radio.win" = "voice/leader_lb_calloway_ross/l12.radio.win.ogg"

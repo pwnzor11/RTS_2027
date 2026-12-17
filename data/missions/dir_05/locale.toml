@@ -22,3 +22,13 @@
 "d5.obj.home" = "Bring the shift back to the hatch before dawn"
 "d5.obj.sappers" = "Bring both sappers home alive"
 "d5.timer.dawn" = "Dawn"
+
+[voice]
+"d5.radio.lullaby" = "voice/leader_dir_larkin/d5.radio.lullaby.ogg"
+"d5.radio.start" = "voice/leader_dir_larkin/d5.radio.start.ogg"
+"d5.radio.plant1" = "voice/leader_dir_larkin/d5.radio.plant1.ogg"
+"d5.radio.alarm1" = "voice/leader_dir_larkin/d5.radio.alarm1.ogg"
+"d5.radio.plant2" = "voice/leader_dir_larkin/d5.radio.plant2.ogg"
+"d5.radio.alarm2" = "voice/leader_dir_larkin/d5.radio.alarm2.ogg"
+"d5.radio.dark" = "voice/leader_dir_larkin/d5.radio.dark.ogg"
+"d5.radio.win" = "voice/leader_dir_larkin/d5.radio.win.ogg"

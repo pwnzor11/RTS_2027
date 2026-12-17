@@ -26,3 +26,13 @@
 "e10.obj.out" = "Get the party back to the south beach"
 "e10.obj.cores" = "Find out what is left of the gantry test stand"
 "e10.timer.launch" = "The launch waits"
+
+[voice]
+"e10.radio.start" = "voice/leader_exp_strand/e10.radio.start.ogg"
+"e10.radio.roque" = "voice/leader_exp_roque/e10.radio.roque.ogg"
+"e10.radio.site" = "voice/leader_exp_strand/e10.radio.site.ogg"
+"e10.radio.cores" = "voice/leader_exp_roque/e10.radio.cores.ogg"
+"e10.radio.open" = "voice/leader_exp_strand/e10.radio.open.ogg"
+"e10.radio.watch" = "voice/leader_exp_strand/e10.radio.watch.ogg"
+"e10.radio.loaded" = "voice/leader_exp_strand/e10.radio.loaded.ogg"
+"e10.radio.win" = "voice/leader_exp_strand/e10.radio.win.ogg"

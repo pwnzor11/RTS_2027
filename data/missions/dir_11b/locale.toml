@@ -28,3 +28,17 @@
 "d11b.obj.take" = "Optional: take a tanker with sappers from the west-shore shallows"
 "d11b.obj.farms" = "Destroy both tank farms at the beachhead"
 "d11b.timer.convoy" = "First convoy"
+
+[voice]
+"d11b.radio.start" = "voice/leader_dir_thrall/d11b.radio.start.ogg"
+"d11b.radio.lund" = "voice/leader_dir_lund/d11b.radio.lund.ogg"
+"d11b.radio.thrall2" = "voice/leader_dir_thrall/d11b.radio.thrall2.ogg"
+"d11b.radio.convoy1" = "voice/leader_dir_thrall/d11b.radio.convoy1.ogg"
+"d11b.radio.convoy2" = "voice/leader_dir_thrall/d11b.radio.convoy2.ogg"
+"d11b.radio.convoy3" = "voice/leader_dir_thrall/d11b.radio.convoy3.ogg"
+"d11b.radio.board" = "voice/leader_dir_thrall/d11b.radio.board.ogg"
+"d11b.radio.taken" = "voice/leader_dir_thrall/d11b.radio.taken.ogg"
+"d11b.board_full" = "voice/leader_dir_thrall/d11b.board_full.ogg"
+"d11b.radio.lund_taken" = "voice/leader_dir_lund/d11b.radio.lund_taken.ogg"
+"d11b.radio.win" = "voice/leader_dir_thrall/d11b.radio.win.ogg"
+"d11b.radio.lost" = "voice/leader_dir_thrall/d11b.radio.lost.ogg"

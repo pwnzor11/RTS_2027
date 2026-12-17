@@ -29,3 +29,17 @@
 "l8b.obj.speaker" = "Bring the old Kettle's loudspeaker truck home to the camp"
 "l8b.timer.column" = "The next column crosses the ford"
 "l8b.timer.rout" = "The last column holds the Flat or routs"
+
+[voice]
+"l8b.radio.start" = "voice/leader_lb_calloway_ross/l8b.radio.start.ogg"
+"l8b.radio.tindall" = "voice/leader_lb_tindall/l8b.radio.tindall.ogg"
+"l8b.radio.relief" = "voice/leader_lb_calloway_ross/l8b.radio.relief.ogg"
+"l8b.radio.hint" = "voice/leader_lb_calloway_ross/l8b.radio.hint.ogg"
+"l8b.radio.wave1" = "voice/leader_lb_calloway_ross/l8b.radio.wave1.ogg"
+"l8b.radio.wave2" = "voice/leader_lb_calloway_ross/l8b.radio.wave2.ogg"
+"l8b.radio.wave3" = "voice/leader_lb_calloway_ross/l8b.radio.wave3.ogg"
+"l8b.radio.wave4" = "voice/leader_lb_calloway_ross/l8b.radio.wave4.ogg"
+"l8b.radio.kettle" = "voice/leader_lb_tindall/l8b.radio.kettle.ogg"
+"l8b.radio.speaker" = "voice/leader_lb_tindall/l8b.radio.speaker.ogg"
+"l8b.radio.win" = "voice/leader_lb_calloway_ross/l8b.radio.win.ogg"
+"l8b.radio.winnames" = "voice/leader_lb_tindall/l8b.radio.winnames.ogg"
