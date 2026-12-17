@@ -39,4 +39,6 @@ public enum AlertKind
     StorageFull,
     /// <summary>PT-47 / PT-8 (D-426, D-423): the no-rebuild clock started: the player has nothing that can build again and loses in 2 minutes.</summary>
     NoRebuildClock,
+    /// <summary>PT-53 (D-424): some of the player's units stand in fallout from the player's own superweapon.</summary>
+    OwnFallout,
 }

@@ -27,6 +27,7 @@ public sealed partial class Simulation
             Superweapons = SuperweaponViews(player),   // M3-13
             Supply = SupplyViewFor(player),            // SUP-1
             NoRebuildSecondsLeft = NoRebuildSecondsLeft(player),   // PT-47
+            OwnFalloutUnits = OwnFalloutUnits(player),             // PT-53
         };
     }
 

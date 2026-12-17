@@ -19,6 +19,7 @@ public sealed class AlertDeriver
     private readonly Func<UnitView, bool> _isHarvester;
     private readonly Func<byte, bool> _isEnemy;
     private bool _noRebuildRunning;   // PT-47: latched while the no-rebuild clock runs, so its alert is raised once per run of the clock
+    private long _ownFalloutTick = long.MinValue / 2;   // PT-53: when "own fallout" was last raised
     private bool _storageFull;   // S66 U-13: latched once "Storage full" is raised; re-armed below 90 percent of the cap
 
     /// <summary>
@@ -154,7 +155,8 @@ public sealed class AlertDeriver
     }
 
     /// <summary>
-    /// PT-47 / PT-8: "No way to rebuild" once when the no-rebuild clock starts (re-armed when it stops).
+    /// PT-47 / PT-8 / PT-53: "No way to rebuild" once when the no-rebuild clock starts (re-armed when it stops), and "Your units are in your
+    /// own fallout" while units of the local player stand in fallout from the player's own superweapon (rate limited by the alert interval).
     /// </summary>
     private void DeriveWarnings(PlayerHud? hud, int tick, List<GameAlert> alerts)
     {
@@ -165,6 +167,12 @@ public sealed class AlertDeriver
             _noRebuildRunning = true;
         }
         else _noRebuildRunning = false;
+
+        if (hud.OwnFalloutUnits > 0 && tick - _ownFalloutTick >= AlertInfo.IntervalTicks(AlertKind.OwnFallout))
+        {
+            _ownFalloutTick = tick;
+            alerts.Add(new GameAlert(AlertKind.OwnFallout, tick));
+        }
     }
 
     private static bool NearOwnBuilding(SimSnapshot s, byte me, LeptonCoord p)

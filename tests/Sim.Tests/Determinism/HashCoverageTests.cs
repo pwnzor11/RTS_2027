@@ -191,6 +191,7 @@ public class HashCoverageTests
         ["Simulation._auraBestRepair"] = "scratch of RecomputeAuras (M-28 finish): per-slot best-of folds, zeroed and refilled on every 10-tick recompute and only read by it; derived, never saved or hashed",
         ["Simulation._useTickPos"] = "true only between RunMissions and the end of RunCombat; false when a hash or save is taken",
         ["Simulation._killers"] = "this tick's lethal-hit warheads for the renderer (M10-14b): cleared with _fx at the start of every Step, only read to fill FxEvent.Warhead; derived output, not state",
+        ["Simulation._ownBlasts"] = "PT-53 (D-424): where each player's own radiation blasts landed, read only by PlayerHud.OwnFalloutUnits for a warning; never feeds the sim, so a loaded game just forgets old blasts",
         ["Simulation._superweaponShots"] = "S45 C-05: the superweapon shots accepted this tick, for the mission host: cleared with _fx at the start of every Step and only read after it; derived output, not state",
         ["Simulation._fx"] = "this tick's effects events for the renderer (M2-19): cleared at the start of every Step and only read after it; derived output, not state",
         // SlotArray (inside every store)

@@ -70,6 +70,9 @@ public sealed record PlayerHud(int Cash, int Stored, int StorageCap, int PowerOu
     /// builder or harvester), else 0. Skirmish and AI matches only.</summary>
     public int NoRebuildSecondsLeft { get; init; }
 
+    /// <summary>PT-53 (D-424): how many of the player's units stand in fallout from the player's own superweapon and can be hurt by it.</summary>
+    public int OwnFalloutUnits { get; init; }
+
     /// <summary>M3-13: the player's own superweapon buildings with their charge, in building slot order (never null).</summary>
     public IReadOnlyList<SuperweaponView> Superweapons { get; init; } = Array.Empty<SuperweaponView>();
 }
