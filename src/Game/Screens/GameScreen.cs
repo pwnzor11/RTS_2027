@@ -341,6 +341,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             mission._groups.Restore(loaded.Header.ControlGroups);
             mission._sampler.Restore(loaded.Timeline);   // U-09
             mission._startCueDone = true;
+            if (!loaded.Header.Coop && CampaignFlow.IsUntakenSave(services, game)) mission.ShowNotice(CampaignFlow.UntakenNotice);   // PT-5
             return mission;
         }
 
@@ -365,6 +366,13 @@ public sealed class GameScreen : IScreen, IFocusPausable
         _missionGame = game;
         IsGameOver = () => game.IsOver;
     }
+
+    // PT-5: a notice that waits for the first frame of this screen (the toast needs the game clock).
+    private string? _pendingNotice;
+    private const int NoticeMs = 6000;
+
+    /// <summary>PT-5: shows a one-line notice on this game screen from its first frame.</summary>
+    public void ShowNotice(string text) => _pendingNotice = text;
 
     /// <summary>Creates the --demo screen: fabricated orbiting units, no simulation.</summary>
     public static GameScreen CreateDemo(GameServices services) =>
@@ -522,6 +530,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     public void Update(InputFrame input, GameTime t)
     {
         _nowMs = (long)t.TotalGameTime.TotalMilliseconds;   // M11-10c: clock for the double-tap rules
+        if (_pendingNotice is { } notice) { _pendingNotice = null; _toast.Show(notice, _nowMs, NoticeMs); }   // PT-5: shown from the first frame
         if (_lan is not null && !ReferenceEquals(_s.Screens.Top, this))
         {
             // M9: a menu is open over the match (LanCover); the match keeps running for everyone, but this screen takes no input
