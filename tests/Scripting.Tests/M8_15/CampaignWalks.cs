@@ -598,7 +598,7 @@ internal static partial class CampaignWalks
     {
         var camp = new CellCoord(41, 27);
         var pad = new List<CellCoord>();
-        for (int y = 24; y <= 29; y++) for (int x = 19; x <= 27; x++) pad.Add(new CellCoord(x, y));
+        for (int y = 24; y <= 30; y++) for (int x = 19; x <= 30; x++) pad.Add(new CellCoord(x, y));
         Need(bot.BuildAndPlace("dir_smelter_vent", pad, 2500), bot, "smelter vent");
         Need(bot.RunUntilObjective("smelter", bot.Sim.Tick + 200), bot, "smelter objective");
         // defenders first: the north patrol lands at tick 1800 and the rail gang at 3600

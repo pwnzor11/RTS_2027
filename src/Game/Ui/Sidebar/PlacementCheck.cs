@@ -75,6 +75,10 @@ public static class PlacementCheck
         PlacementResult.SealsRegion => "Would seal off an area",
         PlacementResult.OutsideBeachhead => "Outside your beachhead",
         PlacementResult.StoreFull => "Too many buildings",   // M13-07
+        PlacementResult.OnDock => "Blocks a refinery dock",   // PT-6
+        PlacementResult.OnExit => "Blocks a factory exit",
+        PlacementResult.DockCovered => "Its dock would be blocked",
+        PlacementResult.ExitCovered => "Its exit would be blocked",
         _ => worst switch
         {
             CellProblem.Water => "Not on water",

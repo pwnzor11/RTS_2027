@@ -82,7 +82,7 @@ public sealed class S48Dir06Tests
         foreach (string id in new[] { "dir_assembly_bore", "dir_cistern", "dir_bunk_gallery", "dir_rocket_truck" }) Assert.False(CanBuild(m.Sim, id), id);
 
         var pad = new List<CellCoord>();
-        for (int y = 24; y <= 29; y++) for (int x = 19; x <= 27; x++) pad.Add(new CellCoord(x, y));
+        for (int y = 24; y <= 30; y++) for (int x = 19; x <= 30; x++) pad.Add(new CellCoord(x, y));
         Assert.True(bot.BuildAndPlace("dir_smelter_vent", pad, 2500), bot.Diagnostics());
         Assert.True(bot.RunUntilObjective("smelter", bot.Sim.Tick + 200), bot.Diagnostics());
         foreach (string id in new[] { "dir_assembly_bore", "dir_cistern", "dir_bunk_gallery" }) Assert.True(CanBuild(m.Sim, id), id);

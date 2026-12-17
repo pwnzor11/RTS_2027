@@ -17,4 +17,12 @@ public enum PlacementResult : byte
     OutsideBeachhead = 4,
     /// <summary>M13-07: the shared building store (walls and gates count) has no free slot.</summary>
     StoreFull = 5,
+    /// <summary>PT-6: the footprint would cover a refinery's dock cell.</summary>
+    OnDock = 6,
+    /// <summary>PT-6: the footprint would cover a factory's exit cell.</summary>
+    OnExit = 7,
+    /// <summary>PT-6: this refinery's own dock cell would sit under a building.</summary>
+    DockCovered = 8,
+    /// <summary>PT-6: this factory's own exit cell would sit under a building.</summary>
+    ExitCovered = 9,
 }
