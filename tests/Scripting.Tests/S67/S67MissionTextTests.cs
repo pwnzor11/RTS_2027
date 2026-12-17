@@ -63,4 +63,13 @@ public sealed class S67MissionTextTests
         Assert.DoesNotContain("Walk past", dark);
         Assert.Contains("Break them all", dark);
     }
+
+    [Fact]
+    public void Auth_10_brigadier_speaks_on_the_radio_and_is_not_on_the_beach()   // PT-119
+    {
+        Assert.DoesNotContain("going in with you", Text("auth_10", "a10.radio.start"));
+        Assert.Contains("on the radio", Text("auth_10", "a10.radio.start"));
+        string briefing = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "auth_10", "briefing.md"));
+        Assert.DoesNotContain("GOES IN PERSON", briefing);
+    }
 }
