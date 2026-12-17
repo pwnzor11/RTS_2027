@@ -139,4 +139,12 @@ public sealed class S67MissionTextTests
         Assert.Contains("Actor.Count(0, \"exp_anchorage\") >= 1", script);
         Assert.Contains("\"e2.win.gone\"", script);
     }
+
+    [Fact]
+    public void Exp_08b_mast_operators_slot_is_Directorate_so_the_mast_is_a_Directorate_building()   // PT-128
+    {
+        MissionDef def = MissionSession.Create(TestData.DataDir, "exp_08b").Def;
+        Assert.Equal("directorate", def.Players[2].Faction);
+        Assert.Equal("neutral", def.Players[2].Role);
+    }
 }
