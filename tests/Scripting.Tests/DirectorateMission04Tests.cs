@@ -55,6 +55,36 @@ public sealed class DirectorateMission04Tests
         Assert.Empty(m.Def.Next);   // the finale has no next mission
     }
 
+    /// <summary>PT-1: a shot in the gap before the script's own charge timer (tick 3050) counts; the old script lost at tick 3000.</summary>
+    [Fact]
+    public void A_shot_before_the_charge_timer_wins()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, "dir_04");
+        m.Host.SetDifficulty(2);
+        var bot = new MissionBot(m);
+        bot.Idle(3000);
+        bot.Send(CommandKind.Special, Device(bot.Sim), Ridge, 0);
+        bot.Idle(200);
+        Assert.Empty(m.Host.Errors);
+        Assert.Equal(MissionOutcome.Won, m.Host.Outcome);
+    }
+
+    /// <summary>PT-40: the command post killed by the player's own units after the charge is a loss, not a Sunrise win.</summary>
+    [Fact]
+    public void Command_post_killed_by_units_after_the_charge_is_not_a_sunrise_win()
+    {
+        MissionSession m = MissionSession.Create(TestData.DataDir, "dir_04");
+        m.Host.SetDifficulty(2);
+        var bot = new MissionBot(m);
+        bot.Idle(3100);
+        for (int i = 0; i < 6; i++) bot.Train("dir_conscript");
+        bot.Idle(200);
+        bot.OrderAll(CommandKind.AttackMove, Ridge);
+        bot.Idle(5000);
+        Assert.Empty(m.Host.Errors);
+        Assert.NotEqual(MissionOutcome.Won, m.Host.Outcome);
+    }
+
     [Theory]
     [InlineData(1)]
     [InlineData(3)]
