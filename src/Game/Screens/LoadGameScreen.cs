@@ -35,7 +35,7 @@ public static class LoadGameScreen
         try
         {
             LoadedGame loaded = GameLoader.Load(save.Path, s.RulesDir);
-            GameScreen screen = GameScreen.CreateFromSave(s, loaded);
+            GameScreen screen = GameScreen.CreateFromSave(s, loaded, save.Path);
             s.Screens.Push(screen);
         }
         catch (Exception e) when (ScreenGuard.IsDataError(e))   // S18 GS-10: not only SaveLoadException (a map or mission file can be damaged too)
