@@ -835,7 +835,11 @@ public sealed class GameScreen : IScreen, IFocusPausable
                     _sampler.Timeline, restartable: false, retry: _lan.CanRetry ? RetryCoop : null)));   // C-04-04: the co-op host may retry after a loss
                 return;
             }
-            _s.Screens.Push(new GameOverScreen(_s, _restart, GameOverHeadline(), table, _spectatorMode, () => _sim?.SaveReplay(), _sampler.Timeline));
+            // S66 U-13: a single-player skirmish also offers Play again with the same settings and a new seed.
+            Func<IScreen>? again = _skirmishMode && !_spectatorMode && _mission is null && Skirmish is { } current
+                ? () => CreateSkirmish(_s, current.WithNewSeed(NewGameSeed())) : null;
+            _s.Screens.Push(new GameOverScreen(_s, _restart, GameOverHeadline(), table, _spectatorMode, () => _sim?.SaveReplay(), _sampler.Timeline,
+                playAgain: again));
         }
     }
 
@@ -1014,6 +1018,9 @@ public sealed class GameScreen : IScreen, IFocusPausable
     private readonly List<ViewActor> _idleFactories = new();
     private readonly List<GameAlert> _idleAlerts = new();
     private EntityId _lastIdleHarvester, _lastIdleFactory;
+
+    // S66 U-13: a seed for a new game, drawn when the player picks Play again. Front end only: the game then runs from that seed as any other.
+    private static ulong NewGameSeed() => (ulong)Random.Shared.NextInt64(1, long.MaxValue);
 
     private void UpdateIdle(InputFrame input, bool typing)
     {

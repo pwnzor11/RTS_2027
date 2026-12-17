@@ -23,6 +23,13 @@ public sealed record SkirmishSettings(MapChoice Map, IReadOnlyList<SkirmishSlot>
     /// <summary>QOL-07 (D-313): the opt-in match rules (superweapon limit, reveal map); the default is today's game. Written into <c>SimSetup</c>.</summary>
     public MatchRules Rules { get; init; } = MatchRules.Default;
 
+    /// <summary>S66 U-13: the same setup with a new seed: the simulation and AI seed, and the generated map's seed when the map is generated.</summary>
+    public SkirmishSettings WithNewSeed(ulong seed)
+    {
+        MapChoice map = Map.Generated is { } g ? Map with { Generated = g with { Seed = seed } } : Map;
+        return this with { Map = map, SimSeed = seed };
+    }
+
     /// <summary>Most slots a skirmish has.</summary>
     public const int MaxSlots = 4;
 

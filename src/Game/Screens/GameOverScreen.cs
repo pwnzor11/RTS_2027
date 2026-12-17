@@ -21,6 +21,9 @@ public sealed class GameOverScreen : IScreen
     private Point _mouse;
     private bool _copied;   // S58: the "Copy result" row says so once it worked
 
+    /// <summary>S66 U-13: the item that restarts with the same settings and a new seed.</summary>
+    public const string PlayAgainText = "Play again (same settings, new seed)";
+
     /// <summary>Creates the screen. <paramref name="restart"/> builds a fresh game screen.</summary>
     /// <param name="services">Shared services.</param>
     /// <param name="restart">Builds a fresh game screen for Restart.</param>
@@ -31,9 +34,10 @@ public sealed class GameOverScreen : IScreen
     /// <param name="timeline">M10-17: the match samples; when given the menu gets a Graphs item.</param>
     /// <param name="retry">C-04-04: the co-op host's "Retry" after a lost mission (restarts the same mission for both peers); null = no such item.</param>
     /// <param name="restartable">M9: false after a LAN match, which cannot be restarted or watched again: the menu has no Restart item.</param>
+    /// <param name="playAgain">S66 U-13: a fresh game with the same settings and a new seed, next to Restart; null = no such item.</param>
     public GameOverScreen(GameServices services, Func<IScreen> restart, string? headline = null,
         IReadOnlyList<string>? statsLines = null, bool spectator = false, Action? saveReplay = null, MatchTimeline? timeline = null,
-        bool restartable = true, Action? retry = null)
+        bool restartable = true, Action? retry = null, Func<IScreen>? playAgain = null)
     {
         _s = services;
         Title = headline ?? "Game over";
@@ -51,6 +55,7 @@ public sealed class GameOverScreen : IScreen
         else
         {
             if (restartable) items.Add(new MenuItem(() => "Restart", () => GameFlow.Restart(_s, restart)));
+            if (restartable && playAgain is not null) items.Add(new MenuItem(() => PlayAgainText, () => GameFlow.Restart(_s, playAgain)));   // S66 U-13
             if (retry is not null) items.Add(new MenuItem(() => Rts.Game.Lan.CoopText.Retry, retry));
             items.Add(new MenuItem(() => "Quit to menu", () => GameFlow.QuitToMenu(_s)));
         }
