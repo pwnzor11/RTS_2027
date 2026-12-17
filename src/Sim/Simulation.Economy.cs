@@ -103,6 +103,16 @@ public sealed partial class Simulation
         Queue(_units, i, MissionKind.Return, default, default);
     }
 
+    /// <summary>S67 (D-419): true for a neutral slot (team <see cref="Teams.Neutral"/>) and for a mission slot only the script drives (<see cref="IScriptOnlyPlayers"/>).</summary>
+    private bool IsScriptOnly(byte player)
+    {
+        if (_players.IsNeutral(player)) return true;
+        IReadOnlyList<ISimExtension>? ext = Setup.Extensions;
+        if (ext is null) return false;
+        for (int e = 0; e < ext.Count; e++) if (ext[e] is IScriptOnlyPlayers s && s.IsScriptOnly(player)) return true;
+        return false;
+    }
+
     /// <summary>Ticks a harvester must stand idle (Guard, nothing queued) before it resumes harvesting by itself (M13-32).</summary>
     internal const int HarvesterIdleResumeTicks = SimConstants.TicksPerSecond * 3;
 
@@ -130,6 +140,7 @@ public sealed partial class Simulation
                     continue;
                 }
             }
+            if (IsScriptOnly(_units.Player[i])) continue;   // S67 (D-419): a neutral player's harvesters (a mission's convoy scrapers) never start work on their own
             if (_units.Mission[i] != MissionKind.None || _units.NextMission[i] != MissionKind.None)
             {   // M13-32: an idle harvester (Guard, nothing queued, nothing to carry, no waypoints) resumes work after 3 seconds
                 if (_units.Mission[i] != MissionKind.Guard || _units.NextMission[i] != MissionKind.None || _economy.NoRefinery[i] != 0 || _tunnels.VehicleLayer[i] != ActorLayer.Surface)

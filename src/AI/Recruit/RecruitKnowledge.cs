@@ -39,6 +39,13 @@ internal sealed class RecruitKnowledge
     public readonly List<ViewActor> Utility = new();
     /// <summary>M7-10: own aircraft docked in a carrier's hangar (hidden, cannot be ordered like army). Empty for other factions.</summary>
     public readonly List<ViewActor> Hangar = new();
+    /// <summary>S67 (D-419): the actors the mission script owns, or null (skirmish, or a mission host with none). Set by the AI before each decision.</summary>
+    public IHeldActors? Held;
+    /// <summary>S67 (D-419): own script-held units and harvesters. Not in any list above (never ordered); they still fight where they stand.</summary>
+    public readonly List<ViewActor> HeldUnits = new();
+    /// <summary>S67 (D-419): true when the script owns this building (it is never sold).</summary>
+    public bool IsHeld(ViewActor a) => Held is not null && Held.IsHeld(a.Kind, a.Id);
+
     public int[] BuildingCount = Array.Empty<int>();
     public CellCoord Yard;
     public bool HaveYard;
@@ -50,6 +57,10 @@ internal sealed class RecruitKnowledge
         Rules = view.Rules;
         view.CopyOwn(Own);
         view.CopyVisible(Visible);
+        HeldUnits.Clear();
+        if (Held is not null)
+            for (int i = Own.Count - 1; i >= 0; i--)   // S67 (D-419): script-held units are taken out of the AI's own list: no gather, wave, harvest or retreat order reaches them
+                if (Own[i].Kind != ActorKind.Building && Held.IsHeld(Own[i].Kind, Own[i].Id)) { HeldUnits.Add(Own[i]); Own.RemoveAt(i); }
         Buildings.Clear(); Army.Clear(); Harvesters.Clear(); Bores.Clear(); Support.Clear(); Garrisoned.Clear(); PackedRigs.Clear(); Salvagers.Clear(); Fleet.Clear(); Utility.Clear(); Hangar.Clear();
         if (BuildingCount.Length != Rules.Buildings.Count) BuildingCount = new int[Rules.Buildings.Count];
         Array.Clear(BuildingCount);

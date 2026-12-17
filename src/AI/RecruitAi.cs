@@ -236,6 +236,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         }
         _military.MissionBot = true;   // S22: a mission AI (the driver reads script hooks) never mops up: campaign behaviour unchanged
         _hookAttack = hooks.AttackCell; _hookDefend = hooks.DefendCell;
+        _k.Held = hooks.Held;   // S67 (D-419): script-owned actors are never sold or ordered
         if (hooks.WaveSeq > _servedWaveSeq)
         {
             _servedWaveSeq = hooks.WaveSeq;

@@ -758,10 +758,41 @@ internal static partial class CampaignWalks
         var crossing = new CellCoord(34, 16);
         for (int t = 0; t < limit && !bot.Sim.GameOver; t += 100)
         {
-            CellCoord? foe = bot.Done("scrapers") ? NearestEnemyUnit(bot.Sim, crossing, 1) : null;
-            bot.OrderAll(CommandKind.AttackMove, foe ?? crossing);
+            // S67 (D-419): the convoy's slot is neutral, so nobody auto-fires on it: the player gives direct attack orders on the nearest convoy unit
+            AttackNearestOf(bot, 1, crossing);
             bot.Idle(99);
         }
+    }
+
+    /// <summary>S67: every armed unit and soldier of the bot's player gets a direct Attack order on the unit of <paramref name="enemy"/> nearest to
+    /// <paramref name="from"/> (a neutral slot is never fired on by itself); with no such unit they attack-move to <paramref name="from"/>. Runs one tick.</summary>
+    private static void AttackNearestOf(MissionBot bot, byte enemy, CellCoord from)
+    {
+        Simulation s = bot.Sim;
+        EntityId target = default; ActorKind tk = ActorKind.Vehicle; CellCoord tc = from; long best = long.MaxValue;
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == enemy && s.Units.Health[i] > 0)
+            {
+                CellCoord c = s.Units.Position[i].ToCell();
+                long d = (long)(c.X - from.X) * (c.X - from.X) + (long)(c.Y - from.Y) * (c.Y - from.Y);
+                if (d < best) { best = d; target = s.Units.Slots.IdOf(i); tk = ActorKind.Vehicle; tc = c; }
+            }
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+            if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == enemy && s.Infantry.Health[i] > 0)
+            {
+                CellCoord c = s.Infantry.Position[i].ToCell();
+                long d = (long)(c.X - from.X) * (c.X - from.X) + (long)(c.Y - from.Y) * (c.Y - from.Y);
+                if (d < best) { best = d; target = s.Infantry.Slots.IdOf(i); tk = ActorKind.Infantry; tc = c; }
+            }
+        if (target.IsNone) { bot.OrderAll(CommandKind.AttackMove, from); return; }
+        var cmds = new List<Command>();
+        for (int i = 1; i < s.Units.Capacity; i++)
+            if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Setup.Rules.Vehicles[s.Units.TypeIndex[i]].PrimaryWeapon >= 0)
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Attack, s.Units.Slots.IdOf(i), target, tc, (int)ActorKind.Vehicle | ((int)tk << 8)));
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+            if (s.Infantry.Slots.IsIndexAlive(i) && s.Infantry.Player[i] == 0)
+                cmds.Add(new Command(s.Tick, 0, bot.NextSeq(), CommandKind.Attack, s.Infantry.Slots.IdOf(i), target, tc, (int)ActorKind.Infantry | ((int)tk << 8)));
+        bot.Step(cmds);
     }
 
     /// <summary>
@@ -866,7 +897,7 @@ internal static partial class CampaignWalks
                     CellCoord c = s.Units.Position[i].ToCell();
                     if (c.X < best) { best = c.X; car = c; }
                 }
-                bot.OrderAll(CommandKind.AttackMove, car ?? new CellCoord(47, 26));   // S49: the band waits east of the Yard dock, not on its lanes
+                bot.OrderAll(CommandKind.AttackMove, car ?? NearestEnemyUnit(s, new CellCoord(47, 26), 1) ?? new CellCoord(47, 26));   // S49: the band waits east of the Yard dock, not on its lanes; S67 (D-419): the cars stay on the rails now, so once they are down the band goes for the scouts
             }
             if (t % 40 == 0)
             {

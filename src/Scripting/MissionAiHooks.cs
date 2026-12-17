@@ -10,7 +10,7 @@ namespace Rts.Scripting;
 /// M8-06: adapts the mission host's hashed <see cref="AiHookState"/> to the AI's <see cref="IMissionAiHooks"/> (src/AI cannot see src/Scripting).
 /// Read-only: it resolves zone names to centre cells and tiers to profiles, and never writes the host (D-051).
 /// </summary>
-public sealed class MissionAiHooks : IMissionAiHooks
+public sealed class MissionAiHooks : IMissionAiHooks, IHeldActors
 {
     private readonly MissionHost _host;
     private readonly IReadOnlyList<DifficultyProfile> _tiers;
@@ -31,9 +31,15 @@ public sealed class MissionAiHooks : IMissionAiHooks
     public AiHooks Read(byte player)
     {
         AiHookState s = _host.AiHookOf(player);
-        if (s == AiHookState.None) return AiHooks.None;
-        return new AiHooks(Centre(s.AttackZone), Centre(s.DefendZone), s.Tier, s.WaveSeq, s.WaveId, Centre(s.WaveZone));
+        if (s == AiHookState.None) return AiHooks.None with { Held = this };
+        return new AiHooks(Centre(s.AttackZone), Centre(s.DefendZone), s.Tier, s.WaveSeq, s.WaveId, Centre(s.WaveZone), this);
     }
+
+    /// <inheritdoc />
+    public IHeldActors? Held => this;
+
+    /// <summary>S67 (D-419): script-owned actors (see <see cref="MissionHost.IsHeld"/>).</summary>
+    public bool IsHeld(ActorKind kind, EntityId id) => _host.IsHeld(kind, id);
 
     /// <inheritdoc />
     public bool Ready => _host.Initialised;
