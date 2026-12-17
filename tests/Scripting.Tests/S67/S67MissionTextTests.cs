@@ -147,4 +147,25 @@ public sealed class S67MissionTextTests
         Assert.Equal("directorate", def.Players[2].Faction);
         Assert.Equal("neutral", def.Players[2].Role);
     }
+
+    [Fact]
+    public void Tutorial_text_names_the_Structures_tab_and_drops_the_fixed_E_key()   // PT-94
+    {
+        Assert.DoesNotContain("Structure tab", Text("tut_01", "step.power"));
+        Assert.Contains("Structures tab", Text("tut_01", "step.power"));
+        Assert.DoesNotContain("(E)", Text("tut_01", "step.train"));
+        Assert.DoesNotContain("(E)", Text("tut_01", "hint.train"));
+        string briefing = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "tut_01", "briefing.md"));
+        Assert.Contains("OBJECTIVE LIST ON THE LEFT", briefing);   // PT-103
+        Assert.DoesNotContain("OBJECTIVE LIST ON THE RIGHT", briefing);
+    }
+
+    [Fact]
+    public void Hold_drill_briefing_gives_the_player_two_power_plants()   // PT-94
+    {
+        // drill_hold/mission.toml places two player-0 auth_power actors (cells 11,17 and 17,18).
+        string briefing = File.ReadAllText(Path.Combine(TestData.DataDir, "missions", "drill_hold", "briefing.md"));
+        Assert.Contains("two power plants", briefing);
+        Assert.DoesNotContain("and a power plant.", briefing);
+    }
 }
