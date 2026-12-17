@@ -296,11 +296,24 @@ public sealed partial class Simulation
         return false;
     }
 
+    /// <summary>
+    /// What selling a building of this type pays back: the sell share of its price, but never more than its price less the price of
+    /// the unit it came with (M-19, s66: a 600 Left Behind yard came with a free 600 Gleaner and paid 300 back, so placing and
+    /// selling yards made harvesters at half price). Integer maths only.
+    /// </summary>
+    public int SellRefund(BuildingType bt)
+    {
+        int refund = (int)((long)Setup.Rules.Economy.SellRefundPermille * bt.Cost / 1000);
+        if (bt.FreeUnit >= 0 && bt.FreeUnit < Setup.Rules.Vehicles.Count)
+            refund = Math.Min(refund, Math.Max(0, bt.Cost - Setup.Rules.Vehicles[bt.FreeUnit].Cost));
+        return refund;
+    }
+
     private void ApplySell(Command c)
     {
         if (!_buildings.Slots.IsAlive(c.Subject) || _buildings.Player[c.Subject.Index] != c.Player) return;
         BuildingType bt = BuildingTypeAt(c.Subject.Index);
-        Refund(c.Player, (int)((long)Setup.Rules.Economy.SellRefundPermille * bt.Cost / 1000));
+        Refund(c.Player, SellRefund(bt));
         _production.RepairGen[c.Subject.Index] = 0; _production.RepairFrac[c.Subject.Index] = 0;
         RemoveBuilding(c.Subject);
     }
