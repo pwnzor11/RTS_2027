@@ -378,8 +378,12 @@ public sealed class MapEditorScreen : IScreen
         Say("New map " + doc.Name);
     }));
 
-    private void RenameMap() => _s.Screens.Push(new TextPromptScreen(_s, "Map name", _session.Document.Name, name =>
+    /// <summary>The name a typed map name is stored under: the same safe form the map's file name takes (S67 PT-109).</summary>
+    public static string StoredMapName(string typed) => MapFolders.FileStem(typed);
+
+    private void RenameMap() => _s.Screens.Push(new TextPromptScreen(_s, "Map name", _session.Document.Name, typed =>
     {
+        string name = StoredMapName(typed);
         _session.Document.Name = name;
         _session.MarkChanged();
         Say("Named " + name);

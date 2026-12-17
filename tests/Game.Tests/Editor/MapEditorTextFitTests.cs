@@ -28,3 +28,15 @@ public sealed class MapEditorTextFitTests
         Assert.DoesNotContain("Mirror diag", MapEditorScreen.SymmetryLabels);
     }
 }
+
+// S67 PT-109: a map name typed in the editor is stored in the same safe form as its file name.
+public sealed class MapEditorStoredNameTests
+{
+    [Theory]
+    [InlineData("Bad/Name?", "badname")]
+    [InlineData("My Map", "my_map")]
+    [InlineData("a\\b:c*d", "abcd")]
+    [InlineData("///", "map")]
+    public void A_typed_map_name_is_stored_in_its_safe_file_stem_form(string typed, string stored)
+        => Assert.Equal(stored, MapEditorScreen.StoredMapName(typed));
+}
