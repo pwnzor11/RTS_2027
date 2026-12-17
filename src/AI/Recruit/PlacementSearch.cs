@@ -85,8 +85,10 @@ internal sealed class PlacementSearch
         // s66 A-11: the Expedition never prefers a touching site. Its second tier is the rule from before s66 (one free cell or more): with
         // touching sites preferred its base stopped at 7 buildings and it never got its Anchorage or Shipyard (ExpeditionAiTests). It
         // still tries two free cells first, like the others.
-        bool legacy = bt.Faction == Faction.Expedition;
-        for (int tier = 0; tier <= 3; tier++)
+        // The Left Behind keeps the pre-s66 rule outright: with the gap-free rule it gained on every opponent (Left Behind v Expedition 59 -> 73 %
+        // on Mountains, 128 and 64 games, docs/balance/s66_session.md), which pushed tier-3 rows out of the 35-65 % band.
+        bool leftBehind = bt.Faction == Faction.LeftBehind, legacy = leftBehind || bt.Faction == Faction.Expedition;
+        for (int tier = leftBehind ? 1 : 0; tier <= 3; tier++)
             foreach (var (_, _, x, y) in _cands)
             {
                 var foot = new Rect(x, y, x + w - 1, y + h - 1);

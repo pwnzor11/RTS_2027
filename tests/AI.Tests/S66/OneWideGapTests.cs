@@ -39,7 +39,7 @@ public sealed class OneWideGapTests(ITestOutputHelper output)
     [Theory]
     [InlineData("auth_conyard", "auth_power")]
     [InlineData("dir_shaft", "dir_reactor_vent")]
-    [InlineData("lb_mother_rig", "lb_dynamo_rig")]
+    // The Left Behind is not in this list either: it keeps the pre-s66 rule (the gap-free rule made it too strong, s66).
     // The Expedition is not in this list: after the two-cell tier it falls back to the pre-s66 one-cell rule (a touching site stopped its base growing), so it can still leave a gap.
     public void RepeatedPlacements_LeaveNoOneWideGap(string yardId, string smallId)
     {
