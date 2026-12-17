@@ -27,7 +27,7 @@ public sealed class MissionVoiceTests
     // MissionOverlay is internal to the Game assembly; drive its Advance (the call GameScreen makes every frame) by reflection.
     private static (Action<int, IAudio> Advance, Func<Rts.Scripting.MissionDialogue?> Current) Overlay(MissionGame game)
     {
-        Type type = typeof(MissionDialoguePresenter).Assembly.GetType("Rts.Game.Screens.MissionOverlay")!;
+        Type type = typeof(DialogueVoice).Assembly.GetType("Rts.Game.Screens.MissionOverlay")!;
         object overlay = Activator.CreateInstance(type, game.Host, "", null)!;
         MethodInfo advance = type.GetMethod("Advance")!;
         PropertyInfo current = type.GetProperty("CurrentDialogue")!;

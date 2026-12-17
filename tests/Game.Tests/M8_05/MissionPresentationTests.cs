@@ -15,63 +15,77 @@ public sealed class MissionPresentationTests
     public void Lines_show_one_at_a_time_in_order_for_their_show_time()
     {
         var queue = new List<MissionDialogue> { Line(1, "first"), Line(2, "second") };
-        var p = new MissionDialoguePresenter();
+        var c = new DialogueCursor();
 
-        p.Advance(queue, 100);
-        Assert.Equal("first", p.Current!.Text);
-        Assert.True(p.Started);
+        c.Advance(queue, 100);
+        Assert.Equal("first", DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Text);
+        Assert.True(c.Started);
 
-        p.Advance(queue, 100 + MissionDialoguePresenter.ShowTicks - 1);
-        Assert.Equal("first", p.Current!.Text);
-        Assert.False(p.Started);
+        c.Advance(queue, 100 + DialogueCursor.ShowTicks - 1);
+        Assert.Equal("first", DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Text);
+        Assert.False(c.Started);
 
-        p.Advance(queue, 100 + MissionDialoguePresenter.ShowTicks);
-        Assert.Equal("second", p.Current!.Text);
-        Assert.True(p.Started);
+        c.Advance(queue, 100 + DialogueCursor.ShowTicks);
+        Assert.Equal("second", DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Text);
+        Assert.True(c.Started);
 
-        p.Advance(queue, 100 + 2 * MissionDialoguePresenter.ShowTicks);
-        Assert.Null(p.Current);
+        c.Advance(queue, 100 + 2 * DialogueCursor.ShowTicks);
+        Assert.Null(DialogueCursor.CurrentOf(queue, c.ShownSeq));
     }
 
     [Fact]
     public void A_shown_line_is_not_shown_again_and_a_later_line_starts_after_it()
     {
         var queue = new List<MissionDialogue> { Line(1) };
-        var p = new MissionDialoguePresenter();
-        p.Advance(queue, 0);
-        p.Advance(queue, MissionDialoguePresenter.ShowTicks);
-        Assert.Null(p.Current);
+        var c = new DialogueCursor();
+        c.Advance(queue, 0);
+        c.Advance(queue, DialogueCursor.ShowTicks);
+        Assert.Null(DialogueCursor.CurrentOf(queue, c.ShownSeq));
 
         queue.Add(Line(2, "later"));
-        p.Advance(queue, MissionDialoguePresenter.ShowTicks + 1);
-        Assert.Equal("later", p.Current!.Text);
+        c.Advance(queue, DialogueCursor.ShowTicks + 1);
+        Assert.Equal("later", DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Text);
     }
 
     [Fact]
     public void Clearing_the_queue_hides_the_line_on_screen()
     {
         var queue = new List<MissionDialogue> { Line(1), Line(2) };
-        var p = new MissionDialoguePresenter();
-        p.Advance(queue, 0);
+        var c = new DialogueCursor();
+        c.Advance(queue, 0);
         queue.Clear();
-        p.Advance(queue, 1);
-        Assert.Null(p.Current);
+        c.Advance(queue, 1);
+        Assert.Null(DialogueCursor.CurrentOf(queue, c.ShownSeq));
 
         queue.Add(Line(3, "after clear"));
-        p.Advance(queue, 2);
-        Assert.Equal("after clear", p.Current!.Text);
+        c.Advance(queue, 2);
+        Assert.Equal("after clear", DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Text);
     }
 
     [Fact]
     public void A_line_dropped_from_a_full_queue_is_hidden()
     {
         var queue = new List<MissionDialogue> { Line(1) };
-        var p = new MissionDialoguePresenter();
-        p.Advance(queue, 0);
+        var c = new DialogueCursor();
+        c.Advance(queue, 0);
         queue.Clear();
         queue.Add(Line(2));
-        p.Advance(queue, 1);
-        Assert.Equal(2, p.Current!.Seq);
+        c.Advance(queue, 1);
+        Assert.Equal(2, DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Seq);
+    }
+
+    [Fact]
+    public void A_restored_cursor_resumes_the_same_line_without_replaying_older_ones()
+    {
+        var queue = new List<MissionDialogue> { Line(1, "old"), Line(2, "shown"), Line(3, "waiting") };
+        var c = new DialogueCursor();
+        c.Restore(nextSeq: 3, shownSeq: 2, until: 500);
+        c.Advance(queue, 400);
+        Assert.Equal("shown", DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Text);
+        Assert.False(c.Started);
+
+        c.Advance(queue, 500);
+        Assert.Equal("waiting", DialogueCursor.CurrentOf(queue, c.ShownSeq)!.Text);
     }
 
     [Fact]
@@ -79,11 +93,11 @@ public sealed class MissionPresentationTests
     {
         var withVoice = new MissionDialogue(1, 0, "strand", "p", "m1.warning", "t", "voice/strand/m1.warning.ogg");
         var present = new HashSet<string> { "voice/strand/m1.warning.ogg" };
-        Assert.Equal("voice/strand/m1.warning.ogg", MissionDialoguePresenter.VoiceToPlay(withVoice, present.Contains));
-        Assert.Null(MissionDialoguePresenter.VoiceToPlay(withVoice, _ => false));
+        Assert.Equal("voice/strand/m1.warning.ogg", DialogueVoice.VoiceToPlay(withVoice, present.Contains));
+        Assert.Null(DialogueVoice.VoiceToPlay(withVoice, _ => false));
 
         var textOnly = withVoice with { Voice = "" };
-        Assert.Null(MissionDialoguePresenter.VoiceToPlay(textOnly, present.Contains));
+        Assert.Null(DialogueVoice.VoiceToPlay(textOnly, present.Contains));
     }
 
     [Fact]

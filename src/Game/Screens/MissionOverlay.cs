@@ -26,7 +26,7 @@ internal sealed class MissionOverlay
     private const int GapPx = 6;
 
     private readonly MissionHost _host;
-    private readonly MissionDialoguePresenter _dialogue = new();
+    private int _voicedSeq;   // the dialogue line whose voice was last started (PT-72: the host decides which line is on screen)
     private readonly MissionCameraCue _cameraCue = new();
     private int _tick;
 
@@ -69,7 +69,7 @@ internal sealed class MissionOverlay
     }
 
     /// <summary>The dialogue line on screen, or null (M8-05).</summary>
-    public MissionDialogue? CurrentDialogue => _dialogue.Current;
+    public MissionDialogue? CurrentDialogue => _host.CurrentDialogue;
 
     /// <summary>
     /// Called once per frame with the sim tick: moves the dialogue on, plays the voice of a line that just started when its file exists, and
@@ -78,10 +78,10 @@ internal sealed class MissionOverlay
     public Rts.Sim.Core.CellCoord? Advance(int tick, IAudio audio)
     {
         _tick = tick;
-        _dialogue.Advance(_host.Dialogue, tick);
-        if (_dialogue.Started && _dialogue.Current is { } line)
+        if (_host.CurrentDialogue is { } line && line.Seq != _voicedSeq)
         {
-            if (MissionDialoguePresenter.VoiceToPlay(line, audio.HasVoice) is { } voice) audio.PlayVoice(voice);
+            _voicedSeq = line.Seq;
+            if (DialogueVoice.VoiceToPlay(line, audio.HasVoice) is { } voice) audio.PlayVoice(voice);
             else ReportNoVoice(line, audio);
         }
 
@@ -102,7 +102,7 @@ internal sealed class MissionOverlay
     /// <summary>The dialogue line as HUD text: "Speaker name: text", wrapped (empty when no line is up). The name comes from the Archive (S19 MIS-12).</summary>
     public List<string> DialogueLines()
     {
-        MissionDialogue? line = _dialogue.Current;
+        MissionDialogue? line = _host.CurrentDialogue;
         if (line is null) return new List<string>();
         _names ??= _archive ?? SpeakerNames.CatalogFor(_host.Def);
         return Wrap(SpeakerNames.NameOf(line.Speaker, _names) + ": " + line.Text, WrapChars);
