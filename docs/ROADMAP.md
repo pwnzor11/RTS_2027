@@ -422,10 +422,10 @@ Art pass, music/SFX, balance, installer.
 - [x] M17-09 Saves and replays only load in the build that made them; campaign progress carries over (D-404)
 - [ ] M17-06 Tag `v1.0.0` (after rc1 is checked)
 
-## M18 · Session 66: parked items before 1.0 (D-405..D-414)
+## M18 · Session 66: parked items before 1.0 (D-405..D-417)
 - [x] M18-01 Developer notes: Ctrl+F1 in Debug builds, notes processed by `/process-new-notes` (D-406)
 - [x] M18-02 M-19 Left Behind yard: a sold building never pays back more than its price less its free unit (D-407)
-- [x] M18-03 A-11 AI base sites leave no 1-wide gaps; the Expedition keeps its spacing rule (D-408)
+- [x] M18-03 A-11 AI base sites of the Authority and the Directorate leave no 1-wide gaps; the Left Behind and the Expedition keep their pre-s66 spacing rules (D-408, D-416)
 - [x] M18-04 M-28 sim speed-up with identical results; two parts not done (D-409)
 - [x] M18-05 V-01 unit voice barks: code and 72 lines done (D-410); audio rendered on the cluster (72 files, 847 KiB)
 - [x] M18-06 dir_11b "Tanker Run" scripted capture of up to two tankers (Q-C03-1, D-411)

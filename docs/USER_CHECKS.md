@@ -1055,9 +1055,9 @@ Firewall prompt on the first Host, one game over Wi-Fi, the co-op steps of sessi
 2. **No notes in Release:** `dotnet run --project src/Game -c Release`. Ctrl+F1 does nothing special. Plain F1 still lists the controls.
 3. **Processing notes:** in Claude Code, open the repo folder and run `/process-new-notes`. Each note becomes one commit. `git revert <sha>` undoes one.
 4. **Left Behind yard (M-19):** place a Left Behind yard and sell it. Nothing is paid back. The other factions' refineries still pay half.
-5. **AI bases (A-11):** spectate a skirmish (every slot AI) and press F2 for full vision. Authority and Directorate buildings stand touching or two
-   cells apart. There are no single-cell alleys.
-6. **Unit voices (once the audio is in):** select and order units of each faction. Settings > "Unit voices" off returns the clicks.
+5. **AI bases (A-11):** spectate a skirmish (every slot AI) and press F2 for full vision. Authority and Directorate buildings stand touching or at least two
+   cells apart. There are no single-cell alleys. (The Left Behind and the Expedition keep their older spacing and may have them.)
+6. **Unit voices:** select and order units of each faction. Settings > "Unit voices" off returns the clicks.
 7. **Tanker Run (Directorate, choice B of slot 11):** hold the west-shore shallows with three Sappers while a tanker without an escort passes. It stops
    and counts as sunk. A third tanker cannot be taken.
 8. **Six QoL items (U-13 wave 6), short form of the list in docs/reviews/2026-12-16_s66_qol_pick.md:**

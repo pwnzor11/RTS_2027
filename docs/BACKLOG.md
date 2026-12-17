@@ -10,9 +10,9 @@ The s43 audit ids (e.g. SIMECON-07) are kept in each row so the audit README §5
 (M-01..M-09, M-13, M-15, U-05, C-02..C-04). Treat this list as the main work of the next sessions.
 
 ## Status after session 66 (2026-12-17)
-Done on integ-s66 (D-405..D-414): M-19 (D-407); M-28 for the sim scans (D-409; the revealed-cells cache and FOLLOWUP-09 not done); A-10 (rerun
+Done on integ-s66 (D-405..D-417): M-19 (D-407); M-28 for the sim scans (D-409; the revealed-cells cache and FOLLOWUP-09 not done); A-10 (rerun
 closed, D-413); A-11 (AI base sites, D-408; the Directorate siege knob and the LB v Exp loss tables not built); U-13 (wave 6, D-412); V-01 (code and
-72 lines, D-410; audio render pending); V-07 (D-413). The dir_11b Tanker Run capture (D-411, Q-C03-1) is built. Still open: the balance pass (lead),
+72 lines and 72 rendered files, D-410); V-07 (D-413). The dir_11b Tanker Run capture (D-411, Q-C03-1) is built. The balance pass is done (D-415..D-417; open findings B-09, B-10). Still open:
 the owner checks (M9-15, M7-14, M10-27), and every row not struck above.
 
 ## Status after session 44 (2026-11-25)
@@ -207,7 +207,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~A-08~~ | LLM commander directives that matter: timed orders, counter-building, split armies, richer feedback | D-161, design 15 (Raid, AttackAt, ExpandTo, Reserve exist; no strength gain, D-285) | doc says "nothing decided"; ladders equal the random control | L | yes (done; s65 T-08) |
 | ~~A-09~~ | LLM-chosen build plan ("new design round, later") | D-286 alternatives | no design doc | L | yes (done; s65 T-08) |
 | ~~A-10~~ | M5-14 model rerun on the guarded build (qwen3:30b job cm36); real-API (gpt) run waits for the owner's key (D-257) | ROADMAP M5-14 "Open" | no result file after s37 | M | yes (key) (done s66, D-413) |
-| ~~A-11~~ | Directorate-only `siege percent` knob; 1-wide corridors between AI buildings still jam head-on (M13-40); LB v Exp loss tables (M13-22) | s15_siege "Open / next"; M13-40; s23_probes "Open" | not added; balance frozen | M | yes (done s66, D-408 for the corridor half; the Directorate siege knob and the LB v Exp loss tables are not built) |
+| ~~A-11~~ | Directorate-only `siege percent` knob; 1-wide corridors between AI buildings still jam head-on (M13-40); LB v Exp loss tables (M13-22) | s15_siege "Open / next"; M13-40; s23_probes "Open" | not added; balance frozen | M | yes (done s66, D-408 and D-416 for the corridor half; the Directorate siege knob and the LB v Exp loss tables are not built) |
 
 ## 4. UI / UX (14 rows)
 | id | what | where parked | evidence still not done | size | owner? |
@@ -230,7 +230,7 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 ## 5. Audio / voice / art (8 rows)
 | id | what | where parked | evidence still not done | size | owner? |
 |---|---|---|---|---|---|
-| ~~V-01~~ | Unit voice barks (select/move acknowledgements) | D-214 "Piper barks later with M8-18"; D-234 Q-83 "unit barks after the SFX picks" | sounds.toml `unit_select`/`move_ack` are click samples; no unit voice folder (data/audio/voice has 12 leader/instructor dirs) | M | no (approved order) (done s66, D-410; audio render pending) |
+| ~~V-01~~ | Unit voice barks (select/move acknowledgements) | D-214 "Piper barks later with M8-18"; D-234 Q-83 "unit barks after the SFX picks" | sounds.toml `unit_select`/`move_ack` are click samples; no unit voice folder (data/audio/voice has 12 leader/instructor dirs) | M | no (approved order) (done s66, D-410; 72 files rendered) |
 | V-02 | Radio voice silent on the owner's PC | M10-27 `[~]`, D-285 | diagnostics only; root cause waits for the owner's log | S | yes (owner log) |
 | ~~V-03~~ | ~~Expedition + Left Behind infantry art pass (11 units)~~ done s45: 11 sheets rendered on the cluster and landed (6ee64d1); the stopped helper was an earlier attempt | M15-11 `[ ]` | helper stopped by a safeguard; work uncommitted in cloud `/home/claude/wt/infB` only | M | no (done; s65 T-08) |
 | ~~V-04~~ | Art gaps from design 18 that were never built: tread-mark decals, debris chunks, effect budget/priority cap, cloud shadows, road junction/end-cap pieces, water shimmer, additive glow | design 18 §3 (most marked "no pick") | no hits for tread/junction/shimmer/cloud shadow in src; Debris only as props | M | yes (taste) (done; s65 T-08) |
@@ -264,10 +264,10 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~T-11~~ | Booklet `resolve_rules.py` has a stale key list: the s47 Field Manual rebuild reports 34 unknown keys | s47 booklet rebuild (abf9b4e) | tools/booklet resolve_rules.py own key list | S | no (done; s65 T-08) |
 | ~~T-12~~ | ~~Flaky `Net.Tests` UDP and discovery tests on the Windows runner~~ done s51: wall-clock deadlines in tests stalled on the loaded runner; virtual clock + iteration caps | s47 CI | Windows CI only; no repro on Linux | S | no (done; s65 T-08) |
 
-## 8. Balance follow-ups (8 rows)
+## 8. Balance follow-ups (10 rows)
 | id | what | where parked | evidence still not done | size | owner? |
 |---|---|---|---|---|---|
-| B-01 | 24-row 35-65 % goal "stays as later work" | D-310 | Ash Auth v Dir 23.6 %, Rust Auth v LB 75.1 % (docs/balance/s42_balance.md) | L | yes (new decision to unfreeze) | s66: shipped table re-measured, 24 of 24 in band; 23 of 24 after A-11 (D-416); new rows B-09/B-10 below |
+| B-01 | 24-row 35-65 % goal "stays as later work" | D-310 | Ash Auth v Dir 23.6 %, Rust Auth v LB 75.1 % (docs/balance/s42_balance.md); s66: shipped table re-measured, 24 of 24 in band; 23 of 24 after A-11 (D-416); new rows B-09/B-10 below | L | yes (new decision to unfreeze) |
 | ~~B-02~~ | ~~Per-map causes: Auth v Dir Ash 13 %, Dir v LB Rust 20 %, Dir v Exp Glass 18 % (s39 numbers)~~ folded into B-01 s61 (D-395) | M13-37, Q-87 (c) "24 per-map rows later" | ROADMAP M13-37 "Still open" | L | yes (done; s65 T-08) |
 | ~~B-03~~ | ~~Late-game draws 15.4 % (Glass Coast ore exhaustion), income freezes~~ done s60: reseed on every 24 000 ticks (D-391) | M13-23, M13-40 | s38 "no change" | M | yes (done; s65 T-08) |
 | ~~B-04~~ | ~~M7-14 acceptance: Expedition AI never wins at tier 1 v Authority; §6 bullet 1 — s61: AI wins 6-27 % per map at tier 1 v the Authority; no data lever helps; code work (D-394)~~ done s62 (D-396): navy-free order at tiers 1-2, v the Authority T1 27 %, T2 60 %; costs: Left Behind rows, Expedition 3 v 2 41 % | ROADMAP M7-14 `[ ]` | s38 note | M | yes (done; s65 T-08) |
@@ -275,6 +275,8 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~B-06~~ | ~~Glass Coast field density decision (Q-70)~~ done s44 | D-208 | superseded by D-294? not stated | S | yes (done; s65 T-08) |
 | ~~B-07~~ | ~~"assumed, confirm" balance numbers: D-290..D-294, D-304, D-306..D-309, D-311 (Second Drift 24)~~ done s44 | USER_CHECKS s39-s43 | D-310 froze without per-item confirm | S | yes (done; s65 T-08) |
 | B-08 | s18 §2.3 residue: tier-1 defences outranged; Salvo Array and Recruit-AI hand check — s61: Salvo Array charge already cut 7200 -> 4800 (D-223); the rest is a hand check | s18 README | verify only | S | yes |
+| B-09 | Left Behind ladder at tiers 4-5: tier 3 beats tier 4 (67 %) and tier 5 loses to tier 4 (77 %); needs a code lever (LeftBehindTactics tier caps) | s66_session.md §5 | found s66, not fixed | M | no |
+| B-10 | Tier-5 pairings across factions never tuned (Directorate v Expedition about 20 %, Authority v Left Behind 78 %); draws up to 34 % for Authority v Directorate | s66_session.md §5 | found s66, not fixed | L | yes (is tier 5 balance a goal?) |
 
 ## 9. Owner-only tests / decisions (11 rows)
 | id | what | source | status | size | owner? |
@@ -290,5 +292,3 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~O-09~~ | ~~Pick briefing style (telegram vs plain)~~ done s61: tut_01 is a telegram too (D-395) | D-284 | open | S | yes (done; s65 T-08) |
 | ~~O-10~~ | ~~Hand-set par times per mission (D-289 alternative)~~ closed s61: computed pars kept (D-395) | D-240 | deferred to play | S | yes (done; s65 T-08) |
 | ~~O-11~~ | ~~Delete branches integ-s40/41/42~~ done: integ-s40/41/42 no longer on GitHub (checked s61) | HANDOFF | open | S | yes (done; s65 T-08) |
-| B-09 | Left Behind ladder at tiers 4-5: tier 3 beats tier 4 (67 %) and tier 5 loses to tier 4 (77 %); needs a code lever (LeftBehindTactics tier caps) | s66_session.md §5 | found s66, not fixed | M | no |
-| B-10 | Tier-5 pairings across factions never tuned (Directorate v Expedition about 20 %, Authority v Left Behind 78 %); draws up to 34 % for Authority v Directorate | s66_session.md §5 | found s66, not fixed | L | yes (is tier 5 balance a goal?) |

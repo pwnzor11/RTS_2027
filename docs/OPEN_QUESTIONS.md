@@ -7,7 +7,7 @@ file cited after each question. Recommendations are the lead's, from the researc
 Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep.
 - Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
 - Q-s66-2 · 2026-12-16 · M-19 refund rule: a building with a free unit pays at most its price less that unit's price on sale (`Simulation.SellRefund`). Recommendation: keep → D-407.
-- Q-s66-3 · 2026-12-16 · A-11 Expedition exception: the Expedition keeps its pre-s66 spacing rule. Recommendation: keep → D-408.
+- Q-s66-3 · 2026-12-16 · A-11 Expedition exception: the Expedition tries two free cells, then its pre-s66 one-cell rule, never a touching site (scope widened in Q-s66-8). Recommendation: keep → D-408, D-416.
 - Q-s66-4 · 2026-12-16 · Unit voice barks: the 72 lines and voices, to be checked by ear. Recommendation: keep → D-410.
 - Q-s66-5 · 2026-12-16 · dir_11b Tanker Run capture: 3 Sappers, 300 ticks, a 9-cell destroyer check, at most two tankers, and the text. Recommendation: keep → D-411.
 - Q-s66-6 · 2026-12-16 · U-13 wave 6 pick and its defaults (docs/reviews/2026-12-16_s66_qol_pick.md). Recommendation: keep → D-412.
