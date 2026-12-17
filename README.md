@@ -534,12 +534,6 @@ the campaigns (premises only, no spoilers).
 The generator scripts are in `tools/booklet/full` (`python3 tools/booklet/full/book.py` rebuilds it), and the plan is
 [`docs/design/19_field_manual.md`](docs/design/19_field_manual.md).
 
----|---|
-| ![Field Manual cover](docs/field_manual/img/page01_cover.png) | ![Field Manual inside page](docs/field_manual/img/page04_vehicles.png) |
-
-The full manual (about 108 pages, with a chapter for each faction) is milestone M14. The generator scripts are in
-`tools/booklet`, and the plan is [`docs/design/19_field_manual.md`](docs/design/19_field_manual.md).
-
 ---
 
 ## Still to come
@@ -551,14 +545,6 @@ The full manual (about 108 pages, with a chapter for each faction) is milestone 
 | Final acceptance and play-test of the Expedition | M7 |
 | A measured run of the LLM commander with a real model | M5 |
 | A slow, dedicated art pass over every unit and building | after the game is finished |
-
----|---|
-| Audit fixes (pathing, rigs, shipments, wording, quality of life such as game speed, idle alerts, stances) | M13, in progress |
-| The full Field Manual and a quick-reference card | M14 |
-| Finishing the AI difficulty ladder balance and making map layout 2 (zones and lanes) the default | M4 and M12 |
-| Final acceptance and play-test of the Expedition, and the owner review of the later campaign acts and voiced radio lines | M7 and M8 |
-| LAN multiplayer: host-star lockstep, 2 to 4 humans plus AI | M9 |
-| Polish: art pass, music, balance, installer | M10 |
 
 ---
 
