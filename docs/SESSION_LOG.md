@@ -1128,7 +1128,7 @@ three rounds of answers (D-418..D-427). Every item was checked with the rig firs
 the remaining minors, the Authority ending choice, the Field Manual rebuild). A drill that "won in the tests and lost in the game" was traced
 to click rhythm, not a test/game split (parity test added): repeating the same attack-move reset the fight (D-428); the Raid drill squad
 became rocketeers (D-429). Hard missions eased at tiers 1-3 through the mission AI's money and level (D-430).
-**Decisions:** D-418..D-430. **Questions:** Q-s67-1..4 (owner review, nothing blocks).
+**Decisions:** D-418..D-431. **Questions:** Q-s67-1..4, answered at wrap-up: "Approve all assumptions" (D-431); the Field Manual Part V stamp removed and the PDF rebuilt.
 **Helpers:** Haiku: verification (10), flow, missions, fix waves (dir, lb, tut, 1st pass), Wave-3 text; Sonnet: harness, held actors, sim rules,
 voices, fix retries (lb, exp, dir_11), parity, attack-move, Wave-2 UI and docs, Wave-3 missions and engine. Worktrees by hand.
 **Problems / notes:** the voice wave left 40 "text only" tests failing unseen until a full run (fixed with a shared check); helpers ran full

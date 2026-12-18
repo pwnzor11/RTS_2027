@@ -78,7 +78,7 @@ def campaign_pages(fac):
                 f"""<div class="kicker">Campaign, continued</div><h2>{E(f['short'])}: Missions {start + 1} to {start + len(entries[start:start + PER_PAGE])}</h2>""")
         body = CSS + f"""<div class="p5">{head}
 <h3>Missions</h3><table class="ops">{rows}</table></div>"""
-        out.append(Page(body, runhead=RUN, faction=fac, draft=True))   # new teasers: owner reviews the full PDF
+        out.append(Page(body, runhead=RUN, faction=fac, draft=False))   # S67 Q-s67-3: the owner approved the whole book (stamp removed)
     return out
 
 

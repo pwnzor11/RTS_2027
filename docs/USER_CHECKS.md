@@ -883,7 +883,7 @@ No save or replay format change. Campaign progress files gain a `[choice]` table
   authority --faction-b expedition --seeds 1 --first 65 --size 96 --layout 2 --biome rust_belt --ledger 1`: the Expedition builds at most 7
   `exp_sparker` before it sees Authority aircraft (10 on layout 1).
 - Field Manual: docs/field_manual/RTS_2027_Field_Manual.pdf Part V now has two pages per campaign (12 missions, play order, "Choice:" lines).
-  The new teasers carry the DRAFT stamp until you approve the whole book.
+  The teasers carried the DRAFT stamp until the owner approved the whole book (session 67, Q-s67-3): the stamp is gone.
 - Campaign tech: missions late in play order (e.g. auth_03 "The Coast Road", dir_04, lb_04, exp_04) now list the units unlocked earlier in
   their own start kit (D-356); a normal play-through already had them.
 
@@ -1080,12 +1080,12 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 4. **Drill: Raid:** two jeeps and four rocketeers; a plain attack-move raid should earn a medal (Gold is about 30 s).
 5. **Tutorial:** the Construction Yard cannot be sold: the card, sell mode and the sell key all show "This building cannot be sold in this mission."
 6. **Radio voices:** play any mission from the middle of a campaign with sound on; the commander lines are voiced (420 new lines). Lund, Tindall
-   and Vane have their own voices. Listen for a voice that sounds wrong (Q-s67-4).
+   and Vane have their own voices. The voices are approved (D-431); swap one in tools/voice/leaders.json if it ever sounds wrong.
 7. **Hard missions at tiers 1-3:** dir_11 (three pillboxes stand by the shaft; the beachhead starts poor), lb_12 (a third Dynamo Rig; the Drift
    fires at about 4:00), lb_06 (bank 500 at tier 1, 550 at tier 2). Each should be winnable with a sensible plan.
 8. **Missions that need play now:** idle in auth_01 (a 4:00 "Convoy overdue" timer, then a loss) and dir_01 (5:00 "Open a hatch on the site");
    exp_07 gates count only with a warship beside the tenders; exp_11 and exp_11b raids are big enough that idling loses.
 9. **lb_11:** the freed prisoners wait in the pen until you send them home; the radio line says so.
-10. **Authority ending:** finish the Authority campaign taking option B at auth_08 or auth_11. The ending shows the option-B slide (new text, Q-s67-2).
+10. **Authority ending:** finish the Authority campaign taking option B at auth_08 or auth_11. The ending shows the option-B slide (approved, D-431).
 11. **Saves:** save while a radio line is still queued, load: the line plays. Load a save from a damaged campaign file: one notice per file.
 12. **Lost mission screen:** lose a mission. The screen names the reason ("Failed: <objective>") instead of the skirmish score table.

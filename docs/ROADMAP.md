@@ -446,4 +446,5 @@ Art pass, music/SFX, balance, installer.
 - [x] M19-08 Wave 2, minors, polish and text (PR #156; docs/reviews/2026-12-17_s67_wave2_changes.md)
 - [x] M19-09 Wave 3, the remaining minors (#19-#90 group), PR #157
 - [x] M19-10 Field Manual PDF rebuilt with the session's text and rules (152 pages)
-- [ ] M19-11 Owner: review lists, Authority option-B captions, PT-145 stamp, voices (Q-s67-1..4); then tag a release candidate
+- [x] M19-11 Owner approved the review lists, the Authority option-B captions, the Field Manual (stamp removed) and the voices (D-431)
+- [ ] M19-12 Owner: tag `v1.0.0-rc2` on main after the approvals PR; checks M9-15, M7-14, M10-27; then `v1.0.0`
