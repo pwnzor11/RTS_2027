@@ -87,7 +87,7 @@ end
 -- Build progress: the smelter vent opens the drawings; the cistern, gallery and bore finish the shift's work.
 function CheckBuild()
   if state.done then return end
-  if not state.smelter and Actor.CountInZone("bore_site", 0, "dir_smelter_vent") >= 1 then
+  if not state.smelter and Actor.CountInZone("bore_area", 0, "dir_smelter_vent") >= 1 then
     state.smelter = true
     Objective.Complete("smelter")
     Tech.GrantMany(0, { "dir_assembly_bore", "dir_cistern", "dir_bunk_gallery" })
@@ -97,7 +97,7 @@ function CheckBuild()
     Dialogue.Say(LUND, LUND, "d6.radio.smelter")
     Dialogue.Say(SPEAKER, SPEAKER, "d6.radio.stakes")
   end
-  if state.smelter and not state.bore and Actor.CountInZone("bore_site", 0, "dir_assembly_bore") >= 1
+  if state.smelter and not state.bore and Actor.CountInZone("bore_area", 0, "dir_assembly_bore") >= 1
       and Actor.Count(0, "dir_cistern") >= 1 and Actor.Count(0, "dir_bunk_gallery") >= 1 then
     state.bore = true
     Objective.Complete("bore")

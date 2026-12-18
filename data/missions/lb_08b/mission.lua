@@ -2,7 +2,7 @@
 -- the Speaker, Marrow Tindall, asks that the old Kettle's loudspeaker is not lost. Defend: the rigs stay and the Gathering digs in at the camp.
 -- 1. "hold": the Mother Rig stands until the reprisal breaks (fails if it falls, packed or not); the breaking is the fourth column dead, or on the Flat 3600 ticks.
 -- The Authority columns (scripted, neutral role) cross the ford and attack-move on the camp. Hidden bonus: a unit of ours enters the old Kettle's yard, finds the loudspeaker
--- truck, and it reaches the camp alive.
+-- truck (a Tow), and it reaches the camp alive.
 -- Rules of this sandbox: integers only, callbacks are TOP-LEVEL named functions, script data lives in the global `state`.
 -- Text: radio and messages come from locale.toml. Objective and timer labels are locale keys.
 -- Pressure scales with Mission.Difficulty() (tier 1..5) by unit count only; cash and vision never change (D-061).
@@ -142,7 +142,8 @@ end
 function KettleFound()
   if state.kettle or state.done then return end
   state.kettle = true
-  Actor.Create("lb_hauler", 0, Map.Center("kettle"), "speaker")
+  -- S67 W3 (#19): a Tow, not a Hauler: a hauler is a harvester and drove to the camp by itself (the bonus was free)
+  Actor.Create("lb_tow", 0, Map.Center("kettle"), "speaker")
   Objective.Reveal("speaker")
   Media.MessageKey("l8b.kettle")
   Dialogue.Say(TINDALL, TINDALL, "l8b.radio.kettle")
@@ -165,12 +166,20 @@ function CheckMission()
   else
     state.gone = 0
   end
-  if state.kettle and Objective.Status("speaker") == "active" and Actor.CountInZone("camp", 0, "lb_hauler") >= 1 then
+  if state.kettle and Objective.Status("speaker") == "active" and TruckIn("camp") then
     Objective.Complete("speaker")
     Media.MessageKey("l8b.speaker")
     Dialogue.Say(TINDALL, TINDALL, "l8b.radio.speaker")
   end
   if state.last and EnemyCount() == 0 then Broken() end
+end
+
+-- The Kettle's truck itself (its tag), alive and standing in the zone.
+function TruckIn(name)
+  local c = Actor.Cell("speaker")
+  if c == nil then return false end
+  local z = Map.Zone(name)
+  return c.x >= z.x0 and c.x <= z.x1 and c.y >= z.y0 and c.y <= z.y1
 end
 
 function LoseMission(key)

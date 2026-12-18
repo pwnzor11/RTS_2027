@@ -13,6 +13,7 @@ local PLATEAU = { x = 14, y = 24 }
 local LANDINGS = 3          -- pairs of Pioneers the Office will land if they are lost
 local LANDING = { x = 13, y = 14 }   -- on the clean pad beside the mast (the plateau south of it carries the garrison's fallout, which kills foot soldiers)
 local LISTEN_TICKS = 3000     -- the listening count (150 seconds on the pad)
+local UNARMED_TICKS = 600   -- ticks with nothing armed left but the hover before the raid is lost
 local GARRISON = { "dir_rocket_nest", "dir_pillbox", "dir_rad_mortar", "dir_conscript", "dir_ashthrower", "dir_volunteer" }
 
 function OnInit()
@@ -24,6 +25,7 @@ function OnInit()
   state.quarter = 0
   state.relief = 0
   state.counter = 0
+  state.unarmed = 0
 
   Objective.Add("plateau", "e8b.obj.plateau", true)
   Objective.Add("seize", "e8b.obj.seize", true)
@@ -138,6 +140,14 @@ end
 function Poll()
   if state.over then return end
   if not Actor.Alive("survey") then Fail("e8b.lost.hover", "listen") return end
+  -- S67 W3 (#42): the unarmed hover alone is not a party: with no Glide Tank and no Pioneer left (and no landing coming) the raid is over after 30 seconds
+  local landing = not state.seized and Objective.Status("plateau") == "completed" and state.landed < LANDINGS and GarrisonLeft() == 0
+  if Actor.Count(0, "exp_glide_tank") == 0 and Actor.Count(0, "exp_pioneer") == 0 and not landing then
+    state.unarmed = state.unarmed + 10
+    if state.unarmed >= UNARMED_TICKS then Fail("e8b.lost.party", "listen") return end
+  else
+    state.unarmed = 0
+  end
   if not state.seized then
     if Actor.Count(0, "dir_mast") > 0 then Seized() return end
     if Objective.Status("plateau") == "completed" and state.landed < LANDINGS and GarrisonLeft() == 0 and Actor.Count(0, "exp_pioneer") == 0 then LandPioneers() end

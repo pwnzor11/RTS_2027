@@ -44,7 +44,7 @@ function OnInit()
     Actor.Order("esc" .. i, "attackmove", rigs)
   end
   -- a standing picket around the broken crawler
-  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 8, 10 }), Pick({ 0, 0, 1, 4, 5 })), 1, { x = 52, y = 49 })
+  Actor.CreateGroup(Squad(Pick({ 1, 2, 3, 8, 10 }), Pick({ 0, 0, 1, 4, 5 })), 1, { x = 34, y = 52 })
 
   Mission.Timer("air", CLOCK, OnTheAir, "l9.timer.air")
   Trigger.AfterDelay(300, Hint)

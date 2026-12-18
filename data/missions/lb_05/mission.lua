@@ -153,7 +153,10 @@ function CheckMission()
   if not state.outpost and not Actor.Alive("out_dyn") and not Actor.Alive("out_must") then OutpostBroken() end
   if state.answered and not state.answerDown and not AnswerAlive() then AnswerBroken() end
   if Objective.Status("well") == "active" and not Actor.Alive("well_dyn") and not Actor.Alive("well_must") then WellBroken() end
-  if not state.mother and Actor.CountInZone("well", 0, "lb_mother_rig") >= 1 then MotherTaken() end
+  -- S67 W3 (#31): only the well's own rig counts: it still stands (its tag) and the well has no Mother Rig of its own left, so it changed hands;
+  -- a rig of ours packed and unpacked in the well zone is not a capture
+  if not state.mother and Actor.Alive("well_rig") and Actor.Count(1, "lb_mother_rig") == 0
+     and Actor.CountInZone("well", 0, "lb_mother_rig") >= 1 then MotherTaken() end
   if Objective.Status("outpost") == "completed" and Objective.Status("well") == "completed" then WinMission() end
 end
 

@@ -144,7 +144,8 @@ end
 function KettleFound()
   if state.kettle or state.done then return end
   state.kettle = true
-  Actor.Create("lb_hauler", 0, Map.Center("kettle"), "speaker")
+  -- S67 W3 (#19, #20): a Tow, not a Hauler (a harvester drives off by itself), and the bonus checks this truck by its tag, not any hauler of ours
+  Actor.Create("lb_tow", 0, Map.Center("kettle"), "speaker")
   Objective.Reveal("speaker")
   Media.MessageKey("l8.kettle")
   Dialogue.Say(TINDALL, TINDALL, "l8.radio.kettle")
@@ -176,7 +177,7 @@ function CheckMission()
     Media.MessageKey("l8.packed")
     Dialogue.Say(SPEAKER, SPEAKER, "l8.radio.packed")
   end
-  if state.kettle and Objective.Status("speaker") == "active" and Actor.CountInZone("far_edge", 0, "lb_hauler") >= 1 then
+  if state.kettle and Objective.Status("speaker") == "active" and TruckIn("far_edge") then
     Objective.Complete("speaker")
     Media.MessageKey("l8.speaker")
     Dialogue.Say(TINDALL, TINDALL, "l8.radio.speaker")
@@ -186,6 +187,14 @@ function CheckMission()
     Objective.Complete("evac")
     WinMission()
   end
+end
+
+-- The Kettle's truck itself (its tag), alive and standing in the zone.
+function TruckIn(name)
+  local c = Actor.Cell("speaker")
+  if c == nil then return false end
+  local z = Map.Zone(name)
+  return c.x >= z.x0 and c.x <= z.x1 and c.y >= z.y0 and c.y <= z.y1
 end
 
 function LoseMission(key)
