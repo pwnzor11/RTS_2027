@@ -79,7 +79,7 @@ Left for you: **PT-145**, the DRAFT stamp on Field Manual Part V (pages 137-144)
 
 | Item | Before | Now |
 |---|---|---|
-| #71 rustbelt_m2 (skirmish and 13 campaign missions) | nearest ore 15.5 cells from each start | two starter ashfall fields per plateau, nearest ore about 8 cells, the same for both starts; tiers 1-3 of every campaign mission on the map still win |
+| #71 rustbelt_m2 (skirmish and 13 campaign missions) | nearest ore 15.5 cells from each start | two starter ashfall fields per plateau, nearest ore about 7 cells, the same for both starts; tiers 1-3 of every campaign mission on the map still win |
 | #66 Marksman rifle | damage 8, reload 15 ticks | damage 12, reload 22 ticks (1.1 s): about the same damage per second, harder single shots |
 | #51 Left Behind Tow | tow bonus 1750 per mille (the rig fell behind the truck and the tow broke) | 2400 (the rig keeps the truck's speed) |
 | #57 AI economy rescue | could sell a supply building it needed | never sells one if supply in use would exceed the cap |

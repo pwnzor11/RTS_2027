@@ -168,8 +168,8 @@ def build():
                 g.set_land(px_, py_, ASH)
 
     # 7. Ashfall fields near each base (density falls off from the centre).
-    # S67 #71: (12, 12, 2) and (13, 3, 1) are starter fields on each plateau (the validator wants 2 within 14 cells): the nearest ore was 15.5 cells from a start; now (10, 10) is 8.5 cells from (4, 4).
-    for (cx, cy, r) in [(22, 8, 3), (9, 24, 3), (26, 22, 2), (12, 12, 2), (13, 3, 1)]:
+    # S67 #71: (7, 12, 2) and (13, 3, 1) are starter fields on each plateau (the validator wants 2 within 14 cells): the nearest ore was 15.5 cells from a start; now (7, 10) is 6.7 cells from (4, 4). Kept off the 10..14 square and (12, 12): soldiers take ashfall damage (D-207) and the Scripting AreaTrigger tests park a rifleman there.
+    for (cx, cy, r) in [(22, 8, 3), (9, 24, 3), (26, 22, 2), (7, 12, 2), (13, 3, 1)]:
         for (x, y) in disc(cx, cy, r):
             d = max(abs(x - cx), abs(y - cy))
             dens = max(60, 255 - 60 * d)

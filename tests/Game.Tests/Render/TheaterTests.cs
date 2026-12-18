@@ -14,7 +14,7 @@ namespace Rts.Game.Tests.Render;
 public sealed class TheaterTests
 {
     /// <summary>Same pin as TerrainPaletteTests: the Rust Belt bake of the shipped M2 map.</summary>
-    private const string RustBeltM2BakeSha256 = "a06c4e13614101f901bcac752cad1562cbe64f38cc4fd3e37b924962e8c76c40";   // S67 #71: rustbelt_m2 gained starter ashfall fields (was 65bb6c54...7192f)
+    private const string RustBeltM2BakeSha256 = "6d33e604fb67096cd54effbcf28088614e5558c502d90e81fa55ad2874c7ee6d";   // S67 #71: rustbelt_m2 gained starter ashfall fields (was 65bb6c54...7192f)
 
     public static readonly string[] Theaters = { "rustbelt", "glasscoast", "mountains", "ashplains" };
 
