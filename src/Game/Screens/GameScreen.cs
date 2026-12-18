@@ -522,6 +522,8 @@ public sealed class GameScreen : IScreen, IFocusPausable
         PlayerColours.Assign(Skirmish is { } sk && sk.PlayerCount >= 2 ? ColoursOf(sk) : new[] { colour, colour == 1 ? 0 : 1 });
         _sidebar = new SidebarPanel(_sim, Me, _selection, _cameos, PlayerColours.Base(Me));
         _sidebar.Refused += () => Rts.Game.Menu.MenuSounds.Play(_s.Audio, Rts.Game.Menu.MenuSounds.Deny);   // GAMEUI-07
+        _sidebar.SellPermitted = b => _missionGame?.Host.SellAllowed(b) ?? true;   // S67 #90
+        _sidebar.SellRefused += () => _toast.Show(SellRefusedText, _nowMs);         // S67 #90
         _sidebar.Orders = _orders;                                         // S18 GAMEUI-05
         _sidebar.MinimapPinged += PingAt;                                  // A43-QOL-09
         _sidebar.RepairToggled += b => _bulk.NoteRepair(b.Id, b.Health);   // A43-QOL-15
@@ -2216,11 +2218,26 @@ public sealed class GameScreen : IScreen, IFocusPausable
                 return;
             }
 
+            // S67 #90: a building the mission keeps (sell = false) is left out; if nothing else is left, say why
+            bool refusedAny = false;
+            if (_missionGame is { } mg)
+            {
+                List<EntityId> refused = mg.RefusedSales(targets).ToList();
+                refusedAny = refused.Count > 0;
+                targets.RemoveAll(refused.Contains);
+                if (targets.Count == 0)
+                {
+                    _toast.Show(SellRefusedText, _nowMs);
+                    return;
+                }
+            }
+
             targets.Sort((x, y) => x.Index.CompareTo(y.Index));
             if (_sellConfirm.Click(targets[0], _nowMs))   // the same two-press rule as the card's Sell button
             {
                 foreach (EntityId id in targets) _sim.Host.Issue(SidebarCommands.Sell(Me, id));
                 _marked.Clear();
+                if (refusedAny) _toast.Show(SellRefusedText, _nowMs);
             }
             else _toast.Show(QolText.SellPrompt(targets.Count), _nowMs);
         }

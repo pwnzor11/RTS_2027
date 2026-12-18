@@ -60,6 +60,9 @@ public sealed class MissionGame
     /// <summary>PT-90: the mission's command rule for <see cref="Rts.Game.Host.SimHost.Veto"/>: a sale of a building the mission keeps (sell = false) is refused.</summary>
     public bool Permits(Command command) => command.Kind != CommandKind.Sell || Host.SellAllowed(command.Subject);
 
+    /// <summary>S67 #90: the buildings of a sale request that the mission keeps (sell = false). Empty when all of them may be sold.</summary>
+    public IReadOnlyList<EntityId> RefusedSales(IEnumerable<EntityId> buildings) => buildings.Where(b => !Host.SellAllowed(b)).ToList();
+
     /// <summary>The map.</summary>
     public MapData Map { get; }
 

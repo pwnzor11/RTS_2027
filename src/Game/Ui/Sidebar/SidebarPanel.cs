@@ -686,10 +686,15 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
         {
             if (OwnBuildingAt(_source.Current, cell) is BuildingView hit)
             {
-                _source.Host.Issue(Mode == SidebarMode.Sell
-                    ? SidebarCommands.Sell(_player, hit.Id)
-                    : SidebarCommands.Repair(_player, hit.Id));
-                if (Mode == SidebarMode.Repair) RepairToggled?.Invoke(hit);   // A43-QOL-15
+                if (Mode == SidebarMode.Sell && SellPermitted?.Invoke(hit.Id) == false)
+                    SellRefused?.Invoke();   // S67 #90: a building the mission keeps is not sold; the game screen says so
+                else
+                {
+                    _source.Host.Issue(Mode == SidebarMode.Sell
+                        ? SidebarCommands.Sell(_player, hit.Id)
+                        : SidebarCommands.Repair(_player, hit.Id));
+                    if (Mode == SidebarMode.Repair) RepairToggled?.Invoke(hit);   // A43-QOL-15
+                }
             }
 
             input.ConsumeLeft();
@@ -737,6 +742,12 @@ public sealed class SidebarPanel : IUiRegion, IDisposable
 
     /// <summary>A43-QOL-15: raised when repair mode toggles a building's repair, so repair-all knows about it.</summary>
     public event Action<BuildingView>? RepairToggled;
+
+    /// <summary>S67 #90: asked before a sell-mode click is sent. False = the mission keeps this building; the click is not sent.</summary>
+    public Func<EntityId, bool>? SellPermitted { get; set; }
+
+    /// <summary>S67 #90: raised when a sell-mode click is refused by <see cref="SellPermitted"/>. The game screen shows the hint.</summary>
+    public event Action? SellRefused;
 
     private bool ActivateSlot(int index, bool shift)
     {
