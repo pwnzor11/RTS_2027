@@ -71,7 +71,7 @@ Not done in this wave: PT-101 long single-line key descriptions; PT-102 validati
 | PT-94/103 | tut_01 "Structure tab", "(E)", "ON THE RIGHT"; first-run "5-minute tutorial"; drill_hold "a power plant" | "Structures tab", no "(E)", "ON THE LEFT"; "short tutorial"; "two power plants" |
 | PT-148/149 | campaign doc and USER_CHECKS numbers out of date | corrected |
 
-Left for you: **PT-145**, the DRAFT stamp on Field Manual Part V (pages 137-144). USER_CHECKS says it stays until you approve the whole book.
+PT-145: the owner approved the whole Field Manual (D-431); the Part V DRAFT stamp is removed and the PDF rebuilt.
 
 # Wave 3 (PR #157): the remaining minors
 
@@ -99,7 +99,7 @@ Left for you: **PT-145**, the DRAFT stamp on Field Manual Part V (pages 137-144)
 | #65 | tech tooltips "Your infantry / vehicles / buildings / side" (were "All ...") |
 | #67 | documented: the commander's replies enter as recorded commands, so replays are exact |
 | #70 | the no-key "Super hard" hint says it "plays as standard AI, keeps its +50% income and build speed" |
-| #76 | the Authority ending follows the choices at auth_08 and auth_11; **two new captions need approval (Q-s67-2)** |
+| #76 | the Authority ending follows the choices at auth_08 and auth_11; two new captions, approved by the owner (D-431) |
 | #90 | the tutorial yard's "cannot be sold" hint shows in sell mode and with the sell key too |
 
 ## Missions

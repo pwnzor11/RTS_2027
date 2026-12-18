@@ -1,18 +1,17 @@
-# Handoff: Session 68 — owner review, then a release candidate
-Last commit: `docs: Session 67 handoff` on integ-s67w3 (PR #157 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
-Where things stand: the 2026-12-17 playtest report (161 items) is fixed in three PRs: #155 (wave 1), #156 (wave 2), #157 (wave 3 and these
-docs). Decisions up to D-430. **No release tag exists yet for this code:** `v1.0.0-rc1` (aae8049, session 66) was never pushed and is now
-stale; the owner tags a new candidate on the #157 merge commit (the session proxy refuses tag pushes).
-OPEN_QUESTIONS Q-s67-1..4 are owner reviews; nothing in code waits on them.
+# Handoff: Session 68 — release candidate, owner checks, then version 1.0.0
+Last commit: `docs: Session 67 handoff (owner approvals)` on integ-s67w4 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
+Where things stand: the 2026-12-17 playtest report (161 items) is fixed in PRs #155, #156 and #157; the owner approved every session-67
+assumption (D-431): change lists kept, Authority option-B captions approved, Field Manual approved (Part V stamp removed, PDF rebuilt), new
+voices kept. Decisions up to D-431. No open questions. **No release tag exists for this code:** `v1.0.0-rc1` (aae8049) was never pushed and
+is stale; the owner tags `v1.0.0-rc2` on the merge commit of the session-67 approvals PR (the session proxy refuses tag pushes).
 
 ## Start here (session 68; shown to the user as the plan; nothing starts until they say go)
-**Ask first (one round):** Q-s67-1..4 (the two change lists, the two Authority option-B captions, the Part V DRAFT stamp, the new voices).
-0. Owner: tag the release candidate on the #157 merge commit: `git tag -a v1.0.0-rc2 <sha> -m "1.0.0 release candidate 2"; git push origin
-   v1.0.0-rc2` (release.yml builds the zip and installer as a pre-release); check the release run and its installer.
+**Ask first:** nothing open.
+0. Owner: tag the release candidate on main's head after the approvals PR: `git checkout main; git pull; git tag -a v1.0.0-rc2 -m "1.0.0
+   release candidate 2"; git push origin v1.0.0-rc2` (release.yml builds the zip and installer as a pre-release); check the release run.
 1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27
    one mission with sound on the candidate; USER_CHECKS sessions 66 and 67.
-2. Apply the owner's answers to Q-s67-1..4 (put back any line they reject; swap voices; remove the Part V stamp if approved, then rebuild the
-   Field Manual: `python3 tools/booklet/full/book.py` after `git lfs pull --include "art/booklet/**"`).
+2. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`).
 3. Leftovers from the report, by choice: #69 AI.Wave zones per call (needs AiHookState + mission save format), lb_11b's freed walk home by
    themselves like lb_11 did (#32 pattern), #41 for exp_01 and exp_06 (idle never ends), #58 seed-8 game 2 (both sides mined out, a harvester
    left: still a draw), PT-101 long key descriptions, PT-102 validation header, PT-112 drill title twice and Settings font size.
@@ -24,8 +23,8 @@ OPEN_QUESTIONS Q-s67-1..4 are owner reviews; nothing in code waits on them.
   laptop folder `claude/rts/s67/` only).
 
 ## Waiting on the user
-- Q-s67-1..4; the release-candidate tag; the owner checks above.
-- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s67, integ-s67w2, integ-s67w3, and every `wp/s67-*` pushed.
+- The release-candidate tag; the owner checks above.
+- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s67, integ-s67w2, integ-s67w3, integ-s67w4, wp/s67-voice, and the older integ-s66, integ-s65, exp/s66-a11k, wp/s65-tut, docs-s66-tag.
 - Cluster: huntsman and queen stay cordoned (Q-s66-7; queen for Tdarr). Check huntsman's power brick and fan before uncordoning.
 
 ## How to run this session

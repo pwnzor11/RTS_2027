@@ -3094,14 +3094,19 @@ computer player on; exp_08 and exp_08b at tiers 4-5 are measured and noted only.
 blocked or stuck; a unit with no target, a building target, or one that is blocked or stuck restarts as before (src/Sim/Simulation.Combat.cs).
 **Why:** a repeat reset the target and the scan and chase timers, so the same squad won or died depending on how often the player clicked
 (playtest #89: drill_raid won at re-order periods 20-25 ticks, lost at 18-19 and 30+). **Alternatives:** ignore every repeat (units then stayed
-on dead or out-of-reach targets: the Pilot, auth_03 and dir_11 bots lost); restart always (the old rule). **Status:** owner review (D-418 list).
+on dead or out-of-reach targets: the Pilot, auth_03 and dir_11 bots lost); restart always (the old rule). **Status:** owner (D-431).
 
 ### D-429 · 2026-12-17 · Session 67: the Raid drill squad is two jeeps and four rocketeers
 **Decision:** drill_raid's four riflemen become rocketeers; the loss check counts them. **Why:** rifles do 10 % to structures and 5 % to the
 turret, so the drill was only won by luck of click timing (D-428); with rocketeers a simple raid earns Gold in about 30 s, keeping 5.
-**Alternatives:** two rocketeers (Silver; lost again once D-428 was refined). **Status:** owner review.
+**Alternatives:** two rocketeers (Silver; lost again once D-428 was refined). **Status:** owner (D-431).
 
 ### D-430 · 2026-12-17 · Session 67: a mission AI is eased at tiers 1-3 through its money and level, not unit stats
 **Decision:** where the with-AI walks lost at tiers 1-3 (D-420, D-427), the mission's AI player gets a tiered starting purse, a banked-cash cap
 or a lower AI level at tiers 1-3 (dir_11, lb_05, lb_12), plus mission-side help (dir_11 shaft pillboxes, lb_12 third Dynamo Rig, lb_06 tiered
-bank goal); tier 4 keeps its values and tier 5 follows D-421. Unit numbers stay as they are (D-417). **Status:** owner review (D-418 list).
+bank goal); tier 4 keeps its values and tier 5 follows D-421. Unit numbers stay as they are (D-417). **Status:** owner (D-431).
+
+### D-431 · 2026-12-18 · Session 67: the owner approves every session-67 assumption
+**Decision:** "Approve all assumptions": D-428..D-430 confirmed; the wave 1-3 change lists (docs/reviews/2026-12-17_s67_changes_for_review.md,
+docs/reviews/2026-12-17_s67_wave2_changes.md) kept in full; the Authority option-B ending captions 02b and 03b approved; the Field Manual
+approved as a whole, so Part V loses its DRAFT stamp; the 420 new radio voices kept. **Status:** owner.
