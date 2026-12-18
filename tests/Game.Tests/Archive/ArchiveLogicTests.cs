@@ -144,5 +144,20 @@ public sealed class ArchiveLogicTests
         Assert.Equal(text, rule.ToString());
     }
 
+    [Fact]
+    public void An_entry_with_either_choice_option_unlocks_on_winning_either()   // S67 PT-78
+    {
+        Assert.True(ArchiveUnlock.TryParse("campaign:exp_08|exp_08b", out ArchiveUnlock rule));
+        Assert.Equal(new[] { "exp_08", "exp_08b" }, rule.Ids);
+        var viaA = new ArchiveProgress();
+        viaA.MarkCampaignMission("exp_08");
+        Assert.True(viaA.IsUnlocked(rule));
+        var viaB = new ArchiveProgress();
+        viaB.MarkCampaignMission("exp_08b");
+        Assert.True(viaB.IsUnlocked(rule));
+        Assert.False(new ArchiveProgress().IsUnlocked(rule));
+        Assert.False(ArchiveUnlock.TryParse("campaign:exp_08|", out _));
+    }
+
     private static string Value(IReadOnlyList<ArchiveStatLine> lines, string label) => lines.First(l => l.Label == label).Value;
 }

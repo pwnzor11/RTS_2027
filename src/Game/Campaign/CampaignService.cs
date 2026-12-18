@@ -55,7 +55,29 @@ public sealed class CampaignService
     public bool IsCoop => _coop;
 
     /// <summary>Loads a faction's progress from disk (empty when missing or unreadable).</summary>
-    public CampaignProgress Progress(string faction) => CampaignProgress.Load(faction, ProgressPath(faction));
+    public CampaignProgress Progress(string faction)
+    {
+        CampaignProgress p = CampaignProgress.Load(faction, ProgressPath(faction));
+        return File.Exists(CampaignDef.PathOf(_dataDir, faction)) ? DropUnknownChoices(Campaign(faction), p) : p;
+    }
+
+    /// <summary>
+    /// S67 PT-83: a <c>[choice]</c> entry that names no option of its slot is dropped with a warning. Kept, it would mark both options of the
+    /// slot as not taken and lock the slot for good.
+    /// </summary>
+    private static CampaignProgress DropUnknownChoices(CampaignDef def, CampaignProgress p)
+    {
+        if (p.Choices is not { Count: > 0 } choices) return p;
+        var kept = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (KeyValuePair<string, string> kv in choices)
+        {
+            CampaignMission? slot = def.Missions.FirstOrDefault(m => m.Id == kv.Key && m.Alternative != null);
+            if (slot != null && (kv.Value == slot.Id || kv.Value == slot.Alternative)) kept[kv.Key] = kv.Value;
+            else Console.Error.WriteLine($"campaign: {def.Faction} choice '{kv.Key}' names '{kv.Value}', which is not an option of that slot; the entry was dropped");
+        }
+
+        return kept.Count == choices.Count ? p : p with { Choices = kept };
+    }
 
     /// <summary>Every completed mission id over all factions' progress files.</summary>
     public IReadOnlyList<string> CompletedAnywhere() =>
@@ -98,15 +120,50 @@ public sealed class CampaignService
     /// plus the campaign tech set, sorted. Empty when the mission restricts nobody (no player tech and no starts_with): the set only lifts
     /// within a restriction and never adds one.
     /// </summary>
-    public static IReadOnlyList<string> AllowListFor(MissionDef def, CampaignProgress progress)
+    public static IReadOnlyList<string> AllowListFor(MissionDef def, CampaignProgress progress) => AllowListFor(def, progress.TechSet);
+
+    /// <summary>The allow-list for a campaign tech set (see <see cref="AllowListFor(MissionDef, CampaignProgress)"/>).</summary>
+    public static IReadOnlyList<string> AllowListFor(MissionDef def, IEnumerable<string> campaignTech)
     {
         MissionPlayer? human = def.Players.FirstOrDefault(p => p.Role == "human");
         if (human == null || (human.Tech == null && def.StartsWith.Count == 0)) return Array.Empty<string>();
         var set = new SortedSet<string>(StringComparer.Ordinal);
         if (human.Tech != null) foreach (string id in human.Tech) set.Add(id);
         foreach (string id in def.StartsWith) set.Add(id);
-        foreach (string id in progress.TechSet) set.Add(id);
+        foreach (string id in campaignTech) set.Add(id);
         return set.ToList();
+    }
+
+    /// <summary>
+    /// S67 PT-77: the campaign tech a mission had on its first play: the <c>unlocks_on_win</c> of the missions before it in play order that
+    /// were won (for a choice slot, the option that was won). A replay of an early mission gets this set, not the whole tech set.
+    /// </summary>
+    public static IReadOnlyList<string> TechAtFirstPlay(CampaignDef campaign, string dataDir, string missionId, CampaignProgress progress)
+    {
+        var set = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (CampaignMission slot in campaign.Missions)
+        {
+            if (slot.Id == missionId || slot.Alternative == missionId) break;
+            foreach (string? id in new[] { slot.Id, slot.Alternative })
+            {
+                if (id is null || !progress.IsCompleted(id)) continue;
+                foreach (string tech in MissionLoader.Load(MissionLoader.FolderOf(dataDir, id)).UnlocksOnWin) set.Add(tech);
+            }
+        }
+        return set.ToList();
+    }
+
+    /// <summary>
+    /// The campaign tech a mission starts with (S67 PT-77): a mission not yet won gets the progress tech set, and a replay of a won mission
+    /// gets <see cref="TechAtFirstPlay"/>. A mission outside any campaign file gets the progress tech set.
+    /// </summary>
+    public static IReadOnlyList<string> CampaignTechAtStart(string dataDir, string missionId, string faction, CampaignProgress progress)
+    {
+        if (!progress.IsCompleted(missionId)) return progress.TechSet;
+        string path = CampaignDef.PathOf(dataDir, faction);
+        if (faction.Length == 0 || !File.Exists(path)) return progress.TechSet;
+        CampaignDef campaign = CampaignDef.Load(path);
+        return campaign.SlotOf(missionId) == null ? progress.TechSet : TechAtFirstPlay(campaign, dataDir, missionId, progress);
     }
 
     /// <summary>The mission definition with the allow-list put in the human player's tech (what the sim's existing restriction path reads).</summary>
@@ -161,7 +218,7 @@ public sealed class CampaignService
     private CampaignStart Build(string rulesDir, string faction, string missionId, int difficulty, CampaignProgress progress)
     {
         MissionDef def = MissionLoader.Load(MissionLoader.FolderOf(_dataDir, missionId));
-        IReadOnlyList<string> allow = AllowListFor(def, progress);
+        IReadOnlyList<string> allow = AllowListFor(def, CampaignTechAtStart(_dataDir, missionId, faction, progress));
         MissionGame game = MissionGame.Create(rulesDir, missionId, difficulty, d => WithAllowList(d, allow));
         game.Host.SetDifficulty(Math.Clamp(difficulty, 1, 5));   // M8-03: the script's Mission.Difficulty(); set before the first Step (OnInit runs on tick 1)
         if (progress.Choices is { Count: > 0 })

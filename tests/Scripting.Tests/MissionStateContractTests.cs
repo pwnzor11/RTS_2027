@@ -17,7 +17,7 @@ public sealed class MissionStateContractTests
     private static readonly string[] Hashed =
     {
         "_initDone", "_halted", "_outcome", "_rng", "_counter", "_messageSeq", "_tags", "_triggers", "_objectives", "_messages",
-        "_restricted", "_granted", "_timers", "_aiHooks", "_difficulty", "_arrivals", "_choices", "_released",
+        "_restricted", "_granted", "_timers", "_aiHooks", "_difficulty", "_arrivals", "_choices", "_released", "_dialogue", "_dialogueSeq", "_cursor",
     };
 
     /// <summary>Instance fields that are deliberately not state, each with the reason.</summary>
@@ -34,8 +34,7 @@ public sealed class MissionStateContractTests
         ["_errors"] = "diagnostics (deterministic but not state)",
         ["_printLog"] = "diagnostics",
         ["_fn"] = "name of the API function being called, for error text",
-        ["_outputSeq"] = "M8-05 sequence number for game-layer outputs only; never saved, hashed or read by the sim",
-        ["_dialogue"] = "M8-05 output for the game layer (plan 3.7): never read by the sim",
+        ["_outputSeq"] = "M8-05 sequence number for camera hints only; never saved, hashed or read by the sim",
         ["_cameraHint"] = "M8-05 output for the game layer (plan 3.7): never read by the sim",
     };
 

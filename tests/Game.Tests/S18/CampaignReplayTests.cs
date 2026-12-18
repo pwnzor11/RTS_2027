@@ -27,11 +27,11 @@ public sealed class CampaignReplayTests
         CampaignProgress progress = CampaignProgress.New("authority") with
         {
             TechSet = ["auth_artillery", "auth_tank"],
-            Choices = new SortedDictionary<string, string>(StringComparer.Ordinal) { ["auth_06"] = "auth_06b" },
+            Choices = new SortedDictionary<string, string>(StringComparer.Ordinal) { ["auth_08"] = "auth_08b" },
         };
         Assert.True(progress.Save(svc.ProgressPath("authority")));
         MissionGame game = svc.Start(t.RulesDir, "authority", "auth_01", 4).Game;
-        Assert.Equal(["auth_06b"], game.Host.CampaignChoices);
+        Assert.Equal(["auth_08b"], game.Host.CampaignChoices);
         string path = Path.Combine(t.Folder, "campaign.rpl");
         var rec = new ReplayRecording(game.Sim, RulesBundle.ReadDirectory(t.RulesDir), path, Path.Combine(t.Folder, "prev.rpl"), game.ReplayRef);
         new SimHost(game.Sim, rec).StepTicks(Ticks);
@@ -40,7 +40,7 @@ public sealed class CampaignReplayTests
 
         ReplayPlayback play = ReplayPlaybackLoader.Open(path, t.RulesDir);
         Assert.Equal(4, play.Host!.DifficultyTier);
-        Assert.Equal(["auth_06b"], play.Host.CampaignChoices);
+        Assert.Equal(["auth_08b"], play.Host.CampaignChoices);
         while (play.Sim.Tick < Ticks) play.StepOne();
         Assert.Equal(-1, play.DesyncTick);
         Assert.Equal(final, play.Sim.ComputeStateHash());

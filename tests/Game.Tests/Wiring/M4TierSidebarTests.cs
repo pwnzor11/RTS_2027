@@ -86,6 +86,14 @@ public sealed class M4TierSidebarTests
     }
 
     [Fact]
+    public void A_locked_gate_building_does_not_name_itself_as_what_it_needs()   // S67 PT-96
+    {
+        var gate = new TierEntry(default, 2, true, "auth_engineering");
+        Assert.Equal("Needs the tier below first.", TierGrouping.NeedsText(gate, "auth_engineering"));
+        Assert.Equal("Needs Engineering", TierGrouping.NeedsText(gate with { Gate = "auth_engineering" }, "auth_barracks"));
+    }
+
+    [Fact]
     public void Three_cameos_in_two_columns_make_two_rows_and_flat_grids_have_no_headings()
     {
         var flat = TierGrouping.Rows(Entries(3, ProductionCategory.Vehicle, 0, 1, 1), 2);

@@ -22,6 +22,9 @@ public static class MapFolders
     /// <summary>The shipped maps folder beside the rules directory (<c>data/maps</c>).</summary>
     public static string DataDir(string rulesDir) => System.IO.Path.GetFullPath(System.IO.Path.Combine(rulesDir, "..", "maps"));
 
+    /// <summary>Data-folder maps the Open list leaves out: the sandbox test fixtures (S67 PT-112).</summary>
+    public static readonly string[] HiddenDataMaps = ["test_32", "test_64"];
+
     /// <summary>Every <c>*.map.toml</c> in the user folder then the data folder, each sorted by name; missing folders give nothing.</summary>
     public static IReadOnlyList<MapFileEntry> List(string userDir, string dataDir)
     {
@@ -36,6 +39,8 @@ public static class MapFolders
             foreach (string f in files)
             {
                 string file = System.IO.Path.GetFileName(f);
+                // S67 PT-112: the test fixtures in the data folder are not maps to open (a user map of the same name still is)
+                if (!user && HiddenDataMaps.Contains(file[..^Suffix.Length])) continue;
                 list.Add(new MapFileEntry(f, file[..^Suffix.Length], user));
             }
         }

@@ -63,7 +63,7 @@ public sealed class ExpeditionSetupTests
     public void HandMadeMap_WithoutLandingCoast_RefusesAnExpeditionSlotWithTheSlotNumber()
     {
         SkirmishSettings s = FileMap(Slot(SlotKind.Human, Faction.Authority, 0, 0), Slot(SlotKind.Ai, Faction.Expedition, 1, 1));
-        Assert.Equal("Slot 2: the Overseas Expedition needs a map with a landing coast.", ExpeditionSetup.LandingProblem(s, Meta()));
+        Assert.Equal("Slot 2: the Expedition needs a landing coast.", ExpeditionSetup.LandingProblem(s, Meta()));
     }
 
     [Fact]

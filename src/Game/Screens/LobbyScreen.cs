@@ -345,7 +345,7 @@ public sealed class LobbyScreen : IScreen
             var buttons = new List<MenuButton>();
             if (slot > 0) buttons.Add(new MenuButton("Kind", () => StepKind(slot)));
             buttons.Add(new MenuButton("Fac", () => _host!.UpdateSlot(slot, s => s with { Faction = SkirmishSetupScreen.NextFaction(s.Faction, 1) })));
-            buttons.Add(new MenuButton("Tier", () => _host!.UpdateSlot(slot, s => s.Kind == SlotKind.Ai ? s with { AiTier = s.AiTier % _tiers.Length + 1 } : s)));
+            if (d.Slots[slot].Slot.Kind == SlotKind.Ai) buttons.Add(new MenuButton("Tier", () => _host!.UpdateSlot(slot, s => s.Kind == SlotKind.Ai ? s with { AiTier = s.AiTier % _tiers.Length + 1 } : s)));   // S67 PT-112: only a computer slot has a tier
             buttons.Add(new MenuButton("Team", () => _host!.UpdateSlot(slot, s => s with { Team = (s.Team + 1) % SkirmishSettings.MaxSlots })));
             buttons.Add(new MenuButton("Col", () => _host!.CycleColour(slot)));
             if (d.Slots[slot].IsTaken && d.Slots[slot].Peer != 0) buttons.Add(new MenuButton("Kick", () => _host!.Kick(d.Slots[slot].Peer)));
@@ -393,7 +393,8 @@ public sealed class LobbyScreen : IScreen
             else if (d.AllowSharedSlots && slot != me && me >= 0 && !d.Slots[me].HasCo && d.Slots[slot].IsTaken && !d.Slots[slot].HasCo)
                 buttons.Add(new MenuButton("Share", () => _client.RequestJoinAsCo(slot)));   // C-04-01: join as co-commander of that slot
             else if (d.Slots[slot].IsOpen && me >= 0) buttons.Add(new MenuButton("Move", () => _client.Request(new SlotChange(d.Slots[me].Slot.Faction, d.Slots[me].Slot.Colour, d.Slots[me].Slot.Team, slot))));
-            rows.Add(new(() => LobbyText.SlotLine(d.Slots[slot], slot, _tiers, isLocal: slot == me), null, null, buttons.ToArray())
+            // PT-84: a joiner in slot 0 is the lieutenant there, so "(you)" goes on that name, not on the host's.
+            rows.Add(new(() => LobbyText.SlotLine(d.Slots[slot], slot, _tiers, isLocal: slot == me && slot != 0, coIsLocal: slot == me && slot == 0), null, null, buttons.ToArray())
             {
                 WidthTexts = new[] { "4 " + new string('W', 12) + " (host) + " + new string('W', 12) + " not ready Overseas Expedition T4 not ready" },
                 Swatch = () => d.Slots[slot].Slot.Kind == SlotKind.Closed ? null : PlayerColours.Choice(d.Slots[slot].Slot.Colour),
@@ -521,7 +522,7 @@ public sealed class LobbyScreen : IScreen
         }
 
         int me = d.SlotOf(_client!.LocalPeer);
-        rows.Add(new(() => LobbyText.CoopSlotLine(d.Slots[0], isLocal: me == 0), null, null, Array.Empty<MenuButton>())
+        rows.Add(new(() => LobbyText.CoopSlotLine(d.Slots[0], isLocal: false, coIsLocal: me == 0), null, null, Array.Empty<MenuButton>())
         {
             WidthTexts = new[] { "Commander " + new string('W', 12) + " (host) + Lieutenant " + new string('W', 12) },
         });

@@ -172,7 +172,12 @@ public static class TierGrouping
     }
 
     /// <summary>The tooltip lines of a locked entry: its name, cost and what it needs.</summary>
-    public static string NeedsText(TierEntry e) => e.Locked ? "Needs " + Sidebar.CameoNames.Display(e.Gate) : "";
+    /// <param name="ownId">The rules id of the entry itself. A locked gate building names the tier below instead of itself (S67 PT-96).</param>
+    public static string NeedsText(TierEntry e, string ownId = "")
+    {
+        if (!e.Locked) return "";
+        return e.Gate.Length > 0 && e.Gate == ownId ? "Needs the tier below first." : "Needs " + Sidebar.CameoNames.Display(e.Gate);
+    }
 
     /// <summary>The heading caption: "Tier 2", plus "(needs Engineering Works)" while locked.</summary>
     public static string HeadingText(TierRow row) =>

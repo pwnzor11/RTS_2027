@@ -32,7 +32,7 @@
 # Objective and timer labels (the HUD shows the locale text when a label is a key)
 "e3.obj.deck" = "Raise a Flight Deck and a SAM Mount in the cove"
 "e3.obj.carrier" = "Bring the carrier into the cove"
-"e3.obj.hold" = "Hold the cove against both columns and the air raid"
+"e3.obj.hold" = "Hold the cove against both columns and any bombers that come"
 "e3.obj.fleet" = "Lose no destroyer"
 "e3.timer.fleet" = "Carrier group arrives"
 

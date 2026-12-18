@@ -127,8 +127,16 @@ public static class GameLoader
         {
             string file = mapId[5..];
             if (file.Length == 0) throw new SaveLoadException("The save names an invalid map file.");
-            // A rooted path is the player's own map; a bare name is looked for in data/maps.
-            string path = Path.IsPathRooted(file) ? file : Path.Combine(dataDir, "maps", Path.GetFileName(file));
+            // S67 PT-80: a relative name is a map in the user maps folder (saves made before PT-80 stored a rooted path, still read below).
+            // A bare name that is not there is a map under data/maps.
+            string path;
+            if (Path.IsPathRooted(file)) path = file;
+            else
+            {
+                if (file.Split('/', '\\').Contains("..")) throw new SaveLoadException("The save names an invalid map file.");
+                string own = Path.Combine(Rts.Game.Screens.MapPicker.UserMapsDir, file);
+                path = File.Exists(own) ? own : Path.Combine(dataDir, "maps", Path.GetFileName(file));
+            }
             if (!File.Exists(path)) throw new SaveLoadException($"The map '{Path.GetFileName(file)}' this save was made on is no longer there.");
             return LoadFile(path);
         }

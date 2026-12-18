@@ -17,6 +17,7 @@
 "e2.post.down" = "The coast road garrison is broken."
 "e2.lost.depot" = "The Landing Depot has fallen. The landing is lost."
 "e2.win" = "The supply line is open. The garrison is broken and the dock stands."
+"e2.win.gone" = "The supply line is open. The garrison is broken."
 "e2.radio.win" = "The convoys will get through, Commander. I will tell the Office of Return that the road is ours."
 
 # Objective and timer labels (the HUD shows the locale text when a label is a key)

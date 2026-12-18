@@ -1223,5 +1223,5 @@ power = -80  # (tune)
 prerequisites = ["exp_core_hall"]
 provides = []
 superweapon = "exp_salvo_array"
-superweapon_charge_ticks = 4800  # (tune) 6 min # s22 M13-13 (D-223): 7200 -> 4800
+superweapon_charge_ticks = 4800  # (tune) 4 min # s22 M13-13 (D-223): 7200 -> 4800
 superweapon_entrance_range = 0  # fire anywhere (no entrance building)

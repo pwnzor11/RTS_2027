@@ -10,6 +10,8 @@ function OnInit()
   state.wave = 0
   state.over = false
   state.waited = false
+  state.mastDown = false
+  state.held = {}
 
   Objective.Add("fortify", "a2.obj.fortify", true)
   Objective.Add("hold", "a2.obj.hold", true)
@@ -73,14 +75,14 @@ end
 function WaveTwo()
   Media.MessageKey("a2.wave2")
   Dialogue.Say(SPEAKER, SPEAKER, "a2.radio.wave2")
-  Raid(Squad(Pick({ 3, 4, 5, 7, 11 }), Pick({ 0, 0, 1, 2, 3 }), 0), NorthEdge())
+  NorthRaid(Squad(Pick({ 3, 4, 5, 7, 11 }), Pick({ 0, 0, 1, 2, 3 }), 0))
 end
 
 function WaveThree()
   Media.MessageKey("a2.wave3")
   Dialogue.Say(SPEAKER, SPEAKER, "a2.radio.wave3")
   Raid(Squad(Pick({ 2, 2, 3, 4, 6 }), Pick({ 1, 1, 1, 2, 3 }), 0), EastEdge())
-  Raid(Squad(Pick({ 2, 2, 3, 4, 6 }), Pick({ 0, 0, 1, 1, 2 }), 0), NorthEdge())
+  NorthRaid(Squad(Pick({ 2, 2, 3, 4, 6 }), Pick({ 0, 0, 1, 1, 2 }), 0))
 end
 
 function WaveFour()
@@ -106,10 +108,27 @@ function MastSeen()
 end
 
 function MastDown()
+  state.mastDown = true   -- north raids sent from now on are held for 60 s (NorthRaid)
   if Objective.Status("mast") == "active" then
     Objective.Complete("mast")
     Media.MessageKey("a2.mast.down")
   end
+end
+
+-- The north raids arrive 60 s late once the listening mast is down: the raiders are blind on the north road.
+function NorthRaid(types)
+  if state.mastDown then
+    state.held[#state.held + 1] = types
+    Trigger.AfterDelay(1200, ReleaseHeld)
+  else
+    Raid(types, NorthEdge())
+  end
+end
+
+function ReleaseHeld()
+  local held = state.held
+  state.held = {}
+  for _, types in ipairs(held) do Raid(types, NorthEdge()) end
 end
 
 function YardLost()

@@ -121,7 +121,8 @@ public sealed class Coop03LobbyTests
             Assert.NotNull(setup);
             Assert.Equal("auth_01", setup!.MissionId);
             Assert.Equal(4, setup.Tier);
-            Assert.Contains("auth_tank", setup.StartTech!);   // the host's tech set
+            // S67 PT-77: auth_01 is already won in the host's file, so it starts with the tech it had on first play, not the later tech in the file
+            Assert.DoesNotContain("auth_tank", setup.StartTech!);
             Assert.DoesNotContain("guest_only_tech", setup.StartTech!);
             Assert.Equal(0, setup.PeerSlots[0]);
             Assert.Equal(0, setup.PeerSlots[ann.LocalPeer]);   // both commanders on the mission's one human player

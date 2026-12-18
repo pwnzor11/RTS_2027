@@ -103,4 +103,4 @@ Twice in the log she follows a bulletin with a song for children, and calls it a
 passages. It has not marked the 1996 carrier tone, which is also on the tape, under everything else, and has not
 changed.
 '''
-unlock = "campaign:exp_08b"
+unlock = "campaign:exp_08|exp_08b"   # PT-78: either option of the choice unlocks it

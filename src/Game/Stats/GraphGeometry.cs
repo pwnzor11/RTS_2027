@@ -19,6 +19,16 @@ public static class GraphGeometry
     }
 
     /// <summary>
+    /// S67 PT-105: the label of gridline <paramref name="g"/> (0..4) on an axis with top <paramref name="axisTop"/>, or null when that line
+    /// falls between whole numbers (10 with four steps gives 2.5 and 7.5, so only 0, 5 and 10 are labelled).
+    /// </summary>
+    public static string? AxisLabel(int axisTop, int g)
+    {
+        long at = (long)axisTop * g;
+        return at % 4 != 0 ? null : (at / 4).ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>
     /// The polyline of timeline column <paramref name="column"/> for <paramref name="metric"/> inside <paramref name="plot"/>: x runs over
     /// the sample ticks (first at the left edge, last at the right), y from 0 at the bottom to <paramref name="axisTop"/> at the top.
     /// A single sample gives one point at the left edge.

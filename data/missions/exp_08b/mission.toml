@@ -59,6 +59,7 @@ name = "Mast operators"
 role = "neutral"
 team = 255
 cash = 0
+faction = "directorate"
 
 # The river where it meets the south bay (the start), the east bank beside it, the ford shallows, the source pond, the R2 river gap, the valley, the plateau and the mast.
 [zones.river_mouth]

@@ -56,12 +56,21 @@ public sealed class MainMenuScreen : IScreen
         var notices = new List<string>();
         foreach (string faction in MissionLoader.Factions)
         {
-            if (!File.Exists(CampaignProgress.DefaultPath(faction))) continue;
-            notices.AddRange(CampaignProgress.LoadWithWarnings(faction).Warnings);
+            string file = CampaignProgress.DefaultPath(faction);
+            if (!File.Exists(file)) continue;
+            IReadOnlyList<string> warnings = CampaignProgress.LoadWithWarnings(faction).Warnings;
+            // S67 PT-82: one plain line per damaged file, and only the first time this run sees it (the menu is built again each time it opens).
+            if (warnings.Count == 0 || !NoticedFiles.Add(file)) continue;
+            string name = FactionPickModel.NameOf(faction);
+            notices.Add(File.Exists(file)
+                ? $"Some of your {name} campaign progress was damaged and was skipped."
+                : $"Your {name} campaign progress was damaged. It was set aside, and that campaign starts over.");
         }
 
         return notices;
     }
+
+    private static readonly HashSet<string> NoticedFiles = new(StringComparer.OrdinalIgnoreCase);
 
     /// <inheritdoc />
     public bool BlocksUpdateBelow => true;

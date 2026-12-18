@@ -43,6 +43,7 @@ public sealed class SkirmishSetupScreen : IScreen
     private int _styleRow = -1;   // M16-A-06: index of the "Map style" row (generated maps only), else -1
     private int _firstSlotRow;
     private string _error = "";
+    private bool _setupRefusal;   // PT-110: the current _error is a refusal of the setup itself (not of a failed start)
     private bool _hasKey;                 // GS-13: whether an LLM key is stored, read once (the key store is a file read plus a decrypt)
     private readonly MapPreviewView _previewView = new();   // M10-18: the map thumbnail beside the panel
     private MapChoice? _previewFor;
@@ -325,7 +326,12 @@ public sealed class SkirmishSetupScreen : IScreen
         {
             WidthTexts = GameSpeed.Percents.Select(p => UiText.Format(UiText.SpeedSetup, "speed", GameSpeed.Label(p))).ToArray(),
         });
-        rows.Add(new(() => _error.Length > 0 ? _error : NoteText() ?? HintText()) { Info = true });
+        rows.Add(new(() =>
+        {
+            // PT-110: a refusal from the setup itself goes once the setup is valid again (a refused start is kept until the next change).
+            if (_setupRefusal && _error.Length > 0 && Current.Validate().Count == 0) { _error = ""; _setupRefusal = false; }
+            return _error.Length > 0 ? _error : NoteText() ?? HintText();
+        }) { Info = true });
         if (_lastPath is not null) rows.Add(new(() => "Reset setup", ResetSetup));   // QOL-01
         rows.Add(new(() => IsSpectate ? "Spectate" : "Start", Start));
         rows.Add(new(() => "Back", () => _s.Screens.Pop()));
@@ -682,6 +688,7 @@ public sealed class SkirmishSetupScreen : IScreen
         if (problems.Count > 0)
         {
             _error = Shorten(problems[0], 56);
+            _setupRefusal = settings.Validate().Count > 0;   // only a rule of the setup itself clears when the setup is fixed
             return;
         }
 
@@ -697,6 +704,7 @@ public sealed class SkirmishSetupScreen : IScreen
         SaveSpeed();
         if (_lastPath is not null) LastSkirmish.Save(settings, _lastPath);   // QOL-01: remembered for the next time the screen opens
         _error = "";
+        _setupRefusal = false;
         var factions = settings.Slots.Where(x => x.Kind != SlotKind.Closed).Select(x => LoadingArt.IdOf(x.Faction)).OfType<string>().Distinct().ToArray();
         _s.Screens.Push(LoadingScreen.For(_s, SkirmishGame.DescribeMap(settings.Map), factions, null,
             () => GameScreen.CreateSkirmish(_s, settings), e => _error = Shorten("Cannot start: " + e.Message, 56)));

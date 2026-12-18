@@ -6,8 +6,8 @@ using Rts.Sim.Core;
 namespace Rts.Scripting;
 
 // M8-05: scripted dialogue, camera hints and locale keys (docs/missions/api.md, plan 3.2).
-// These are OUTPUTS for the game layer (plan 3.7, D-071): _dialogue and _cameraHint are not part of the "mission" state part, are never
-// saved or hashed, and the sim never reads them. Media.MessageKey is the one exception: it appends to the message list, which is state
+// These are OUTPUTS for the game layer (plan 3.7, D-071): _cameraHint is not part of the "mission" state part, is never saved or hashed,
+// and the sim never reads it. The dialogue queue is saved since S67 PT-72 (its text is resolved from the locale on load). Media.MessageKey is the one exception: it appends to the message list, which is state
 // like Media.Message, so its text is part of the hash (see the note on Media.MessageKey).
 public sealed partial class MissionHost
 {
@@ -16,8 +16,11 @@ public sealed partial class MissionHost
     /// </summary>
     public const int MaxDialogueQueue = 16;
 
-    /// <summary>Numbers dialogue lines and camera hints (outputs only: not state, not saved, not hashed).</summary>
+    /// <summary>Numbers camera hints (an output: not state, not saved, not hashed).</summary>
     private int _outputSeq;
+
+    /// <summary>Numbers dialogue lines (state since S67 PT-72: saved in the version-8 tail, so a loaded game keeps the numbering).</summary>
+    private int _dialogueSeq;
 
     private void RegisterMediaApi(Script s)
     {
@@ -39,7 +42,7 @@ public sealed partial class MissionHost
         string portrait = IdArg(a, 1, "portrait");
         string key = IdArg(a, 2, "locale key");
         string voice = Absent(a, 3) ? Def.Locale.VoiceOf(key) ?? "" : VoiceArg(a, 3);
-        _dialogue.Add(new MissionDialogue(++_outputSeq, _sim!.Tick, speaker, portrait, key, Def.Locale.Resolve(key), voice));
+        _dialogue.Add(new MissionDialogue(++_dialogueSeq, _sim!.Tick, speaker, portrait, key, Def.Locale.Resolve(key), voice));
         if (_dialogue.Count > MaxDialogueQueue) _dialogue.RemoveAt(0);
         return DynValue.Nil;
     }

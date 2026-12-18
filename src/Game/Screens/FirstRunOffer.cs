@@ -14,7 +14,7 @@ public static class FirstRunOffer
     public const string Title = "New here?";
 
     /// <summary>Text of the question.</summary>
-    public const string Text = "Play the 5-minute tutorial first? It is always under Campaign.";
+    public const string Text = "Play the short tutorial first? It is always under Campaign.";
 
     /// <summary>The confirming row.</summary>
     public const string Yes = "Play the tutorial";

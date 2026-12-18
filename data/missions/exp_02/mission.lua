@@ -181,7 +181,9 @@ function CheckWin()
   if not Mission.AllPrimaryDone() then return end
   state.phase = "done"
   if Objective.Status("line") == "active" then Objective.Complete("line") end
-  Media.MessageKey("e2.win")
+  -- the dock stands only while an Anchorage does; a sold or lost one gets the plain line
+  local standing = Actor.Count(0, "exp_anchorage") >= 1
+  Media.MessageKey(standing and "e2.win" or "e2.win.gone")
   Dialogue.Say(SPEAKER, SPEAKER, "e2.radio.win")
   Mission.Win(0)
 end

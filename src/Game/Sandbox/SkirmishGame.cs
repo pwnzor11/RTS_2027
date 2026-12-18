@@ -292,6 +292,18 @@ public sealed class SkirmishGame : IDisposable
     public static string GeneratedMapId(MapGenParams gen) =>
         $"gen:{MapFile.BiomeKeys[(int)gen.Biome]}:{(int)gen.Size}:{gen.Players}:{gen.Seed}";
 
+    /// <summary>
+    /// S67 PT-80: the name a save records for a map file. A map in the user maps folder is stored relative to that folder (so a save
+    /// still opens after the folder moves); a bare name (a map under data/maps) is stored as it is.
+    /// </summary>
+    public static string SavedMapName(string file, string userMapsDir)
+    {
+        if (!Path.IsPathRooted(file)) return file;
+        string full = Path.GetFullPath(file);
+        string root = Path.GetFullPath(userMapsDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        return full.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? full[root.Length..] : file;
+    }
+
     /// <summary>Loads the map the settings name, with its metadata and the id a save records for it.</summary>
     public static (MapData Map, MapMeta Meta, string MapId) LoadMap(string rulesDir, SkirmishSettings settings)
     {
@@ -305,7 +317,7 @@ public sealed class SkirmishGame : IDisposable
         try
         {
             (MapData map, MapMeta meta) = MapFile.LoadWithMeta(path);
-            return (map, meta, (file == CuratedMapFile ? "file:" : "user:") + file);
+            return (map, meta, (file == CuratedMapFile ? "file:" + file : "user:" + SavedMapName(file, Rts.Game.Screens.MapPicker.UserMapsDir)));
         }
         catch (MapFileException e)
         {

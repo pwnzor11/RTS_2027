@@ -18,10 +18,14 @@ public sealed class EndingModel
     public EndingModel(EndingDef def, CampaignProgress progress)
     {
         _frames = def.SlidesFor(progress).Select(s => new EndingFrame(s.Image, def.Text.GetValueOrDefault(s.Key, s.Key))).ToList();
+        SkippedForTier = def.Slides.Any(s => s.Condition is { Kind: "difficulty_min" } c && !c.Matches(progress));
     }
 
     /// <summary>The slides that will be shown, in order.</summary>
     public IReadOnlyList<EndingFrame> Frames => _frames;
+
+    /// <summary>S67 PT-79: true when a slide was left out because the mission was not won on a high enough tier (the screen says so once).</summary>
+    public bool SkippedForTier { get; }
 
     /// <summary>Index of the current slide.</summary>
     public int Index { get; private set; }

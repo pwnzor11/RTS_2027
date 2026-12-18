@@ -85,7 +85,7 @@ function DrayFound()
   Dialogue.Say(SPEAKER, SPEAKER, "a7.radio.found")
   Objective.Reveal("log")
   Objective.SetTarget("log", "culvert")
-  Dialogue.Say(DRAY, DRAY, "a7.radio.log")
+  if not state.logged then Dialogue.Say(DRAY, DRAY, "a7.radio.log") end   -- the log may already be out of the culvert
   Trigger.OnDestroyed("dray", DrayLost)
   Mission.Timer("alert", 600, ShaftAlert, "a7.timer.alert")
   Trigger.Every(10, CheckHome)

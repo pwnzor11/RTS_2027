@@ -40,7 +40,7 @@ function WaveThree()
 end
 
 function Poll()
-  if Actor.Count(0, "auth_rifleman") + Actor.Count(0, "auth_tank") == 0 then
+  if Actor.Count(0, "auth_rifleman") + Actor.Count(0, "auth_tank") + Actor.Count(0, "auth_turret") == 0 then   -- PT-91: a standing turret is force
     Media.MessageKey("dh.lost")
     Mission.Lose(0)
     return

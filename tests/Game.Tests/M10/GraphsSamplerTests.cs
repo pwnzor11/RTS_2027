@@ -100,6 +100,10 @@ public sealed class GraphsSamplerTests
     public void Axis_top_rounds_up_to_1_2_5()
     {
         Assert.Equal(10, GraphGeometry.AxisTop(0));
+        Assert.Null(GraphGeometry.AxisLabel(10, 1));   // S67 PT-105: 2.5 is not a whole step
+        Assert.Equal("5", GraphGeometry.AxisLabel(10, 2));
+        Assert.Equal("0", GraphGeometry.AxisLabel(10, 0));
+        Assert.Equal("20", GraphGeometry.AxisLabel(20, 4));
         Assert.Equal(10, GraphGeometry.AxisTop(10));
         Assert.Equal(20, GraphGeometry.AxisTop(11));
         Assert.Equal(50, GraphGeometry.AxisTop(21));
