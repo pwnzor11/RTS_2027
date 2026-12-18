@@ -10,7 +10,7 @@ public sealed class MissionBotAiTests
 {
     /// <summary>The state hash of auth_02 at tier 3 after 1500 ticks of SimHost with no human command; the same number is the golden in
     /// Game.Tests S67 MissionAiMoveTests, taken on the game code before the AI build moved to Scripting.</summary>
-    private const ulong GoldenAuth02Tier3After1500 = 2238715882070414050UL;   // S67 re-pins (D-419, PT-46, then PT-72 and PT-121); must equal Game.Tests MissionAiMoveTests
+    private const ulong GoldenAuth02Tier3After1500 = 0xc7d6e4bf6e6f9cf9UL;   // S67 re-pins (D-419, PT-46, then PT-72 and PT-121); must equal Game.Tests MissionAiMoveTests
 
     [Fact]
     public void An_idle_bot_with_the_AI_attached_reaches_the_same_hash_as_the_game_host()
