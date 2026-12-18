@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Rts.Game.Render;
 using Rts.Game.Sandbox;
+using Rts.Game.Ui;
 using Rts.Sim.Core;
 using Rts.Sim.Rules;
 using Rts.Sim.View;
@@ -42,6 +43,9 @@ public sealed class OrderController
 
     /// <summary>O1: where the order rings are queued (set by the game screen; null in tests).</summary>
     public OrderFeedback? Feedback { get; set; }
+
+    /// <summary>S67 #48/#49: raised with a <see cref="UiText"/> key when an order is not given because the sim would drop it; the screen shows a toast and the deny sound.</summary>
+    public event Action<string>? Refused;
 
     /// <summary>True while any order waits for a click (attack-move or a deploy cell).</summary>
     public bool AnyArmed => AttackMoveArmed || DeployArmed;
@@ -206,7 +210,8 @@ public sealed class OrderController
             else if (!armed && unit.Kind == ActorKind.Vehicle && _source.TryGetTypeIndex(unit, out int carrier)
                 && LandingOrders.ShouldUnload(_source.Rules, _source.Map, unit.Kind, carrier, _source.Sim.PassengersIn(unit.Id), cell))
             {
-                _source.Order(CommandKind.Unload, unit, cell);   // M7-14: a landing craft or Skyhook with passengers puts them ashore at the cell
+                if (!_source.Sim.CanUnloadAt(unit.Id, cell)) Refused?.Invoke(UiText.UnloadNoApproach);   // S67 #49: the sim would drop it silently
+                else _source.Order(CommandKind.Unload, unit, cell);   // M7-14: a landing craft or Skyhook with passengers puts them ashore at the cell
             }
             else if (_source.Map.Contains(cell))
             {
@@ -309,7 +314,12 @@ public sealed class OrderController
             switch (M3Orders.DeployModeOf(_source.Rules, unit.Kind, type))
             {
                 case DeployMode.InPlace:
-                    if (_source.TryGetPosition(unit, out LeptonCoord at)) _source.Order(CommandKind.Deploy, unit, at.ToCell());
+                    if (_source.TryGetPosition(unit, out LeptonCoord at))
+                    {
+                        string? why = DeployRefusalKey(_source.Sim.DeployRefusalOf(unit.Id));   // S67 #48: say why instead of dropping the order silently
+                        if (why is not null) Refused?.Invoke(why);
+                        else _source.Order(CommandKind.Deploy, unit, at.ToCell());
+                    }
                     break;
                 case DeployMode.AtCell:
                     DeployArmed = true;
@@ -317,6 +327,15 @@ public sealed class OrderController
             }
         }
     }
+
+    private static string? DeployRefusalKey(DeployRefusal r) => r switch
+    {
+        DeployRefusal.NeedsBeach => UiText.DeployNeedsBeach,
+        DeployRefusal.NoShore => UiText.DeployNoShore,
+        DeployRefusal.NoRoom => UiText.DeployNoRoom,
+        DeployRefusal.StoreFull => UiText.DeployStoreFull,
+        _ => null,
+    };
 
     private void DeployAt(CellCoord cell)
     {

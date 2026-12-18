@@ -241,7 +241,7 @@ step 8). Saves from session 10 builds still load (format 12).
 5. **Expedition AI:** play against an Expedition AI (tier 2) on a map with an ocean. It lands, builds an Anchorage, gets shipments and
    sends small naval strikes at your coast.
 6. **Archive:** Archive → Leaders shows Aldersey, Strand, Roque and Kell; their "Classified" entries stay locked (campaign).
-7. **Tooltip:** hover the Fast Charging upgrade: it reads "All players: shipment interval x0.85".
+7. **Tooltip:** hover the Fast Charging upgrade: it reads "Your side: shipment interval x0.85".
 8. **Art push (owner PC, D-084):** unzip `rts2027_art_push_s11.zip` into your RTS_2027 folder (so it is `RTS_2027\_art_push`) and run
    `.\_art_push\push_art.ps1` from the RTS_2027 folder. It pushes branch `wp/art-exp-all` (all 46 Expedition sprites); Claude opens
    the PR next session.
@@ -756,7 +756,7 @@ Pull main first (your folder was on eda0f0e3, two sessions behind), then rebuild
   entry was skipped on purpose.
 - **Drills (U-12):** Main menu > "Drills" lists three practice missions on test_32, each with your best medal. A win opens "Drill complete: Gold /
   Silver / Bronze" with the run and the thresholds, then Continue or Retry. The limits are assumed (D-338), confirm after a playtest:
-  - **Drill: Build order:** build a Refinery, a War Factory and two Scrapers (the Refinery brings one). Gold 120 s, Silver 165 s, Bronze 240 s.
+  - **Drill: Build order:** build a Refinery, a Vehicle Factory and two Scrapers (the Refinery brings one). Gold 120 s, Silver 165 s, Bronze 240 s.
   - **Drill: Hold the line:** hold the east gate of the yard against three waves with five riflemen, a tank, a turret and 2400 credits. Medal by units
     plus structures lost: Gold 4 or fewer, Silver 6, Bronze 9.
   - **Drill: Raid:** wreck two power plants and a silo with two jeeps and four rocketeers (S67; were riflemen) before the alarm timer ends. Gold 95 s, Silver 130 s,
@@ -1068,3 +1068,24 @@ Firewall prompt on the first Host, one game over Wi-Fi, the co-op steps of sessi
    - Idle army button: it shows when combat units are idle; a click selects the next one.
    - Play again (same settings, new seed): on the game-over menu after a skirmish.
 9. **No sound device:** unplug or disable the output device and start the game. The main menu shows "No sound device found: the game is running without sound."
+
+## Session 67 (2026-12-18) — the playtest report fixed in three waves (D-418..D-430)
+Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (wave 1) and docs/reviews/2026-12-17_s67_wave2_changes.md (waves 2-3).
+1. **Placement:** try to place a building on a refinery's dock or a factory's exit. It is refused with "Blocks a refinery dock" or
+   "Blocks a factory exit"; covering one with a new building's footprint gives "Its dock would be blocked" / "Its exit would be blocked".
+2. **No-rebuild countdown (skirmish):** lose every building with no way to rebuild. The HUD shows "NO WAY TO REBUILD: you lose in m:ss" and the
+   alert "No way to rebuild: you lose in 2 minutes".
+3. **Attack-move repeat:** select a squad fighting enemy units, press the same attack-move again on the same spot a few times. The fight carries
+   on; the units do not turn away. An idle squad given the same order again still moves off.
+4. **Drill: Raid:** two jeeps and four rocketeers; a plain attack-move raid should earn a medal (Gold is about 30 s).
+5. **Tutorial:** the Construction Yard cannot be sold: the card, sell mode and the sell key all show "This building cannot be sold in this mission."
+6. **Radio voices:** play any mission from the middle of a campaign with sound on; the commander lines are voiced (420 new lines). Lund, Tindall
+   and Vane have their own voices. Listen for a voice that sounds wrong (Q-s67-4).
+7. **Hard missions at tiers 1-3:** dir_11 (three pillboxes stand by the shaft; the beachhead starts poor), lb_12 (a third Dynamo Rig; the Drift
+   fires at about 4:00), lb_06 (bank 500 at tier 1, 550 at tier 2). Each should be winnable with a sensible plan.
+8. **Missions that need play now:** idle in auth_01 (a 4:00 "Convoy overdue" timer, then a loss) and dir_01 (5:00 "Open a hatch on the site");
+   exp_07 gates count only with a warship beside the tenders; exp_11 and exp_11b raids are big enough that idling loses.
+9. **lb_11:** the freed prisoners wait in the pen until you send them home; the radio line says so.
+10. **Authority ending:** finish the Authority campaign taking option B at auth_08 or auth_11. The ending shows the option-B slide (new text, Q-s67-2).
+11. **Saves:** save while a radio line is still queued, load: the line plays. Load a save from a damaged campaign file: one notice per file.
+12. **Lost mission screen:** lose a mission. The screen names the reason ("Failed: <objective>") instead of the skirmish score table.

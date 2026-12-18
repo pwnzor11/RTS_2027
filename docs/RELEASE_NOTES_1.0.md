@@ -48,7 +48,6 @@ files are kept, and LAN setup.
   on Ash Plains is just under). The other tiers are less even: The Left Behind's tier 3 beats its own tiers 4 and 5, tier 5 differs a lot
   between factions (the Directorate loses most games to the Expedition there), and up to a third of Authority against Directorate AI games
   end in a draw at the time limit.
-- The Field Manual PDF was built before the final 1.0 text fixes. It is rebuilt before release, so its text may differ slightly from this build.
 - Saves and replays from development builds before 1.0 do not load in 1.0.
 
 ## Saves between versions

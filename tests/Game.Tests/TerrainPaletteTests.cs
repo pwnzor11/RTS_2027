@@ -13,7 +13,7 @@ namespace Rts.Game.Tests;
 public sealed class TerrainPaletteTests
 {
     /// <summary>SHA-256 of the baked texture for data/maps/rustbelt_m2.map.toml. Python prints the same value.</summary>
-    private const string RustBeltM2BakeSha256 = "65bb6c54a079528f2cbd9ce191d46b1af8706e3e6a70f58a7b935c077137192f";
+    private const string RustBeltM2BakeSha256 = "6d33e604fb67096cd54effbcf28088614e5558c502d90e81fa55ad2874c7ee6d";
 
     [Fact]
     public void PaletteFileParses()

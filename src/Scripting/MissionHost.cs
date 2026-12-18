@@ -207,6 +207,16 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     /// <summary>The objectives the HUD should list (hidden ones left out).</summary>
     public IEnumerable<MissionObjective> VisibleObjectives => _objectives.Where(static o => !o.Hidden);
 
+    /// <summary>
+    /// S67 W3 (#45): the objectives the HUD lists, as they read once the mission is over. While the mission runs this is
+    /// <see cref="VisibleObjectives"/>. After <c>Mission.Lose</c> every objective still Active shows Failed (nothing was finished); after
+    /// <c>Mission.Win</c> every optional (non-primary) objective still Active shows Failed (a missed bonus). Display only: the stored
+    /// statuses, saves and hashes are unchanged, and the defeat text still names only what the script itself failed.
+    /// </summary>
+    public IEnumerable<MissionObjective> VisibleObjectivesClosed =>
+        VisibleObjectives.Select(o => o.Status == ObjectiveStatus.Active && _outcome != MissionOutcome.None
+            && (_outcome == MissionOutcome.Lost || !o.Primary) ? o with { Status = ObjectiveStatus.Failed } : o);
+
     /// <summary>Whether the script has called Mission.Win or Mission.Lose.</summary>
     public MissionOutcome Outcome => _outcome;
 

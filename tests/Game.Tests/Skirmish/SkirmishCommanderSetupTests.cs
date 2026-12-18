@@ -41,6 +41,34 @@ public sealed class SkirmishCommanderSetupTests
         Assert.Contains("Veteran", label);
     }
 
+    [Theory]
+    [InlineData("http://localhost:1234/v1", true)]
+    [InlineData("http://127.0.0.1:8080", true)]
+    [InlineData("http://[::1]:8080/v1", true)]
+    [InlineData("http://192.168.1.20:11434/v1", true)]
+    [InlineData("http://10.0.0.5/v1", true)]
+    [InlineData("http://172.20.1.1/v1", true)]
+    [InlineData("http://172.32.1.1/v1", false)]
+    [InlineData("https://api.openai.com/v1", false)]
+    [InlineData("not a url", false)]
+    public void A_local_server_url_is_recognised(string url, bool local) => Assert.Equal(local, SkirmishSetupScreen.IsLocalUrl(url));
+
+    [Fact]
+    public void A_keyless_local_OpenAI_compatible_server_is_not_labelled_no_key()
+    {
+        // S67 #60: ProviderFactory builds that commander without a key, so the setup must not say "no key" for it.
+        ProviderKeyring old = LlmHooks.Keys;
+        try
+        {
+            LlmHooks.Keys = ProviderKeyring.InMemory();
+            Assert.True(SkirmishSetupScreen.HasCommanderKey(new Settings(LlmProvider: "openai", LlmBaseUrl: "http://localhost:1234/v1")));
+            Assert.False(SkirmishSetupScreen.HasCommanderKey(new Settings(LlmProvider: "openai", LlmBaseUrl: "https://api.openai.com/v1")));   // hosted: needs a key
+            Assert.False(SkirmishSetupScreen.HasCommanderKey(new Settings(LlmProvider: "anthropic", LlmBaseUrl: "http://localhost:1234/v1")));   // Anthropic always needs one
+            Assert.False(SkirmishSetupScreen.HasCommanderKey(new Settings(LlmProvider: "none", LlmBaseUrl: "http://localhost:1234/v1")));
+        }
+        finally { LlmHooks.Keys = old; }
+    }
+
     [Fact]
     public void Key_check_needs_a_provider_and_a_stored_key()
     {

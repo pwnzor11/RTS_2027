@@ -14,6 +14,13 @@ namespace Rts.Llm;
 /// ticks, never more than one request in flight. The network call runs on the thread pool; only its result crosses threads (under a lock).
 /// A reply older than the stale window (600 ticks, or the configured call timeout if that is longer) is dropped. Failure, a missing provider or the call cap switch the commander offline: the slot plays its
 /// plain tier and one system chat line says so. Typed player chat goes into the next prompt and never changes the directive by itself.
+/// S67 #67 (why the wall clock here is safe): the wall clock decides only WHEN a reply is seen: <see cref="Poll"/> hands a finished reply to the
+/// game thread at whatever tick the poll happens to run. Nothing in the sim reads it. The reply leaves here as an ordinary
+/// <see cref="CommandKind.Directive"/> command (and plan / order commands) that <see cref="AiDriver"/> stamps with
+/// <c>tick + command delay</c> of that poll and puts into the same command stream as every other command, so it is recorded in a replay and, in a
+/// LAN game, collected on the host only and scheduled through the lockstep turn scheduler for every peer. A recorded game therefore replays
+/// exactly; what is not repeatable from the seed alone is a LIVE game against a model, because the model answers differently and at
+/// different moments (by design; the commander layer is outside the deterministic sim, and the ticks it picks are in the recording).
 /// </summary>
 public sealed class Commander : IDirectiveSource, ICommanderChannel, IDisposable
 {

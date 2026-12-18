@@ -78,7 +78,7 @@ public sealed class AlertMix : IEquatable<AlertMix>
         AlertKind.BaseUnderAttack or AlertKind.UnitUnderAttack or AlertKind.HarvesterUnderAttack or AlertKind.EnemySpotted => AlertCategory.Attack,
         AlertKind.BuildingLost or AlertKind.UnitLost => AlertCategory.Losses,
         AlertKind.LowPower => AlertCategory.Power,
-        AlertKind.SuperweaponReady or AlertKind.SuperweaponLaunched => AlertCategory.Superweapon,
+        AlertKind.SuperweaponReady or AlertKind.SuperweaponLaunched or AlertKind.EnemySuperweaponLaunched => AlertCategory.Superweapon,
         AlertKind.StorageFull => AlertCategory.Storage,
         _ => AlertCategory.Production,
     };

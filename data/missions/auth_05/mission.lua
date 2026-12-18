@@ -59,6 +59,8 @@ end
 -- a hatch is closed when no Directorate hatch stands in its zone, the pole is down when no Directorate mast stands (destroyed, or captured)
 function CheckHatches()
   if state.over then return end
+  -- S67 W3 (#38): a captured hatch, mast or pillbox is a building of ours and kept OnAllDestroyed(0) from firing: count the column without them
+  if Actor.Count(0) - Actor.Count(0, "dir_hatch") - Actor.Count(0, "dir_mast") - Actor.Count(0, "dir_pillbox") <= 0 then return ColumnLost() end
   if not state.pole and Actor.Count(1, "dir_mast") == 0 then PoleDown() end
   for i = 1, 3 do
     if not state.shut[i] and Actor.CountInZone("hatch" .. i, 1, "dir_hatch") == 0 then

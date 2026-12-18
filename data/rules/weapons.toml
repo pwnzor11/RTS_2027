@@ -155,10 +155,10 @@ warhead = "auth_decon"
 # Weapons on units with no design-given gun are copies; targets = "air" marks anti-air guns.
 
 [auth_marksman_rifle]   # long-range rifle for the Marksman (design 08 §4)
-damage = 8  # ASSUMED (M4-07)
+damage = 12  # (tune) S67 #66: 8 -> 12 with rate_of_fire 15 -> 22: a long-range rifle hits harder per shot and fires slower than the Rifleman's (9 / 15); damage per second stays level (0.545 v 0.533 per tick)
 range = 1024  # ASSUMED (M4-07): longer than auth_rifle, the role is long range
 min_range = 0
-rate_of_fire = 15  # ASSUMED (M4-07)
+rate_of_fire = 22  # (tune) S67 #66: was 15
 projectile_speed = 0
 warhead = "auth_small_arms"
 

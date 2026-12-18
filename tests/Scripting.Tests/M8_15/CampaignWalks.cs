@@ -749,12 +749,13 @@ internal static partial class CampaignWalks
         Need(bot.RunUntil(() => PackedRig(bot.Sim) is not null, 1500, 5), bot, "packed rig");
         bot.RunUntil(() => bot.Sim.Tick >= 600, 700, 5);
         bot.Send(CommandKind.Pack, PackedRig(bot.Sim)!.Value, site, 0);
-        Need(bot.RunUntilObjective("deploy", 3000), bot, "deploy");
+        Need(bot.RunUntil(() => bot.Count("lb_mother_rig") >= 1, 3000, 5), bot, "unpacked");   // S67 W3 (#29): "deploy" now waits for the camp (power + Muster Rig)
 
         // 2. a camp: power, a Muster Rig, then hands.
         var ring = new[] { new CellCoord(34, 22), new CellCoord(26, 26), new CellCoord(30, 26), new CellCoord(34, 26), new CellCoord(38, 22), new CellCoord(30, 29), new CellCoord(34, 29) };
         Need(bot.BuildAndPlace("lb_dynamo_rig", ring), bot, "dynamo rig");
         Need(bot.BuildAndPlace("lb_muster_rig", ring), bot, "muster rig");
+        Need(bot.RunUntilObjective("deploy", bot.Sim.Tick + 600), bot, "deploy");
         for (int i = 0; i < 4; i++) bot.Train("lb_hook_runner");
         for (int i = 0; i < 8; i++) bot.Train("lb_scavenger");
 
@@ -1943,9 +1944,22 @@ internal static partial class CampaignWalks
         }
     }
 
+    /// <summary>S67 W3 (#32): the player sends every soldier of ours still standing in the rectangle (the freed wait there) to <paramref name="home"/>.</summary>
+    private static void SendFreedHome(MissionBot bot, CellCoord lo, CellCoord hi, CellCoord home)
+    {
+        Simulation s = bot.Sim;
+        for (int i = 1; i < s.Infantry.Capacity; i++)
+        {
+            if (!s.Infantry.Slots.IsIndexAlive(i) || s.Infantry.Player[i] != 0 || s.Infantry.Health[i] <= 0) continue;
+            CellCoord c = s.Infantry.Position[i].ToCell();
+            if (c.X >= lo.X && c.X <= hi.X && c.Y >= lo.Y && c.Y <= hi.Y)
+                bot.Send(CommandKind.Move, s.Infantry.Slots.IdOf(i), home, (int)ActorKind.Infantry);
+        }
+    }
+
     /// <summary>
     /// S49 C-12 (lb_11 "The Ones Who Flew"): the strike force (everything but the scavengers, who are the camp's) attack-moves on the pen until it is held,
-    /// then on the beacon base, and comes home to the camp when gunships are over it; the freed walk home by themselves. It never builds rotors,
+    /// then on the beacon base, and comes home to the camp when gunships are over it; once the pen is held the player sends the freed home (S67 W3: they wait in the pen). It never builds rotors,
     /// kites or flak nets and never collects the hidden "all six home" bonus on purpose.
     /// </summary>
     private static void Lb11(MissionBot bot)
@@ -1958,6 +1972,7 @@ internal static partial class CampaignWalks
         {
             CellCoord target = bot.Done("pen") ? beacon : pen;
             OrderTypes(bot, strike, CommandKind.AttackMove, target);
+            if (bot.Done("pen")) SendFreedHome(bot, new CellCoord(49, 11), new CellCoord(56, 16), new CellCoord(29, 18));   // S67 W3 (#32): the freed wait in the pen until sent
             bot.Idle(99);
         }
     }

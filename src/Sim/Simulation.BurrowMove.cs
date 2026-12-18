@@ -347,36 +347,59 @@ public sealed partial class Simulation
     /// when the footprint is off the map, on unbuildable land, holds a building or any other actor.</summary>
     internal bool TryDeployInPlace(int i)
     {
+        if (CheckDeployInPlace(i, out CellCoord topLeft) != DeployRefusal.None) return false;
         VehicleType vt = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]];
-        if (vt.DeploysInto < 0 || vt.DeploysInto >= RulesOf(_units.Player[i]).Buildings.Count || _tunnels.VehicleLayer[i] != ActorLayer.Surface) return false;
-        if (BuildingStoreFull) return false;   // M13-07: refused, the vehicle stays
         BuildingType bt = RulesOf(_units.Player[i]).Buildings[vt.DeploysInto];
-        CellCoord at = _units.Position[i].ToCell();
-        EntityId self = _units.Slots.IdOf(i);
-        CellCoord topLeft;
-        if (vt.Locomotion == Locomotion.Naval)
-        {
-            // M7-10 (D-149): a ship sits on water, which is not buildable, so the footprint cannot be centred on it. It goes ashore instead:
-            // the first top-left (rows, then columns) whose footprint is buildable and touches the ship's cell (within one cell of it).
-            // M-16: and whose footprint holds a landing-coast cell (terrain [landing], the beach), design 07 §2.1; otherwise the Deploy is refused.
-            bool found = false;
-            topLeft = default;
-            for (int ty = at.Y - bt.FootprintH; ty <= at.Y + 1 && !found; ty++)
-                for (int tx = at.X - bt.FootprintW; tx <= at.X + 1 && !found; tx++)
-                    if (DeployFootprintFree(new CellCoord(tx, ty), bt, self) && FootprintHasLanding(new CellCoord(tx, ty), bt, _units.Player[i])) { topLeft = new CellCoord(tx, ty); found = true; }
-            if (!found) return false;
-        }
-        else
-        {
-            topLeft = new CellCoord(at.X - (bt.FootprintW - 1) / 2, at.Y - (bt.FootprintH - 1) / 2);
-            if (!DeployFootprintFree(topLeft, bt, self)) return false;
-        }
         byte owner = _units.Player[i];
         // ASSUMED (M3-03): the building keeps the vehicle's health fraction.
         int health = (int)Math.Max(1L, (long)bt.MaxHealth * _units.Health[i] / Math.Max(1, vt.MaxHealth));
         RemoveVehicleForDeploy(i);
         PlaceBuildingNow(owner, vt.DeploysInto, topLeft, health);
         return true;
+    }
+
+    /// <summary>S67 #48: why a vehicle that deploys in place (<c>deploys_into</c>, not a burrower) cannot deploy right now, or
+    /// <see cref="DeployRefusal.None"/> when it can (or the unit is not such a vehicle). Read only; the UI uses it to say why an order would be dropped.</summary>
+    public DeployRefusal DeployRefusalOf(EntityId unit)
+    {
+        if (!_units.Slots.IsAlive(unit)) return DeployRefusal.None;
+        int i = unit.Index;
+        VehicleType vt = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]];
+        if (vt.Locomotion == Locomotion.Burrow || vt.Submerges || vt.Passengers > 0) return DeployRefusal.None;
+        return CheckDeployInPlace(i, out _);
+    }
+
+    private DeployRefusal CheckDeployInPlace(int i, out CellCoord topLeft)
+    {
+        topLeft = default;
+        VehicleType vt = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]];
+        if (vt.DeploysInto < 0 || vt.DeploysInto >= RulesOf(_units.Player[i]).Buildings.Count || _tunnels.VehicleLayer[i] != ActorLayer.Surface) return DeployRefusal.NotADeployer;
+        if (BuildingStoreFull) return DeployRefusal.StoreFull;   // M13-07: refused, the vehicle stays
+        BuildingType bt = RulesOf(_units.Player[i]).Buildings[vt.DeploysInto];
+        CellCoord at = _units.Position[i].ToCell();
+        EntityId self = _units.Slots.IdOf(i);
+        if (vt.Locomotion == Locomotion.Naval)
+        {
+            // M7-10 (D-149): a ship sits on water, which is not buildable, so the footprint cannot be centred on it. It goes ashore instead:
+            // the first top-left (rows, then columns) whose footprint is buildable and touches the ship's cell (within one cell of it).
+            // M-16: and whose footprint holds a landing-coast cell (terrain [landing], the beach), design 07 §2.1; otherwise the Deploy is refused.
+            bool found = false;
+            bool anyFree = false;
+            for (int ty = at.Y - bt.FootprintH; ty <= at.Y + 1 && !found; ty++)
+                for (int tx = at.X - bt.FootprintW; tx <= at.X + 1 && !found; tx++)
+                    if (DeployFootprintFree(new CellCoord(tx, ty), bt, self))
+                    {
+                        anyFree = true;
+                        if (FootprintHasLanding(new CellCoord(tx, ty), bt, _units.Player[i])) { topLeft = new CellCoord(tx, ty); found = true; }
+                    }
+            if (!found) return anyFree ? DeployRefusal.NeedsBeach : DeployRefusal.NoShore;
+        }
+        else
+        {
+            topLeft = new CellCoord(at.X - (bt.FootprintW - 1) / 2, at.Y - (bt.FootprintH - 1) / 2);
+            if (!DeployFootprintFree(topLeft, bt, self)) return DeployRefusal.NoRoom;
+        }
+        return DeployRefusal.None;
     }
 
     /// <summary>M-16: true when the footprint holds a landing-coast cell (terrain <c>[landing]</c>) or a cell next to Shallow water

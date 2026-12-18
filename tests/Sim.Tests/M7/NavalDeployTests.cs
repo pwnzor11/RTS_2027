@@ -14,19 +14,19 @@ public sealed class NavalDeployTests
     private const int W = 30, H = 20;
     private static readonly RuleSet Rules = RulesLoader.Load(RulesLocator.FindRulesDir(AppContext.BaseDirectory)!);
 
-    private static MapData Map(bool noLand)
+    private static MapData Map(bool noLand, bool noBeach = false)
     {
         var land = new LandType[W * H];
         for (int y = 0; y < H; y++)
             for (int x = 0; x < W; x++)
-                land[y * W + x] = noLand || x < 12 ? LandType.Water : x < 14 ? LandType.Coast : LandType.Clear;
+                land[y * W + x] = noLand || x < 12 ? LandType.Water : x < 14 && !noBeach ? LandType.Coast : LandType.Clear;
         return new MapData("deploy", "rust_belt", W, H, new ushort[W * H], land, new byte[W * H], new OverlayKind[W * H], new byte[W * H],
             new[] { new CellCoord(2, 2), new CellCoord(W - 3, H - 3) });
     }
 
-    private static (Simulation Sim, SimSetup Setup, EntityId Ship) New(bool noLand)
+    private static (Simulation Sim, SimSetup Setup, EntityId Ship) New(bool noLand, bool noBeach = false)
     {
-        var setup = new SimSetup(5, Map(noLand), 2, Rules.Sim, Rules.RulesHash) { Factions = [Faction.Expedition, Faction.Authority] };
+        var setup = new SimSetup(5, Map(noLand, noBeach), 2, Rules.Sim, Rules.RulesHash) { Factions = [Faction.Expedition, Faction.Authority] };
         var sim = new Simulation(setup);
         int ship = SimRules.IndexOf(Rules.Sim.Vehicles, "exp_command_ship", v => v.Id);
         EntityId id = sim.SpawnVehicle(0, ship, new CellCoord(11, 10));
@@ -88,5 +88,19 @@ public sealed class NavalDeployTests
             Assert.Equal(sim.ComputeStateHash(), loaded.ComputeStateHash());
         }
         Assert.Equal(1, Depots(loaded));
+    }
+
+    [Fact]
+    public void DeployRefusalOfNamesWhyTheOrderWouldBeDropped()
+    {
+        // S67 #48: the same three cases, asked of the sim before the order is given (the UI shows a message instead of dropping it silently).
+        var (okSim, _, okShip) = New(noLand: false);
+        Assert.Equal(DeployRefusal.None, okSim.DeployRefusalOf(okShip));
+        var (noBeachSim, _, noBeachShip) = New(noLand: false, noBeach: true);   // buildable ground, but no landing coast and no shallows
+        Assert.Equal(DeployRefusal.NeedsBeach, noBeachSim.DeployRefusalOf(noBeachShip));
+        noBeachSim.Step(new[] { Deploy(noBeachSim, noBeachShip) });
+        Assert.Equal(0, Depots(noBeachSim));   // and the sim indeed refuses it
+        var (seaSim, _, seaShip) = New(noLand: true);
+        Assert.Equal(DeployRefusal.NoShore, seaSim.DeployRefusalOf(seaShip));
     }
 }

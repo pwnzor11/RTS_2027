@@ -16,7 +16,7 @@ public static class MissionObjectiveLines
     {
         ArgumentNullException.ThrowIfNull(host);
         var lines = new List<string> { "OBJECTIVES" };
-        foreach (MissionObjective o in host.VisibleObjectives)
+        foreach (MissionObjective o in host.VisibleObjectivesClosed)   // S67 W3 (#45): objectives left Active show as missed once the mission is over
         {
             string mark = o.Status switch { ObjectiveStatus.Completed => "[x] ", ObjectiveStatus.Failed => "[!] ", _ => "[ ] " };
             lines.Add(mark + (o.Primary ? "" : "(optional) ") + host.Label(o.Text));

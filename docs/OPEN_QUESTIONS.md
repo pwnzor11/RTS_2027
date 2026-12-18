@@ -17,6 +17,16 @@ Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep
 - Q-s66-10 · 2026-12-17 · No unit number changes; layout 2 stays off; the open ladder items wait for a later pass (Left Behind tiers 4-5 need a code lever; tier 5 across factions was never tuned). Options: (a) **ship 1.0 with them listed in the release notes**; (b) hold 1.0 for another balance pass. Recommendation: (a) → D-417.
 - Q-s66-11 · 2026-12-17 · Unit barks licence: credited like the radio voices (Kokoro output, CC0). Recommendation: confirm.
 
+Session 67 (owner review; nothing waits on these in code):
+- Q-s67-1 · 2026-12-18 · 🟡 Review the two change lists: docs/reviews/2026-12-17_s67_changes_for_review.md (wave 1) and
+  docs/reviews/2026-12-17_s67_wave2_changes.md (waves 2-3). Recommendation: keep all; name any line to put back.
+- Q-s67-2 · 2026-12-18 · 🟡 Two new Authority ending captions, the option-B slides (data/campaigns/authority_ending.toml, "ending.authority.02b"
+  and "ending.authority.03b", playtest #76). Recommendation: approve, or give new wording.
+- Q-s67-3 · 2026-12-18 · ⚪ PT-145: Field Manual Part V (pages 137-144) keeps its DRAFT stamp until you approve the whole book (USER_CHECKS).
+  Recommendation: read Part V, then say "remove the stamp".
+- Q-s67-4 · 2026-12-18 · ⚪ Listen to the new radio voices (D-425): 420 lines; Lund af_nova, Tindall af_jessica, Vane af_kore. Swap a voice in
+  tools/voice/leaders.json and re-render on the cluster (k3s-cluster-code claude/examples/rts27/s67/voice67r.sh). Recommendation: keep.
+
 ## Answered
 - ✅ Q-s63-1 · The Expedition tier ladder after D-396: the tier-3 Expedition beats its tier 2 only 30-40 % of the time (Rust Belt, Glass Coast,
   Mountains), and on Glass Coast tier 1 also beats tier 2. Tested in s63 and rejected: a tier-2 cap of 15, a navy-free tier 3 (D-398).

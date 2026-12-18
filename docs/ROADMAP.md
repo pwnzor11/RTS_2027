@@ -433,4 +433,17 @@ Art pass, music/SFX, balance, installer.
 - [x] M18-08 A-10 LLM commander rerun on the 1.0 candidate, closed (D-413)
 - [x] M18-09 V-07 generated sound effects confirmed CC0 (D-413)
 - [x] M18-10 Balance pass (D-415..D-417, docs/balance/s66_session.md): tier-3 table 23 of 24 rows in band on the final build; Left Behind tier 1 and Directorate tiers 4-5 repaired; unit numbers unchanged; open: Left Behind tiers 4-5, tier 5 across factions, draws, layout 2
-- [ ] M18-11 Tag `v1.0.0-rc1` on the s66 merge commit aae8049 (D-405): the session cannot push tags (403 from its proxy, and the laptop bridge has no git identity); the owner runs `git tag -a v1.0.0-rc1 aae8049 -m "1.0.0 release candidate 1"; git push origin v1.0.0-rc1`. `v1.0.0` after the owner checks
+- [ ] M18-11 Tag `v1.0.0-rc1` on the s66 merge commit aae8049 (D-405): the session cannot push tags (403 from its proxy, and the laptop bridge has no git identity); the owner runs `git tag -a v1.0.0-rc1 aae8049 -m "1.0.0 release candidate 1"; git push origin v1.0.0-rc1`. `v1.0.0` after the owner checks. Superseded: rc1 was never pushed; tag a new candidate on the s67 code (M19-11)
+
+## M19 · Session 67: the 2026-12-17 playtest report (D-418..D-430)
+- [x] M19-01 Verify all 161 report items with the rig before fixing (docs/reviews/2026-12-17_playtest_verification.md)
+- [x] M19-02 Campaign walks play with the mission AI on; tiers 1-3 must win, tiers 4-5 measured (D-420); skip list empty at the end of wave 1
+- [x] M19-03 Script-owned (held) actors: the AI never orders or sells a tagged or spawned actor until the script releases it (D-419)
+- [x] M19-04 Wave 1, blockers and majors (PR #155): rules (dock/exit placement, weapon choice, attack-move targets, radiation, Command Ship, no-rebuild countdown), mission fixes and retunes (D-421..D-427, D-430)
+- [x] M19-05 Tier 5 capped at about 1.5x tier 4 in every mission table (D-421; 128 Pick tables plus 9 plain tables)
+- [x] M19-06 Radio voices for all 40 remaining missions, 420 lines (D-425)
+- [x] M19-07 Repeating the same attack-move no longer resets a fighting unit (D-428); the Raid drill squad (D-429)
+- [x] M19-08 Wave 2, minors, polish and text (PR #156; docs/reviews/2026-12-17_s67_wave2_changes.md)
+- [x] M19-09 Wave 3, the remaining minors (#19-#90 group), PR #157
+- [x] M19-10 Field Manual PDF rebuilt with the session's text and rules (152 pages)
+- [ ] M19-11 Owner: review lists, Authority option-B captions, PT-145 stamp, voices (Q-s67-1..4); then tag a release candidate

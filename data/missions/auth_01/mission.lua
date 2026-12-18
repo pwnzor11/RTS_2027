@@ -3,6 +3,7 @@
 -- Text: radio and messages come from locale.toml. Objective and timer texts are plain strings (the API does not resolve keys there).
 
 local SPEAKER = "leader_auth_wrenfield"
+local OVERDUE = 4800   -- ticks the convoy has to reach the survey site (the walk is there at about 800)
 
 function OnInit()
   state.phase = "convoy"
@@ -22,6 +23,8 @@ function OnInit()
   Dialogue.Say(SPEAKER, SPEAKER, "a1.radio.start")
   Camera.Focus("jeep", 120)
 
+  -- S67 W3 (#41, D-422): a convoy nobody drives never arrives: if the scrapers are not at the site by then, the survey is called off
+  Mission.Timer("overdue", OVERDUE, ConvoyOverdue, "a1.timer.overdue")
   Trigger.Every(20, CheckConvoy)
   Trigger.OnDestroyed("scraper1", ScraperLost)
   Trigger.OnDestroyed("scraper2", ScraperLost)
@@ -53,6 +56,14 @@ function SurveyorLost()
   end
 end
 
+function ConvoyOverdue()
+  if state.phase ~= "convoy" then return end
+  state.phase = "done"
+  Objective.Fail("reach")
+  Media.MessageKey("a1.lost.overdue")
+  Mission.Lose(0)
+end
+
 function ScraperLost()
   if state.phase == "done" then return end
   if not Actor.Alive("scraper1") and Actor.Alive("scraper2") then Objective.SetTarget("scrapers", "scraper2") end
@@ -68,6 +79,7 @@ function CheckConvoy()
   local alive = Actor.Count(0, "auth_scraper")
   if alive >= 1 and Actor.CountInZone("survey", 0, "auth_scraper") >= alive then
     state.phase = "survey"
+    Mission.TimerCancel("overdue")
     Objective.Complete("reach")
     Objective.Add("hold", "a1.obj.hold", true)
     Objective.SetTarget("hold", "survey")

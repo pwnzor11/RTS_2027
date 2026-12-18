@@ -24,6 +24,11 @@ public sealed record SimSnapshot(int Tick, int MapWidth, int MapHeight, IReadOnl
     /// <summary>M3-21: superweapon buildings the viewer may know the charge of: its own (undefeated owner, live), with charge, ready
     /// flag and blast radius; all players' when Viewer = -1. Nobody else's charge is told (fog rule of Simulation.Superweapon.cs). Never null.</summary>
     public IReadOnlyList<SuperweaponView> Superweapons { get; init; } = Array.Empty<SuperweaponView>();
+
+    /// <summary>S67 #52: the superweapon shots accepted during the last Step that were fired by a player who is not the viewer's friend (every
+    /// shot when Viewer = -1), whether or not the viewer can see the target cell: the launch warning of classic RTS reaches the target's
+    /// side too. Only the firing player and the target cell are told, never the charge. Not state: never hashed or saved. Never null.</summary>
+    public IReadOnlyList<SuperweaponShot> HostileLaunches { get; init; } = Array.Empty<SuperweaponShot>();
 }
 
 /// <summary>

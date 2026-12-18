@@ -99,6 +99,9 @@ public static class UiText
     /// <summary>M13-15: alert line when production is stalled.</summary>
     public const string AlertProductionBlocked = "ui.alert.production_blocked";
 
+    /// <summary>S67 #64: alert line when the front item of a queue is on hold because a required building is gone.</summary>
+    public const string AlertProductionOnHold = "ui.alert.production_on_hold";
+
     /// <summary>M13-15: alert line when a harvester has been idle for a while.</summary>
     public const string AlertHarvesterIdle = "ui.alert.harvester_idle";
 
@@ -113,6 +116,21 @@ public static class UiText
 
     /// <summary>S66 U-13: toast when the idle-army button finds none.</summary>
     public const string NoIdleArmy = "ui.idle.no_army";
+
+    /// <summary>S67 #48: toast when a ship told to deploy has no landing beach next to it.</summary>
+    public const string DeployNeedsBeach = "ui.deploy.needs_beach";
+
+    /// <summary>S67 #48: toast when a ship told to deploy has no buildable ground next to it at all.</summary>
+    public const string DeployNoShore = "ui.deploy.no_shore";
+
+    /// <summary>S67 #48: toast when a vehicle told to deploy has no free room.</summary>
+    public const string DeployNoRoom = "ui.deploy.no_room";
+
+    /// <summary>S67 #48: toast when a vehicle told to deploy cannot because the building limit is reached.</summary>
+    public const string DeployStoreFull = "ui.deploy.store_full";
+
+    /// <summary>S67 #49: toast when a landing transport has no sea cell it can reach next to the chosen shore cell.</summary>
+    public const string UnloadNoApproach = "ui.unload.no_approach";
 
     /// <summary>M13-15: toast when the idle-harvester key finds none.</summary>
     public const string NoIdleHarvester = "ui.idle.no_harvester";
@@ -307,9 +325,15 @@ public static class UiText
         [AlertUpgradeComplete] = "Upgrade complete",
         [AlertProductionIdle] = "Production idle",
         [AlertProductionBlocked] = "Production blocked",
+        [AlertProductionOnHold] = "Production on hold: a required building is gone",
         [AlertHarvesterIdle] = "Harvester idle",
         [IdleHarvesterButton] = "IDLE HARVESTER {count} ({key})",
         [IdleFactoryButton] = "IDLE FACTORY {count} ({key})",
+        [DeployNeedsBeach] = "Cannot deploy here: the Command Ship needs a beach next to it",
+        [DeployNoShore] = "Cannot deploy here: no buildable ground next to the ship",
+        [DeployNoRoom] = "Cannot deploy here: not enough room",
+        [DeployStoreFull] = "Cannot deploy: too many buildings",
+        [UnloadNoApproach] = "Cannot unload there: the craft cannot reach that shore",
         [NoIdleHarvester] = "No idle harvester",
         [NoIdleFactory] = "No idle factory",
         [IdleArmyButton] = "IDLE ARMY {count}",

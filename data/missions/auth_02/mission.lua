@@ -141,7 +141,8 @@ end
 
 function ReliefArrives()
   if state.over then return end
-  if not state.fortified then
+  -- S67 W3 (#39): "fortify" is only worth what still stands: two turrets sold or lost after the objective was ticked leave an open junction too
+  if not state.fortified or Actor.CountInZone("junction", 0, "auth_turret") < 2 then
     -- the column will not drive into an open junction: it waits once, then turns back
     if state.waited then
       state.over = true
