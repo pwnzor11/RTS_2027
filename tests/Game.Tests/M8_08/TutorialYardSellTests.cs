@@ -51,4 +51,19 @@ public sealed class TutorialYardSellTests
         Assert.True(game.Host.SellAllowed(new EntityId(9999, 0)));   // an untagged or unknown id is sellable
         Assert.False(game.Host.SellAllowed(yard));
     }
+
+    /// <summary>S67 #90: a sale request names the kept building, so the game screen can say why nothing was sold.</summary>
+    [Fact]
+    public void Refused_sales_name_only_the_kept_building()
+    {
+        using var t = new SaveTestSupport();
+        MissionGame game = MissionGame.Create(t.RulesDir, "tut_01", 1);
+        var host = new SimHost(game.Sim) { Veto = game.Permits };
+        host.StepTicks(2);
+        EntityId yard = OwnBuilding(game.Sim, "auth_conyard");
+        var other = new EntityId(9999, 0);
+
+        Assert.Equal(new[] { yard }, game.RefusedSales(new[] { yard, other }));
+        Assert.Empty(game.RefusedSales(new[] { other }));
+    }
 }
