@@ -64,7 +64,8 @@ function Poll()
   if state.phase == "done" then return end
   if Actor.Count(0, "exp_landing_depot") == 0 then
     state.phase = "done"
-    Objective.Fail("hold")
+    -- S67 W3 (#44): a "hold" already done stays done; only an open one fails with the depot
+    if Objective.Status("hold") == "active" then Objective.Fail("hold") end
     Media.MessageKey("e4.lost.depot")
     Mission.Lose(0)
     return

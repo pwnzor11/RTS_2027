@@ -84,12 +84,15 @@ public sealed class LeftBehindMission01Tests
         Assert.True(bot.RunUntil(() => PackedRig(m) is not null, 1500, 5), bot.Diagnostics());
         bot.RunUntil(() => m.Sim.Tick >= 600, 700, 5);
         bot.Send(CommandKind.Pack, PackedRig(m)!.Value, site, 0);
-        Assert.True(bot.RunUntilObjective("deploy", 3000), bot.Diagnostics());
+        Assert.True(bot.RunUntil(() => bot.Count("lb_mother_rig") >= 1, 3000, 5), bot.Diagnostics());
+        Assert.False(bot.Done("deploy"));   // S67 W3 (#29): unpacking alone is not "raise a camp"
 
         // 2. a camp: power, a Muster Rig, then hands.
         var ring = new[] { new CellCoord(34, 22), new CellCoord(26, 26), new CellCoord(30, 26), new CellCoord(34, 26), new CellCoord(38, 22), new CellCoord(30, 29), new CellCoord(34, 29) };
         Assert.True(bot.BuildAndPlace("lb_dynamo_rig", ring), bot.Diagnostics());
+        Assert.False(bot.Done("deploy"));   // power alone is not enough either
         Assert.True(bot.BuildAndPlace("lb_muster_rig", ring), bot.Diagnostics());
+        Assert.True(bot.RunUntilObjective("deploy", m.Sim.Tick + 600), bot.Diagnostics());
         for (int i = 0; i < 4; i++) bot.Train("lb_hook_runner");
         for (int i = 0; i < 8; i++) bot.Train("lb_scavenger");
 

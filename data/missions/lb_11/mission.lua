@@ -36,6 +36,7 @@ function OnInit()
   Objective.SetTarget("beacon", "beacon")
   Objective.SetTarget("all", "home")
   Media.MessageKey("l11.start")
+  Media.MessageKey("l11.supply")   -- S67 W3 (#54): the start force is already past the supply cap (Mother Rig only): say how to make room
   Dialogue.Say(SPEAKER, SPEAKER, "l11.radio.start")
 
   Actor.CreateGroup(StartForce(), 0, { x = 36, y = 17 }, { formation = "box" })
@@ -126,12 +127,13 @@ function Sortie()
   Trigger.AfterDelay(SortieGap(), Sortie)
 end
 
--- The pen is ours when a unit stands in it and its guard is gone; the taken walk out to the camp.
+-- The pen is ours when a unit stands in it and its guard is gone; the taken wait in the pen for the word.
 function PenFreed()
   state.freed = true
   Objective.Complete("pen")
   Mission.TimerCancel("lift")
-  state.takenTags = Reinforce.Zone(0, TakenTypes(), "pen", Map.Center("home"))
+  -- S67 W3 (#32): the freed stay in the pen until the player sends them (they used to walk home by themselves, so "home" and "all six" came free)
+  state.takenTags = Reinforce.Zone(0, TakenTypes(), "pen", Map.Center("pen"))
   Media.MessageKey("l11.pen.free")
   Dialogue.Say(SPEAKER, SPEAKER, "l11.radio.pen")
   Dialogue.Say(KELL, KELL, "l11.radio.kellpen")

@@ -31,6 +31,7 @@ function OnInit()
   Objective.SetTarget("eyes", "plot")
   Objective.SetTarget("dark", "plot")
   Media.MessageKey("l12.start")
+  Media.MessageKey("l12.supply")   -- S67 W3 (#54): the start force is already past the supply cap (Mother Rig only): say how to make room
   Dialogue.Say(SPEAKER, SPEAKER, "l12.radio.start")
   Dialogue.Say(TINDALL, TINDALL, "l12.radio.tindall")
 

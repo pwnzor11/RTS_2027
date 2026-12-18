@@ -25,7 +25,7 @@ public sealed class MissionOverlayLinesTests
         List<string> lines = MissionObjectiveLines.Build(game.Host, game.Sim.Tick);
 
         Assert.Contains(game.Host.Objectives, o => o.Hidden);
-        Assert.Equal(1 + game.Host.VisibleObjectives.Count(), lines.Count);
+        Assert.Equal(1 + game.Host.VisibleObjectives.Count() + game.Host.Timers.Count, lines.Count);   // S67 W3 (#41): auth_01 now shows its "convoy overdue" timer line
         Assert.DoesNotContain(lines, l => l.Contains("surveyors", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(lines, l => l.Contains("Escort the scraper convoy", StringComparison.Ordinal));   // locale key shown as its text
         Assert.DoesNotContain(lines, l => l.Contains("a1.obj.", StringComparison.Ordinal));

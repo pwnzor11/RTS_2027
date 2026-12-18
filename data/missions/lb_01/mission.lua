@@ -10,6 +10,7 @@ local DEADLINE = 6000       -- ticks after departure before a scraper that is st
 
 function OnInit()
   state.deployed = false
+  state.unpacked = false
   state.departed = false
   state.relief = false
   state.relief2 = false
@@ -170,12 +171,18 @@ end
 
 function CheckMission()
   if state.done then return end
-  if not state.deployed and Actor.Count(0, "lb_mother_rig") >= 1 then
-    state.deployed = true
-    Objective.Complete("deploy")
+  -- S67 W3 (#29): the Mother Rig unpacking only starts the camp; "raise a camp" is done once power and a Muster Rig stand beside it
+  if not state.unpacked and Actor.Count(0, "lb_mother_rig") >= 1 then
+    state.unpacked = true
     Media.MessageKey("lb1.deployed")
     Dialogue.Say(SPEAKER, SPEAKER, "lb1.radio.deployed")
     Camera.Focus("camp", 120)
+  end
+  if state.unpacked and not state.deployed and Actor.Count(0, "lb_mother_rig") >= 1
+     and Actor.Count(0, "lb_dynamo_rig") >= 1 and Actor.Count(0, "lb_muster_rig") >= 1 then
+    state.deployed = true
+    Objective.Complete("deploy")
+    Media.MessageKey("lb1.camp")
   end
   if Actor.Count(0, "lb_mother_rig") + Actor.CountPacked(0, "lb_mother_rig") == 0 then
     state.rigGone = state.rigGone + 1

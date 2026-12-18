@@ -79,7 +79,7 @@ public sealed class S49Lb08Tests
             foreach (string id in new[] { "lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_still_rig", "lb_yard" }) Assert.Equal(1, bot.Count(id));
             Assert.Equal(10, bot.Count("lb_slinger"));
             Assert.Equal(2, bot.Count("lb_harpoon_wagon"));
-            Assert.Equal(0, bot.Count("lb_hauler"));   // the loudspeaker truck is not there until the Kettle's yard is reached
+            Assert.Equal(0, bot.Count("lb_tow"));   // the loudspeaker truck is not there until the Kettle's yard is reached
             Assert.Empty(m.Host.Errors);
         }
     }
@@ -168,12 +168,12 @@ public sealed class S49Lb08Tests
         Assert.Equal(ObjectiveStatus.Active, m.Host.Objectives.Single(o => o.Id == "speaker").Status);
         Assert.DoesNotContain(m.Host.VisibleObjectives, o => o.Id == "speaker");
         bot.OrderAll(CommandKind.Move, new CellCoord(20, 59));   // the war band walks into the old Kettle's yard
-        Assert.True(bot.RunUntil(() => bot.Count("lb_hauler") == 1, 1500, every: 10), bot.Diagnostics());
+        Assert.True(bot.RunUntil(() => bot.Count("lb_tow") == 1, 1500, every: 10), bot.Diagnostics());
         Assert.Contains(m.Host.VisibleObjectives, o => o.Id == "speaker");
         Assert.Contains(m.Host.Dialogue, d => d.Key == "l8.radio.kettle");
         // test-only: the truck is already at the edge
         Simulation s = m.Sim;
-        int hauler = SimRules.IndexOf(s.Setup.Rules.Vehicles, "lb_hauler", v => v.Id);
+        int hauler = SimRules.IndexOf(s.Setup.Rules.Vehicles, "lb_tow", v => v.Id);
         for (int i = 1; i < s.Units.Capacity; i++)
             if (s.Units.Slots.IsIndexAlive(i) && s.Units.Player[i] == 0 && s.Units.TypeIndex[i] == hauler)
                 s.Units.Position[i] = LeptonCoord.CenterOf(new CellCoord(61, 42));

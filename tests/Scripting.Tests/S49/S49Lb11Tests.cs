@@ -143,7 +143,7 @@ public sealed class S49Lb11Tests
     }
 
     [Fact]
-    public void Holding_the_pen_with_its_guard_gone_frees_the_taken_who_walk_home_and_all_six_pay_the_bonus()
+    public void Holding_the_pen_with_its_guard_gone_frees_the_taken_who_wait_for_the_word_and_all_six_pay_the_bonus()
     {
         MissionSession m = MissionSession.Create(TestData.DataDir, Mission);
         var bot = new MissionBot(m);
@@ -152,6 +152,13 @@ public sealed class S49Lb11Tests
         bot.OrderAll(CommandKind.Move, new CellCoord(52, 13));
         Assert.True(bot.RunUntil(() => m.Host.Objectives.Single(o => o.Id == "pen").Status == ObjectiveStatus.Completed, 3000, every: 10), bot.Diagnostics());
         Assert.Contains(m.Host.Dialogue, d => d.Key == "l11.radio.kellpen");
+        // S67 W3 (#32): the freed wait in the pen until the player sends them; nothing is home by itself
+        bot.Idle(1500);
+        Assert.Equal(ObjectiveStatus.Active, m.Host.Objectives.Single(o => o.Id == "home").Status);
+        Assert.Equal(ObjectiveStatus.Active, m.Host.Objectives.Single(o => o.Id == "all").Status);
+        for (int i = 1; i < m.Sim.Infantry.Capacity; i++)
+            if (m.Sim.Infantry.Slots.IsIndexAlive(i) && m.Sim.Infantry.Player[i] == 0)
+                bot.Send(CommandKind.Move, m.Sim.Infantry.Slots.IdOf(i), new CellCoord(29, 18), (int)ActorKind.Infantry);
         Assert.True(bot.RunUntil(() => m.Host.Objectives.Single(o => o.Id == "home").Status == ObjectiveStatus.Completed, 3000, every: 10), bot.Diagnostics());
         Assert.Empty(m.Host.Errors);
     }

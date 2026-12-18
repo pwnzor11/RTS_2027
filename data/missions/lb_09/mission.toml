@@ -56,7 +56,7 @@ rect = [28, 36, 38, 42]
 rect = [72, 10, 79, 15]
 
 [zones.broken]
-rect = [43, 51, 48, 56]
+rect = [28, 54, 33, 59]
 
 [zones.rigs]
 rect = [26, 69, 37, 77]
@@ -137,7 +137,7 @@ type = "lb_slinger"
 player = 0
 cell = [34, 42]
 
-# The stranded rigs (two packed rigs and a gleaner) and the crawler whose crew bolted: it stands in the crawlers' way, intact, for the hidden bonus.
+# The stranded rigs (two packed rigs and a gleaner) and the crawler whose crew bolted: it stands west of the crawlers' line, out of the escort's sight, intact, for the hidden bonus (S67 W3 #21: it used to stand on the line and the escort shot it within a minute).
 
 [[actors]]
 type = "lb_mother_rig_packed"
@@ -160,5 +160,5 @@ tag = "rig3"
 [[actors]]
 type = "dir_agitprop"
 player = 2
-cell = [45, 53]
+cell = [30, 56]
 tag = "broken"

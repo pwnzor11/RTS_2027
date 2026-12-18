@@ -1,6 +1,7 @@
 # Left Behind 01 "The Refused" locale. Speaker: Jessup Calloway-Ross (leader_lb_calloway_ross), war-captain of the caravans.
 "lb1.start" = "The Mother Rig is on the Drift road. Unpack it on clear ground."
 "lb1.radio.start" = "Commander, Calloway-Ross. The rig is yours. Find clear ground and unpack her."
+"lb1.camp" = "The camp stands: power and a Muster Rig."
 "lb1.deployed" = "Mother Rig unpacked. Raise power and a Muster Rig."
 "lb1.radio.deployed" = "Good. Power first, then a Muster Rig, then hands. They leave the depot soon."
 "lb1.radio.depart" = "Convoy is rolling out of the depot. Take them on the road, Commander."

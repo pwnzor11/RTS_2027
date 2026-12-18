@@ -60,6 +60,10 @@ rect = [57, 30, 63, 33]
 [zones.bore_site]
 rect = [19, 24, 28, 30]
 
+# S67 W3 (#37): the build check accepts the scrap field and two cells around it (a vent one row outside the marked field used to stand and count for nothing).
+[zones.bore_area]
+rect = [17, 22, 30, 32]
+
 # The Authority survey camp east of the old mill, beside the rail.
 [zones.survey_camp]
 rect = [38, 25, 45, 30]

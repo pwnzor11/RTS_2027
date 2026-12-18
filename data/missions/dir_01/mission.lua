@@ -4,6 +4,7 @@
 
 local SPEAKER = "leader_dir_larkin"
 local NEEDED = 4
+local SHIFT = 6000   -- ticks to open the hatch (the walk does it at about 200)
 
 function OnInit()
   state.phase = "dig"
@@ -25,6 +26,8 @@ function OnInit()
   AI.SetTier(1, Mission.Difficulty())
   AI.Defend(1, "enemy_base")
 
+  -- S67 W3 (#41, D-422): nobody digging means no surfacing: if no hatch stands on the site by then, the shift is called off
+  Mission.Timer("shift", SHIFT, ShiftOver, "d1.timer.shift")
   Trigger.Every(20, CheckHatch)
   Trigger.Every(40, CheckMuster)
   Trigger.OnDestroyed("shaft", ShaftLost)
@@ -55,6 +58,14 @@ function PicketDown()
   end
 end
 
+function ShiftOver()
+  if state.phase ~= "dig" then return end
+  state.phase = "done"
+  Objective.Fail("hatch")
+  Media.MessageKey("d1.lost.idle")
+  Mission.Lose(0)
+end
+
 function ShaftLost()
   if state.phase == "done" then return end
   Media.MessageKey("d1.lost")
@@ -70,6 +81,7 @@ function CheckHatch()
   if state.phase == "dig" then
     if SiteHatches() >= 1 then
       state.phase = "hold"
+      Mission.TimerCancel("shift")
       Objective.Complete("hatch")
       Objective.Add("hold", "d1.obj.hold", true)
       Objective.SetTarget("hold", "site")
