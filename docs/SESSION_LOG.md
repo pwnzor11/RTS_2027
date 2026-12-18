@@ -1118,3 +1118,21 @@ by someone else: the night ran on the Pis and prince. Two worker restarts of the
 tiers 4-5, tier-5 pairings, draws, layout 2 re-measure, the Glass Coast half of the Directorate tier 4-5 confirm (16 games a cell).
 Landed by PR #153 (merge aae8049). The `v1.0.0-rc1` tag could not be pushed from the session (proxy 403 on tag refs and on the tags API): left for the owner. The laptop folder was brought to aae8049 by checking out the 234 changed files and moving the branch ref (a plain merge refused on stat-dirty LFS files).
 **Next session should:** HANDOFF "Start here".
+
+## Session 67 · 2026-12-17/18 (the 161-item playtest report: verified, then fixed in three waves)
+**Outcome:** owner: "confirm everything before doing anything ... ask me whatever questions you need answered before fixing all the problems";
+three rounds of answers (D-418..D-427). Every item was checked with the rig first (docs/reviews/2026-12-17_playtest_verification.md: 5 wrong,
+8 not reproduced). Campaign walks now play with the mission AI on and tiers 1-3 must win (D-420); script-owned actors are held from the AI
+(D-419); tier 5 capped at about 1.5x tier 4 (D-421, 137 tables); missions won or lost without play now need play (D-422); radio voices for all
+40 remaining missions, 420 lines (D-425). Wave 1 (PR #155, blockers and majors), wave 2 (PR #156, minors, polish, text), wave 3 (PR #157,
+the remaining minors, the Authority ending choice, the Field Manual rebuild). A drill that "won in the tests and lost in the game" was traced
+to click rhythm, not a test/game split (parity test added): repeating the same attack-move reset the fight (D-428); the Raid drill squad
+became rocketeers (D-429). Hard missions eased at tiers 1-3 through the mission AI's money and level (D-430).
+**Decisions:** D-418..D-430. **Questions:** Q-s67-1..4 (owner review, nothing blocks).
+**Helpers:** Haiku: verification (10), flow, missions, fix waves (dir, lb, tut, 1st pass), Wave-3 text; Sonnet: harness, held actors, sim rules,
+voices, fix retries (lb, exp, dir_11), parity, attack-move, Wave-2 UI and docs, Wave-3 missions and engine. Worktrees by hand.
+**Problems / notes:** the voice wave left 40 "text only" tests failing unseen until a full run (fixed with a shared check); helpers ran full
+suites on 2 shared cores (load 30) — full runs moved to the cluster (7 test projects per job, ~40 min; walks ~4 min for all 300 pairs). The
+first attack-move fix (ignore every repeat) broke three bot plays and dir_11; refined twice. Walks proved timing-sensitive: lb_12 was retuned
+with margin and checked with the walk's re-order period nudged. Three worker restarts; no work lost.
+**Next session should:** HANDOFF "Start here".

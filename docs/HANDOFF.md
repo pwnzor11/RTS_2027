@@ -1,33 +1,50 @@
-# Handoff: Session 67 — owner checks, then version 1.0.0
-Last commit: `docs: Session 66 handoff` on integ-s66 (PR #153 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`
-(the bridge VM has no git-lfs; s66 added 72 small ogg files as plain blobs, no LFS file changed).
-Where things stand: session 66 is on main (merge commit aae8049, PR #153, Windows CI green). **The `v1.0.0-rc1` tag is NOT pushed:** the session's proxy refuses tag pushes; the owner runs `git tag -a v1.0.0-rc1 aae8049 -m "1.0.0 release candidate 1"` and `git push origin v1.0.0-rc1` (release.yml then builds the zip and installer as a pre-release).
-Session 66 resolved every parked item it could without the owner at the keyboard. Decisions up to D-417. OPEN_QUESTIONS: Q-s66-1..11, all
-"assumed — confirm" (the owner asked for a hands-off night and a list of assumptions in the morning).
+# Handoff: Session 68 — owner review, then a release candidate
+Last commit: `docs: Session 67 handoff` on integ-s67w3 (PR #157 to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
+Where things stand: the 2026-12-17 playtest report (161 items) is fixed in three PRs: #155 (wave 1), #156 (wave 2), #157 (wave 3 and these
+docs). Decisions up to D-430. **No release tag exists yet for this code:** `v1.0.0-rc1` (aae8049, session 66) was never pushed and is now
+stale; the owner tags a new candidate on the #157 merge commit (the session proxy refuses tag pushes).
+OPEN_QUESTIONS Q-s67-1..4 are owner reviews; nothing in code waits on them.
 
-## Start here (session 67; shown to the user as the plan; nothing starts until they say go)
-**Ask first (one round):** the eleven assumptions in OPEN_QUESTIONS (recommendation for each: keep).
-0. If the rc1 tag is not on GitHub yet, the owner pushes it (above); check the release run and its installer.
-1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one
-   mission with sound on the rc1 build (send `%APPDATA%/RTS_2027/logs/rts_2027.log` if a radio line is silent). USER_CHECKS session 66 for the new features.
-2. Developer notes: the owner plays a Debug build, presses Ctrl+F1 on a problem, and runs `/process-new-notes` in Claude Code in the repo folder
-   (tools/devnotes/PROCESS.md). The window's drawing has never run in a real window: the first note is also its first test.
-3. Fix what the checks and notes turn up, then tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
-4. Later, by choice: B-09 Left Behind ladder at tiers 4-5 (code lever), B-10 tier-5 pairings and draws, layout 2 re-measure (A-06), the Directorate
-   siege knob and Left Behind v Expedition loss tables (rest of A-11), more QoL (needs sim commands), the two M-28 parts left out (D-409).
+## Start here (session 68; shown to the user as the plan; nothing starts until they say go)
+**Ask first (one round):** Q-s67-1..4 (the two change lists, the two Authority option-B captions, the Part V DRAFT stamp, the new voices).
+0. Owner: tag the release candidate on the #157 merge commit: `git tag -a v1.0.0-rc2 <sha> -m "1.0.0 release candidate 2"; git push origin
+   v1.0.0-rc2` (release.yml builds the zip and installer as a pre-release); check the release run and its installer.
+1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27
+   one mission with sound on the candidate; USER_CHECKS sessions 66 and 67.
+2. Apply the owner's answers to Q-s67-1..4 (put back any line they reject; swap voices; remove the Part V stamp if approved, then rebuild the
+   Field Manual: `python3 tools/booklet/full/book.py` after `git lfs pull --include "art/booklet/**"`).
+3. Leftovers from the report, by choice: #69 AI.Wave zones per call (needs AiHookState + mission save format), lb_11b's freed walk home by
+   themselves like lb_11 did (#32 pattern), #41 for exp_01 and exp_06 (idle never ends), #58 seed-8 game 2 (both sides mined out, a harvester
+   left: still a draw), PT-101 long key descriptions, PT-102 validation header, PT-112 drill title twice and Settings font size.
+4. Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
 
 ## Half-finished work
-- Nothing in code. Cluster outputs under /work/out/s66* , sw66, mc66 (scripts k3s-cluster `claude/rts/s66/`; not yet committed to k3s-cluster-code).
-- Unit bark voices were picked without anyone hearing them: swap ids in tools/voice/barks.json and rerun `kokoro_batch.py --barks --force`
-  (cluster job `barks66.sh`: python:3.12-slim, torch pinned to 2.6.0) if one sounds wrong.
+- Nothing in code. Tier 4-5 walk rows that do not win are measured only (D-420); see the cluster table in the s67 job outputs.
+- Cluster scripts for s67 are in k3s-cluster-code `claude/examples/rts27/s67/` (build, walks, voices; the full-suite job `tst67.sh` is in the
+  laptop folder `claude/rts/s67/` only).
 
 ## Waiting on the user
-- The assumptions (above), the three owner checks, and listening to the barks.
-- Delete branches on GitHub (the session proxy refuses deletes): integ-s66, exp/s66-a11k (measurement only), integ-s65, wp/s65-tut.
-- Cluster: huntsman restarted twice under full load on 2026-12-16 (22:31 and 23:03, nothing in its log before either) and was cordoned at 23:34 by
-  someone else; left cordoned. queen stays cordoned for Tdarr. Check huntsman's power brick and fan before uncordoning.
+- Q-s67-1..4; the release-candidate tag; the owner checks above.
+- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s67, integ-s67w2, integ-s67w3, and every `wp/s67-*` pushed.
+- Cluster: huntsman and queen stay cordoned (Q-s66-7; queen for Tdarr). Check huntsman's power brick and fan before uncordoning.
 
 ## How to run this session
+- Session 67 lessons:
+  - **Verify a playtest report before fixing it:** 13 of 161 items were wrong or not reproducible; ten Haiku helpers with the rig took ~1 h.
+  - **Walks must play with the AI on:** without it, 15 missions "won" that a player could not; with it, every number change must be re-walked.
+  - **Walk results are timing-sensitive:** a 19 v 20 tick re-order period flipped drill_raid; lb_12 flipped on an unrelated engine fix. Retune
+    with margin (win well inside the limit) and check by nudging the walk's re-order period (e.g. 97/99/101) — the verdict must not change.
+  - **A "tests v game" difference is usually different input:** prove it with a per-tick state-hash parity test before suspecting the harness
+    (tests/Game.Tests/S67/WalkGamePathParityTests.cs).
+  - **Run full suites on the cluster, not on the 2-core cloud box:** one job, one test project per index (claude/rts/s67/tst67.sh), ~40 min;
+    the whole AI-on walk table is ~4 min as 60 indices. Never `pkill -f` a pattern helpers also use.
+  - **A data wave can break tests far away:** the voice wave broke 40 mission tests that asserted "text only"; a tier-5 pass broke two tier-5
+    "wins" tests; check `grep` for assertions on the thing you change before a wave lands.
+  - **Golden hashes:** re-pin only after reverting each suspected cause once (s67 did this three times: D-419/PT-46, PT-72/PT-121, wave 3).
+  - **Plain per-tier tables hide from a `Pick(` regex:** the first tier-5 pass missed nine `{a,b,c,d,e}` tables.
+  - The Field Manual builds in the cloud box: `git lfs pull --include "art/booklet/**"` works through the proxy; Playwright Chromium is there.
+  - Read GitHub Actions logs in the built-in browser (`/commit/<sha>/checks/<job>/logs`), and open PRs with `gh api .../pulls` (no GraphQL).
+
 - Session 66 lessons:
   - **Measure the shipped build first.** The 128-game table of main showed all 24 tier-3 rows in band before any change; the real problems
     were in the ladders (tier 1 and tiers 4-5), which the tier-3 table never shows. Run ladder and cross rows at tiers 1, 2, 4, 5 next to it.
