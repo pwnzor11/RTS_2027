@@ -756,7 +756,7 @@ Pull main first (your folder was on eda0f0e3, two sessions behind), then rebuild
   entry was skipped on purpose.
 - **Drills (U-12):** Main menu > "Drills" lists three practice missions on test_32, each with your best medal. A win opens "Drill complete: Gold /
   Silver / Bronze" with the run and the thresholds, then Continue or Retry. The limits are assumed (D-338), confirm after a playtest:
-  - **Drill: Build order:** build a Refinery, a War Factory and two Scrapers (the Refinery brings one). Gold 120 s, Silver 165 s, Bronze 240 s.
+  - **Drill: Build order:** build a Refinery, a Vehicle Factory and two Scrapers (the Refinery brings one). Gold 120 s, Silver 165 s, Bronze 240 s.
   - **Drill: Hold the line:** hold the east gate of the yard against three waves with five riflemen, a tank, a turret and 2400 credits. Medal by units
     plus structures lost: Gold 4 or fewer, Silver 6, Bronze 9.
   - **Drill: Raid:** wreck two power plants and a silo with two jeeps and four rocketeers (S67; were riflemen) before the alarm timer ends. Gold 95 s, Silver 130 s,
@@ -1086,6 +1086,6 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 8. **Missions that need play now:** idle in auth_01 (a 4:00 "Convoy overdue" timer, then a loss) and dir_01 (5:00 "Open a hatch on the site");
    exp_07 gates count only with a warship beside the tenders; exp_11 and exp_11b raids are big enough that idling loses.
 9. **lb_11:** the freed prisoners wait in the pen until you send them home; the radio line says so.
-10. **Authority ending:** finish the Authority campaign taking option B at slot 8 or 11. The ending shows the option-B slide (new text, Q-s67-2).
+10. **Authority ending:** finish the Authority campaign taking option B at auth_08 or auth_11. The ending shows the option-B slide (new text, Q-s67-2).
 11. **Saves:** save while a radio line is still queued, load: the line plays. Load a save from a damaged campaign file: one notice per file.
 12. **Lost mission screen:** lose a mission. The screen names the reason ("Failed: <objective>") instead of the skirmish score table.

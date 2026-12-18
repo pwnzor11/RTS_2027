@@ -48,7 +48,7 @@ Not done in this wave: PT-101 long single-line key descriptions; PT-102 validati
 | PT-134 | "(the tether comes later)", "(swimming comes later)", "(mines come later)" | "with a tether", "that swims", "that lays mines" |
 | PT-135/136 | How to Play | names all four factions; harvesting "carries it back to a refinery and unloads" |
 | PT-137 | Provision Store "adds 10, up to" | adds 10 while stocked by a recent shipment, 5 when not |
-| PT-138/068/139/143 | release notes | AI tiers named; "Radio voices. Every campaign mission has voiced radio lines."; unit-voice line removed from Known issues; Known issues notes the Field Manual PDF predates the last text fixes |
+| PT-138/068/139/143 | release notes | AI tiers named; "Radio voices. Every campaign mission has voiced radio lines."; unit-voice line removed from Known issues; the Known issues note that the Field Manual PDF predates the text fixes was added, then removed once the PDF was rebuilt (wave 3) |
 | PT-142 | Packed Rig, Supply Tender, Command Ship listed as buildable | marked "Not built: ..." |
 | PT-144 | Field Manual p.24 "Campaign and Skirmish each offer New and Load" | "Campaign lists the tutorial, each faction's campaign and Load game. Skirmish offers New Skirmish and Load Skirmish." |
 | PT-146 | keyboard appendix showed a doubled backslash | single |
@@ -64,7 +64,7 @@ Not done in this wave: PT-101 long single-line key descriptions; PT-102 validati
 | PT-121 | auth_02 "blind on the north road" was not true | north raids are held 60 s once the mast falls |
 | PT-122 | auth_04 vent objective completed before it was shown | shown first |
 | PT-123 | dir_02 tiers 4-5 second-post line before the reserve | the first reserve is sent first |
-| PT-124/125 | dir_08b "The yard is sighted on the long road"; "Ten conscripts, two Ash Throwers" | "Word from the long road: the battalion has dug in at the yard."; "A garrison of conscripts and Ash Throwers" |
+| PT-124/125 | dir_08b "The yard is sighted on the long road"; "Ten conscripts, two ashthrowers" (radio and briefing) | "Word from the long road: the battalion has dug in at the yard."; radio "A garrison, whatever the muster hatch has made since."; briefing "A GARRISON OF CONSCRIPTS AND ASH THROWERS" |
 | PT-126 | exp_11b "A last flight" | "One more flight" |
 | PT-127 | exp_02 win "...and the dock stands" even with no dock | if no Anchorage stands: "The supply line is open. The garrison is broken." |
 | PT-128 | exp_08b slot 2 faction wrong | "directorate" |
@@ -99,7 +99,7 @@ Left for you: **PT-145**, the DRAFT stamp on Field Manual Part V (pages 137-144)
 | #65 | tech tooltips "Your infantry / vehicles / buildings / side" (were "All ...") |
 | #67 | documented: the commander's replies enter as recorded commands, so replays are exact |
 | #70 | the no-key "Super hard" hint says it "plays as standard AI, keeps its +50% income and build speed" |
-| #76 | the Authority ending follows the choices at slots 8 and 11; **two new captions need approval (Q-s67-2)** |
+| #76 | the Authority ending follows the choices at auth_08 and auth_11; **two new captions need approval (Q-s67-2)** |
 | #90 | the tutorial yard's "cannot be sold" hint shows in sell mode and with the sell key too |
 
 ## Missions

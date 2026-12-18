@@ -55,8 +55,8 @@ with the mission AI on (D-420); tiers 4-5 are only measured.
 
 ## Test-only changes (no effect on the game)
 
-- Campaign walks now play with the mission AI on; tiers 1-3 must win. The remaining skip list is in
-  tests/Scripting.Tests/M8_15/CampaignWalks.AiFailures.cs.
+- Campaign walks now play with the mission AI on; tiers 1-3 must win. The skip list in
+  tests/Scripting.Tests/M8_15/CampaignWalks.AiFailures.cs is empty.
 - Walk plans improved for auth_04, exp_04, exp_07, exp_11b and dir_11 (they built too little or attacked into held lines).
 - dir_04's simple-player test covers tiers 1-4 (tier 5 is measured only).
 

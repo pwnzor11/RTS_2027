@@ -3104,4 +3104,4 @@ turret, so the drill was only won by luck of click timing (D-428); with rocketee
 ### D-430 · 2026-12-17 · Session 67: a mission AI is eased at tiers 1-3 through its money and level, not unit stats
 **Decision:** where the with-AI walks lost at tiers 1-3 (D-420, D-427), the mission's AI player gets a tiered starting purse, a banked-cash cap
 or a lower AI level at tiers 1-3 (dir_11, lb_05, lb_12), plus mission-side help (dir_11 shaft pillboxes, lb_12 third Dynamo Rig, lb_06 tiered
-bank goal); tier 4 keeps its values and tier 5 follows D-421. Unit numbers stay as they are (D-415). **Status:** owner review (D-418 list).
+bank goal); tier 4 keeps its values and tier 5 follows D-421. Unit numbers stay as they are (D-417). **Status:** owner review (D-418 list).
