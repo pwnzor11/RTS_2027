@@ -69,6 +69,17 @@ public sealed class SuperHardTests
     }
 
     [Fact]
+    public void WithoutAKeyTheNoticeAndHintSayTheEdgeStays()
+    {
+        // S67 #70: the keyless preset plays the plain tier-5 AI but keeps its +50 percent; the texts must not promise a "standard AI" alone.
+        string notice = SetupText.NoKeyEdgeNotice(SlotOptions.SuperHardEdge);
+        Assert.Contains("+50%", notice);
+        Assert.Contains("keeps", notice);
+        Assert.Contains("+50%", SetupText.NoKeyEdgeHint(SlotOptions.SuperHardEdge));
+        Assert.DoesNotContain("+", SetupText.NoKeyNotice);   // the plain notice stays for a slot with no edge
+    }
+
+    [Fact]
     public void TheRowsShowLlmTierAndEdge_AndTheTextLivesInSetupText()
     {
         SkirmishSlot s = SkirmishSetupScreen.ApplySuperHard(new SkirmishSlot(SlotKind.Ai, Faction.Authority, 2, 1, 1));

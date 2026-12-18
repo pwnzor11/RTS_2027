@@ -83,6 +83,21 @@ public class AiHookTests
     }
 
     [Fact]
+    public void TwoWaveCallsBetweenDecisionsAreServedOneAtATime()
+    {
+        // S67 #69: WaveSeq jumping 0 -> 2 (two AI.Wave calls in one script tick) used to be served as ONE wave (ServedWaveSeq went straight to 2).
+        // Now the first call launches its wave and the second stays pending until that wave has ended (a request waits while a wave is out).
+        var rig = new HookRig(2);
+        rig.Run(1200);
+        rig.Hooks.Current = AiHooks.None with { WaveSeq = 2, WaveId = "second", WaveCell = Zone };
+        rig.Run(2000);
+        Assert.Equal(1, rig.Ai.Waves);
+        Assert.Equal(1, rig.Ai.ServedWaveSeq);   // the second call is not swallowed: it is still waiting
+        rig.Run(1500);
+        Assert.Equal(1, rig.Ai.ServedWaveSeq);
+    }
+
+    [Fact]
     public void WaveHookIgnoresADefendHold()
     {
         var rig = new HookRig(2);

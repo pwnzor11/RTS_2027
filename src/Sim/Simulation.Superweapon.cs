@@ -259,6 +259,7 @@ public sealed partial class Simulation
     private int SalvoRadiusOf(BuildingType bt, byte player)
     {
         WarheadType wh = SuperweaponWarhead(player, bt);
+        if (wh.StormTicks > 0 && wh.StormRadius > 0) return wh.StormRadius;   // S67 #50: the drawn circle is the storm's real radius (6), not the default blast radius (5)
         return wh.SalvoMissiles > 0 && wh.SalvoDamage > 0 ? wh.SalvoRadius : SuperweaponBlastRadius;
     }
 

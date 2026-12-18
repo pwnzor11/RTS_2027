@@ -917,7 +917,7 @@ public sealed partial class Simulation
         IReadOnlyList<byte> ground = FillGroundLayers(viewer, groundLayers) ? groundLayers : Array.Empty<byte>();
         if (viewer < 0)
             return new SimSnapshot(Tick, Setup.Map.Width, Setup.Map.Height, list, Setup.Map.Land, hash,
-                blist, -1, Array.Empty<byte>(), fx) { Telegraphs = telegraphs, Ground = ground, Superweapons = SuperweaponsFor(viewer) };
+                blist, -1, Array.Empty<byte>(), fx) { Telegraphs = telegraphs, Ground = ground, Superweapons = SuperweaponsFor(viewer), HostileLaunches = HostileLaunchesFor(viewer) };
         foreach ((int index, BuildingGhost g) in _vision.GhostsFor((byte)viewer))
         {
             if (FootprintVisible((byte)viewer, g.Cell, g.FootprintW, g.FootprintH)) continue; // live view already shown
@@ -930,7 +930,17 @@ public sealed partial class Simulation
         else _vision.FillVisionAny(team, vision);   // allies share vision and exploration
         ApplyBlackoutToGrid((byte)viewer, vision);   // M3-INT: Blackout cells are fog unless seen through
         return new SimSnapshot(Tick, Setup.Map.Width, Setup.Map.Height, list, Setup.Map.Land, hash,
-            blist, viewer, vision, fx) { Telegraphs = telegraphs, Ground = ground, Superweapons = SuperweaponsFor(viewer) };
+            blist, viewer, vision, fx) { Telegraphs = telegraphs, Ground = ground, Superweapons = SuperweaponsFor(viewer), HostileLaunches = HostileLaunchesFor(viewer) };
+    }
+
+    /// <summary>S67 #52: this Step's accepted superweapon shots by players who are not friends of the viewer (all of them for the omniscient view).</summary>
+    private IReadOnlyList<SuperweaponShot> HostileLaunchesFor(int viewer)
+    {
+        if (_superweaponShots.Count == 0) return Array.Empty<SuperweaponShot>();
+        if (viewer < 0) return _superweaponShots.ToArray();
+        var list = new List<SuperweaponShot>();
+        foreach (SuperweaponShot s in _superweaponShots) if (!IsFriendly((byte)viewer, s.Player)) list.Add(s);
+        return list.ToArray();
     }
 
     /// <summary>This tick's effects events (a copy), limited to cells the viewer can see when there is a viewer.</summary>

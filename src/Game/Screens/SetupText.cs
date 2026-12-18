@@ -17,6 +17,15 @@ public static class SetupText
     /// <summary>Text of the notice shown when an LLM commander is picked without a key.</summary>
     public const string NoKeyNotice = "No LLM key is set, so this slot will play as the standard AI. Add a key in Settings to use the commander.";
 
+    /// <summary>S67 #70: the row hint of a commander slot with no key that has an income edge (the "Super hard (LLM)" preset): the edge stays.</summary>
+    public static string NoKeyEdgeHint(int handicap) =>
+        $"(no key - plays as standard AI, keeps its +{handicap - SlotOptions.NoHandicap}% income and build speed)";
+
+    /// <summary>S67 #70: text of the notice shown when the "Super hard (LLM)" preset (or a commander with an edge) is picked without a key:
+    /// without the commander the slot is the plain tier AI, and the edge is NOT removed.</summary>
+    public static string NoKeyEdgeNotice(int handicap) =>
+        $"No LLM key is set, so this slot will play as the standard AI without the commander, but it keeps its +{handicap - SlotOptions.NoHandicap}% income and build speed. Add a key in Settings to use the commander, or set the edge to 100 percent for an even game.";
+
     /// <summary>Marker next to a spectator row's player name.</summary>
     public const string SpectatorTag = "LLM";
 

@@ -126,7 +126,7 @@ public sealed class M4TierSidebarTests
     public void Upgrade_tooltip_text_comes_from_the_effects_list()
     {
         var up = new UpgradeType("auth_up_x", Faction.Authority, 100, 0, Array.Empty<string>(), "") { Effects = new[] { "flak", "lamps", "missing" } };
-        Assert.Equal(new[] { "All infantry: max health x1.15", "Auth Searchlight: sight +2".Replace("Auth Searchlight", "Searchlight") }, UpgradeEffectText.Lines(Rules, up));
+        Assert.Equal(new[] { "Your infantry: max health x1.15", "Auth Searchlight: sight +2".Replace("Auth Searchlight", "Searchlight") }, UpgradeEffectText.Lines(Rules, up));
         var special = new UpgradeType("auth_grouting", Faction.Authority, 100, 0, Array.Empty<string>(), "grouting");
         Assert.Equal(new[] { "Grouting" }, UpgradeEffectText.Lines(Rules, special));
     }

@@ -135,6 +135,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
             else
             {
                 _orders = new OrderController(sim, _selection) { Feedback = _feedback };
+                _orders.Refused += key => { _toast.Show(UiText.Get(key), _nowMs); MenuSounds.Play(_s.Audio, MenuSounds.Deny); };   // S67 #48/#49
                 if (!_skirmishMode) _console = new DebugConsole(sim, _selection, _camera); // AllowDebug is off in a skirmish
             }
         }

@@ -177,6 +177,12 @@ internal sealed class EconomyRescue
     internal static bool KeepsPower(int powerOut, int powerUse, int buildingPower) =>
         buildingPower <= 0 || powerOut - buildingPower >= powerUse;
 
+    /// <summary>S67 #57: false when selling a structure that gives <paramref name="provided"/> supply would leave the cap below the supply in use
+    /// (a Ration Hall sold in the income-stall rescue left an army of 200 supply against a cap of 20, so nothing could be built). Structures that
+    /// give no supply are always fine; a cap of 0 means the rules have no supply cap at all.</summary>
+    internal static bool KeepsSupply(int cap, int used, int provided) =>
+        provided <= 0 || cap <= 0 || cap - provided >= used;
+
     /// <summary>Sells the structure with the dearest refund that is not needed (yard, refinery, factory, last power plant, an occupied
     /// garrison; with <paramref name="keepProduction"/> also the barracks and any producer). False when there is none.</summary>
     internal bool SellOne(RecruitKnowledge k, ICommandSink sink, RecruitFaction faction, bool keepProduction)
@@ -196,6 +202,7 @@ internal sealed class EconomyRescue
             if (keepProduction && (bt.Produces != null || bt.Id == faction.BarracksId || bt.PrimaryWeapon >= 0)) continue;
             if (bt.Power > 0 && powerPlants <= 1) continue;
             if (!KeepsPower(k.Hud.PowerOut, k.Hud.PowerUse, bt.Power)) continue;   // M13-39: a sale must not push the base into low power
+            if (!KeepsSupply(k.Hud.Supply.Cap, k.Hud.Supply.Used, bt.SupplyProvided)) continue;   // S67 #57: nor below the supply in use
             if (bt.Cost <= 0 || bt.Garrison > 0 && k.View.OccupantsOf(b.Id) > 0) continue;
             int refund = (int)((long)bt.Cost * rules.Economy.SellRefundPermille / 1000);
             if (refund > bestRefund) { bestRefund = refund; pick = b; }

@@ -241,7 +241,7 @@ step 8). Saves from session 10 builds still load (format 12).
 5. **Expedition AI:** play against an Expedition AI (tier 2) on a map with an ocean. It lands, builds an Anchorage, gets shipments and
    sends small naval strikes at your coast.
 6. **Archive:** Archive → Leaders shows Aldersey, Strand, Roque and Kell; their "Classified" entries stay locked (campaign).
-7. **Tooltip:** hover the Fast Charging upgrade: it reads "All players: shipment interval x0.85".
+7. **Tooltip:** hover the Fast Charging upgrade: it reads "Your side: shipment interval x0.85".
 8. **Art push (owner PC, D-084):** unzip `rts2027_art_push_s11.zip` into your RTS_2027 folder (so it is `RTS_2027\_art_push`) and run
    `.\_art_push\push_art.ps1` from the RTS_2027 folder. It pushes branch `wp/art-exp-all` (all 46 Expedition sprites); Claude opens
    the PR next session.

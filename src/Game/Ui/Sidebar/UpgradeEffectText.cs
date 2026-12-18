@@ -26,7 +26,7 @@ public static class UpgradeEffectText
         return lines;
     }
 
-    /// <summary>One effect as text, e.g. "Infantry: max health x1.15" or "Sunrise: charge time -25%".</summary>
+    /// <summary>One effect as text, e.g. "Your infantry: max health x1.15" or "Sunrise: charge time -25%".</summary>
     public static string Describe(EffectDef e)
     {
         string target = TargetText(e.Target);
@@ -54,7 +54,7 @@ public static class UpgradeEffectText
     private static string TargetText(string target)
     {
         if (target.StartsWith("class:", StringComparison.Ordinal))
-            return target[6..] switch { "infantry" => "All infantry", "vehicle" => "All vehicles", "building" => "All buildings", "player" => "All players", var c => "All " + c };
+            return target[6..] switch { "infantry" => "Your infantry", "vehicle" => "Your vehicles", "building" => "Your buildings", "player" => "Your side", var c => "Your " + c };
         if (target.StartsWith("weapon:", StringComparison.Ordinal)) return CameoNames.Display(target[7..]) + " weapon";
         if (target.StartsWith("warhead:", StringComparison.Ordinal)) return CameoNames.Display(target[8..]) + " warhead";
         return CameoNames.Display(target);

@@ -79,7 +79,7 @@ public sealed class ExpeditionSidebarTests
     public void GlobalShipmentUpgrade_ReadsAsAllPlayers()
     {
         UpgradeType up = Rules.Upgrades.First(u => u.Id == "exp_up_fast_charging");
-        Assert.Equal(new[] { "All players: shipment interval x0.85" }, UpgradeEffectText.Lines(Rules, up));
+        Assert.Equal(new[] { "Your side: shipment interval x0.85" }, UpgradeEffectText.Lines(Rules, up));
     }
 
     [Fact]
