@@ -45,6 +45,7 @@ public sealed class AlertDeriver
         if (Has(AudioEventKind.LowPower)) alerts.Add(new GameAlert(AlertKind.LowPower, tick));
         if (Has(AudioEventKind.UpgradeComplete)) alerts.Add(new GameAlert(AlertKind.UpgradeComplete, tick));    // M13-15 (the sound already exists)
         if (Has(AudioEventKind.LowFunds)) alerts.Add(new GameAlert(AlertKind.ProductionBlocked, tick));         // M13-15: the stalled-queue event
+        if (f.CurrentHud is { } hudNow && FrontOnHold(hudNow)) alerts.Add(new GameAlert(AlertKind.ProductionOnHold, tick));   // S67 #64
         DeriveStorage(f.CurrentHud, tick, alerts);
         DeriveWarnings(f.CurrentHud, tick, alerts);
         if (!stepped) return;
@@ -121,6 +122,14 @@ public sealed class AlertDeriver
             if (s.Ready && !wasReady && prevBuildings.ContainsKey(s.Building)) alerts.Add(new GameAlert(AlertKind.SuperweaponReady, tick, BuildingPos(cur, s.Building)));
         }
 
+        // S67 #52: an enemy shot is told to everyone it is hostile to, fog or not (the classic "launch detected" warning). The place is the target.
+        foreach (SuperweaponShot shot in cur.HostileLaunches)
+        {
+            if (shot.Player == me) continue;
+            alerts.Add(new GameAlert(AlertKind.EnemySuperweaponLaunched, tick, LeptonCoord.CenterOf(shot.Cell)));
+            break;
+        }
+
         foreach (SuperweaponView p in prev.Superweapons)
         {
             if (p.Owner != me || !p.Ready) continue;
@@ -134,6 +143,14 @@ public sealed class AlertDeriver
                 break;
             }
         }
+    }
+
+    /// <summary>S67 #64: true when the front item of any queue is on hold (the building that unlocked it is gone: progress and paid credits are kept).</summary>
+    private static bool FrontOnHold(PlayerHud hud)
+    {
+        foreach (QueueView q in hud.Queues)
+            if (q.Items.Count > 0 && q.Items[0].Held) return true;
+        return false;
     }
 
     /// <summary>

@@ -58,6 +58,16 @@ public sealed class StormTests
     }
 
     [Fact]
+    public void TheDrawnTargetRadiusIsTheStormRadius()
+    {
+        // S67 #50: the targeting circle is drawn from SuperweaponView.BlastRadius; for a storm it must be the storm's own radius, not the default 5.
+        var (sim, _) = Make();
+        Assert.Equal(StormRadius, Assert.Single(sim.HudFor(0).Superweapons).BlastRadius);
+        var (plain, _) = Make(storm: false);
+        Assert.Equal(5, Assert.Single(plain.HudFor(0).Superweapons).BlastRadius);   // the default blast radius is unchanged
+    }
+
+    [Fact]
     public void Storm_TicksDown_AndExpires()
     {
         var (sim, sun) = Make();

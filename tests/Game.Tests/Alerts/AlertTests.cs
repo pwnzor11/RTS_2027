@@ -248,4 +248,18 @@ public sealed class AlertTests
         var fx = new[] { new FxEvent(FxKind.Superweapon, Cell(40, 40), 5) };
         Assert.Contains(Derive(Snap(1, buildings: b, sw: new[] { ready }), Snap(2, buildings: b, fx: fx, sw: new[] { charging })), a => a.Kind == AlertKind.SuperweaponLaunched && a.Pos == Cell(40, 40));
     }
+
+    [Fact]
+    public void An_enemy_superweapon_shot_is_told_to_the_target_even_when_the_target_is_not_visible()
+    {
+        // S67 #52: no fx event (the target cell is fogged), only the shot hint of the snapshot.
+        var shot = new SuperweaponShot(1, new ActorRef(ActorKind.Building, new EntityId(7, 0)), new CellCoord(40, 40));
+        SimSnapshot after = Snap(2) with { HostileLaunches = new[] { shot } };
+        var alerts = Derive(Snap(1), after);
+        Assert.Contains(alerts, a => a.Kind == AlertKind.EnemySuperweaponLaunched && a.Pos == LeptonCoord.CenterOf(new CellCoord(40, 40)));
+        Assert.DoesNotContain(alerts, a => a.Kind == AlertKind.SuperweaponLaunched);
+        // the local player's own shot is not an enemy alert
+        SimSnapshot own = Snap(2) with { HostileLaunches = new[] { shot with { Player = 0 } } };
+        Assert.DoesNotContain(Derive(Snap(1), own), a => a.Kind == AlertKind.EnemySuperweaponLaunched);
+    }
 }

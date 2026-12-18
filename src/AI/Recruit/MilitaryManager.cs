@@ -620,6 +620,38 @@ internal sealed class MilitaryManager
     private int _dbgPool, _dbgHome, _dbgDet; private string _dbgDetTxt = "";   // s25: pool / home guard / detached counts of the last Think (trace only, not saved)
     public string Debug => $"{(int)_phase}:{_scoutIdx}/{_scoutRoute.Count}@{(_scoutRoute.Count > 0 ? _scoutRoute[Math.Min(_scoutIdx, _scoutRoute.Count - 1)] : default)} goal {_lastGoal} stage {_stage} roster {_roster.Count} pool {_dbgPool} home {_dbgHome} det {_dbgDet} [{_dbgDetTxt}] siege {(SiegeActive ? "wave" : _siegeOn ? "on" : "off")} need {_siegeNeed} waves {SiegeWaves} holds {SiegeHolds} tgt {(_siegeHave ? _siegeCell.ToString() : "-")} mopup {(MopupOn ? "on" : "off")} beaten {_beatenSince} mops {Mopups} nstall {NearStalls} found {_sweepFound} kb {_targetBuildings.Count}{(Hunting ? $" hunt {_huntCell}@{_huntTick} dep {_depVal}" : "")}";
 
+    /// <summary>S67 #58: true when the side can never add to its army: no harvester, nothing in any production lane, and funds below the price of
+    /// every unit it could build now. Directorate tier 2 v tier 1 on Glass Coast (seed 8) ended with two units idling at home against one enemy
+    /// building, both sides at 0 income: below <see cref="DesperateWave"/> units a side waited for reinforcements that could never be paid for.</summary>
+    /// <summary>Ticks a side must stay <see cref="Stranded"/> before its last units go out (so a new game or a short money gap never triggers it).</summary>
+    public const int StrandedTicks = 1800;
+    private int _strandedSince = -1;   // not saved: a loaded game starts the count again
+
+    private bool StrandedLong(RecruitKnowledge k, int tick)
+    {
+        if (!Stranded(k)) { _strandedSince = -1; return false; }
+        if (_strandedSince < 0) _strandedSince = tick;
+        return tick - _strandedSince >= StrandedTicks;
+    }
+
+    internal static bool Stranded(RecruitKnowledge k)
+    {
+        if (k.Harvesters.Count > 0) return false;
+        foreach (QueueView q in k.Hud.Queues) if (q.Items.Count > 0) return false;
+        int funds = k.Hud.Cash + k.Hud.Stored;
+        foreach ((ProductionCategory cat, int type) in k.Hud.Buildable)
+        {
+            int cost = cat switch
+            {
+                ProductionCategory.Infantry => k.Rules.Infantry[type].Cost,
+                ProductionCategory.Vehicle => k.Rules.Vehicles[type].Cost,
+                _ => int.MaxValue,
+            };
+            if (cost <= funds) return false;
+        }
+        return true;
+    }
+
     /// <summary>M4-12: set by the AI while its income has stalled (map mined out): waves go out at <see cref="DesperateWave"/> units.</summary>
     public bool Broke { get; set; }
 
@@ -733,7 +765,7 @@ internal sealed class MilitaryManager
         if (_phase == Phase.Gather)
         {
             // with no scraper left there is no income to rebuild with: whatever is left goes out as soon as there are a few units
-            bool desperate = (k.Harvesters.Count == 0 || Broke) && n >= DesperateWave;   // M4-12: also when income has stalled
+            bool desperate = (k.Harvesters.Count == 0 || Broke) && (n >= DesperateWave || (n >= 1 && StrandedLong(k, tick)));   // M4-12: also when income has stalled; S67 #58: and a side that can buy nothing more sends what it has
             int guard = _hookForce ? 0 : Bias.HomeGuard;   // M5-02 (M8-06: a scripted wave takes everything): units that stay home (the wave waits for them too)
             // S15: against a defended base the escalated requirement of the last lost wave (200 percent of its value, up to 12 000, measured: 4 000 ticks of idling
             // at home against an enemy with no army) is replaced by the siege requirement: the defence value, a little more after each lost wave

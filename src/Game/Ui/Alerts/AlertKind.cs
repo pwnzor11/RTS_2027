@@ -25,8 +25,12 @@ public enum AlertKind
     SuperweaponReady,
     /// <summary>The local player's superweapon went off.</summary>
     SuperweaponLaunched,
+    /// <summary>S67 #52: an enemy superweapon was fired (its target cell is the alert's place), told to the target's side even under fog.</summary>
+    EnemySuperweaponLaunched,
     /// <summary>M13-15: a research finished.</summary>
     UpgradeComplete,
+    /// <summary>S67 #64: the front item of a queue is on hold because the building that unlocked it is gone (its progress and the credits already paid are kept).</summary>
+    ProductionOnHold,
     /// <summary>M13-15: a unit lane stood empty for a while with a factory standing.</summary>
     ProductionIdle,
     /// <summary>M13-15: production is stalled (the sound for it already exists).</summary>

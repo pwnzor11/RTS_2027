@@ -239,8 +239,16 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _k.Held = hooks.Held;   // S67 (D-419): script-owned actors are never sold or ordered
         if (hooks.WaveSeq > _servedWaveSeq)
         {
-            _servedWaveSeq = hooks.WaveSeq;
-            if (hooks.WaveCell is CellCoord wc) _military.RequestWave(wc);   // without a usable zone the sequence is still served
+            // S67 #69: one wave per AI.Wave call. Two calls between two decisions used to be served as one (the sequence jumped by 2 and a single
+            // request was made); now each call is served on its own, the next one as soon as the previous wave has ended (a request waits, as before,
+            // while a wave is out). The hook state keeps only the latest zone, so every wave of the burst goes to that zone.
+            if (hooks.WaveCell is CellCoord wc)
+            {
+                if (_military.HookDirty) return;   // the previous request is still pending or its wave is out: serve the next call after it
+                _servedWaveSeq++;
+                _military.RequestWave(wc);
+            }
+            else _servedWaveSeq = hooks.WaveSeq;   // without a usable zone the sequence is still served
         }
     }
 

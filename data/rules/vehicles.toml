@@ -491,7 +491,7 @@ prerequisites = ["lb_garage_rig"]
 passengers = 6
 aura_radius = 2  # (tune)
 aura_targets = ["lb_mother_rig_packed"]
-tow_bonus_permille = 1750  # D-205 (LE-08): 1000 -> 1750, a towed packed rig moves x1.75 (1000 was a no-op)
+tow_bonus_permille = 2400  # S67 #51: 1750 -> 2400: the packed rig (speed 10) now keeps pace with the Tow Truck (speed 24); at x1.75 it fell behind, left the 2-cell tow aura and the tow broke. D-205 (LE-08) had raised 1000 -> 1750 (1000 was a no-op)
 
 [lb_dust_sail]   # wind-rigged Blackout layer
 veteran = false  # VET-4: its weapon deals no damage (it lays foam/ash/blackout/decon), so it never earns kills; an armed type would default to ranking

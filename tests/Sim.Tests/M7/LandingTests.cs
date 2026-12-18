@@ -140,6 +140,20 @@ public sealed class LandingTests
     }
 
     [Fact]
+    public void CanUnloadAt_AgreesWithWhatTheSimAccepts()
+    {
+        // S67 #49: a land cell with no sea cell next to it has no approach; the order is dropped, so the UI is told beforehand.
+        var (s, craft, _) = Loaded();
+        Assert.True(s.CanUnloadAt(craft, new CellCoord(10, 10)));    // beside the craft
+        Assert.True(s.CanUnloadAt(craft, new CellCoord(10, 22)));    // beach with water next to it
+        Assert.False(s.CanUnloadAt(craft, new CellCoord(14, 10)));   // inland ground: no water next to it
+        Assert.False(s.CanUnloadAt(craft, new CellCoord(10, 5)));    // cliff
+        s.Step(new[] { Unload(s, craft, 14, 10) });
+        Run(s, 5);
+        Assert.NotEqual(MissionKind.Unload, s.Units.Mission[craft.Index]);
+    }
+
+    [Fact]
     public void Unload_WithNobodyAboard_IsIgnored()
     {
         var s = new Simulation(Setup());

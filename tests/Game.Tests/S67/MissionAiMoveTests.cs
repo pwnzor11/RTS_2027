@@ -17,7 +17,7 @@ public sealed class MissionAiMoveTests
     private const int Ticks = 1500;
 
     /// <summary>State hash of auth_02 at tier 3 after 1500 ticks stepped by SimHost with the mission AI, taken before the move; re-pinned after the S67 sim and AI changes merged.</summary>
-    private const ulong GoldenAuth02Tier3 = 2238715882070414050UL;   // S67 re-pins: 18396407955165354555 -> 3273592771848514104 (D-419, PT-46) -> 2238715882070414050 (PT-72 radio queue in the saved mission state; PT-121 auth_02 north raids)
+    private const ulong GoldenAuth02Tier3 = 0x96aa272bce586218UL;   // S67 w3sim: auth_02 uses rustbelt_m2: starter ashfall fields (#71), Marksman 12 dmg / ROF 22 (#66), Tow 2400 (#51) -> 2238715882070414050; S67 re-pins: 18396407955165354555 -> 3273592771848514104 (D-419, PT-46) -> 2238715882070414050 (PT-72 radio queue in the saved mission state; PT-121 auth_02 north raids)
 
     private static ulong RunThroughSimHost(MissionGame game)
     {

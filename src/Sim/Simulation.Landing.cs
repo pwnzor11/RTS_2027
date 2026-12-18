@@ -25,6 +25,19 @@ public sealed partial class Simulation
 {
     private bool IsLandingTransport(VehicleType vt) => (vt.Passengers > 0 || vt.VehicleSlots > 0) && (vt.UnloadTicks > 0 || vt.Locomotion == Locomotion.Air);
 
+    /// <summary>S67 #49: true when an Unload order for the landing transport <paramref name="craft"/> at <paramref name="shore"/> would be accepted
+    /// (<see cref="ApplyLandingUnload"/> drops it silently otherwise). Read only; the UI uses it to say why an order was not given.</summary>
+    public bool CanUnloadAt(EntityId craft, CellCoord shore)
+    {
+        if (!_units.Slots.IsAlive(craft)) return false;
+        int i = craft.Index;
+        VehicleType vt = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]];
+        if (!IsLandingTransport(vt)) return false;
+        if (_tunnels.VehicleLayer[i] != ActorLayer.Surface || _units.Health[i] <= 0 || !InMap(shore)) return false;
+        if (!_map.IsPassableTerrain(shore, Locomotion.Foot, Setup.Rules.Terrain) || PassengerCount(craft) == 0) return false;
+        return vt.Locomotion == Locomotion.Air || CellDistance(_units.Position[i].ToCell(), shore) <= 1 || FindApproachCell(i, vt, shore, out _);
+    }
+
     /// <summary>CommandKind.Unload on a landing transport with Cell = the shore cell. Refused (ignored) when the cell is not standable,
     /// nobody is aboard, or a ship has no sea cell next to the shore it can reach.</summary>
     private void ApplyLandingUnload(Command c, VehicleType vt)

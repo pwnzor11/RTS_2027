@@ -401,7 +401,7 @@ public sealed class SkirmishSetupScreen : IScreen
             : _panel is not null && _panel.Selected >= _firstSlotRow + _slots.Count && _panel.Selected < _firstSlotRow + 2 * _slots.Count
             ? (IsSuperHard(_slots[_panel.Selected - _firstSlotRow - _slots.Count]) ? SetupText.SuperHardHint : SetupText.SuperHardOptionsHint)
             : _panel is not null && _panel.Selected >= _firstSlotRow && _panel.Selected < _firstSlotRow + _slots.Count && NoKeyFor(_slots[_panel.Selected - _firstSlotRow])
-            ? SetupText.NoKeyHint
+            ? (_slots[_panel.Selected - _firstSlotRow].Handicap > SlotOptions.NoHandicap ? SetupText.NoKeyEdgeHint(_slots[_panel.Selected - _firstSlotRow].Handicap) : SetupText.NoKeyHint)   // S67 #70
             : IsSpectate ? "(no Human slot: you will watch)" : "(Kind Fac Tier Cmdr Team Col cycle each choice)";
 
     private bool NoKeyFor(SkirmishSlot x) => x.Kind == SlotKind.Ai && x.Commander && !_hasKey;
@@ -421,7 +421,30 @@ public sealed class SkirmishSetupScreen : IScreen
 
     /// <summary>True when an LLM provider is chosen in the settings and a key is stored for it (<see cref="Rts.Game.Ui.Llm.LlmHooks.Keys"/>).</summary>
     public static bool HasCommanderKey(Settings settings) =>
-        settings.ProviderKind != Rts.Llm.LlmProviderKind.None && !string.IsNullOrEmpty(Rts.Game.Ui.Llm.LlmHooks.Keys.Load(settings.ProviderKind));
+        settings.ProviderKind != Rts.Llm.LlmProviderKind.None
+        && (!string.IsNullOrEmpty(Rts.Game.Ui.Llm.LlmHooks.Keys.Load(settings.ProviderKind)) || KeylessLocalServer(settings));
+
+    /// <summary>S67 #60: true for an OpenAI-compatible provider whose endpoint is a server on this machine or home network (loopback, a private address or a
+    /// .local name): such servers need no key, <c>ProviderFactory.Create</c> builds the commander without one, so the setup must not say "no key" for it.</summary>
+    public static bool KeylessLocalServer(Settings settings)
+    {
+        if (settings.ProviderKind != Rts.Llm.LlmProviderKind.OpenAiCompatible) return false;
+        Rts.Llm.LlmConfig cfg = Rts.Game.Ui.Llm.LlmHooks.Defaults.Resolve(settings.ProviderKind, settings.LlmBaseUrl, settings.LlmModel);
+        return IsLocalUrl(cfg.BaseUrl);
+    }
+
+    /// <summary>S67 #60: true when the URL's host is localhost, a loopback or private (10.x, 172.16-31.x, 192.168.x) address, or ends in .local or .lan.</summary>
+    public static bool IsLocalUrl(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)) return false;
+        string host = uri.Host;
+        if (host.Equals("localhost", StringComparison.OrdinalIgnoreCase) || host.EndsWith(".local", StringComparison.OrdinalIgnoreCase) || host.EndsWith(".lan", StringComparison.OrdinalIgnoreCase)) return true;
+        if (!System.Net.IPAddress.TryParse(host, out System.Net.IPAddress? ip)) return false;
+        if (System.Net.IPAddress.IsLoopback(ip)) return true;
+        if (ip.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork) return false;
+        byte[] b = ip.GetAddressBytes();
+        return b[0] == 10 || (b[0] == 172 && b[1] >= 16 && b[1] <= 31) || (b[0] == 192 && b[1] == 168);
+    }
 
     /// <summary>The slot with its Commander flag flipped; Human and Closed slots come back unchanged.</summary>
     public static SkirmishSlot ToggleCommander(SkirmishSlot slot) =>
@@ -445,7 +468,7 @@ public sealed class SkirmishSetupScreen : IScreen
         SkirmishSlot before = _slots[i];
         _slots[i] = ApplySuperHard(before);
         if (NeedsNoKeyNotice(before, _slots[i], _hasKey))
-            _s.Screens.Push(new NoticeScreen(_s, SetupText.NoKeyNoticeTitle, SetupText.NoKeyNotice));
+            _s.Screens.Push(new NoticeScreen(_s, SetupText.NoKeyNoticeTitle, SetupText.NoKeyEdgeNotice(_slots[i].Handicap)));   // S67 #70: the edge stays without a key
     }
 
     private void ToggleSlotCommander(int i)
@@ -453,7 +476,7 @@ public sealed class SkirmishSetupScreen : IScreen
         SkirmishSlot before = _slots[i];
         _slots[i] = ToggleCommander(before);
         if (NeedsNoKeyNotice(before, _slots[i], _hasKey))
-            _s.Screens.Push(new NoticeScreen(_s, SetupText.NoKeyNoticeTitle, SetupText.NoKeyNotice));
+            _s.Screens.Push(new NoticeScreen(_s, SetupText.NoKeyNoticeTitle, _slots[i].Handicap > SlotOptions.NoHandicap ? SetupText.NoKeyEdgeNotice(_slots[i].Handicap) : SetupText.NoKeyNotice));
     }
 
     /// <summary>The row text of a slot: "1 Human Authority T1", "2 AI Directorate tier 3 Veteran T2", "3 Closed".</summary>

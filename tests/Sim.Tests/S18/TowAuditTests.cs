@@ -25,14 +25,23 @@ public sealed class TowAuditTests
     [Fact]
     public void TowedPackedRig_MovesFasterThanAnUntowedOne()
     {
-        // D-205 / LE-08: tow_bonus_permille 1000 -> 1750.
-        Assert.Equal(1750, S18World.RealRules.Vehicles.Single(v => v.Id == "lb_tow").TowBonusPermille);
+        // D-205 / LE-08: tow_bonus_permille 1000 -> 1750 (S67 #51: -> 2400, so the rig keeps pace with the truck).
+        Assert.Equal(2400, S18World.RealRules.Vehicles.Single(v => v.Id == "lb_tow").TowBonusPermille);
         var (alone, speedAlone) = Drive(false);
         var (towed, speedTowed) = Drive(true);
         Assert.True(alone > 20 * 256 + 128, "the rig did move");
         Assert.Equal(1000, speedAlone);
-        Assert.Equal(1750, speedTowed);
+        Assert.Equal(2400, speedTowed);
         Assert.True(towed > alone);
+    }
+
+    [Fact]
+    public void TowedPackedRig_KeepsPaceWithTheTowTruck()
+    {
+        // S67 #51: at x1.75 the rig (speed 10) moved at 17.5 against the truck's 24, fell out of the 2-cell aura and the tow broke.
+        VehicleType truck = S18World.RealRules.Vehicles.Single(v => v.Id == "lb_tow");
+        VehicleType rig = S18World.RealRules.Vehicles.Single(v => v.Id == "lb_mother_rig_packed");
+        Assert.True(rig.Speed * truck.TowBonusPermille / 1000 >= truck.Speed, "a towed rig must be at least as fast as the truck");
     }
 
     [Fact]
