@@ -890,7 +890,7 @@ superweapon_charge_ticks = 4800  # (tune)
 superweapon_entrance_range = 0  # session 9: Left Behind has no entrance building, so 0 = fire anywhere (assumed — confirm)
 
 # M7-08: Expedition structures (docs/design/07_expedition.md §4-5, 13_supply_cap §2.3, 11_m7_plan §2.3, D-087, D-124, D-140).
-# The faction is NOT playable yet. Every number is (tune), assumed -- confirm (docs/balance/m7_08_expedition_data.md).
+# Every number is (tune), assumed -- confirm (docs/balance/m7_08_expedition_data.md).
 # Tier gates: exp_plotting_room provides exp_tier2 (needs the Hover Yard), exp_core_hall provides exp_tier3 (needs the Plotting Room).
 # Water buildings (quay, anchorage, shipyard, drydock) are placed with every footprint cell on water and the footprint touching land (Beachhead.cs), so they straddle the shore.
 # Dropped on purpose (landlocked rule, 11 §2.5): exp_airhead. Beachhead sources: depot 10, quay and shipyard 8, beacon 6 cells.

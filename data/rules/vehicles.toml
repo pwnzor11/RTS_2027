@@ -128,7 +128,7 @@ cost = 700  # ASSUMED (M3-07)
 prerequisites = ["dir_assembly_bore"]
 aura_radius = 4  # ASSUMED (M3-07)
 aura_rof_permille = 800  # D-205 (FAD-02): 1250 -> 800, reload x0.8 (was a debuff on its own conscripts)
-aura_targets = ["dir_conscript", "dir_ashthrower", "dir_sapper"]
+aura_targets = ["dir_conscript", "dir_ashthrower", "dir_sapper", "dir_volunteer"]  # s68 D-433: the Volunteer joins, as in the Commissar aura
 jam_radius = 6  # ASSUMED (M3-07)
 
 [dir_reactor_crawler]
@@ -274,32 +274,34 @@ prerequisites = ["auth_factory"]
 [auth_interceptor]   # prop fighter, anti-air (design 08 §4)
 tier = 2
 locomotion = "air"
-speed = 8  # ASSUMED (M4-07)
-max_health = 200  # ASSUMED (M4-07)
-turn_rate = 4  # ASSUMED (M4-07)
+speed = 40  # (tune) s68 D-432: 8 -> 40; it could not catch a Dirigible (16), a Gunship (30) or a walking Rifleman (12)
+max_health = 200  # (tune) s68 D-432: kept
+turn_rate = 8  # (tune) s68 D-432
 armor = "light"
-sight = 8  # ASSUMED (M4-07)
+sight = 8  # (tune) s68 D-432: kept
 primary_weapon = "auth_interceptor_gun"
 has_turret = false
 turret_turn_rate = 0
 crusher = false
-cost = 600  # ASSUMED (M4-07)
+cost = 600  # (tune) s68 D-432: kept
 prerequisites = ["auth_airfield"]
 
 [auth_bomber]   # heavy bomber, splash bombs against ground (design 08 §4)
 tier = 3
 locomotion = "air"
-speed = 8  # ASSUMED (M4-07)
-max_health = 200  # ASSUMED (M4-07)
-turn_rate = 4  # ASSUMED (M4-07)
+speed = 24  # (tune) s68 D-432: 8 -> 24
+max_health = 280  # (tune) s68 D-432: 200 -> 280
+turn_rate = 4  # (tune) s68 D-432: kept
 armor = "light"
-sight = 8  # ASSUMED (M4-07)
+sight = 8  # (tune) s68 D-432: kept
 primary_weapon = "auth_bomb"
 has_turret = false
 turret_turn_rate = 0
 crusher = false
-cost = 600  # ASSUMED (M4-07)
+cost = 1000  # (tune) s68 D-432: 600 -> 1000, a tier-3 bomber is no longer priced as the tier-2 fighter
 prerequisites = ["auth_airfield"]
+ammo = 4  # (tune) s68 D-432: rearms at the Airfield like the Expedition aircraft (D-156)
+rearm_ticks = 200  # (tune) s68 D-432
 
 [auth_howitzer]   # long-range artillery (design 08 §4)
 tier = 3
@@ -319,8 +321,8 @@ prerequisites = ["auth_factory"]
 [auth_bulwark]   # heavy armour, crusher (design 08 §4)
 tier = 3
 locomotion = "tracked"
-speed = 18  # ASSUMED (M4-07) # s22 M13-13 (D-223): 20 -> 18
-max_health = 500  # ASSUMED (M4-07) # s22 M13-13 (D-223): 400 -> 500
+speed = 16  # (tune) s68 D-432: 18 -> 16
+max_health = 700  # (tune) s68 D-432: 500 -> 700; at equal cost it lost to the tier-1 Heavy Tank
 turn_rate = 6  # ASSUMED (M4-07)
 armor = "heavy"
 sight = 5  # ASSUMED (M4-07)
@@ -582,7 +584,7 @@ death_weapon = "lb_kite_bomb"
 one_use = true  # D-205 (LE-14): spent by its bomb
 
 # M7-08: Expedition vehicles, hovercraft, ships and aircraft (docs/design/07_expedition.md §5, 11_m7_plan §3, D-087, D-124..D-127).
-# The faction is NOT playable yet (RuleCounts.PlayableFactions stays 3).
+# (Playable since M7-14.)
 # Every number below is (tune) and assumed -- confirm (owner review: docs/balance/m7_08_expedition_data.md). Only fields the loader has
 # today are used; mechanics still being built carry a "TODO M7-0X" line. Dropped on purpose (landlocked rule, 11 §2.5): exp_skyfreighter.
 # Ship armour: ship_light for small hulls, ship_heavy for the destroyer and up, "submerged" for the submarine (single armour field).

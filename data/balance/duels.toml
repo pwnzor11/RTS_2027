@@ -92,3 +92,27 @@ budget = 8000
 min = 0
 max = 1000
 why = "Left Behind: grown lists beat tier-1 lists"
+
+[[duel]]
+a = "auth_bulwark"
+b = "auth_tank"
+budget = 8000
+min = 100
+max = 1000
+why = "s68 D-432: the tier-3 heavy tank beats the tier-1 tank for the same money"
+
+[[duel]]
+a = "auth_rocketeer"
+b = "exp_ironbound"
+budget = 8000
+min = 300
+max = 1000
+why = "s68 D-432: massed anti-armour is the Ironbound's counter (design 07)"
+
+[[duel]]
+a = "exp_ironbound"
+b = "auth_tank"
+budget = 8000
+min = 0
+max = 900
+why = "s68 D-432: the powered suit trades well with tanks"

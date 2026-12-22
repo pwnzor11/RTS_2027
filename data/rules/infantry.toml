@@ -236,7 +236,7 @@ cost = 300  # (tune)
 prerequisites = ["lb_muster_rig"]
 rad_resist_permille = 700  # (tune)
 
-# M7-08: Expedition infantry (docs/design/07_expedition.md §5, D-087, D-124). The faction is NOT playable yet. Every number is
+# M7-08: Expedition infantry (docs/design/07_expedition.md §5, D-087, D-124). Every number is
 # (tune), assumed -- confirm (docs/balance/m7_08_expedition_data.md). Few, elite: more health and range per cost than the other factions.
 # Infantry cross Shallow at foot speed 40 % (terrain.toml), so every marine is "amphibious" without a field.
 
@@ -293,8 +293,8 @@ stealth = true
 faction = "expedition"
 tier = 3
 speed = 9  # (tune)
-max_health = 220  # (tune)
-armor = "unarmored"
+max_health = 420  # (tune) s68 D-432: 220 -> 420
+armor = "heavy"  # (tune) s68 D-432: was unarmored; rifles did full damage to a powered suit, and design 07 names massed anti-armour as its counter
 sight = 5  # (tune)
 primary_weapon = "exp_ironbound_pod"
 cost = 900  # (tune)
