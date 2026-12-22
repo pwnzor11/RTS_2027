@@ -51,7 +51,7 @@ public sealed class S48Dir06Tests
         Assert.Equal(1, m.Def.Act);
         Assert.Equal("dir_02", m.Def.Next[0]);
         Assert.Equal("rustbelt_mill.map.toml", m.Def.MapFile);
-        Assert.Equal(new[] { "dir_assembly_bore", "dir_rocket_truck", "dir_cistern", "dir_bunk_gallery" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "dir_assembly_bore", "dir_rocket_truck", "dir_cistern", "dir_bunk_gallery", "dir_assessor" }, m.Def.UnlocksOnWin);
         // the rewards are not in the start kit (the script grants them), and dir_05's unlocks are
         Assert.Empty(m.Def.StartsWith.Intersect(m.Def.UnlocksOnWin));
         Assert.Contains("dir_smelter_vent", m.Def.StartsWith);
