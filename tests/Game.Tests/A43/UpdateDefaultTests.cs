@@ -62,6 +62,25 @@ public sealed class UpdateDefaultTests
     }
 
     [Fact]
+    public async Task CheckAsync_OnlyPreReleases_SaysSoInsteadOfNoConnection()   // S68
+    {
+        var checker = new UpdateChecker(_ => Task.FromResult<string?>(UpdateChecker.NoReleaseReply));
+        await checker.CheckAsync("1.0.0-nightly+6c1ce60");
+        Assert.Equal(UpdateCheckStatus.NoRelease, checker.Status);
+        Assert.Equal("No full release on GitHub yet. This is version 1.0.0.", UpdateCheck.StatusText(checker.Status, checker.Found, "1.0.0"));
+    }
+
+    [Fact]
+    public async Task CheckAsync_NightlyOfAVersion_IsOlderThanItsRelease()   // S68: the nightly was stamped 1.0.0 and never saw v1.0.0
+    {
+        const string release = "{\"tag_name\":\"v1.0.0\",\"html_url\":\"https://github.com/pwnzor11/RTS_2027/releases/tag/v1.0.0\"}";
+        var checker = new UpdateChecker(_ => Task.FromResult<string?>(release));
+        await checker.CheckAsync("1.0.0-nightly+6c1ce60");
+        Assert.Equal(UpdateCheckStatus.Available, checker.Status);
+        Assert.Equal("1.0.0", checker.Found?.Version);
+    }
+
+    [Fact]
     public async Task CheckAsync_UnreadableVersion_MakesNoRequest()
     {
         int calls = 0;

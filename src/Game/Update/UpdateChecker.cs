@@ -19,6 +19,8 @@ public enum UpdateCheckStatus
     Failed,
     /// <summary>This build has no readable version, so there is nothing to compare.</summary>
     NoVersion,
+    /// <summary>GitHub answered that there is no full release yet (only pre-releases such as the nightly) (S68).</summary>
+    NoRelease,
 }
 
 /// <summary>
@@ -30,11 +32,14 @@ public sealed class UpdateChecker
     /// <summary>How long the request may take.</summary>
     public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(3);
 
+    /// <summary>S68: the fetch result for "GitHub answered, but there is no full release" (its latest-release call gives 404 while only pre-releases exist).</summary>
+    public const string NoReleaseReply = "";
+
     private readonly Func<CancellationToken, Task<string?>> _fetch;
     private volatile UpdateInfo? _found;
     private volatile UpdateCheckStatus _status;
 
-    /// <summary>Creates the checker. <paramref name="fetch"/> returns the release JSON, or null when there was no answer (tests pass a fake); null = GitHub.</summary>
+    /// <summary>Creates the checker. <paramref name="fetch"/> returns the release JSON, <see cref="NoReleaseReply"/> when no full release exists, or null when there was no answer (tests pass a fake); null = GitHub.</summary>
     public UpdateChecker(Func<CancellationToken, Task<string?>>? fetch = null) => _fetch = fetch ?? FetchLatestJson;
 
     /// <summary>The newer release, once one was found; null until then (and for good if none).</summary>
@@ -76,6 +81,11 @@ public sealed class UpdateChecker
                 _status = UpdateCheckStatus.Failed;
                 return;
             }
+            if (json == NoReleaseReply)
+            {
+                _status = UpdateCheckStatus.NoRelease;
+                return;
+            }
             UpdateInfo? found = UpdateCheck.FromReleaseJson(json, currentVersion);
             if (found is not null) _found = found;
             _status = found is null ? UpdateCheckStatus.UpToDate : UpdateCheckStatus.Available;
@@ -86,7 +96,7 @@ public sealed class UpdateChecker
         }
     }
 
-    /// <summary>The real request: the latest release JSON, or null for any failure or a non-success status.</summary>
+    /// <summary>The real request: the latest release JSON, <see cref="NoReleaseReply"/> for 404 (no full release), or null for any other failure.</summary>
     private static async Task<string?> FetchLatestJson(CancellationToken token)
     {
         using var http = new HttpClient { Timeout = Timeout };
@@ -94,6 +104,7 @@ public sealed class UpdateChecker
         request.Headers.UserAgent.ParseAdd("RTS_2027");
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
         using HttpResponseMessage response = await http.SendAsync(request, token).ConfigureAwait(false);
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound) return NoReleaseReply;
         if (!response.IsSuccessStatusCode) return null;
         return await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
     }
