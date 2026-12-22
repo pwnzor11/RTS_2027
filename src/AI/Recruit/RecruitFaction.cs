@@ -69,6 +69,13 @@ internal abstract class RecruitFaction
     /// <summary>M4-12: vehicles added to the bag at tech tier 3.</summary>
     public virtual string[] VehicleTier3 => [];
 
+    /// <summary>S68 (D-434): the fighting infantry the <c>roster_mix</c> purchases draw from, whatever tier (what is not buildable yet is skipped). Engineers,
+    /// scouts and transports are left out: the AI has no use for them.</summary>
+    public virtual string[] RosterInfantry => [];
+
+    /// <summary>S68 (D-434): the fighting vehicles the <c>roster_mix</c> purchases draw from.</summary>
+    public virtual string[] RosterVehicles => [];
+
     /// <summary>M4-12: the tier-2 gate structure (provides the faction's tier-2 name), or null.</summary>
     public virtual string? Tier2GateId => null;
 

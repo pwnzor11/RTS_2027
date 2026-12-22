@@ -118,6 +118,26 @@ public sealed record DifficultyProfile(
     /// <summary>s40: true when tier-2/3 unit types join the production bags (<see cref="GrowBags"/>, else <see cref="RespondToAttacks"/>).</summary>
     public bool GrowsBags => GrowBags < 0 ? RespondToAttacks : GrowBags == 1;
 
+    /// <summary>S68 (D-434) <c>roster_mix</c>: percent of the unit credits spent on the faction's whole combat roster instead of the bag's best pick (0 = none).
+    /// Acts only while <see cref="RosterOn"/>.</summary>
+    public int RosterMix { get; init; }
+
+    /// <summary>S68 (D-434): set by the driver in games on a generator map (skirmish, LAN), never in campaign missions or on hand-made maps.</summary>
+    public bool RosterOn { get; init; }
+
+    /// <summary>S68: the roster mix in force (percent; 0 = off).</summary>
+    public int RosterPct => RosterOn ? RosterMix : 0;
+
+    /// <summary>S68: a copy with <see cref="RosterOn"/> set, in the faction versions too.</summary>
+    public DifficultyProfile WithRoster()
+    {
+        DifficultyProfile copy = this with { RosterOn = true };
+        copy._byFaction = (DifficultyProfile?[])_byFaction.Clone();
+        for (int i = 0; i < copy._byFaction.Length; i++)
+            if (copy._byFaction[i] is { } f) copy._byFaction[i] = f with { RosterOn = true };
+        return copy;
+    }
+
     /// <summary>s41 (M13-45) <c>wave_reinforce_ticks</c> (0 = off, 1200 = 60 s suggested): while a wave is out, every this many ticks idle army units at home that are not in it join it and attack-move to its goal.</summary>
     public int WaveReinforceTicks { get; init; }
 

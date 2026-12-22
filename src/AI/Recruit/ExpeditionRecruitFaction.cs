@@ -49,6 +49,9 @@ internal sealed class ExpeditionRecruitFaction : RecruitFaction
     public override string[] InfantryTier2 { get; } = ["exp_pathfinder", "exp_marine", "exp_ironbound"];
     public override string[] VehicleTier2 { get; } = ["exp_glide_tank", "exp_glide_tank", "exp_sparker"];
     public override string[] VehicleTier3 { get; } = ["exp_barrage_lander"];
+    // S68 (D-434): the combat roster for roster_mix
+    public override string[] RosterInfantry { get; } = ["exp_ironbound", "exp_marine", "exp_pathfinder"];
+    public override string[] RosterVehicles { get; } = ["exp_glide_tank", "exp_barrage_lander", "exp_canister_skiff"];
     public override string? Tier2GateId => "exp_plotting_room";
     public override string? Tier3GateId => "exp_core_hall";
     public override string? AntiAirId => "exp_sam";

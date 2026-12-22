@@ -277,6 +277,12 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
             _baseProfile = _baseProfile.WithFactionKeys(ctx.Profile.FactionKeys);
             _profile = same ? _baseProfile : _profile.WithFactionKeys(ctx.Profile.FactionKeys);
         }
+        if (ctx.Profile.RosterOn && !_baseProfile.RosterOn)   // S68 D-434: the driver switches roster_mix on for generator maps
+        {
+            bool same = ReferenceEquals(_profile, _baseProfile);
+            _baseProfile = _baseProfile.WithRoster();
+            _profile = same ? _baseProfile : _profile.WithRoster();
+        }
         _military.Start(ctx);
         _scout.Start(ctx);
     }

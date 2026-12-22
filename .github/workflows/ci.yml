@@ -92,8 +92,16 @@ jobs:
         with:
           global-json-file: global.json
 
+      # S68: the nightly is stamped <version>-nightly, so its update check sees the full release of that version as newer.
+      - name: Nightly version
+        shell: pwsh
+        run: |
+          $ver = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          "NIGHTLY_VERSION=$ver-nightly" | Add-Content $env:GITHUB_ENV
+
       - name: Publish
-        run: dotnet publish src/Game -c Release -r win-x64 --self-contained -o publish/Game
+        shell: pwsh
+        run: dotnet publish src/Game -c Release -r win-x64 --self-contained -p:Version=$env:NIGHTLY_VERSION -o publish/Game
 
       - name: Smoke test from an empty folder
         shell: pwsh
@@ -116,8 +124,7 @@ jobs:
         shell: pwsh
         run: |
           choco install innosetup -y --no-progress
-          $ver = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" "/DSourceDir=$PWD\publish\Game" installer\rts_2027.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:NIGHTLY_VERSION" "/DSourceDir=$PWD\publish\Game" installer\rts_2027.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed (exit $LASTEXITCODE)." }
 
       # S23: no game artifacts (they filled the Actions storage quota). A push to main replaces the rolling "nightly" pre-release

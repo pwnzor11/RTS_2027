@@ -91,6 +91,7 @@ public static class UpdateCheck
         UpdateCheckStatus.Available when found is not null => NoticeText(found),
         UpdateCheckStatus.Failed => "Could not reach GitHub. Try again later.",
         UpdateCheckStatus.NoVersion => "This build has no version to compare.",
+        UpdateCheckStatus.NoRelease => $"No full release on GitHub yet. This is version {current}.",
         _ => "",
     };
 }

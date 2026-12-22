@@ -145,7 +145,7 @@ id = "exp_plotting_room"
 category = "Structure"
 faction = "expedition"
 title = "Plotting Room"
-subtitle = "Radar and designation centre"
+subtitle = "Plotting and command centre"
 field_note = "PLOT 4 // SCREENS ON, TARGETS MARKED, SPOTTERS CALLED. TELEX ENDS."
 body = '''
 A windowless room of chart tables, radar scopes and a teleprinter that never stops, where the fleet's targets are plotted and assigned. Its officers are quiet, precise and thoroughly unpopular with the gunners, who resent being told when to fire. The Plotting Room is the gate to the second tier of the fleet's technology, and the first building the enemy learns to look for.

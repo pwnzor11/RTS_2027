@@ -448,3 +448,12 @@ Art pass, music/SFX, balance, installer.
 - [x] M19-10 Field Manual PDF rebuilt with the session's text and rules (152 pages)
 - [x] M19-11 Owner approved the review lists, the Authority option-B captions, the Field Manual (stamp removed) and the voices (D-431)
 - [ ] M19-12 Owner: tag `v1.0.0-rc2` on main after the approvals PR; checks M9-15, M7-14, M10-27; then `v1.0.0`
+
+## M20 · Session 68: units, buildings and AI variety (D-432..D-435)
+- [x] M20-01 Unit numbers: Authority aircraft, Flak guns, Bulwark, Ironbound; Agitprop aura (D-432, D-433)
+- [x] M20-02 AI `roster_mix` at tiers 4-5, skirmish and LAN only (D-434; docs/balance/s68_session.md)
+- [x] M20-03 Assessor, Refinery Rig and Pathfinder in their campaigns (D-433)
+- [x] M20-04 Nightly version, no-release reply, installer clears old data (D-435)
+- [x] M20-05 Archive, tooltip and README text; Field Manual PDF rebuilt (152 pages)
+- [ ] M20-06 256-game check of tiers 4-5 on the cluster (this session measured 8-24 games a row)
+- [ ] M20-07 The AI has no use for engineers, transports and scouts (17 types still never built)

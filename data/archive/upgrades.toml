@@ -196,7 +196,7 @@ title = "Scrap Plate"
 subtitle = "Plate from the wreck yard"
 field_note = "CHALK BOARD // PLATE ON. IT RATTLES. IT STAYS ON."
 body = '''
-Rolled sheets from a dozen wrecks, each a different thickness, welded over the vehicle's weak points. The plate adds a fifth to the hit points of every vehicle in the camp. It makes the machine heavier and noisier, and drivers complain they can hear themselves coming. The Speaker says a noisy vehicle is a vehicle that lives, and she has not yet been wrong about it.
+Rolled sheets from a dozen wrecks, each a different thickness, welded over the vehicle's weak points. Gleaners, Rolling Forts and packed rigs last a fifth longer under it, and everything lighter is plated up to heavy armour: rifle fire rattles off, though a shell or a rocket meant for a tank now bites properly. It makes the machine noisier, and drivers complain they can hear themselves coming. The Speaker says a noisy vehicle is a vehicle that lives, and she has not yet been wrong about it.
 '''
 unlock = "research:lb_up_scrap_plate"
 

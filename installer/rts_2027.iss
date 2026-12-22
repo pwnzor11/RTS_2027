@@ -36,6 +36,11 @@ WizardStyle=modern
 Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
 Name: "firewall"; Description: "Allow LAN games through Windows Firewall (private networks)"; Flags: unchecked
 
+; S68: an update removes the old game data first. A data file dropped in a newer version would otherwise stay behind, and LAN games compare all
+; data files (ContentHash), so an updated PC and a freshly installed one would refuse each other. Settings, saves and maps are in %APPDATA%.
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\data"
+
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 

@@ -253,10 +253,12 @@ internal sealed class TierPlanner
             VehicleType v = rules.Vehicles[i];
             if (v.Locomotion != Locomotion.Air || !SameFaction(v.Faction) || !k.Buildable(ProductionCategory.Aircraft, i)) continue;
             int w = v.PrimaryWeapon;
+            if (w < 0 && _p.RosterPct > 0) continue;   // S68: alternating types would reach the unarmed scout and transport
             bool antiAirOnly = w >= 0 && rules.Weapons[w].Targets == WeaponTargets.Air;
             bool hurts = w >= 0 && rules.Weapons[w].Damage > 0;
             int rank = v.Tier * 4 + (hurts ? 2 : 0) + (antiAirOnly ? (SeenEnemyAir || Bias.WantsAntiAir ? 3 : -100) : 0)
                 + (v.Id == _faction.PreferredAircraftId ? 1 : 0);   // M6-10: the faction's favourite wins a tie
+            if (_p.RosterPct > 0) rank -= 4 * Flying(k, i);   // S68 D-434: with one of a kind in the air the next is another kind
             if (rank > bestTier) { bestTier = rank; _aircraft = i; }
         }
         if (_aircraft < 0) return -1;
@@ -265,6 +267,14 @@ internal sealed class TierPlanner
         foreach (ViewActor a in k.Army) if (a.Kind == ActorKind.Vehicle && rules.Vehicles[a.TypeIndex].Locomotion == Locomotion.Air) have++;
         foreach (ViewActor a in k.Home) if (a.Kind == ActorKind.Vehicle && rules.Vehicles[a.TypeIndex].Locomotion == Locomotion.Air) have++;
         return have < Bias.AircraftCap + (Plan.WantsAir && Plan.AirShare >= 250 ? 1 : 0) ? _aircraft : -1;   // S56: a big air share keeps one more flying
+    }
+
+    /// <summary>S68: own aircraft of a type alive (spent ones that fly home to rearm too).</summary>
+    private static int Flying(RecruitKnowledge k, int type)
+    {
+        int n = 0;
+        foreach (ViewActor a in k.Own) if (a.Kind == ActorKind.Vehicle && a.TypeIndex == type) n++;
+        return n;
     }
 
     public void AircraftQueued() => AircraftOrdered++;
@@ -345,6 +355,15 @@ internal sealed class TierPlanner
     /// tier-5 trace showed the tech spending at 3 minutes leaving the army half the size of a recruit's, so the first wave and then the base were lost.</summary>
     public const int ArmyBeforeTech = 30;   // (tune) s12 tier 5; S29: default of the per-faction key army_before_tech
 
+    /// <summary>S68 (D-434): with <c>roster_mix</c> on, the army size before the research structure and the tier-2 gate; at 30 most games ended before the
+    /// Authority and the Directorate had a tier-2 unit to choose.</summary>
+    public const int RosterArmyBeforeTech = 16;   // (tune) s68
+
+    /// <summary>S68 (D-434): with <c>roster_mix</c> on, the tier-3 gate also opens from this tick with <see cref="RosterArmyBeforeTier3"/> army units (the first
+    /// waves leave the top tiers with 2 000+ credits in hand; at <see cref="Tier3GateTick"/> most games were decided).</summary>
+    public const int RosterTier3GateTick = 4800;   // (tune) s68
+    public const int RosterArmyBeforeTier3 = 20;   // (tune) s68
+
     /// <summary>M4-16 s12 tier-5 fix (flag AdaptBuild): army size before extra production or defence structures are added.</summary>
     public const int ArmyBeforeAdapt = 30;   // (tune) s12 tier 5; S29: default of the per-faction key army_before_adapt
 
@@ -424,13 +443,14 @@ internal sealed class TierPlanner
             if (yard >= 0 && dock >= 0 && k.BuildingCount[yard] > 0 && k.Buildable(ProductionCategory.Structure, dock)) build.Extend(DrydockId);
         }
         bool armyWait = _faction.Faction != Faction.LeftBehind;   // LeftBehind's supply chain needs the tech structures early (SupplyAiTests)
-        bool techArmy = !armyWait || k.Army.Count >= tune.ArmyBeforeTech || Bias.ForceTech || techOrder;   // s12: no tech spending before there is an army
+        bool techArmy = !armyWait || k.Army.Count >= (_p.RosterPct > 0 ? Math.Min(RosterArmyBeforeTech, tune.ArmyBeforeTech) : tune.ArmyBeforeTech) || Bias.ForceTech || techOrder;   // s12: no tech spending before there is an army
         if ((up && techArmy || TechTier >= 4) && _faction.ResearchId is string research && build.StepsOf(research) < 1)
             build.Extend(research);
         // M4-12: tier climbing on a schedule (flag UseUpgrades): the tier-2 gate, then the tier-3 gate. A lost gate is rebuilt (the build
         // order counts owned structures), so the tier comes back.
         if ((up && techArmy && tick >= tune.Tier2GateTick * Bias.GatePermille / 1000 * Plan.TempoPermille / 1000 || techOrder) && _faction.Tier2GateId is string g2 && build.StepsOf(g2) < 1) build.Extend(g2);
-        if ((up && tick >= Tier3GateTick * Bias.GatePermille / 1000 * Plan.TempoPermille / 1000 && k.Army.Count >= ArmyBeforeTier3 * Bias.Tier3ArmyPermille / 1000 || TechTier >= 3) && _faction.Tier3GateId is string g3
+        bool roster3 = _p.RosterPct > 0 && tick >= RosterTier3GateTick && k.Army.Count >= RosterArmyBeforeTier3;   // S68 D-434
+        if ((up && (roster3 || tick >= Tier3GateTick * Bias.GatePermille / 1000 * Plan.TempoPermille / 1000 && k.Army.Count >= ArmyBeforeTier3 * Bias.Tier3ArmyPermille / 1000) || TechTier >= 3) && _faction.Tier3GateId is string g3
             && k.View.Tier >= 2 && build.StepsOf(g3) < 1) build.Extend(g3);   // (tune) M4-12 round 2: time AND army
         // M4-12: a garrisonable defence near the base (flag RespondToAttacks: tier 2+); the garrison manager fills it with idle infantry
         if (_p.RespondToAttacks && _faction.GarrisonId is string gar && k.Army.Count >= ArmyBeforeGarrison && build.StepsOf(gar) < 1) build.Extend(gar);

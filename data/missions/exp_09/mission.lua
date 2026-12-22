@@ -115,15 +115,21 @@ function PatrolOne()
   Reinforce.Zone(2, Patrol(Pick({ 2, 3, 4, 6, 8 }), Pick({ 0, 1, 1, 2, 3 }), 0), "north_dunes", Map.Center("pocket"))
 end
 
--- Authority fighters out of the east: from tier 2 up (unit count only).
+-- Authority fighters out of the east: from tier 2 up (unit count only). s68: the Interceptor is five times as fast (D-432), so the warning comes 45 s before
+-- the fighters do: they reach the pocket when they did before, and the jets have time to meet them.
+local FIGHTERS = { 0, 1, 1, 2, 2 }
+
 function Fighters()
-  if state.over then return end
-  local n = Pick({ 0, 1, 1, 2, 2 })
-  if n == 0 then return end
+  if state.over or Pick(FIGHTERS) == 0 then return end
   Media.MessageKey("e9.fighters")
   Dialogue.Say(KELL, KELL, "e9.radio.fighters")
+  Trigger.AfterDelay(900, FightersArrive)
+end
+
+function FightersArrive()
+  if state.over then return end
   local types = {}
-  for i = 1, n do types[i] = "auth_interceptor" end
+  for i = 1, Pick(FIGHTERS) do types[i] = "auth_interceptor" end
   Reinforce.Edge(2, types, { x = 95, y = 56 }, Map.Center("pocket"))
 end
 

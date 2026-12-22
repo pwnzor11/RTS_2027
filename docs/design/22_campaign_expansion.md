@@ -163,7 +163,7 @@ Mix: B&D 6 (01, 06, 08, 10, 12, 04), D/E 3 (02, 03, 07), CMD 3 (05, 09, 11). Mat
 |---|---|---|---|---|---|---|---|
 | 1 | dir_01 | The First Hatch (built) | defend | rustbelt_m2 | dir_sapper | Intro | built |
 | 2 | dir_05 | Night Shift | CMD | rustbelt_m2 (north) | dir_smelter_vent, dir_scraper | Low | S |
-| 3 | dir_06 | The Assembly Bore | B&D | rustbelt_mill | dir_assembly_bore, dir_rocket_truck, dir_cistern, dir_bunk_gallery | Low | M |
+| 3 | dir_06 | The Assembly Bore | B&D | rustbelt_mill | dir_assembly_bore, dir_rocket_truck, dir_cistern, dir_bunk_gallery, dir_assessor (s68) | Low | M |
 | 4 | dir_02 | The Convoy Roads (built) | B&D raid | rustbelt_m2 | dir_isotope_works (T2), dir_mole, dir_rocket_nest | Mid | built |
 | 5 | dir_07 | Shaft Seven | defend | annex_foothills | dir_volunteer (D-337 Q4); dir_up_tunnel_bracing (Q5 b) | Mid | M |
 | 6 | dir_08 | A Redistribution of Effort **(C-03)** | CMD / escort | annex_foothills | dir_informant (D-337 Q4) | Mid | S |
@@ -212,7 +212,7 @@ D-155 order kept: the Authority in acts 1-2, the Directorate in act 3, the Exped
 |---|---|---|---|---|---|---|---|
 | 1 | lb_01 | The Refused (built) | ambush, B&D | rustbelt_m2 | lb_garage_rig | Intro | built |
 | 2 | lb_05 | Under One Banner | B&D | rustbelt_m2 (west) | lb_buggy, lb_gleaner | Low | M |
-| 3 | lb_06 | Salvage Rights | CMD (economy) | rustbelt_mill | lb_hauler, lb_lookout (T2) | Low | S |
+| 3 | lb_06 | Salvage Rights | CMD (economy) | rustbelt_mill | lb_hauler, lb_lookout (T2), lb_refinery_rig (s68) | Low | S |
 | 4 | lb_02 | Road Posts (built) | B&D | rustbelt_m2 | lb_bench, lb_harpoon_wagon, lb_tinker, lb_drifter_brute | Mid | built |
 | 5 | lb_07 | A Name for the Brigadier | ambush / escort | rustbelt_m2 | lb_tow (D-337 Q4); lb_up_ash_wraps (Q5 b) | Mid | S |
 | 6 | lb_08 | Kettle Flat **(C-03)** | defend / evacuate | rustbelt_m2 (south) | lb_scrap_wall (D-337 Q4); lb_up_quick_pack (Q5 b) | Mid+ | M |
@@ -261,7 +261,7 @@ Mix: B&D 6 (01, 05, 02, 11, 12, 04), D/E 4 (07, 08, 10, 03), CMD 2 (06, 09).
 | 1 | exp_01 | First Landing (built) | defend, build | glass_coast_e1 | exp_anchorage | Intro | built |
 | 2 | exp_05 | The South Coast | CMD | tern_point | exp_dredge_works, exp_skimmer, exp_tank_farm | Low | S |
 | 3 | exp_06 | Dredge Rights | B&D | tern_point | exp_hover_yard, exp_glide_tank, exp_hoverlander, exp_provision_store, exp_plotting_room (T2), exp_gun_battery | Low | M |
-| 4 | exp_02 | The Supply Line (built) | defend, B&D | glass_coast_e1 | exp_quay, exp_landing_craft, exp_launch, exp_shipyard, exp_destroyer, exp_sparker | Mid | built |
+| 4 | exp_02 | The Supply Line (built) | defend, B&D | glass_coast_e1 | exp_quay, exp_landing_craft, exp_launch, exp_shipyard, exp_destroyer, exp_sparker, exp_pathfinder (s68) | Mid | built |
 | 5 | exp_07 | Convoy Weather | naval escort | glass_coast_e1 (west sea) | exp_minelayer, exp_picket (D-337 Q4); exp_up_sonar_nets (Q5 b) | Mid | M |
 | 6 | exp_08 | The Hum **(C-03)** | B&D raid | annex_foothills | exp_flight_deck, exp_jet | Mid+ | M |
 | 7 | exp_09 | Kell's Flight | escort / rescue | glass_coast_e1 (dunes) | exp_gunship, exp_sam, exp_skyhook | Mid | M |

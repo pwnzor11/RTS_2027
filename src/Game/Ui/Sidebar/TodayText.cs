@@ -20,7 +20,7 @@ public static class TodayText
 
     private static readonly Dictionary<string, string[]> Upgrades = new(StringComparer.Ordinal)
     {
-        ["lb_up_scrap_plate"] = new[] { "Light vehicles, Rotors and Kites become Heavy armour.", "Gleaners, Rolling Forts and packed rigs get +20% health." },
+        ["lb_up_scrap_plate"] = new[] { "Light vehicles, Rotors and Kites become Heavy armour:", "small arms do far less, anti-tank fire about a third more.", "Gleaners, Rolling Forts and packed rigs get +20% health." },
         ["lb_up_patchwork"] = new[] { "Tinkers repair vehicles from 9 cells away (3 without it), four times as fast." },
         ["lb_up_quick_pack"] = new[] { "Rigs pack 40% faster." },
         ["lb_up_grapple"] = new[] { "Hook Runners plunder x1.5, up to the 1000 credit limit.", "A Hook Runner beside an enemy wall opens it for your side for 5 seconds." },

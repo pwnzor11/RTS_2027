@@ -52,7 +52,8 @@ For players. Windows 64-bit only. You do not need .NET: the game carries its own
 
 ### Zip
 
-Download `RTS_2027-<tag>-win-x64.zip`, extract it to any folder and run `Game.exe`. Nothing is installed.
+Download `RTS_2027-<tag>-win-x64.zip`, extract it to a new, empty folder and run `Game.exe`. Nothing is installed. For an
+update, do not extract over the old folder: old data files left behind can stop LAN games.
 
 ### Where your files are
 
@@ -68,7 +69,8 @@ Settings, saves and other files go in `%APPDATA%\RTS_2027` (for most people, `C:
 | `screenshots` | Screenshots taken with the screenshot key. |
 | `logs\rts_2027.log` | A log of what the game printed. |
 
-If the game crashes, it writes `logs\crash-<time>.txt` next to `Game.exe` and shows where it is.
+If the game crashes, it writes `crash-<time>.txt` to `%APPDATA%\RTS_2027\logs` (and to a `logs` folder next to `Game.exe` when
+it may write there) and shows where it is.
 
 ### First start
 
@@ -86,8 +88,8 @@ and a Load game entry, and it starts with a faction pick.
 
 ### Updates
 
-The game checks GitHub once at start for a newer release and shows a "New version X.Y.Z available" line on the main
-menu. Turn it off in Settings with "Check for updates at start".
+Settings > "Check now" asks GitHub whether a newer release exists. Turn on "Check for updates at start" to have the game
+ask once at every start and show a "New version X.Y.Z available" line on the main menu (off by default).
 
 ### Build from source
 
@@ -116,7 +118,7 @@ If the game crashes it writes `logs/crash-<time>.txt` next to the exe and shows 
 `dotnet run --project src/Tools -- <command>`.
 
 **Tech:** C# · .NET · MonoGame · TOML data files · Lua mission scripts · xUnit. The simulation is deterministic (integer
-maths only, seeded random numbers, no wall-clock), which is what makes replays, saves and the later LAN mode possible.
+maths only, seeded random numbers, no wall-clock), which is what makes replays, saves and the LAN mode possible.
 Why: [`docs/DECISIONS.md`](docs/DECISIONS.md). Layout: [`docs/design/01_architecture.md`](docs/design/01_architecture.md).
 
 ---
@@ -227,7 +229,7 @@ It charges for a long time, and so does the one aimed at you.
 ### Fog of war
 
 Unexplored ground is shroud; ground out of sight is fog. Enemy units vanish in fog while buildings stay on the map as
-last-seen ghosts. Radar and the minimap need their structure and power. Blackout clouds hide what is inside them from
+last-seen ghosts. The minimap works from the start; an enemy Broadcast Mast, Agitprop Crawler or Lookout Mast fills the ground around it with static. Blackout clouds hide what is inside them from
 all but close observers.
 
 ### Garrisons
@@ -278,7 +280,7 @@ Names are the in-game names. Cost is in credits; tier is the tech tier that unlo
 | Seismic Mortar | 800 | 2 | Anti-tunnel artillery |
 | Quick-Set Foam Layer | 400 | 2 | Ground-sealing support vehicle |
 | Interceptor | 600 | 2 | Prop fighter |
-| Heavy Bomber | 600 | 3 | Four-engine ground-attack aircraft |
+| Heavy Bomber | 1000 | 3 | Four-engine ground-attack aircraft |
 | Field Howitzer | 800 | 3 | Long-range artillery |
 | Bulwark Heavy Tank | 900 | 3 | Heavy armour |
 
@@ -344,7 +346,7 @@ Upgrades: Foundation Grouting, Composite Armour, Convoy Drill, Flak Vests, Signa
 | Rocket Nest | 450 | 1 | Anti-aircraft battery |
 | Redoubt | 300 | 1 | Garrison strongpoint |
 | Radiation Mortar | 700 | 2 | Area denial battery |
-| Broadcast Mast | 400 | 2 | Radar and broadcast tower |
+| Broadcast Mast | 400 | 2 | Static Broadcast tower |
 | Isotope Works | 800 | 2 | Research and weapons laboratory (tier 2 gate) |
 | Mooring Tower | 1200 | 2 | Dirigible dock |
 | Committee Chamber | 2500 | 3 | Tier 3 seat of government (tier 3 gate) |
@@ -385,7 +387,7 @@ Upgrades: Blackout Canisters, Fervour, Hot Cores, Lead Lining, Mass Conscription
 | Still Rig | Water still on a wagon frame |
 | Muster Rig | Infantry production |
 | Garage Rig | Vehicle workshop |
-| Lookout Mast | Radar and jamming (tier 2 gate) |
+| Lookout Mast | Lookout and jamming (tier 2 gate) |
 | Tinker's Bench | Workshop and research |
 | Rotor Pad | Autogyro landing and fuel (tier 3 gate) |
 | Spike Nest | Basic defence |
@@ -443,7 +445,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 | Anchorage | Shipment quay |
 | Landing Beacon | Forward beachhead marker |
 | Seawall Emplacement | Cheap shore turret |
-| Plotting Room | Radar and designation centre (tier 2 gate) |
+| Plotting Room | Plotting and command centre (tier 2 gate) |
 | Shipyard | Warship yard |
 | Flight Deck | Airfield and pads |
 | Gun Battery | Coastal artillery |

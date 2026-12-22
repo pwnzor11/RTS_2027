@@ -178,21 +178,21 @@ rate_of_fire = 20  # ASSUMED (M4-07)
 projectile_speed = 0
 warhead = "auth_foam"
 
-[auth_flak_gun]   # Flak Emplacement, anti-air only, copy of auth_turret_gun (design 08 §4)
-damage = 20  # ASSUMED (M4-07)
-range = 1280  # ASSUMED (M4-07)
+[auth_flak_gun]   # Flak Emplacement, anti-air only (design 08 §4)
+damage = 45  # (tune) s68 D-432: 20 -> 45, was a copy of auth_turret_gun (0.53 damage a tick v light; Rocket Nest 1.87, SAM 1.50)
+range = 1536  # (tune) s68 D-432: 1280 -> 1536, a Jet (6 cells) outranged it
 min_range = 0
-rate_of_fire = 30  # ASSUMED (M4-07)
-projectile_speed = 64  # ASSUMED (M4-07)
+rate_of_fire = 30  # (tune) s68 D-432: kept
+projectile_speed = 128  # (tune) s68 D-432: 64 -> 128
 warhead = "auth_he"
 targets = "air"
 
-[auth_interceptor_gun]   # Interceptor, anti-air, copy of auth_rocket (design 08 §4)
-damage = 100  # ASSUMED (M4-07)
-range = 1280  # ASSUMED (M4-07)
+[auth_interceptor_gun]   # Interceptor, anti-air cannon (design 08 §4)
+damage = 40  # (tune) s68 D-432: 100 / 75 -> 40 / 30, a gun and not a copy of auth_rocket
+range = 1280  # (tune) s68 D-432: kept
 min_range = 0
-rate_of_fire = 75  # ASSUMED (M4-07)
-projectile_speed = 128  # ASSUMED (M4-07)
+rate_of_fire = 30  # (tune) s68 D-432
+projectile_speed = 256  # (tune) s68 D-432: 128 -> 256
 warhead = "auth_ap"
 targets = "air"
 
@@ -351,8 +351,8 @@ projectile_speed = 0
 warhead = "lb_small_arms"
 
 [lb_flak_gun]   # Flak Net
-damage = 18  # (tune)
-range = 1280  # (tune)
+damage = 32  # (tune) s68 D-432: 18 -> 32
+range = 1536  # (tune) s68 D-432: 1280 -> 1536, a Jet (6 cells) outranged it
 min_range = 0
 rate_of_fire = 30  # (tune)
 projectile_speed = 128
@@ -387,7 +387,7 @@ projectile_speed = 0
 warhead = "exp_small_arms"
 
 [exp_ironbound_pod]   # Ironbound Trooper: missile pod, ground and air
-damage = 30  # (tune)
+damage = 36  # (tune) s68 D-432: 30 -> 36
 range = 1280  # (tune)
 min_range = 0
 rate_of_fire = 30  # (tune)

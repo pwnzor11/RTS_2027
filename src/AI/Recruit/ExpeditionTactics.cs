@@ -141,10 +141,13 @@ internal sealed class ExpeditionTactics : IFactionTactics
 
     private int Tier => _profile?.Tier ?? 1;
 
+    /// <summary>S68 (D-434): the roster mix is in force, so the fleet has submarines beside its destroyers.</summary>
+    private bool RosterOn => _profile is { RosterPct: > 0 };
+
     /// <summary>S12: the per-tier Expedition flags (see <see cref="ExpeditionPlan"/>); every tier-dependent choice below reads this, never the tier number.</summary>
     private ExpeditionPlan Plan => ExpeditionPlan.For(Tier);
 
-    private int _minelayer = -1, _drydock = -1;
+    private int _minelayer = -1, _drydock = -1, _sub = -1;
 
     /// <summary>s44 (M16-M-03): the per-faction naval levers when this profile's tier reaches <c>naval_min_tier</c>, else the all-off default (the old play).</summary>
     private FactionTuning Naval
@@ -222,6 +225,7 @@ internal sealed class ExpeditionTactics : IFactionTactics
         _skiff = SimRules.IndexOf(rules.Vehicles, "exp_canister_skiff", v => v.Id);
         _tender = SimRules.IndexOf(rules.Vehicles, rules.Shipments.TenderType, v => v.Id);
         _craft = SimRules.IndexOf(rules.Vehicles, "exp_landing_craft", v => v.Id);
+        _sub = SimRules.IndexOf(rules.Vehicles, "exp_missile_sub", v => v.Id);   // S68
         _minelayer = SimRules.IndexOf(rules.Vehicles, "exp_minelayer", v => v.Id);   // s44 M16-M-03
         _drydock = SimRules.IndexOf(rules.Buildings, TierPlanner.DrydockId, b => b.Id);
     }
@@ -296,6 +300,7 @@ internal sealed class ExpeditionTactics : IFactionTactics
             {
                 if (carriers > 0 && _carrier >= 0 && k.Buildable(ProductionCategory.Vehicle, _carrier) && Count(k, q, _carrier) < carriers) return _carrier;
                 if (cruisers > 0 && _cruiser >= 0 && k.Buildable(ProductionCategory.Vehicle, _cruiser) && Count(k, q, _cruiser) < cruisers) return _cruiser;
+                if (RosterOn && _sub >= 0 && k.Buildable(ProductionCategory.Vehicle, _sub) && Count(k, q, _sub) < Count(k, q, _destroyer)) return _sub;   // S68 D-434
                 if (_destroyer >= 0 && k.Buildable(ProductionCategory.Vehicle, _destroyer)) return _destroyer;
             }
         }

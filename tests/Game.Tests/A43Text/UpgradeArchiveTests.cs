@@ -30,4 +30,11 @@ public sealed class UpgradeArchiveTests
     {
         Assert.DoesNotContain("adds to the armour", Entry("lb_up_scrap_plate").Body);
     }
+
+    [Fact]
+    public void Scrap_Plate_promises_hit_points_only_to_the_heavy_vehicles()   // S68: eight types become Heavy armour, three get +20 % hit points
+    {
+        Assert.DoesNotContain("every vehicle in the camp", Entry("lb_up_scrap_plate").Body);
+        Assert.Contains("Gleaners, Rolling Forts and packed rigs", Entry("lb_up_scrap_plate").Body);
+    }
 }

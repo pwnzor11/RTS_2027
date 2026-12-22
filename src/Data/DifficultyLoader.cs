@@ -35,6 +35,8 @@ public static class DifficultyLoader
         "wave_reinforce_ticks", "wave_search",
         // s44 (A-02): supply margin moved from a code table to data
         "supply_margin",
+        // s68 (D-434): share of the unit credits spent on the whole combat roster
+        "roster_mix",
     ];
 
     /// <summary>S15 lbknob: the profile keys a <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> table may override (numbers the AI reads at run time; the driver's
@@ -44,6 +46,7 @@ public static class DifficultyLoader
         "attack_threshold", "attack_ratio_pct", "expansion_tick", "harvester_target", "retreat_health_pct", "retreat_ratio_pct", "unit_reserve", "army_cap", "army_cap_until_tick",
         "respond_to_attacks",   // M4-16 s38: Authority tiers 2+ do better without the defence-response code path
         "grow_bags",   // s40: tier-2/3 unit types without respond_to_attacks
+        "roster_mix",   // s68 (D-434)
         "wave_reinforce_ticks", "wave_search",   // s41 (M13-45)
         "build_repertoire",   // s62 (B-04): a faction's own fixed build order at one tier (ids of that faction; the shared tier's list is another faction's)
     ];
@@ -197,6 +200,7 @@ public static class DifficultyLoader
             ArmyCapUntilTick = OptN(table, id, "army_cap_until_tick", 0, 10000000, file, problems),
             RespondToAttacks = OptN(table, id, "respond_to_attacks", 0, 1, file, problems),
             GrowBags = OptN(table, id, "grow_bags", -1, 1, file, problems),
+            RosterMix = OptN(table, id, "roster_mix", 0, 100, file, problems),
             WaveReinforceTicks = OptN(table, id, "wave_reinforce_ticks", 0, 100000, file, problems),
             WaveSearch = OptN(table, id, "wave_search", 0, 1, file, problems),
             BuildRepertoire = order,
@@ -316,6 +320,7 @@ public static class DifficultyLoader
             int? capUntil = Opt(table, id, "army_cap_until_tick", 0, 10000000, b.ArmyCapUntilTick, file, problems);
             int? respond = Opt(table, id, "respond_to_attacks", 0, 1, b.RespondToAttacks ? 1 : 0, file, problems);
             int? grow = Opt(table, id, "grow_bags", -1, 1, b.GrowBags, file, problems);
+            int? roster = Opt(table, id, "roster_mix", 0, 100, b.RosterMix, file, problems);   // s68
             int? reinforce = Opt(table, id, "wave_reinforce_ticks", 0, 100000, b.WaveReinforceTicks, file, problems);   // s41
             int? search = Opt(table, id, "wave_search", 0, 1, b.WaveSearch ? 1 : 0, file, problems);   // s41
             IReadOnlyList<string>? order = Ids(table, id, "build_repertoire", file, problems);   // s62 (B-04)
@@ -328,7 +333,7 @@ public static class DifficultyLoader
             {
                 AttackThreshold = thr!.Value, AttackRatioPct = ratio!.Value, ExpansionTick = exp!.Value, HarvesterTarget = harv!.Value,
                 RetreatHealthPct = ret!.Value, RetreatRatioPct = rr!.Value, UnitReserve = res!.Value, ArmyCap = cap!.Value, ArmyCapUntilTick = capUntil!.Value,
-                RespondToAttacks = respond!.Value == 1, GrowBags = grow!.Value,
+                RespondToAttacks = respond!.Value == 1, GrowBags = grow!.Value, RosterMix = roster!.Value,
                 WaveReinforceTicks = reinforce!.Value, WaveSearch = search!.Value == 1,
                 BuildRepertoire = order ?? b.BuildRepertoire,
             };
@@ -375,6 +380,7 @@ public static class DifficultyLoader
         int? armyCap = Opt(table, id, "army_cap", 0, 1000, 0, file, problems);
         int? armyCapUntil = Opt(table, id, "army_cap_until_tick", 0, 10000000, 0, file, problems);
         int? growBags = Opt(table, id, "grow_bags", -1, 1, -1, file, problems);
+        int? rosterMix = Opt(table, id, "roster_mix", 0, 100, 0, file, problems);   // s68
         int? waveReinforce = Opt(table, id, "wave_reinforce_ticks", 0, 100000, 0, file, problems);   // s41
         int? waveSearch = Opt(table, id, "wave_search", 0, 1, 0, file, problems);   // s41
         int? supplyMargin = Opt(table, id, "supply_margin", 0, 100, 0, file, problems);   // s44 A-02
@@ -388,7 +394,7 @@ public static class DifficultyLoader
             ActiveScouting = scouting == 1, Harass = harass == 1, UseUpgrades = upgrades == 1, AdaptBuild = adapt == 1,
             HarvesterTarget = harvesters!.Value,
             AttackRatioPct = ratio!.Value, PredictedRetreat = predicted == 1, RetreatRatioPct = retreatRatio!.Value,
-            UnitReserve = reserve!.Value, ArmyCap = armyCap!.Value, ArmyCapUntilTick = armyCapUntil!.Value, GrowBags = growBags!.Value,
+            UnitReserve = reserve!.Value, ArmyCap = armyCap!.Value, ArmyCapUntilTick = armyCapUntil!.Value, GrowBags = growBags!.Value, RosterMix = rosterMix!.Value,
             WaveReinforceTicks = waveReinforce!.Value, WaveSearch = waveSearch == 1, SupplyMargin = supplyMargin!.Value,
         };
     }

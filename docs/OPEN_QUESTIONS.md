@@ -4,6 +4,9 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
+- 🟡 Q-s68-1 · 2026-12-22 · The new unit numbers (Interceptor, Heavy Bomber, Flak guns, Bulwark, Ironbound). Recommendation: keep → D-432.
+- 🟡 Q-s68-2 · 2026-12-22 · AI `roster_mix` 40 at tiers 4-5: more variety, a smaller lead of tier 5 over tier 3 (about 90 % -> 70-75 %). Options: (a) **keep 40**; (b) 20, less variety and a stronger top tier. → D-434.
+- 🟡 Q-s68-3 · 2026-12-22 · Unlock missions: Assessor after dir_06, Refinery Rig after lb_06, Pathfinder after exp_02. Recommendation: keep → D-433.
 Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep. **Confirmed by the owner in session 67 (D-418): all eleven as recommended.**
 - Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
 - Q-s66-2 · 2026-12-16 · M-19 refund rule: a building with a free unit pays at most its price less that unit's price on sale (`Simulation.SellRefund`). Recommendation: keep → D-407.
