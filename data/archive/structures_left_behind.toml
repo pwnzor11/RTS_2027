@@ -89,7 +89,7 @@ id = "lb_lookout"
 category = "Structure"
 faction = "left_behind"
 title = "Lookout Mast"
-subtitle = "Radar and jamming"
+subtitle = "Lookout and jamming"
 field_note = "RIG RADIO // MAST UP. WE CAN SEE THEM. THEY CANNOT SEE US. THAT IS THE WHOLE TRICK."
 body = '''
 A tall lattice mast with a dish, a receiver and a bank of noise generators at its foot. The Lookout Mast listens for the Authority's survey signals and drowns them in static, so the caravan sees the enemy on its own screen while the enemy sees only grey. It is the caravan's eyes, and the first thing a raider tries to pull down. Its operators are called listeners, and every rig respects them.
@@ -118,7 +118,7 @@ title = "Rotor Pad"
 subtitle = "Autogyro landing and fuel"
 field_note = "RIG RADIO // PAD CLEAR. WIND FROM THE NORTH. WHO LEFT THE FUEL CAN ON THE PAD?"
 body = '''
-A flat steel platform on a rig's roof, with a fuel tank, a tie-down cage and a windsock cut from an old banner. The Rotor Pad lets the caravan's autogyros take off and land without leaving the moving camp. Pilots rotate between pad and field, and the crew who keep the pad clean are the first to be blamed when the fuel runs short.
+A flat steel platform on a rig's roof, with a fuel tank, a tie-down cage and a windsock cut from an old banner. The Rotor Pad lets the caravan's autogyros take off and land inside the camp, and it is one of the few things left standing when the rigs move on. Pilots rotate between pad and field, and the crew who keep the pad clean are the first to be blamed when the fuel runs short.
 '''
 unlock = "encounter:lb_rotor_pad"
 
@@ -157,7 +157,7 @@ title = "Flak Net"
 subtitle = "Anti-air emplacement"
 field_note = "CHALK BOARD // NET UP. LET THEM FLY INTO THE WEB. THE WEB DOES NOT CARE WHICH SIDE THEY ARE ON."
 body = '''
-A cluster of light guns strung across a net of cable and tin cans, which rings like a bell when anything brushes it. The Flak Net is a trap for aircraft as much as a gun. Its crew sets it at the low passes where the Rotors come in, and the noise alone turns many pilots away. The net needs two people to string and one to listen, and the caravans teach the listener first.
+A cluster of light guns strung across a net of cable and tin cans, which rings like a bell when anything brushes it. The Flak Net is a trap for aircraft as much as a gun. Its crew sets it at the low passes where enemy fliers come in, and the noise alone turns many pilots away. The net needs two people to string and one to listen, and the caravans teach the listener first.
 '''
 unlock = "encounter:lb_flak_net"
 

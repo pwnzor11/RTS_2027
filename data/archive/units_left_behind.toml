@@ -201,7 +201,7 @@ title = "Packed Rig"
 subtitle = "A rig in transit"
 field_note = "RIG RADIO // PACKING. DON'T TOUCH THE FLAG. IT IS HALF FULL AND THEY ARE ALL IN IT."
 body = '''
-Any rig folded for the road: a single flatbed with its walls, towers and workshops folded into its own frame and lashed under a tarpaulin. A packed rig cannot fire and cannot repair. It moves quickly and hides in any convoy, which is why raiders go for it first. Unpacking one takes most of an hour, and the families inside spend that hour arguing about where the stove should go.
+Any rig folded for the road: a single flatbed with its walls, towers and workshops folded into its own frame and lashed under a tarpaulin. A packed rig cannot fire and cannot repair. It moves at a walking pace and hides in any convoy it can keep up with, which is why raiders go for it first. Unpacking one takes most of an hour, and the families inside spend that hour arguing about where the stove should go.
 '''
 unlock = "encounter:lb_mother_rig_packed"
 

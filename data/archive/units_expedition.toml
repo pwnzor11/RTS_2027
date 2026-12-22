@@ -36,7 +36,7 @@ category = "Unit"
 faction = "expedition"
 title = "Hover Skimmer"
 subtitle = "Amphibious harvester"
-field_note = "SKIMMER 2 // LIGHT, FAST, AND EXPENSIVE. DO NOT BEACH IT ON SHARP ROCK. TELEX ENDS."
+field_note = "SKIMMER 2 // LIGHT, FAST, AND SMALL IN THE HOPPER. DO NOT BEACH IT ON SHARP ROCK. TELEX ENDS."
 body = '''
 A skirted hovercraft with a suction scoop and a lead-lined hopper, built to skim ash from shallows no tracked scraper
 can reach. It rides on a cushion of air and a great deal of anxiety.
@@ -168,7 +168,7 @@ title = "Combat Diver"
 subtitle = "Underwater saboteur"
 field_note = "DIVER 2 // SWIM IN QUIET, PLANT THE CHARGE, SWIM OUT. THE HULL DOES NOT FORGIVE NOISE. TELEX ENDS."
 body = '''
-Trained in cold tanks beneath the harbour wall, the Combat Diver moves through the deep water that ships cannot cross. A rebreather, a sealed watch and a pouch of limpet charges are all he carries. He plants them on quays and keels and drifts away before the sonar realises anyone was there.
+Trained in cold tanks beneath the harbour wall, the Combat Diver moves under the deep water that ships cross without looking down. A rebreather, a sealed watch and a pouch of limpet charges are all he carries. He plants them on quays and keels and drifts away before the sonar realises anyone was there.
 
 The divers have a saying that a good swim is one nobody remembers, and a bad one is always found.
 '''
