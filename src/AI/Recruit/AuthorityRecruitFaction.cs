@@ -26,6 +26,9 @@ internal sealed class AuthorityRecruitFaction : RecruitFaction
     public override string[] InfantryTier2 { get; } = ["auth_marksman", "auth_marksman"];
     public override string[] VehicleTier2 { get; } = ["auth_seismic_mortar", "auth_foam_truck", "auth_tank"];
     public override string[] VehicleTier3 { get; } = ["auth_bulwark", "auth_bulwark", "auth_howitzer"];
+    // S68 (D-434): the combat roster for roster_mix
+    public override string[] RosterInfantry { get; } = ["auth_marksman", "auth_rocketeer"];
+    public override string[] RosterVehicles { get; } = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer"];
     public override string? Tier2GateId => "auth_engineering";
     public override string? Tier3GateId => "auth_signals_hq";
     public override string? GarrisonId => "auth_blockhouse";

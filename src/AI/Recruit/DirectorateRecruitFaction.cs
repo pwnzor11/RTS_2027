@@ -42,6 +42,9 @@ internal sealed class DirectorateRecruitFaction : RecruitFaction
     public override string[] InfantryTier2 { get; } = ["dir_sapper", "dir_volunteer", "dir_commissar"];
     public override string[] VehicleTier2 { get; } = ["dir_delver", "dir_delver", "dir_ash_sower"];
     public override string[] VehicleTier3 { get; } = ["dir_landtrain", "dir_reactor_crawler"];
+    // S68 (D-434): the combat roster for roster_mix
+    public override string[] RosterInfantry { get; } = ["dir_sapper", "dir_volunteer", "dir_commissar"];
+    public override string[] RosterVehicles { get; } = ["dir_delver", "dir_ash_sower", "dir_landtrain", "dir_reactor_crawler"];
     public override string? Tier2GateId => "dir_isotope_works";
     public override string? Tier3GateId => "dir_committee_hall";
     public override string? GarrisonId => "dir_redoubt";

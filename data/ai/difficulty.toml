@@ -69,6 +69,10 @@
 # S64 (Q-s63-1 a): a matchup enemy table (either form) may hold [....<enemy>.tier1] .. [....<enemy>.tier5] subtables with the keys a
 #   [faction.<id>.tier<N>] table may set (attack_threshold ... wave_search, build_repertoire); the AI of <faction> at that tier then plays its faction-tier
 #   version with those keys set on top (unset keys keep the faction-tier value; biome rows beat layout rows). No matching row = the tier exactly as before.
+# S68 (D-434): roster_mix 0..100 (missing = 0 = off; tier tables, [faction.<id>.tier<N>] and matchup tier tables): percent of the unit credits spent on the faction's
+#   whole combat roster (RecruitFaction.RosterInfantry / RosterVehicles, what is buildable now) instead of the bag's best pick; aircraft then alternate by type and
+#   the Expedition fleet mixes submarines with destroyers. Why: the top tiers bought only the one or two best units per credit (s68: 35 of 77 types never built
+#   in 56 tier-5 games). Acts on generator maps only (skirmish, LAN); campaign missions and hand-made maps play as before.
 # D-167 (per faction, optional): tables [faction.authority], [faction.directorate], [faction.left_behind], [faction.expedition]
 #   harass_min_army         1..1000: army size before the raiding party (flag harass) is formed; missing key or table = 30.
 #                           Directorate 14, the others 30 (s13 ladder: Authority raiders pulled out of a small army cost it the wave)
@@ -265,6 +269,7 @@ air = 1
 scouting = 1
 harass = 1
 use_upgrades = 1
+roster_mix = 40  # (tune) s68 D-434
 
 [commissar]
 supply_margin = 12  # s44 A-02: was the code table (same number)
@@ -292,17 +297,20 @@ air = 1
 scouting = 1
 harass = 1
 use_upgrades = 1
+roster_mix = 40  # (tune) s68 D-434
 adapt_build = 1
 
 # S51 (D-353, D-354): on layout 2 the Expedition builds no anti-air-only Sparker against a Directorate until it has seen Directorate aircraft.
 # Its Sparker/Glide Tank spend lost to mass Conscripts there (Dir v Exp 77 % with F1); this table moves only that cell of the balance table
 # (docs/balance/s51_layout2.md). Layout 1 and every other pairing keep the [faction.expedition] keys above.
 [matchup.layout2.expedition.directorate]
+naval_min_tier = 4  # (tune) s68 D-434: Drydock, Cruiser, Carrier and Minelayer at tiers 4-5; at 3 they cost the Expedition ~9 points (D-323)
 aa_needs_air = 1
 
 # S53 (D-357): on layout 2 the Expedition keeps at most 7 anti-air-only Sparkers (10 elsewhere) against an Authority until it sees aircraft.
 # Auth v Exp 56.1 -> 48.4 (seeds 65-128, l2ae) and 57.7 -> 49.8 (seeds 1-64, l2aed); docs/balance/s53_layout2.md.
 [matchup.layout2.expedition.authority]
+naval_min_tier = 4  # (tune) s68 D-434: Drydock, Cruiser, Carrier and Minelayer at tiers 4-5; at 3 they cost the Expedition ~9 points (D-323)
 aa_cap_before_air = 7
 
 # S55 (D-367): per-biome cells on layout 2 (docs/balance/s55_layout2_biomes.md). Ash Plains Directorate v Left Behind 36.3 -> 53.0 (256 games,
@@ -451,3 +459,22 @@ respond_to_attacks = 0
 
 [matchup.layout2.directorate.expedition.tier5]
 respond_to_attacks = 0
+
+# S68 (D-434): the Expedition navy at tiers 4-5, skirmish only (matchup tables never reach a campaign mission).
+[matchup.layout1.expedition.authority]
+naval_min_tier = 4
+
+[matchup.layout1.expedition.directorate]
+naval_min_tier = 4
+
+[matchup.layout1.expedition.left_behind]
+naval_min_tier = 4
+
+[matchup.layout1.expedition.expedition]
+naval_min_tier = 4
+
+[matchup.layout2.expedition.left_behind]
+naval_min_tier = 4
+
+[matchup.layout2.expedition.expedition]
+naval_min_tier = 4

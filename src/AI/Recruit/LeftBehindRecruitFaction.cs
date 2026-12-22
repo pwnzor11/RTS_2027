@@ -44,6 +44,9 @@ internal sealed class LeftBehindRecruitFaction : RecruitFaction
     public override string[] InfantryTier2 { get; } = ["lb_slinger", "lb_slinger", "lb_drifter_brute", "lb_tinker"];
     public override string[] VehicleTier2 { get; } = ["lb_harpoon_wagon", "lb_harpoon_wagon", "lb_organ"];
     public override string[] VehicleTier3 { get; } = ["lb_rolling_fort"];
+    // S68 (D-434): the combat roster for roster_mix
+    public override string[] RosterInfantry { get; } = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"];
+    public override string[] RosterVehicles { get; } = ["lb_harpoon_wagon", "lb_organ", "lb_rolling_fort"];
     public override string? Tier2GateId => "lb_lookout";
     public override string? Tier3GateId => "lb_rotor_pad";
     public override string? AntiAirId => "lb_flak_net";

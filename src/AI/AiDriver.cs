@@ -158,6 +158,7 @@ public sealed class AiDriver
             }
             else s.Saved = null;
             s.SavedStart = start;   // M3-21: a later save writes it back
+            if (MapLayout > 0) s.Profile = s.Profile.WithRoster();   // S68 D-434: roster_mix acts in skirmish and LAN games only
             if (MapLayout > 0 && s.Profile.FactionKeys.Matchups.Count > 0)   // S51 D-353: layout + matchup scoped AI keys
                 s.Profile = s.Profile.WithFactionKeys(s.Profile.FactionKeys.ForMatch(MapLayout, (int)sim.Setup.FactionOf(s.Player), EnemyFactions(sim.Setup, s.Player), MapBiome));   // S55: WithFactionKeys, so a faction tier table keeps no stale keys
             s.Ai.Start(new AiContext

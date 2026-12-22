@@ -210,6 +210,7 @@ internal sealed class ProductionManager
         if (cat == ProductionCategory.Infantry && _tactics != null && _tactics.HoldInfantry(k)) return;   // M7-10
         int type = cat == ProductionCategory.Vehicle ? PeekVehicle(k.Rules) : mix[idx % mix.Length];
         if (_tier != null && !(cat == ProductionCategory.Vehicle && _first)) type = _tier.PickUnit(k, cat, mix, type, _rng!);   // M3-11
+        if (_tier is { Profile.RosterPct: > 0 } && !(cat == ProductionCategory.Vehicle && _first) && RosterPick(k, cat, idx) is int roster and >= 0) type = roster;   // S68 D-434
         int wanted = cat == ProductionCategory.Vehicle && _tactics != null ? _tactics.WantedVehicle(k) : -1;
         // M3-11 (flag Air) / M4-04: aircraft are air-locomotion vehicle types built in the Aircraft lane; the next aircraft is a
         // special order like a Bore: it goes ahead of the vehicle bag and does not advance it
@@ -257,6 +258,48 @@ internal sealed class ProductionManager
             if (idx % mix.Length == 0) Shuffle(mix);
         }
         Queued++;
+    }
+
+    /// <summary>S68 (D-434, <c>roster_mix</c>): the unit this purchase takes from the faction's whole combat roster, or -1 (the bag keeps it). The choice hangs on
+    /// the lane's purchase number alone, not on the random stream: it stays the same while the lane saves up for a dear unit, a loaded game goes on
+    /// alike, and a tier without the key draws the same random numbers as before.</summary>
+    internal int RosterPick(RecruitKnowledge k, ProductionCategory cat, int purchase)
+    {
+        bool inf = cat == ProductionCategory.Infantry;
+        uint h = Mix((uint)purchase * 2u + (inf ? 0u : 1u) + ((uint)k.View.Player << 24));
+        int[] list = inf
+            ? _rosterInf ??= Resolve(_faction.RosterInfantry, k.Rules.Infantry, i => i.Id)
+            : _rosterVeh ??= Resolve(_faction.RosterVehicles, k.Rules.Vehicles, v => v.Id);
+        int n = 0;
+        foreach (int t in list) if (k.Buildable(cat, t)) n++;
+        if (n == 0) return -1;
+        int at = (int)(Mix(h) % (uint)n), pick = -1;
+        foreach (int t in list) if (k.Buildable(cat, t) && at-- == 0) { pick = t; break; }
+        // the share is one of credits: a unit three times as dear as the bag's average is bought a third as often
+        int cost = inf ? k.Rules.Infantry[pick].Cost : k.Rules.Vehicles[pick].Cost;
+        int bag = BagCost(k.Rules, inf);
+        return (long)(h % 1000) * Math.Max(cost, bag) < (long)_tier!.Profile.RosterPct * 10 * bag ? pick : -1;
+    }
+
+    /// <summary>S68: average cost of the faction's tier-1 bag in a lane.</summary>
+    private int BagCost(SimRules rules, bool inf)
+    {
+        int sum = 0;
+        string[] ids = inf ? _faction.InfantryBag : _faction.VehicleBag;
+        foreach (string id in ids)
+            sum += inf ? rules.Infantry[SimRules.IndexOf(rules.Infantry, id, i => i.Id)].Cost : rules.Vehicles[SimRules.IndexOf(rules.Vehicles, id, v => v.Id)].Cost;
+        return Math.Max(1, sum / ids.Length);
+    }
+
+    private int[]? _rosterInf, _rosterVeh;   // resolved ids, no state
+
+    private static uint Mix(uint x)
+    {
+        unchecked
+        {
+            x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16;
+            return x;
+        }
     }
 
     /// <summary>s29 (<c>aa_needs_air</c>): true when <paramref name="type"/> is a vehicle whose gun only hits aircraft and the faction asked not to build those before it has seen enemy aircraft.</summary>
