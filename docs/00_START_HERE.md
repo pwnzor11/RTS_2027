@@ -20,7 +20,7 @@ all four factions. D-171 (session 14): M11 UI and input overhaul comes after M8 
 
 - Repo: `github.com/pwnzor11/RTS_2027`, branch `main`. Changes reach main by: **pull request** from an integration
   branch, merged by the lead once Windows CI is green (D-179; direct pushes to main are refused by the session safety check).
-  New LFS art cannot be pushed from the cloud: the owner pushes it with a packaged bundle (HANDOFF, session 15 lessons).
+  New LFS art cannot be pushed from the cloud: the owner pushes it with a packaged bundle (docs/archive/HANDOFF_LESSONS_s4-s60.md, session 15).
 - Reference source: EA's C&C Remastered Collection (GPL v3 + EA additional terms), cloned read-only to
   `/home/claude/ref/CnC_Remastered_Collection` in the cloud workspace (re-clone if missing:
   `git clone --depth 1 https://github.com/electronicarts/CnC_Remastered_Collection`). It is a read-only

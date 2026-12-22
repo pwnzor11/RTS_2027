@@ -9,6 +9,9 @@ The s43 audit ids (e.g. SIMECON-07) are kept in each row so the audit README §5
 **Severity is not size.** The audit rated many of these LOW because a player rarely meets them in one match; several are whole mechanics
 (M-01..M-09, M-13, M-15, U-05, C-02..C-04). Treat this list as the main work of the next sessions.
 
+## Status after session 68 (2026-12-22)
+B-10: tier-5 pairings 35-65 % in a 16-24 game sample after roster_mix (D-434); needs a 256-game check (M20-06). B-09 (Left Behind tiers 4-5) still open.
+
 ## Status after session 66 (2026-12-17)
 Done on integ-s66 (D-405..D-417): M-19 (D-407); M-28 for the sim scans (D-409; the revealed-cells cache and FOLLOWUP-09 not done); A-10 (rerun
 closed, D-413); A-11 (AI base sites, D-408; the Directorate siege knob and the LB v Exp loss tables not built); U-13 (wave 6, D-412); V-01 (code and

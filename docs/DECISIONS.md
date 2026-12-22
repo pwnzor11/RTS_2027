@@ -3110,3 +3110,31 @@ bank goal); tier 4 keeps its values and tier 5 follows D-421. Unit numbers stay 
 **Decision:** "Approve all assumptions": D-428..D-430 confirmed; the wave 1-3 change lists (docs/reviews/2026-12-17_s67_changes_for_review.md,
 docs/reviews/2026-12-17_s67_wave2_changes.md) kept in full; the Authority option-B ending captions 02b and 03b approved; the Field Manual
 approved as a whole, so Part V loses its DRAFT stamp; the 420 new radio voices kept. **Status:** owner.
+
+### D-432 · 2026-12-22 · Session 68: real numbers for the Authority aircraft, the Flak guns, the Bulwark and the Ironbound
+**Decision:** Interceptor speed 8 -> 40, turn rate 4 -> 8, gun 100 damage / 75 ticks -> 40 / 30. Heavy Bomber speed 8 -> 24, 200 -> 280 HP, cost 600 -> 1000,
+4 bombs and then a rearm at the Airfield (as the Expedition aircraft, D-156). Flak Emplacement gun 20 -> 45 damage, range 5 -> 6 cells; Flak Net gun 18 -> 32,
+range 5 -> 6 (a Jet reaches 6). Bulwark 500 -> 700 HP, speed 18 -> 16. Ironbound Trooper unarmored -> heavy, 220 -> 420 HP, pod 30 -> 36 damage. exp_09 announces
+its Interceptors 45 s before they come. **Why:** the aircraft kept placeholder numbers since M4-07 (an Interceptor was slower than a Rifleman; the s43 audit
+row ROSTER-AD-01 fixed the text only), the Flak gun was a copy of the ground turret, tier-1 tanks beat Bulwarks for the same money, and rifles did full damage to a
+powered suit. **Alternatives:** a tougher Great Dirigible too (tried: exp_11 and exp_11b are tuned to it and were lost at tiers 1-3; put back). **Status:** the owner asked
+for the fixes ("Fix all that"); the numbers are assumed — confirm. Supersedes D-417 (unit numbers unchanged) for these units.
+
+### D-433 · 2026-12-22 · Session 68: the Assessor, the Refinery Rig and the Pathfinder join their campaigns; the Agitprop Crawler helps Volunteers
+**Decision:** dir_06 unlocks dir_assessor, lb_06 lb_refinery_rig, exp_02 exp_pathfinder, and every later mission has them. The Agitprop aura takes the Volunteer, as the
+Commissar's does. A test keeps every buildable type in its campaign. **Why:** none of the three appeared in any mission. **Status:** owner request; the
+missions chosen are assumed — confirm.
+
+### D-434 · 2026-12-22 · Session 68: roster_mix, the AI at tiers 4-5 fights with its whole combat roster
+**Decision:** new AI key `roster_mix` (percent of unit credits; 40 at tiers 4 and 5): that share goes to a fighting unit picked from the faction's whole roster. While
+on, aircraft alternate by type, the Expedition fleet mixes submarines with destroyers, and the tier-2 gate waits for 16 army units (was 30) and the tier-3 gate opens from
+tick 4 800 with 20. The Expedition uses its Drydock ships at tiers 4-5, except against the Left Behind. Only on generator maps (skirmish, LAN): campaign missions and tiers 1-3 play as
+before. **Why:** since D-287 / D-291 / D-415 switched respond_to_attacks off, the top tiers bought only the one or two best units per credit: 34 of 77 types were
+never built in 110 tier-5 games, 17 in 144 games now (engineers, transports, scouts, the Bore, clean-up trucks, the Diver, Launch and Cruiser). Numbers:
+docs/balance/s68_session.md. Cost: tier 5 beats its own tier 3 about 70-75 % of the time instead of about 90 %. **Alternatives:** grow_bags (D-297: weaker); a share of purchases instead of credits (tried: the Directorate lost to its own tier 3).
+**Status:** owner request; values assumed — confirm.
+
+### D-435 · 2026-12-22 · Session 68: nightlies are stamped `<version>-nightly`; the installer clears old game data
+**Decision:** CI stamps the nightly `1.0.0-nightly`, so its update check offers v1.0.0; while GitHub has no full release the check says so instead of "Could not reach
+GitHub". The installer deletes `{app}\data` before it copies the new files. **Why:** both builds called themselves 1.0.0; a data file dropped in a later version would
+stay behind and LAN games compare all data files. **Status:** assumed — confirm.

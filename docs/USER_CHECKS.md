@@ -1089,3 +1089,16 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 10. **Authority ending:** finish the Authority campaign taking option B at auth_08 or auth_11. The ending shows the option-B slide (approved, D-431).
 11. **Saves:** save while a radio line is still queued, load: the line plays. Load a save from a damaged campaign file: one notice per file.
 12. **Lost mission screen:** lose a mission. The screen names the reason ("Failed: <objective>") instead of the skirmish score table.
+
+## Session 68 (2026-12-22) — units, buildings and AI variety (D-432..D-435)
+1. **Interceptor:** Authority skirmish against the Expedition. Build an Airfield and two Interceptors; they catch Gunships and Gyro Scouts.
+2. **Heavy Bomber:** costs 1000, drops four bombs, then flies back to the Airfield to rearm.
+3. **Flak Emplacement and Flak Net:** two of them bring down a Gunship that comes close; they reach 6 cells.
+4. **Bulwark:** 700 health. **Ironbound Trooper:** 420 health, heavy armour; rifles hardly hurt it, rockets still do.
+5. **AI variety:** skirmish or spectate at Elite or Commissar for 10 minutes: Marksmen and Seismic Mortars (Authority), Sappers and Delvers (Directorate), Veilwalkers
+   and Kites (Left Behind), submarines and Jets (Expedition) turn up. Recruit to Veteran play as before.
+6. **Campaigns:** the Assessor can be trained after "The Assembly Bore" (dir_06), the Refinery Rig built after "Salvage Rights" (lb_06), the Pathfinder trained after "The Supply
+   Line" (exp_02).
+7. **Kell's Flight (exp_09), Regular and up:** "Authority fighters are inbound from the east!" comes 45 seconds before the fighters.
+8. **Settings > Check now** on a nightly before v1.0.0 is out: "No full release on GitHub yet. This is version 1.0.0-nightly+..."; after it is out: "New version 1.0.0 available: ...".
+9. **Installer over an older install:** the game starts and your settings, saves and campaign progress are still there.

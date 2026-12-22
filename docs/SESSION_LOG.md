@@ -1136,3 +1136,12 @@ suites on 2 shared cores (load 30) — full runs moved to the cluster (7 test pr
 first attack-move fix (ignore every repeat) broke three bot plays and dir_11; refined twice. Walks proved timing-sensitive: lb_12 was retuned
 with margin and checked with the walk's re-order period nudged. Three worker restarts; no work lost.
 **Next session should:** HANDOFF "Start here".
+
+## Session 68 · 2026-12-22 (units and buildings review, then "Fix all that")
+**Outcome:** a read-only review of all units and buildings, then the fixes: numbers for the Authority aircraft, Flak guns, Bulwark and Ironbound (D-432); the Assessor,
+Refinery Rig and Pathfinder in their campaigns, the Agitprop aura (D-433); AI `roster_mix` at tiers 4-5 (D-434): 34 -> 17 types never built, tier-5 pairings 15-67 % ->
+35-65 %; nightly version, no-release reply and installer clean-up (D-435); Archive, tooltip, README; Field Manual rebuilt; old handoff lessons archived.
+Checks: full suites on Linux (Sim 2176, AI 552, Scripting 1739, Game 3038, Tools 177, Net 203, Llm 237); tier 3 identical in 22 of 24 games; docs/balance/s68_session.md.
+**Decisions:** D-432..D-435. **Questions:** Q-s68-1..3.
+**Helpers:** none. **Problems / notes:** the cluster was not reachable, so the balance samples are small (M20-06).
+**Next session should:** HANDOFF "Start here".
