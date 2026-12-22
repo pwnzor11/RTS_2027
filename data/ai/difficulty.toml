@@ -460,20 +460,15 @@ respond_to_attacks = 0
 [matchup.layout2.directorate.expedition.tier5]
 respond_to_attacks = 0
 
-# S68 (D-434): the Expedition navy at tiers 4-5, skirmish only (matchup tables never reach a campaign mission).
+# S68 (D-434): the Expedition navy at tiers 4-5, skirmish only (matchup tables never reach a campaign mission). Not against the Left Behind: there it cost the
+# Expedition the row (Left Behind v Expedition 77 % with it, 65 % without; 24 games each).
 [matchup.layout1.expedition.authority]
 naval_min_tier = 4
 
 [matchup.layout1.expedition.directorate]
 naval_min_tier = 4
 
-[matchup.layout1.expedition.left_behind]
-naval_min_tier = 4
-
 [matchup.layout1.expedition.expedition]
-naval_min_tier = 4
-
-[matchup.layout2.expedition.left_behind]
 naval_min_tier = 4
 
 [matchup.layout2.expedition.expedition]

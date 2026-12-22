@@ -175,9 +175,9 @@ public class MatchupTierTests
         Assert.Same(k, k.ForMatch(1, Exp, [Dir]));
         Assert.Same(k, k.ForMatch(1, Dir, [Auth]));
         // the AI of a game with no matching row keeps the keys instance and the faction versions of the shipped file
-        // (the shipped file has Expedition tier rows against the Authority since s64, D-399: play it against the Directorate)
+        // (since s68, D-434, the shipped file has more Expedition rows on layouts 1 and 2: play a layout without tables)
         DifficultyProfile shipped = TestWorld.LoadedTiers[0];
-        RecruitAi ai = Play(shipped, 1, null, Faction.Directorate);
+        RecruitAi ai = Play(shipped, 3, null, Faction.Directorate);
         Assert.Same(shipped.FactionKeys, ai.ActiveProfile.FactionKeys);
         Assert.Null(ai.ActiveProfile.FactionKeys.TierPatches);
         // a profile without patches keeps its faction versions' values through WithFactionKeys
