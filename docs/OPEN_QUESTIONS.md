@@ -4,9 +4,6 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- 🟡 Q-s68-2 · 2026-12-22 · AI `roster_mix` at tiers 4-5, now measured (256 games a row): 40 and 20 score the same at tier 5; 20 lifts tier 4 over tier 3 by 8-12 points for the Directorate and
-  the Expedition. Options: (a) **keep 40, the more varied armies**; (b) 20. docs/balance/s69_session.md §3 → D-434.
-- 🟡 Q-s69-1 · 2026-12-23 · The Left Behind changes at tiers 4-5 (fewer Dust Sails, a later Second Drift, the early swarm cap). Recommendation: keep → D-436, D-437.
 Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep. **Confirmed by the owner in session 67 (D-418): all eleven as recommended.**
 - Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
 - Q-s66-2 · 2026-12-16 · M-19 refund rule: a building with a free unit pays at most its price less that unit's price on sale (`Simulation.SellRefund`). Recommendation: keep → D-407.
@@ -21,6 +18,8 @@ Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep
 - Q-s66-11 · 2026-12-17 · Unit barks licence: credited like the radio voices (Kokoro output, CC0). Recommendation: confirm.
 
 ## Answered
+- ✅ Q-s68-2 · 2026-12-23 · AI `roster_mix` at tiers 4-5: 40 or 20 (docs/balance/s69_session.md §3). Owner: keep 40 (D-439).
+- ✅ Q-s69-1 · 2026-12-23 · The Left Behind changes at tiers 4-5 (fewer Dust Sails, a later Second Drift, the early swarm cap). Owner: keep (D-439).
 - ✅ Q-s68-1, Q-s68-3 · 2026-12-22 · Owner: keep the new unit numbers (D-432) and the unlock missions (D-433) (D-438).
 - ✅ Q-s67-1..4 · 2026-12-18 · Owner: "Approve all assumptions" (D-431): both session-67 change lists kept in full; the two Authority
   option-B ending captions approved as written; the Field Manual approved, Part V DRAFT stamp removed and the PDF rebuilt; the new radio

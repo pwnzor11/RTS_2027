@@ -1,10 +1,10 @@
 # Handoff: Session 70 — release candidate, owner checks, then version 1.0.0
-Last commit: `docs: Session 69 handoff` on integ-s69 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (it was still at session 66 on 2026-12-22).
+Last commit: `docs: owner answers on AI variety and the Left Behind [D-439]` (PR to main; session 69 itself is PR #160, merge 2cf5cd27). Laptop folder: `git checkout main; git pull` (it was still at session 66 on 2026-12-22).
 Where things stand: tiers 4 and 5 are measured on 256 games a row and in the band; the Left Behind's top tiers are fixed (D-436, D-437). Nothing is known to be missing for 1.0 except the
-owner's checks. **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main after the session 69 PR.
+owner's checks. **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main (docs changed after PR #160, no code).
 
 ## Start here (session 70; shown to the user as the plan; nothing starts until they say go)
-**Ask first:** Q-s68-2 (AI variety 40 or 20, now with numbers) and Q-s69-1 (the Left Behind changes), docs/OPEN_QUESTIONS.md.
+**Ask first:** nothing open from sessions 68-69; the owner answered on 2026-12-23 (D-439).
 0. Owner: tag the release candidate on main's head: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
 1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound;
    USER_CHECKS sessions 66-69.
@@ -17,7 +17,7 @@ owner's checks. **No release tag exists for this code:** the owner tags `v1.0.0-
 - Nothing in code.
 
 ## Waiting on the user
-- The release-candidate tag; the owner checks above; Q-s68-2, Q-s69-1.
+- The release-candidate tag; the owner checks above.
 - Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65, integ-s66, integ-s67, integ-s67w2, integ-s67w3, integ-s67w4, integ-s68, wp/s67-voice, wp/s65-tut, exp/s66-a11k, docs-s66-tag, and
   integ-s69 after it lands.
 - Cluster: huntsman has been off the network since 2026-12-20 (no ping): check its power brick and fan. queen stays cordoned for Tdarr.
