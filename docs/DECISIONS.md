@@ -3150,7 +3150,7 @@ change. **Status:** the owner asked for the fix ("yes try it"); values assumed �
 **Decision:** the tier-3 cap of D-186 (20 units until tick 3 600) also holds for the Left Behind at tiers 4-5 against the Expedition and at tier 4 against the Directorate (matchup
 tables, skirmish and LAN only). **Why:** Left Behind v Expedition was 77 % at tier 5 and 70 % at tier 4; now 45 % and 44 %. With it all twelve pairings of tiers 4 and 5 are in
 35-65 % over Rust Belt and Glass Coast (docs/balance/s69_session.md); this closes B-10 and M20-06. **Alternatives:** three Expedition levers (respond_to_attacks, roster_mix 0, a more
-careful attack rule): no effect. **Status:** assumed — confirm.
+careful attack rule): none was enough to reach the band. **Status:** assumed — confirm.
 
 ### D-438 · 2026-12-22 · Session 69: owner answers
 **Decision:** the unit numbers of D-432 and the unlock missions of D-433 are confirmed; `roster_mix` 40 or 20 is decided after the measurement (Q-s68-2); the Left Behind's top tiers are

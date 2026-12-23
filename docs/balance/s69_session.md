@@ -67,7 +67,8 @@ Each tier 4-5 setting was put back to its tier-3 value, one at a time (Left Behi
 ## 5. Left Behind v Expedition
 The 64.6 % of session 68 (24 games) was a small sample: the same build scored 77.3 % at tier 5 and 69.5 % at tier 4 on 64 games. The Expedition lost 185 of 192 Skimmers in 16 games. Tried
 at tiers 4-5 (32 games a tier, the Left Behind's score at tier 5 / tier 4): Expedition respond_to_attacks 80 / 75, Expedition roster_mix 0 80 / 63, a more careful Expedition 77 / 75, **the tier-3 swarm cap of
-the Left Behind (20 units until tick 3 600) 53 / 48**. The lever is steep: until tick 4 800 it gave 16 / 31. The cap until 3 600 ships there, and at tier 4 against the Directorate (28 -> 39 %).
+the Left Behind (20 units until tick 3 600) 53 / 48**. The lever is steep: until tick 4 800 it gave 16 / 31. The cap until 3 600 ships there, and at tier 4 against the Directorate (Directorate 4 v Left
+Behind 4: 28 -> 39 %).
 
 ## 6. What did not change
 Checked game by game against main: tiers 4 and 5 on a map without generator data (as in the campaign; 12 games) and tier 3 on generator maps (8 games) are identical.
