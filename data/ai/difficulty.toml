@@ -473,3 +473,12 @@ naval_min_tier = 4
 
 [matchup.layout2.expedition.expedition]
 naval_min_tier = 4
+
+# S69 (D-436, assumed - confirm): the Left Behind mirror at tier 5 without the extra production structures of adapt_build (only tier 5 has the flag; skirmish only). Its
+# yards have no army gate, so the flag put money into Muster and Garage Rigs during the first fights: 5 v 3 about 40 % with it, 70 % without. Not in the other pairings:
+# there it made the Left Behind far too strong (Directorate 5 v Left Behind 5 fell from about 50 % to 11 %). docs/balance/s69_session.md.
+[matchup.layout1.left_behind.left_behind]
+adapt_build = 0
+
+[matchup.layout2.left_behind.left_behind]
+adapt_build = 0

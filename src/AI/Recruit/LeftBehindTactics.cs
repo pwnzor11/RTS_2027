@@ -82,6 +82,10 @@ internal sealed class LeftBehindTactics : IFactionTactics
     public const int ArmyBeforeSail = 6;   // (tune) M6-10
     /// <summary>Dust Sails wanted at once (top tiers).</summary>
     public const int SailsWanted = 2;   // (tune) M6-10
+    /// <summary>S69 (D-436): the Dust Sail rule while <c>roster_mix</c> acts (skirmish and LAN, tiers 4-5): one at a time, with an army of this size, and a
+    /// lost one is not replaced for <see cref="SailRebuildTicks"/>. Its cloud blinds both sides and it rides inside its own army: two at once, bought again
+    /// as soon as they died (about ten a game at 600 credits), cost tier 4 its games against tier 3 (25 % with them, 62 % without; 32 games).</summary>
+    public const int RosterSailsWanted = 1, RosterArmyBeforeSail = 20, SailRebuildTicks = 4800;   // (tune) s69
 
     private enum Reloc : byte { Idle = 0, Moving = 1 }
 
@@ -99,6 +103,7 @@ internal sealed class LeftBehindTactics : IFactionTactics
     private readonly List<WreckView> _wrecks = new();
     private readonly List<StormView> _storms = new();
     private int _wreckValueNow;
+    private int _sailSeen = -100000;   // S69: last tick a Dust Sail was alive or queued
     private int _haulerSeen = -100000;   // last tick a Hauler was alive or queued
 
     /// <summary>SUP-5: packed rigs that were given an unpack order, with the tick of the order. One still standing idle 60 ticks after its
@@ -218,12 +223,16 @@ internal sealed class LeftBehindTactics : IFactionTactics
             if (have < cap && !lostRecently && rich && (early || _wreckValueNow >= WreckValueForHauler)) return _hauler;
         }
         // Dust Sails with the army at the top tiers
-        if (_sail >= 0 && _profile is { Air: true } && k.Army.Count >= ArmyBeforeSail && k.Buildable(ProductionCategory.Vehicle, _sail))
+        if (_sail >= 0 && _profile is { Air: true })
         {
-            int have = 0;
+            bool roster = _profile.RosterPct > 0;   // S69 (D-436): campaign missions and hand-made maps keep the old rule
+            int have = 0, now = k.View.Tick;
             foreach (ViewActor a in k.Army) if (a.Kind == ActorKind.Vehicle && a.TypeIndex == _sail) have++;
             foreach (QueueItemView it in q.Items) if (it.TypeIndex == _sail) have++;
-            if (have < SailsWanted) return _sail;
+            if (have > 0) _sailSeen = now;
+            bool wait = roster && have == 0 && now - _sailSeen < SailRebuildTicks;
+            if (!wait && have < (roster ? RosterSailsWanted : SailsWanted) && k.Army.Count >= (roster ? RosterArmyBeforeSail : ArmyBeforeSail)
+                && k.Buildable(ProductionCategory.Vehicle, _sail)) return _sail;
         }
         return -1;
     }
@@ -779,7 +788,7 @@ internal sealed class LeftBehindTactics : IFactionTactics
         AiSnapshot.WriteMap(w, _lastReturn, (bw, v) => bw.Write(v));
         w.Write(Unpacks); w.Write(RaidParties); w.Write(RaidOrders); w.Write(SalvageOrders);
         w.Write(Relocations); w.Write(RelocationsDone); w.Write(RelocationsAborted); w.Write(Sold); w.Write(StormOrders);
-        w.Write(_wreckValueNow); w.Write(_haulerSeen);
+        w.Write(_wreckValueNow); w.Write(_haulerSeen); w.Write(_sailSeen);
         w.Write(_ordered.Count);
         foreach (var o in _ordered) { w.Write(o.Key); w.Write(o.Tick); w.Write(o.X); w.Write(o.Y); }
         w.Write(_bad.Count);
@@ -797,7 +806,7 @@ internal sealed class LeftBehindTactics : IFactionTactics
         AiSnapshot.ReadMap(r, _lastReturn, br => br.ReadInt32());
         Unpacks = r.ReadInt32(); RaidParties = r.ReadInt32(); RaidOrders = r.ReadInt32(); SalvageOrders = r.ReadInt32();
         Relocations = r.ReadInt32(); RelocationsDone = r.ReadInt32(); RelocationsAborted = r.ReadInt32(); Sold = r.ReadInt32(); StormOrders = r.ReadInt32();
-        _wreckValueNow = r.ReadInt32(); _haulerSeen = r.ReadInt32();
+        _wreckValueNow = r.ReadInt32(); _haulerSeen = r.ReadInt32(); _sailSeen = r.ReadInt32();
         int n = AiSnapshot.Count(r);
         _ordered.Clear();
         for (int i = 0; i < n; i++) _ordered.Add((r.ReadUInt64(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32()));

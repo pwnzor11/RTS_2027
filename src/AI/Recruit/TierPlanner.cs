@@ -364,6 +364,10 @@ internal sealed class TierPlanner
     public const int RosterTier3GateTick = 4800;   // (tune) s68
     public const int RosterArmyBeforeTier3 = 20;   // (tune) s68
 
+    /// <summary>S69 (D-436): with <c>roster_mix</c> on, the army size before the Left Behind buys The Second Drift (2 500 credits). At
+    /// <see cref="ArmyBeforeLateTech"/> it was bought in the middle of the first fights.</summary>
+    public const int RosterArmyBeforeDrift = 40;   // (tune) s69
+
     /// <summary>M4-16 s12 tier-5 fix (flag AdaptBuild): army size before extra production or defence structures are added.</summary>
     public const int ArmyBeforeAdapt = 30;   // (tune) s12 tier 5; S29: default of the per-faction key army_before_adapt
 
@@ -461,6 +465,7 @@ internal sealed class TierPlanner
         if (_p.Air && _faction.AirProducerId is string air && airOk && (k.View.Tier >= 2 || !up) && build.StepsOf(air) < 1)
             build.Extend(air);
         if (_p.Superweapons && _faction.SuperweaponBuildingId is string sw && SuperweaponUsable(k.Rules, sw) && lateOk && (k.View.Tier >= 3 || !up)
+            && (_p.RosterPct == 0 || _faction.Faction != Faction.LeftBehind || k.Army.Count >= RosterArmyBeforeDrift)   // S69 (D-436)
             && build.StepsOf(sw) < 1) build.Extend(sw);
         // s39 (M13-38): adapt_rich_cash (0 = off): funds this high mean the production lines, not the income, limit the AI (a handicapped or lucky side banks
         // 2-3k while one Bore and one Hatch work), so the army gate is skipped and production grows to adapt_rich_max, the factory first.
