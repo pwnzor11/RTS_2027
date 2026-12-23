@@ -3138,3 +3138,20 @@ docs/balance/s68_session.md. Cost: tier 5 beats its own tier 3 about 70-75 % of 
 **Decision:** CI stamps the nightly `1.0.0-nightly`, so its update check offers v1.0.0; while GitHub has no full release the check says so instead of "Could not reach
 GitHub". The installer deletes `{app}\data` before it copies the new files. **Why:** both builds called themselves 1.0.0; a data file dropped in a later version would
 stay behind and LAN games compare all data files. **Status:** assumed — confirm.
+
+### D-436 · 2026-12-23 · Session 69: the Left Behind's top tiers spend on the army first (B-09)
+**Decision:** while `roster_mix` acts (skirmish and LAN, tiers 4-5) the Left Behind AI buys one Dust Sail at a time, from an army of 20, and does not replace a lost one for 4 800
+ticks (was: two, from 6, at once); The Second Drift waits for an army of 40 (was 8); in the Left Behind mirror `adapt_build` is off at tier 5. **Why:** tier 4 won 23 % and tier 5
+49 % of the games against tier 3; now 60 % and 76 % (256 games). A Dust Sail's cloud blinds its own army too. **Alternatives:** no Dust Sails or no superweapon at all (a
+little stronger, but the units would never be seen, against D-434); adapt_build off everywhere (Directorate 5 v Left Behind 5 fell to 11 %). Campaign missions do not
+change. **Status:** the owner asked for the fix ("yes try it"); values assumed — confirm.
+
+### D-437 · 2026-12-23 · Session 69: tiers 4-5 measured on 256 games a row; the Left Behind's early swarm cap against the Expedition and the Directorate
+**Decision:** the tier-3 cap of D-186 (20 units until tick 3 600) also holds for the Left Behind at tiers 4-5 against the Expedition and at tier 4 against the Directorate (matchup
+tables, skirmish and LAN only). **Why:** Left Behind v Expedition was 77 % at tier 5 and 70 % at tier 4; now 45 % and 44 %. With it all twelve pairings of tiers 4 and 5 are in
+35-65 % over Rust Belt and Glass Coast (docs/balance/s69_session.md); this closes B-10 and M20-06. **Alternatives:** three Expedition levers (respond_to_attacks, roster_mix 0, a more
+careful attack rule): none was enough to reach the band. **Status:** assumed — confirm.
+
+### D-438 · 2026-12-22 · Session 69: owner answers
+**Decision:** the unit numbers of D-432 and the unlock missions of D-433 are confirmed; `roster_mix` 40 or 20 is decided after the measurement (Q-s68-2); the Left Behind's top tiers are
+to be fixed before 1.0; the `v1.0.0-rc2` tag waits until this session is on main. **Status:** owner.

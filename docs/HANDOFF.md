@@ -1,27 +1,38 @@
-# Handoff: Session 69 — owner checks, release candidate, then version 1.0.0
-Last commit: `docs: Session 68 handoff` on integ-s68 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
-Where things stand: session 68 reviewed every unit and building and fixed what it found (D-432..D-435): unit numbers, AI variety at tiers 4-5, three units missing from
-their campaigns, nightly / installer updates, text. Full suites green on Linux. **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main after the PR.
+# Handoff: Session 70 — release candidate, owner checks, then version 1.0.0
+Last commit: `docs: Session 69 handoff` on integ-s69 (PR to main; the merge commit lands it). Laptop folder: `git checkout main; git pull` (it was still at session 66 on 2026-12-22).
+Where things stand: tiers 4 and 5 are measured on 256 games a row and in the band; the Left Behind's top tiers are fixed (D-436, D-437). Nothing is known to be missing for 1.0 except the
+owner's checks. **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main after the session 69 PR.
 
-## Start here (session 69; shown to the user as the plan; nothing starts until they say go)
-**Ask first:** Q-s68-1..3 (docs/OPEN_QUESTIONS.md): the new unit numbers, the AI mix, the campaign missions that unlock the three units.
-0. Owner: tag the release candidate on main's head: `git checkout main; git pull; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2"; git push origin v1.0.0-rc2`.
+## Start here (session 70; shown to the user as the plan; nothing starts until they say go)
+**Ask first:** Q-s68-2 (AI variety 40 or 20, now with numbers) and Q-s69-1 (the Left Behind changes), docs/OPEN_QUESTIONS.md.
+0. Owner: tag the release candidate on main's head: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
 1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound;
-   USER_CHECKS sessions 66-68.
-2. M20-06: 256 games a row at tiers 4 and 5 and the ladders on the cluster (this session had 8-24 a row).
-3. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`).
-4. Leftovers by choice: B-09 Left Behind tiers 4-5; M20-07 AI engineers and transports; the s67 leftovers (#69, lb_11b walk home, #41 for exp_01 / exp_06, #58, PT-101, PT-102, PT-112).
-5. Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
+   USER_CHECKS sessions 66-69.
+2. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`).
+3. Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
+4. Leftovers by choice: M20-07 AI engineers and transports; tiers 4-5 on Mountains, Ash Plains and layout 2 (not measured); the s67 leftovers (#69, lb_11b walk home, #41 for exp_01 / exp_06,
+   #58, PT-101, PT-102, PT-112).
 
 ## Half-finished work
 - Nothing in code.
 
 ## Waiting on the user
-- The release-candidate tag; the owner checks above; Q-s68-1..3.
-- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s67, integ-s67w2, integ-s67w3, integ-s67w4, wp/s67-voice, integ-s66, integ-s65, exp/s66-a11k, wp/s65-tut, docs-s66-tag, and integ-s68 after it lands.
-- Cluster: huntsman and queen stay cordoned (Q-s66-7; queen for Tdarr). Check huntsman's power brick and fan before uncordoning.
+- The release-candidate tag; the owner checks above; Q-s68-2, Q-s69-1.
+- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65, integ-s66, integ-s67, integ-s67w2, integ-s67w3, integ-s67w4, integ-s68, wp/s67-voice, wp/s65-tut, exp/s66-a11k, docs-s66-tag, and
+  integ-s69 after it lands.
+- Cluster: huntsman has been off the network since 2026-12-20 (no ping): check its power brick and fan. queen stays cordoned for Tdarr.
 
 ## How to run this session
+- Session 69 lessons:
+  - **Put settings back one at a time.** Nine variants that each returned one tier-4/5 setting to its tier-3 value (`mkk.py`) named the cause in one 30-minute screen; s66 had tried one lever.
+  - **8-24 games are not a measurement:** Left Behind v Expedition read 65 % on 24 games and 77 % on 64. Use 64 to choose, 256 to report.
+  - **Run one game of a new build by hand before submitting a list.** Two submissions did nothing: the runner looked for the build in another folder, and Tools finds `data/mapgen` beside its own
+    program but `data/ai` from the working folder. Identical results for different variants mean the variant was not read.
+  - **`Tools ai match` gives the same games on the cloud box and on both cluster architectures**, so small screens run here (16 Left Behind mirror games a minute on 2 cores) while the cluster does long rows.
+  - Experiment builds without a commit: `x69.sh` runs any Tools folder put in `/work/bin/rts/s69exp/` (with a `data` link).
+  - `kjob.py submit ... --priority screen` (new) takes the next free slot before other batch pods and never evicts one: small screens pass a long series.
+  - The jobs keep running when the laptop is offline; only the results wait.
+  - Matchup tier tables accept `army_cap` / `army_cap_until_tick`; the lever is steep (1 200 ticks more moved a row by 17-37 points).
 - Session 68 lessons:
   - **"Fixed" in an audit table can mean "text reworded":** ROSTER-AD-01 closed the slow Interceptor by dropping the word "fast". Check the data, not the status column.
   - **The AI holds its own profile:** a change to `AiDriver`'s profile reaches the AI only through `RecruitAi.Start`. Compare two builds game by game: 15 of 24
