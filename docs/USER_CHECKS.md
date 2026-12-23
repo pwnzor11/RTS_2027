@@ -1102,3 +1102,8 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 7. **Kell's Flight (exp_09), Regular and up:** "Authority fighters are inbound from the east!" comes 45 seconds before the fighters.
 8. **Settings > Check now** on a nightly before v1.0.0 is out: "No full release on GitHub yet. This is version 1.0.0-nightly+..."; after it is out: "New version 1.0.0 available: ...".
 9. **Installer over an older install:** the game starts and your settings, saves and campaign progress are still there.
+
+## Session 69 (2026-12-23) — the Left Behind at Elite and Commissar (D-436, D-437)
+1. **Skirmish against the Left Behind at Elite or Commissar:** at most one Dust Sail at a time, and only once its army has grown; its raids and waves are bigger than before. The Second
+   Drift comes late, if at all. Commissar should be harder than Elite, and Elite harder than Veteran.
+2. **As the Expedition against it:** the first minutes are easier than in the last nightly (the enemy stops at 20 units until about 3:00).

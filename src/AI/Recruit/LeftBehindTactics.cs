@@ -84,7 +84,7 @@ internal sealed class LeftBehindTactics : IFactionTactics
     public const int SailsWanted = 2;   // (tune) M6-10
     /// <summary>S69 (D-436): the Dust Sail rule while <c>roster_mix</c> acts (skirmish and LAN, tiers 4-5): one at a time, with an army of this size, and a
     /// lost one is not replaced for <see cref="SailRebuildTicks"/>. Its cloud blinds both sides and it rides inside its own army: two at once, bought again
-    /// as soon as they died (about ten a game at 600 credits), cost tier 4 its games against tier 3 (25 % with them, 62 % without; 32 games).</summary>
+    /// as soon as they died (about ten a game at 600 credits), cost tier 4 its games against tier 3 (25 % with them, 64 % without; 32 games).</summary>
     public const int RosterSailsWanted = 1, RosterArmyBeforeSail = 20, SailRebuildTicks = 4800;   // (tune) s69
 
     private enum Reloc : byte { Idle = 0, Moving = 1 }

@@ -9,6 +9,10 @@ The s43 audit ids (e.g. SIMECON-07) are kept in each row so the audit README §5
 **Severity is not size.** The audit rated many of these LOW because a player rarely meets them in one match; several are whole mechanics
 (M-01..M-09, M-13, M-15, U-05, C-02..C-04). Treat this list as the main work of the next sessions.
 
+## Status after session 69 (2026-12-23)
+B-09 and B-10 done (D-436, D-437): the Left Behind ladder is in order (4 v 3 60 %, 5 v 4 68 %, 5 v 3 76 %) and all twelve pairings of tiers 4 and 5 are in 35-65 % over two maps
+(256 games a row). Not run: Mountains, Ash Plains and layout 2 at these tiers.
+
 ## Status after session 68 (2026-12-22)
 B-10: tier-5 pairings 35-65 % in a 16-24 game sample after roster_mix (D-434); needs a 256-game check (M20-06). B-09 (Left Behind tiers 4-5) still open.
 
@@ -278,8 +282,8 @@ the Expedition v Directorate layout-2 table (D-354: Dir v Exp 77 -> 57, decide 5
 | ~~B-06~~ | ~~Glass Coast field density decision (Q-70)~~ done s44 | D-208 | superseded by D-294? not stated | S | yes (done; s65 T-08) |
 | ~~B-07~~ | ~~"assumed, confirm" balance numbers: D-290..D-294, D-304, D-306..D-309, D-311 (Second Drift 24)~~ done s44 | USER_CHECKS s39-s43 | D-310 froze without per-item confirm | S | yes (done; s65 T-08) |
 | B-08 | s18 §2.3 residue: tier-1 defences outranged; Salvo Array and Recruit-AI hand check — s61: Salvo Array charge already cut 7200 -> 4800 (D-223); the rest is a hand check | s18 README | verify only | S | yes |
-| B-09 | Left Behind ladder at tiers 4-5: tier 3 beats tier 4 (67 %) and tier 5 loses to tier 4 (77 %); needs a code lever (LeftBehindTactics tier caps) | s66_session.md §5 | found s66, not fixed | M | no |
-| B-10 | Tier-5 pairings across factions never tuned (Directorate v Expedition about 20 %, Authority v Left Behind 78 %); draws up to 34 % for Authority v Directorate | s66_session.md §5 | found s66, not fixed | L | yes (is tier 5 balance a goal?) |
+| ~~B-09~~ | ~~Left Behind ladder at tiers 4-5: tier 3 beats tier 4 (67 %) and tier 5 loses to tier 4 (77 %); needs a code lever (LeftBehindTactics tier caps)~~ done s69 (D-436) | s66_session.md §5 | found s66, not fixed | M | no |
+| ~~B-10~~ | ~~Tier-5 pairings across factions never tuned (Directorate v Expedition about 20 %, Authority v Left Behind 78 %); draws up to 34 % for Authority v Directorate~~ done s69 (D-437) | s66_session.md §5 | found s66, not fixed | L | yes (is tier 5 balance a goal?) |
 
 ## 9. Owner-only tests / decisions (11 rows)
 | id | what | source | status | size | owner? |

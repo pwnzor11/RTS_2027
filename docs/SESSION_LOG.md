@@ -1145,3 +1145,13 @@ Checks: full suites on Linux (Sim 2176, AI 552, Scripting 1739, Game 3038, Tools
 **Decisions:** D-432..D-435. **Questions:** Q-s68-1..3.
 **Helpers:** none. **Problems / notes:** the cluster was not reachable, so the balance samples are small (M20-06).
 **Next session should:** HANDOFF "Start here".
+
+## Session 69 · 2026-12-22/23 (tiers 4-5 measured on the cluster; the Left Behind's top tiers fixed)
+**Outcome:** M20-06 done: tiers 4 and 5 on 256 games a row, two maps. The Left Behind's ladder is in order (4 v 3 23 -> 60 %, 5 v 4 52 -> 68 %, 5 v 3 49 -> 76 %; D-436) and Left Behind v
+Expedition went from 77 / 70 % to 45 / 44 % (tiers 5 / 4; D-437). All twelve pairings of tiers 4-5 are in 35-65 % over both maps. B-09 and B-10 closed. Campaign missions and tiers 1-3 play as before
+(checked game by game on 20 games).
+Checks: full suites on the cluster (Sim 2176, AI 556, Scripting 1739, Tools 177, Net 203, Llm 237 passed; Game 3011 passed, 27 art and sound tests need LFS files); Windows CI on the branch;
+docs/balance/s69_session.md.
+**Decisions:** D-436..D-438. **Questions:** Q-s68-2 (now with numbers), Q-s69-1.
+**Helpers:** none. **Problems / notes:** about 13 700 games on 7 Pis and prince in 4.5 h; huntsman has been off the network since 2026-12-20; the laptop link dropped for about 1.5 h (the jobs ran on).
+**Next session should:** HANDOFF "Start here".

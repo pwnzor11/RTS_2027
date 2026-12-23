@@ -45,8 +45,8 @@ files are kept, and LAN setup.
 - LAN play has been tested between machines on a home network. The Windows Firewall prompt and Wi-Fi play are still
   being checked by the owner.
 - Balance: the standard AI tier (3, Veteran) is even across factions and maps (23 of 24 pairings within 35-65 %; Authority against The Left Behind
-  on Ash Plains is just under). Tiers 4 and 5 use most of their fighting units and are closer than before (tier-5 pairings 35-65 % in a small sample), but the
-  Left Behind's tier 3 still beats its own tier 4, and up to a third of Authority against Directorate AI games end in a draw at the time limit.
+  on Ash Plains is just under). Tiers 4 and 5 use most of their fighting units, and each pairing there is within 35-65 % over two maps (256 games each).
+  Up to a third of Authority against Directorate AI games, and more of Directorate against Expedition at tiers 4 and 5, end in a draw at the time limit.
 - Saves and replays from development builds before 1.0 do not load in 1.0.
 
 ## Saves between versions
