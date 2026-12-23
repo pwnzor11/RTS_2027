@@ -73,10 +73,7 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
             if (m.Tiers is { Count: > 0 } tiers) { tierPatches ??= []; foreach (TierPatch tpatch in tiers) tierPatches.Add(new MatchupTierPatch(faction, tpatch)); }
             if (m.Tuning is { IsEmpty: false } tp && FactionIndex(faction) is int ti and >= 0)   // S55: the faction build levers (army_before_*, adapt_*, bore_*, ...)
             {
-                var all = new FactionTuning[4];
-                for (int j = 0; j < 4; j++) all[j] = k.Tuning is { } cur && j < cur.Length ? cur[j] : FactionTuning.Default;
-                all[ti] = tp.Apply(all[ti]);
-                k = k with { Tuning = all };
+                k = k.WithTuning(ti, tp);
             }
         }
         if (tierPatches is not null)
@@ -90,6 +87,17 @@ public sealed record FactionAiKeys(int HarassDirectorate, int HarassAuthority, i
     /// <summary>S64 (Q-s63-1 a): the per-tier patches the matching <c>[matchup....&lt;enemy&gt;.tier&lt;N&gt;]</c> subtables left in <see cref="ForMatch"/>'s result, layout rows
     /// first, then biome rows, later ones win; null = none. <see cref="DifficultyProfile.WithFactionKeys"/> applies those of its own tier on top of the faction's version of that tier.</summary>
     public IReadOnlyList<MatchupTierPatch>? TierPatches { get; init; }
+
+    /// <summary>s70: a copy with <paramref name="patch"/> on top of the levers of faction <paramref name="faction"/> (the <c>Faction</c> enum value).</summary>
+    internal FactionAiKeys WithFactionTuning(int faction, TuningPatch patch) => FactionIndex(faction) is int i and >= 0 ? WithTuning(i, patch) : this;
+
+    private FactionAiKeys WithTuning(int index, TuningPatch patch)
+    {
+        var all = new FactionTuning[4];
+        for (int j = 0; j < 4; j++) all[j] = Tuning is { } cur && j < cur.Length ? cur[j] : FactionTuning.Default;
+        all[index] = patch.Apply(all[index]);
+        return this with { Tuning = all };
+    }
 
     private static int FactionIndex(int faction) => faction switch { 0 => 0, 1 => 1, 3 => 2, 4 => 3, _ => -1 };
 
@@ -175,6 +183,9 @@ public sealed record TierPatch(int Tier)
     /// <summary>0/1.</summary>
     public int? WaveSearch { get; init; }
     public IReadOnlyList<string>? BuildRepertoire { get; init; }
+    /// <summary>s70 (M21-02): the unit lists (<see cref="DifficultyLoader.UnitListKeys"/>) this subtable names; null = none.
+    /// <see cref="DifficultyProfile.WithFactionKeys"/> puts them on top of the faction's own lists for this tier only.</summary>
+    public TuningPatch? Lists { get; init; }
 
     /// <summary><paramref name="b"/> with every named key replaced.</summary>
     public DifficultyProfile Apply(DifficultyProfile b) => b with

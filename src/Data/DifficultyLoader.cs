@@ -175,18 +175,28 @@ public static class DifficultyLoader
         }
     }
 
+    /// <summary>s70 (M21-02): the unit-list keys a matchup tier subtable may set besides <see cref="OverrideKeys"/>.</summary>
+    public static readonly IReadOnlyList<string> UnitListKeys = ["infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3", "roster_infantry", "roster_vehicles"];
+
     /// <summary>S64 (Q-s63-1 a): one <c>[matchup....&lt;enemy&gt;.tier&lt;N&gt;]</c> subtable: the <see cref="OverrideKeys"/> it names, with the
     /// same ranges and errors as a <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> table; keys it does not name stay null. <paramref name="f"/> indexes <see cref="FactionIds"/>.</summary>
     private static TierPatch? ParseTierPatch(TomlTable table, int tier, int f, string id, string file, List<RulesProblem> problems)
     {
         int before = problems.Count;
         foreach (var ok in table)
-            if (Array.IndexOf(OverrideKeys.ToArray(), ok.Key) < 0) problems.Add(new RulesProblem(file, id + "." + ok.Key, "unknown key (a tier subtable may set: " + string.Join(", ", OverrideKeys) + ")"));
+            if (Array.IndexOf(OverrideKeys.ToArray(), ok.Key) < 0 && Array.IndexOf(UnitListKeys.ToArray(), ok.Key) < 0) problems.Add(new RulesProblem(file, id + "." + ok.Key, "unknown key (a tier subtable may set: " + string.Join(", ", OverrideKeys) + ", " + string.Join(", ", UnitListKeys) + ")"));
         IReadOnlyList<string>? order = Ids(table, id, "build_repertoire", file, problems);
         if (order is not null)
             foreach (string s in order)
                 if (!s.StartsWith(FactionPrefix[f], StringComparison.Ordinal))
                     problems.Add(new RulesProblem(file, id + ".build_repertoire", $"'{s}' is not a {FactionIds[f]} structure (ids start with '{FactionPrefix[f]}')"));
+        var lists = new TuningPatch   // s70
+        {
+            InfantryBag = Ids(table, id, "infantry_bag", file, problems), VehicleBag = Ids(table, id, "vehicle_bag", file, problems),
+            InfantryTier2 = Ids(table, id, "infantry_tier2", file, problems), VehicleTier2 = Ids(table, id, "vehicle_tier2", file, problems),
+            VehicleTier3 = Ids(table, id, "vehicle_tier3", file, problems),
+            RosterInfantry = Ids(table, id, "roster_infantry", file, problems), RosterVehicles = Ids(table, id, "roster_vehicles", file, problems),
+        };
         var patch = new TierPatch(tier)
         {
             AttackThreshold = OptN(table, id, "attack_threshold", 0, 10000, file, problems),
@@ -203,7 +213,7 @@ public static class DifficultyLoader
             RosterMix = OptN(table, id, "roster_mix", 0, 100, file, problems),
             WaveReinforceTicks = OptN(table, id, "wave_reinforce_ticks", 0, 100000, file, problems),
             WaveSearch = OptN(table, id, "wave_search", 0, 1, file, problems),
-            BuildRepertoire = order,
+            BuildRepertoire = order, Lists = lists.IsEmpty ? null : lists,
         };
         return problems.Count > before ? null : patch;
     }

@@ -97,7 +97,11 @@ public sealed record DifficultyProfile(
         if (keys.TierPatches is { Count: > 0 } patches)   // S64: [matchup....<enemy>.tier<N>] on top of the faction's version of this tier (later rows win)
             foreach (MatchupTierPatch mp in patches)
                 if (mp.Patch.Tier == Tier && mp.Faction >= 0 && mp.Faction < copy._byFaction.Length)
-                    copy._byFaction[mp.Faction] = mp.Patch.Apply(copy._byFaction[mp.Faction] ?? copy);
+                {
+                    DifficultyProfile p = mp.Patch.Apply(copy._byFaction[mp.Faction] ?? copy);
+                    if (mp.Patch.Lists is { } lists) p = p with { FactionKeys = p.FactionKeys.WithFactionTuning(mp.Faction, lists) };   // s70: unit lists of this tier only
+                    copy._byFaction[mp.Faction] = p;
+                }
         return copy;
     }
 
