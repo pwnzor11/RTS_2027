@@ -1107,3 +1107,12 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 1. **Skirmish against the Left Behind at Elite or Commissar:** at most one Dust Sail at a time, and only once its army has grown; its raids and waves are bigger than before. The Second
    Drift comes late, if at all. Commissar should be harder than Elite, and Elite harder than Veteran.
 2. **As the Expedition against it:** the first minutes are easier than in the last nightly (the enemy stops at 20 units until about 3:00).
+
+## Session 70 (2026-12-23) - four new units (D-440, D-441)
+1. **Autocannon Car** (Authority, 600, tier 2, Vehicle Factory): one or two break up a Scavenger or Conscript rush; tanks, rockets and Harpoon Wagons kill it.
+2. **Flail Crawler** (Directorate, 750, tier 2, Assembly Bore): clears infantry that stand still; loses to tanks before it arrives. Its drum turns while it drives.
+3. **Pike Crew** (Left Behind, 120, tier 1, Muster Rig): a group beside Scavengers kills a Heavy Tank; riflemen in the open stop it.
+4. **Lance Team** (Expedition, 280, tier 1, Billet): kills Heavy Tanks from 5 cells; put Marines in front.
+5. **Recruit and Regular skirmish:** the Directorate no longer floods you with Rocket Trucks at Recruit; Regular should feel harder than Recruit for every faction.
+6. **Campaigns:** each unit can be built from the mission after its reward (auth_07, dir_07, lb_02, exp_02). The Archive shows its entry after the reward mission.
+7. **Sounds:** the Autocannon Car and the Flail Crawler share the machine-gun sound; say so if the Flail should have its own.
