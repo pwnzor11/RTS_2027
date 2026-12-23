@@ -13,13 +13,13 @@ public sealed class ReadmeRosterNumbersTests
     public void Unit_and_archive_counts_match_the_data()
     {
         string readme = Readme;
-        Assert.Contains("77 units", readme);
+        Assert.Contains("81 units", readme);
         Assert.DoesNotContain("76 units", readme);
-        Assert.Contains("247-entry Archive", readme);   // S65: data/archive holds 247 entries
-        Assert.Contains("247 entries", readme);
+        Assert.Contains("251-entry Archive", readme);   // S65: data/archive holds 251 entries
+        Assert.Contains("251 entries", readme);
         Assert.DoesNotContain("243", readme);
         Assert.DoesNotContain("244 entries", readme);
-        Assert.Contains("| Units / structures / upgrades | 15 / 18 / 7 | 18 / 19 / 7 | 17 / 15 / 6 | 27 / 20 / 8 |", readme);
+        Assert.Contains("| Units / structures / upgrades | 16 / 18 / 7 | 19 / 19 / 7 | 18 / 15 / 6 | 28 / 20 / 8 |", readme);
         Assert.Contains("| Grapeshot | 650 | 2 | Hover anti-infantry |", readme);
     }
 

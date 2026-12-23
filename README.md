@@ -29,7 +29,7 @@ and the Field Manual. The [release notes](docs/RELEASE_NOTES_1.0.md) list what i
 
 **The game:** four playable factions with 81 units (infantry, vehicles, ships and aircraft), 72 structures and
 28 upgrades between them. A tutorial and a campaign of 12 missions for each faction (two of them with an alternative
-mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 247-entry Archive,
+mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 251-entry Archive,
 three veterancy ranks and a supply cap of 200. Nearly 5,000 automated tests guard the simulation, the AI, the data files,
 the scripting and the tools.
 
@@ -173,7 +173,7 @@ All four are playable in skirmish and have their own campaign. They are built to
 | Movement | Roads, ramps, heavy tracks | Burrowing and tunnel networks | Wheels, sails, rotors | Sea, shallows, hover and air |
 | Strong at | Holding ground, armour, artillery, air | Swarms, surprise, radiation | Mobility, raids, income from wrecks | Naval power, air, accurate light units |
 | Weak at | Slow to move and rebuild | Fragile, short range | Light armour, no hardened walls | Inland, cost, low numbers, a raidable supply line |
-| Units / structures / upgrades | 15 / 18 / 7 | 18 / 19 / 7 | 17 / 15 / 6 | 27 / 20 / 8 |
+| Units / structures / upgrades | 16 / 18 / 7 | 19 / 19 / 7 | 18 / 15 / 6 | 28 / 20 / 8 |
 
 (See [The world](#the-world) above for who each faction is.)
 
@@ -519,7 +519,7 @@ Every key can be rebound in Settings; **F1** or **?** lists them in game.
 
 ## The Archive
 
-An in-game encyclopaedia with 247 entries on history, the four factions, their units, structures and upgrades, the
+An in-game encyclopaedia with 251 entries on history, the four factions, their units, structures and upgrades, the
 technology and the leaders. Entries unlock as you play (some are open from the start), so it is safe to open without reading ahead.
 
 ---
