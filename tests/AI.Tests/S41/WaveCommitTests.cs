@@ -114,9 +114,10 @@ public sealed class WaveCommitTests
         // s56 A-09 re-pin (new "build_plan" state part moves the hash only; end tick and winner unchanged): 11445056935743785833 -> 16001276918329994846
         // s66 A-11 re-pin (AI base sites leave no 1-wide gaps, so every placement moves): 3952 / 1 / 16001276918329994846 -> 4248 / 1 / 12246051494078583506
         // s67 PT-46 re-pin (an attack-moving unit holding a building target now turns on an armed mobile enemy that can reach it): 4248 / 1 / 12246051494078583506 -> 6412 / 1 / 3658827159817305762
+        // s70 re-pin (four new unit rows shift the type indices; end tick and winner unchanged; with the old unit tables the old hash comes back): 3658827159817305762 -> 12394708846814607014
         Assert.Equal(6412, r.EndTick);
         Assert.Equal(1, r.Winner);
-        Assert.Equal(3658827159817305762UL, r.FinalHash);
+        Assert.Equal(12394708846814607014UL, r.FinalHash);
     }
 
     // (b) reinforce on: a unit idle at the rally when the call-up falls due joins the roster

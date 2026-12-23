@@ -3166,3 +3166,12 @@ other eight types of the proposal (Project doc 2026-12-23_new_units_proposal.md)
 one faction buys it and every tier is measured (64 games a row to choose, 256 to report); it stays only if its target rows improve and no row leaves 35-65 %. New AI data keys `roster_infantry` and
 `roster_vehicles` (the `roster_mix` lists) let data alone switch a type on. **Why:** tier 1 of the Left Behind and the Expedition has no anti-armour soldier, and the Authority and the Directorate have
 no real anti-swarm vehicle. **Status:** owner (scope and timing); unit numbers and names assumed — confirm. Supersedes D-417 (unit numbers unchanged) for new types only.
+
+### D-441 · 2026-12-23 · Session 70: where each pilot unit is used, and army caps at tiers 1-4
+**Decision:** the four units of D-440 ship. In skirmish and LAN games each AI buys its new unit only against the enemies it counters: Autocannon Car v the Left Behind and the Expedition; Flail Crawler v the Left Behind
+from tier 2 (one of several types at tier 4) and v the Expedition at tier 2; Pike Crew v everyone but the Expedition at tier 1, not v the Directorate at tiers 4-5 nor the Authority at tier 5; Lance Team always. Matchup tier
+tables accept the unit lists. Army caps per pairing: the tier-1 Directorate 12-16 units, the tier-1 Authority 18-24, Authority 2 v Directorate 24, Directorate 2 v Expedition 17, Authority 3 v Expedition 34, Authority 4 v
+Directorate 36. In the campaigns the player unlocks them by winning auth_02, dir_02, lb_06 and exp_06; mission AIs do not use them. **Why:** the first screen (64 games a row) showed each unit helps where it counters and hurts
+elsewhere. Tier 1 had never been in the band: Directorate 1 won 98 % v Expedition 1 and 84 % v Authority 1, and beat Directorate 2 73 % of the time, with massed Rocket Trucks. Numbers: docs/balance/s70_session.md.
+**Alternatives:** the units everywhere (Authority 5 v Left Behind 5 fell to 38 %, Directorate 4 v Left Behind 4 to 28 %); larger Expedition caps at tiers 1-2 (no gain). **Status:** the owner asked for the pilot; values, names and
+unlock missions assumed — confirm.
