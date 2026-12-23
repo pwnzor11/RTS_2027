@@ -3155,3 +3155,7 @@ careful attack rule): none was enough to reach the band. **Status:** assumed —
 ### D-438 · 2026-12-22 · Session 69: owner answers
 **Decision:** the unit numbers of D-432 and the unlock missions of D-433 are confirmed; `roster_mix` 40 or 20 is decided after the measurement (Q-s68-2); the Left Behind's top tiers are
 to be fixed before 1.0; the `v1.0.0-rc2` tag waits until this session is on main. **Status:** owner.
+
+### D-439 · 2026-12-23 · Owner answers after session 69: AI variety stays at 40, the Left Behind changes stay
+**Decision:** `roster_mix` stays at 40 at tiers 4-5 (Q-s68-2, D-434); the Left Behind changes of D-436 and D-437 are confirmed as shipped (Q-s69-1). **Why:** 40 and 20 play about equally
+well at tier 5 and 40 gives the more varied armies; docs/balance/s69_session.md. **Status:** owner.
