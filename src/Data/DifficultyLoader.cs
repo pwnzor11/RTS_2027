@@ -215,6 +215,7 @@ public static class DifficultyLoader
     private static readonly string[] TuningKeys = ["army_before_tech", "army_before_adapt", "adapt_cash", "adapt_max_production", "tier2_gate_tick", "adapt_build",
         "bore_max", "bore_army", "bore_gap_ticks", "bore_dig_short", "bore_sites", "bore_min_cash", "adapt_rich_cash", "adapt_rich_max",   // s39: Directorate Bore levers
         "infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3",   // s41 M13-42: unit lists
+        "roster_infantry", "roster_vehicles",   // s70 M21-01: the roster_mix lists
         "naval_min_tier", "naval_cruisers", "naval_carriers", "naval_minelayers", "naval_return_pct"];   // s44 M16-M-03: Expedition naval use
 
     /// <summary>S55 (M16-A-06): the <see cref="FactionTuning"/> keys present in <paramref name="t"/> (a <c>[faction.&lt;id&gt;]</c> or a matchup table), each null when missing
@@ -240,6 +241,8 @@ public static class DifficultyLoader
         InfantryTier2 = Ids(t, id, "infantry_tier2", file, problems),
         VehicleTier2 = Ids(t, id, "vehicle_tier2", file, problems),
         VehicleTier3 = Ids(t, id, "vehicle_tier3", file, problems),
+        RosterInfantry = Ids(t, id, "roster_infantry", file, problems),
+        RosterVehicles = Ids(t, id, "roster_vehicles", file, problems),
         NavalMinTier = OptN(t, id, "naval_min_tier", 0, 5, file, problems),
         NavalCruisers = OptN(t, id, "naval_cruisers", 0, 6, file, problems),
         NavalCarriers = OptN(t, id, "naval_carriers", 0, 4, file, problems),

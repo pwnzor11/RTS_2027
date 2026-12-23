@@ -3159,3 +3159,10 @@ to be fixed before 1.0; the `v1.0.0-rc2` tag waits until this session is on main
 ### D-439 · 2026-12-23 · Owner answers after session 69: AI variety stays at 40, the Left Behind changes stay
 **Decision:** `roster_mix` stays at 40 at tiers 4-5 (Q-s68-2, D-434); the Left Behind changes of D-436 and D-437 are confirmed as shipped (Q-s69-1). **Why:** 40 and 20 play about equally
 well at tier 5 and 40 gives the more varied armies; docs/balance/s69_session.md. **Status:** owner.
+
+### D-440 · 2026-12-23 · Session 70: four new units before 1.0, one per faction, as a pilot
+**Decision:** the owner chose to pilot four new units first (Authority Autocannon Car, Directorate Flail Crawler, Left Behind Pike Crew, Expedition Lance Team) and to hold version 1.0 for them; the
+other eight types of the proposal (Project doc 2026-12-23_new_units_proposal.md) wait for the result. Rules: a type is added with the AI not buying it and old games proven identical; then the AI of
+one faction buys it and every tier is measured (64 games a row to choose, 256 to report); it stays only if its target rows improve and no row leaves 35-65 %. New AI data keys `roster_infantry` and
+`roster_vehicles` (the `roster_mix` lists) let data alone switch a type on. **Why:** tier 1 of the Left Behind and the Expedition has no anti-armour soldier, and the Authority and the Directorate have
+no real anti-swarm vehicle. **Status:** owner (scope and timing); unit numbers and names assumed — confirm. Supersedes D-417 (unit numbers unchanged) for new types only.

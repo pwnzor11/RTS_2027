@@ -547,3 +547,37 @@ rate_of_fire = 30  # (tune)
 projectile_speed = 128
 warhead = "exp_aa_missile"
 targets = "air"
+
+# s70 (M21, D-440): the pilot four.
+
+[auth_autocannon]   # Autocannon Car
+damage = 8  # (tune) s70
+range = 1152  # (tune) s70
+min_range = 0
+rate_of_fire = 9  # (tune) s70
+projectile_speed = 0
+warhead = "auth_autocannon_shell"
+
+[dir_flail]   # Flail Crawler: chains, touching distance
+damage = 20  # (tune) s70
+range = 384  # (tune) s70
+min_range = 0
+rate_of_fire = 12  # (tune) s70
+projectile_speed = 0
+warhead = "dir_flail_blow"
+
+[lb_pike_charge]   # Pike Crew: shaped charge on a pole
+damage = 60  # (tune) s70
+range = 448  # (tune) s70
+min_range = 0
+rate_of_fire = 50  # (tune) s70
+projectile_speed = 0
+warhead = "lb_ap"
+
+[exp_lance_missile]   # Lance Team: guided anti-tank missile
+damage = 90  # (tune) s70
+range = 1280  # (tune) s70
+min_range = 0
+rate_of_fire = 75  # (tune) s70
+projectile_speed = 128
+warhead = "exp_guided_ap"

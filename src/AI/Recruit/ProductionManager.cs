@@ -268,8 +268,8 @@ internal sealed class ProductionManager
         bool inf = cat == ProductionCategory.Infantry;
         uint h = Mix((uint)purchase * 2u + (inf ? 0u : 1u) + ((uint)k.View.Player << 24));
         int[] list = inf
-            ? _rosterInf ??= Resolve(_faction.RosterInfantry, k.Rules.Infantry, i => i.Id)
-            : _rosterVeh ??= Resolve(_faction.RosterVehicles, k.Rules.Vehicles, v => v.Id);
+            ? _rosterInf ??= Resolve(List(t => t.RosterInfantry, _faction.RosterInfantry), k.Rules.Infantry, i => i.Id)
+            : _rosterVeh ??= Resolve(List(t => t.RosterVehicles, _faction.RosterVehicles), k.Rules.Vehicles, v => v.Id);
         int n = 0;
         foreach (int t in list) if (k.Buildable(cat, t)) n++;
         if (n == 0) return -1;

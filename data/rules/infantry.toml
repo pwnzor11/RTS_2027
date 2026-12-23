@@ -299,3 +299,28 @@ sight = 5  # (tune)
 primary_weapon = "exp_ironbound_pod"
 cost = 900  # (tune)
 prerequisites = ["exp_billet"]
+
+# s70 (M21, D-440): the pilot four. Numbers are drafts until the cluster rows are read (docs/balance/s70_session.md).
+
+[lb_pike_crew]   # T1 close-range anti-armour: shaped charges on poles
+faction = "left_behind"
+tier = 1
+speed = 13  # (tune) s70
+max_health = 50  # (tune) s70
+armor = "unarmored"
+sight = 4  # (tune) s70
+primary_weapon = "lb_pike_charge"
+cost = 120  # (tune) s70
+prerequisites = ["lb_muster_rig"]
+rad_resist_permille = 300  # (tune) s70
+
+[exp_lance_team]   # T1 guided anti-tank infantry
+faction = "expedition"
+tier = 1
+speed = 12  # (tune) s70
+max_health = 65  # (tune) s70
+armor = "unarmored"
+sight = 5  # (tune) s70
+primary_weapon = "exp_lance_missile"
+cost = 280  # (tune) s70
+prerequisites = ["exp_billet"]

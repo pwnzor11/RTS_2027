@@ -48,6 +48,10 @@ public sealed record FactionTuning(int ArmyBeforeTech, int ArmyBeforeAdapt, int 
     public IReadOnlyList<string>? VehicleTier2 { get; init; }
     /// <summary>Vehicles added at tech tier 3 (<c>vehicle_tier3</c>); null = built-in.</summary>
     public IReadOnlyList<string>? VehicleTier3 { get; init; }
+    /// <summary>s70 (M21-01): infantry the <c>roster_mix</c> share picks from (<c>roster_infantry</c>); null = built-in.</summary>
+    public IReadOnlyList<string>? RosterInfantry { get; init; }
+    /// <summary>s70 (M21-01): vehicles the <c>roster_mix</c> share picks from (<c>roster_vehicles</c>); null = built-in.</summary>
+    public IReadOnlyList<string>? RosterVehicles { get; init; }
 
     // s44 (M16-M-03): Expedition naval levers (ExpeditionTactics, TierPlanner). All default to 0 = the old behaviour; see data/ai/difficulty.toml [faction.expedition].
     /// <summary>First profile tier that uses the Drydock, heavy ships and the Minelayer (<c>naval_min_tier</c>; 0 = never).</summary>
@@ -87,6 +91,8 @@ public sealed record TuningPatch
     public IReadOnlyList<string>? InfantryTier2 { get; init; }
     public IReadOnlyList<string>? VehicleTier2 { get; init; }
     public IReadOnlyList<string>? VehicleTier3 { get; init; }
+    public IReadOnlyList<string>? RosterInfantry { get; init; }
+    public IReadOnlyList<string>? RosterVehicles { get; init; }
     public int? NavalMinTier { get; init; }
     public int? NavalCruisers { get; init; }
     public int? NavalCarriers { get; init; }
@@ -106,6 +112,7 @@ public sealed record TuningPatch
         BoreSites = BoreSites ?? t.BoreSites, BoreMinCash = BoreMinCash ?? t.BoreMinCash,
         InfantryBag = InfantryBag ?? t.InfantryBag, VehicleBag = VehicleBag ?? t.VehicleBag, InfantryTier2 = InfantryTier2 ?? t.InfantryTier2,
         VehicleTier2 = VehicleTier2 ?? t.VehicleTier2, VehicleTier3 = VehicleTier3 ?? t.VehicleTier3,
+        RosterInfantry = RosterInfantry ?? t.RosterInfantry, RosterVehicles = RosterVehicles ?? t.RosterVehicles,
         NavalMinTier = NavalMinTier ?? t.NavalMinTier, NavalCruisers = NavalCruisers ?? t.NavalCruisers, NavalCarriers = NavalCarriers ?? t.NavalCarriers,
         NavalMinelayers = NavalMinelayers ?? t.NavalMinelayers, NavalReturnPct = NavalReturnPct ?? t.NavalReturnPct,
     };
