@@ -27,7 +27,7 @@ skirmish against AI. Windows only; free software (GPL v3).
 This is version 1.0 (build version 1.0.0). It has four factions, a campaign for each, skirmish against AI, LAN play
 and the Field Manual. The [release notes](docs/RELEASE_NOTES_1.0.md) list what is in 1.0 and the known issues.
 
-**The game:** four playable factions with 77 units (infantry, vehicles, ships and aircraft), 72 structures and
+**The game:** four playable factions with 81 units (infantry, vehicles, ships and aircraft), 72 structures and
 28 upgrades between them. A tutorial and a campaign of 12 missions for each faction (two of them with an alternative
 mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 247-entry Archive,
 three veterancy ranks and a supply cap of 200. Nearly 5,000 automated tests guard the simulation, the AI, the data files,
@@ -274,6 +274,7 @@ Names are the in-game names. Cost is in credits; tier is the tech tier that unlo
 | Marksman | 200 | 2 | Long-range anti-infantry |
 | Scraper | 700 | 1 | Armoured ashfall harvester |
 | Scout Car | 350 | 1 | Light recon vehicle |
+| Autocannon Car | 600 | 2 | Anti-infantry armoured car |
 | Heavy Tank | 800 | 1 | Main battle armour |
 | Decontamination Truck | 400 | 2 | Clean-up and ground restoration |
 | Sealed Carrier | 700 | 2 | Ashfall-proof transport |
@@ -324,6 +325,7 @@ Upgrades: Foundation Grouting, Composite Armour, Convoy Drill, Flak Vests, Signa
 | Rocket Truck | 970 | 1 | Mobile rocket artillery |
 | Mole | 900 | 2 | Burrowing transport |
 | Agitprop Crawler | 700 | 2 | Loudspeaker support vehicle |
+| Flail Crawler | 750 | 2 | Close-range crowd breaker |
 | Ash Sower | 800 | 2 | Radiation-laying vehicle |
 | Delver | 800 | 2 | Armed burrower |
 | Dirigible | 600 | 2 | Scouting airship |
@@ -361,6 +363,7 @@ Upgrades: Blackout Canisters, Fervour, Hot Cores, Lead Lining, Mass Conscription
 | Units | Cost | Tier | Role |
 |---|---|---|---|
 | Scavenger | 54 | 1 | Caravan rifleman |
+| Pike Crew | 120 | 1 | Pole-charge anti-armour |
 | Hook Runner | 120 | 1 | Raider on a line |
 | Tinker | 150 | 2 | Field mechanic |
 | Slinger | 200 | 2 | Shaped-charge thrower |
@@ -405,6 +408,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 | Units | Cost | Tier | Role |
 |---|---|---|---|
 | Marine | 130 | 1 | Landing infantry |
+| Lance Team | 280 | 1 | Guided anti-tank infantry |
 | Pioneer | 200 | 1 | Field engineer |
 | Combat Diver | 250 | 1 | Saboteur that swims |
 | Pathfinder | 350 | 2 | Shore spotter |

@@ -38,7 +38,7 @@ public sealed class S48Lb06Tests
         Assert.Equal(1, m.Def.Act);
         Assert.Equal("lb_02", m.Def.Next[0]);
         Assert.Equal(0, m.Sim.Players.Cash[0]);
-        Assert.Equal(new[] { "lb_hauler", "lb_lookout", "lb_refinery_rig" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "lb_hauler", "lb_lookout", "lb_refinery_rig", "lb_pike_crew" }, m.Def.UnlocksOnWin);
         Assert.Contains("lb_buggy", m.Def.StartsWith);    // lb_05's unlock (wp/s48-lb05)
         Assert.Contains("lb_gleaner", m.Def.StartsWith);
         Assert.DoesNotContain("lb_hauler", m.Def.StartsWith);

@@ -149,7 +149,7 @@ public sealed class PropPathTests
         Assert.NotNull(dir);
         SimRules rules = Rts.Data.RulesLoader.Load(dir!).Sim;
         string[] crushers = rules.Vehicles.Where(t => MoveClass.Mover(t) == MoveClass.TrackedCrusher).Select(t => t.Id).OrderBy(i => i, StringComparer.Ordinal).ToArray();
-        Assert.Equal(new[] { "auth_bulwark", "auth_tank", "dir_landtrain", "dir_reactor_crawler" }, crushers);
+        Assert.Equal(new[] { "auth_bulwark", "auth_tank", "dir_flail_crawler", "dir_landtrain", "dir_reactor_crawler" }, crushers);
         Assert.All(rules.Vehicles.Where(t => MoveClass.Mover(t) == MoveClass.TrackedCrusher), t => Assert.Equal(ArmorClass.Heavy, t.Armor));
     }
 }
