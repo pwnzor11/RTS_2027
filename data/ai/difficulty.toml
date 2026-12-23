@@ -455,11 +455,13 @@ respond_to_attacks = 0
 respond_to_attacks = 0
 
 [matchup.layout2.left_behind.expedition.tier1]
+army_cap = 29  # (tune) s70 map check
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
 grow_bags = 1
 build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_lookout", "lb_dynamo_rig", "lb_spike_nest"]
 
 [matchup.layout2.left_behind.expedition.tier2]
+army_cap = 32  # (tune) s70 map check
 expansion_tick = 6000
 
 [matchup.layout2.directorate.expedition.tier4]
@@ -529,10 +531,10 @@ army_cap = 20
 army_cap_until_tick = 3600
 
 [matchup.layout2.left_behind.directorate.tier4]
+army_cap = 20  # (tune) s70 map check
+army_cap_until_tick = 6000  # (tune) s70 map check
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]  # (tune) s70
-army_cap = 20
-army_cap_until_tick = 3600
 
 # S70 (M21, D-441, assumed - confirm): the pilot four. Each AI brings its new unit only against what it counters (docs/balance/s70_session.md), on generator maps only, so the
 # campaign keeps the faction rows. The lists below are the built-in ones plus the new unit; a .tierN list without it takes it out again where it hurt: Pike Crews overran the
@@ -647,13 +649,13 @@ vehicle_bag = ["auth_tank", "auth_tank", "auth_tank", "auth_jeep", "auth_autocan
 roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth_autocannon_car"]
 
 [matchup.layout2.directorate.authority.tier1]
-army_cap = 16
+army_cap = 11  # (tune) s70 map check
 
 [matchup.layout2.directorate.directorate.tier1]
 army_cap = 14
 
 [matchup.layout2.directorate.expedition.tier1]
-army_cap = 12
+army_cap = 11  # (tune) s70 map check
 
 [matchup.layout2.directorate.expedition.tier2]
 army_cap = 17
@@ -675,6 +677,8 @@ roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_t
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 
 [matchup.layout2.left_behind.authority.tier5]
+army_cap = 20  # (tune) s70 map check
+army_cap_until_tick = 2000  # (tune) s70 map check
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -693,3 +697,27 @@ roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_c
 [matchup.layout2.left_behind.expedition]
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
+
+# S70 (D-441, assumed - confirm): map checks after the main table. Second layout: the Left Behind's early swarm is held longer, the tier-1 Directorate smaller. Ash Plains and
+# Mountains (first layout): the low tiers there, and Directorate 3 v Expedition 3 (73-81 % without the cap). docs/balance/s70_session.md section 5.
+[matchup.layout2.left_behind.expedition.tier3]
+army_cap = 20  # (tune) s70 map check
+army_cap_until_tick = 6000  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.authority.expedition.tier1]
+army_cap = 30  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.left_behind.expedition.tier1]
+army_cap = 36  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.directorate.left_behind.tier1]
+army_cap = 16  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.left_behind.authority.tier2]
+army_cap = 30  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.directorate.expedition.tier3]
+army_cap = 26  # (tune) s70 map check
+
+[matchup.layout1.mountains.directorate.expedition.tier3]
+army_cap = 26  # (tune) s70 map check

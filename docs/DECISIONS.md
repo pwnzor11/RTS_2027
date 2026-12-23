@@ -3175,3 +3175,8 @@ Directorate 36. In the campaigns the player unlocks them by winning auth_02, dir
 elsewhere. Tier 1 had never been in the band: Directorate 1 won 98 % v Expedition 1 and 84 % v Authority 1, and beat Directorate 2 73 % of the time, with massed Rocket Trucks. Numbers: docs/balance/s70_session.md.
 **Alternatives:** the units everywhere (Authority 5 v Left Behind 5 fell to 38 %, Directorate 4 v Left Behind 4 to 28 %); larger Expedition caps at tiers 1-2 (no gain). **Status:** the owner asked for the pilot; values, names and
 unlock missions assumed — confirm.
+
+### D-442 · 2026-12-23 · Session 70: army caps per map where a map broke a pairing
+**Decision:** after the main table (D-441) twelve rows on the second layout, Ash Plains and Mountains get their own army cap (docs/balance/s70_session.md section 5). The cap is not used to polish single cells near its
+cliff (Authority 4 v Directorate 4 on Rust Belt stays at 73 %; both maps together 62 %). **Why:** Left Behind 3 v Expedition 3 was 80 % on layout 2, Authority 1 v Directorate 1 19 %. **Alternatives:** no Pike Crews on
+layout 2 (tried: 76 %, no help). **Status:** assumed — confirm.

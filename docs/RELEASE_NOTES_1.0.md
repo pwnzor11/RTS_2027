@@ -9,6 +9,9 @@
 - The Left Behind
 - Overseas Expedition (Expedition)
 
+**81 units.** The newest four answer what each faction lacked: the Authority's Autocannon Car and the Directorate's Flail Crawler break up infantry swarms, the Left Behind's Pike Crew
+and the Expedition's Lance Team stop tanks from the first tier.
+
 **Campaigns.** There is a tutorial. Each faction has a campaign of 12 main missions. Two steps in each campaign offer an
 alternative mission, option B.
 
@@ -44,9 +47,9 @@ files are kept, and LAN setup.
 - The installer and the .exe are unsigned, so Windows SmartScreen warns when you run them.
 - LAN play has been tested between machines on a home network. The Windows Firewall prompt and Wi-Fi play are still
   being checked by the owner.
-- Balance: the standard AI tier (3, Veteran) is even across factions and maps (23 of 24 pairings within 35-65 %; Authority against The Left Behind
-  on Ash Plains is just under). Tiers 4 and 5 use most of their fighting units, and each pairing there is within 35-65 % over two maps (256 games each).
-  Up to a third of Authority against Directorate AI games, and more of Directorate against Expedition at tiers 4 and 5, end in a draw at the time limit.
+- Balance: every pairing of factions is within 35-65 % at each of the five AI tiers over two maps (144-192 games each), and every tier beats the one below it. Single maps can
+  lean further: Authority against Directorate at tier 4 is 73 % on Rust Belt. Tiers 4 and 5 are not measured on every map. About a third of the Directorate against Expedition AI
+  games end in a draw at the time limit.
 - Saves and replays from development builds before 1.0 do not load in 1.0.
 
 ## Saves between versions
