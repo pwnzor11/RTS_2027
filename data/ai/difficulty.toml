@@ -482,3 +482,30 @@ adapt_build = 0
 
 [matchup.layout2.left_behind.left_behind]
 adapt_build = 0
+
+# S69 (D-437, assumed - confirm): the Left Behind at tiers 4-5 against the Expedition keeps the early swarm cap its tier 3 has (D-186). Without it the Buggies and Scavengers
+# killed the Skimmers in the first minutes: Left Behind v Expedition 77 % at tier 5 and 70 % at tier 4 (64 games each); about 50 % with it. The same at tier 4 against the
+# Directorate: Directorate 4 v Left Behind 4 28 -> 39 % (32 games). docs/balance/s69_session.md.
+[matchup.layout1.left_behind.expedition.tier4]
+army_cap = 20
+army_cap_until_tick = 3600
+
+[matchup.layout1.left_behind.expedition.tier5]
+army_cap = 20
+army_cap_until_tick = 3600
+
+[matchup.layout2.left_behind.expedition.tier4]
+army_cap = 20
+army_cap_until_tick = 3600
+
+[matchup.layout2.left_behind.expedition.tier5]
+army_cap = 20
+army_cap_until_tick = 3600
+
+[matchup.layout1.left_behind.directorate.tier4]
+army_cap = 20
+army_cap_until_tick = 3600
+
+[matchup.layout2.left_behind.directorate.tier4]
+army_cap = 20
+army_cap_until_tick = 3600
