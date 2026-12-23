@@ -20,3 +20,5 @@ lb_scavenger
 lb_slinger
 lb_tinker
 lb_veilwalker
+lb_pike_crew
+exp_lance_team
