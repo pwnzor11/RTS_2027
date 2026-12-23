@@ -24,3 +24,5 @@ lb_dust_sail
 lb_rolling_fort
 lb_mother_rig_packed
 exp_barrage_lander
+auth_autocannon_car
+dir_flail_crawler

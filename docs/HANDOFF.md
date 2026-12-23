@@ -1,28 +1,37 @@
-# Handoff: Session 70 — release candidate, owner checks, then version 1.0.0
-Last commit: `docs: owner answers on AI variety and the Left Behind [D-439]` (PR to main; session 69 itself is PR #160, merge 2cf5cd27). Laptop folder: `git checkout main; git pull` (it was still at session 66 on 2026-12-22).
-Where things stand: tiers 4 and 5 are measured on 256 games a row and in the band; the Left Behind's top tiers are fixed (D-436, D-437). Nothing is known to be missing for 1.0 except the
-owner's checks. **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main (docs changed after PR #160, no code).
+# Handoff: Session 71 — play the four new units, then the release candidate
+Last commit: `docs: Session 70 handoff` on integ-s70 (PR #162; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
+Where things stand: four new units are in (D-440, D-441); all 30 pairings of AI tiers 1-5 are in the 35-65 % band over two maps and every tier beats the one below. 1.0 was held for this; nothing else is known to be
+missing except the owner's checks. **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main.
 
-## Start here (session 70; shown to the user as the plan; nothing starts until they say go)
-**Ask first:** nothing open from sessions 68-69; the owner answered on 2026-12-23 (D-439).
-0. Owner: tag the release candidate on main's head: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
-1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound;
-   USER_CHECKS sessions 66-69.
+## Start here (session 71; shown to the user as the plan; nothing starts until they say go)
+**Ask first:** Q-s70-1 (keep the four units as they are?), Q-s70-2 (unlock missions), Q-s70-3 (the other eight types: after 1.0?).
+0. Owner: play the four units (USER_CHECKS session 70), then tag: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
+1. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-70.
 2. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`).
 3. Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
-4. Leftovers by choice: M20-07 AI engineers and transports; tiers 4-5 on Mountains, Ash Plains and layout 2 (not measured); the s67 leftovers (#69, lb_11b walk home, #41 for exp_01 / exp_06,
-   #58, PT-101, PT-102, PT-112).
+4. Leftovers by choice: M21-07 the other eight types; M20-07 AI engineers and transports; tiers 4-5 on Mountains, Ash Plains and layout 2; Directorate v Expedition draws (30-40 %); the s67 leftovers (#69, lb_11b walk
+   home, #41 for exp_01 / exp_06, #58, PT-101, PT-102, PT-112).
 
 ## Half-finished work
 - Nothing in code.
 
 ## Waiting on the user
-- The release-candidate tag; the owner checks above.
-- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65, integ-s66, integ-s67, integ-s67w2, integ-s67w3, integ-s67w4, integ-s68, wp/s67-voice, wp/s65-tut, exp/s66-a11k, docs-s66-tag, and
-  integ-s69 after it lands.
-- Cluster: huntsman has been off the network since 2026-12-20 (no ping): check its power brick and fan. queen stays cordoned for Tdarr.
+- Q-s70-1..3; the release-candidate tag; the owner checks above.
+- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s70, docs-s69-answers, wp/s67-voice, wp/s65-tut, exp/s66-a11k, docs-s66-tag.
+- Cluster: huntsman has been off the network since 2026-12-20: check its power brick and fan. queen stays cordoned for Tdarr.
 
 ## How to run this session
+- Session 70 lessons:
+  - **Measure every tier, not only 3-5:** tier 1 had been out of the band since it was built, and no table showed it.
+  - **A new unit is a counter, so give it to the AI per enemy:** the same unit helped one pairing by 10 points and hurt another by 12. Unit lists work in `[matchup...]` tables and their `.tierN` subtables.
+  - **`army_cap` has a cliff:** 22 units 72 %, 18 units 39 %. Use it for rows that are far out, never to polish.
+  - **Two counters can cancel:** Pike Crews kill Flail Crawlers; screen the units together before shipping.
+  - **Pause the series before a build:** series pods that wait for the build hold its slots (`par.sh <job> 0`). A `--cpu 800m` build gets in; a 2-CPU one waits for ever.
+  - **Check the size of an uploaded file:** one `kjob.py put` left a 143-byte patch as 9 MB of padding on the share, and its pods failed on every retry.
+  - `rts/s70/cutrow.py` adds a skip line to a running job; `tab.py` and `md.py` print the tables.
+  - Adding a unit row shifts the type indices: three pinned hashes move (Game SkirmishDefaultHash and MissionAiMove, Scripting MissionBotAi, AI WaveCommit). Prove it by putting the old data/rules back once.
+  - **LFS art can be pushed from the cloud box now** (`git push` uploaded sprites and pictures); the bundle route through the laptop is not needed.
+  - New unit checklist: rules, sounds, Archive, sprites (tools/art), booklet hero, techs that list types, mission rewards, README counts, roster tests, duel fixtures, AI lists.
 - Session 69 lessons:
   - **Put settings back one at a time.** Nine variants that each returned one tier-4/5 setting to its tier-3 value (`mkk.py`) named the cause in one 30-minute screen; s66 had tried one lever.
   - **8-24 games are not a measurement:** Left Behind v Expedition read 65 % on 24 games and 77 % on 64. Use 64 to choose, 256 to report.
@@ -110,16 +119,4 @@ owner's checks. **No release tag exists for this code:** the owner tags `v1.0.0-
     finished pieces stay. With ~34 slots a 640-piece row screen takes ~4-5 h; plan 32 seeds a row and two biomes first.
   - **Agent worktree isolation was refused**; `git worktree add -b wp/<id> <dir> integ-sNN` by hand and name the directory in the brief.
   - **A stronger tier needs its ladder rows next to it** (again): L1t1 lifted the tier-1 Left Behind and broke 2 v 1 (96.9 -> 52.3).
-
-- Session 62 lessons:
-  - **Trace one game before screening levers:** the building count (18 v 10) pointed at the build order in one run; four blind lever screens in s61 had not.
-  - **Every strength change at one tier needs the ladder rows beside it** (n v n-1 and n+1 v n): a stronger tier 1 or 2 breaks the order quickly.
-  - **Count list lines times chunks before submitting** (s62f was submitted with --n 208 of 256; s62g ran the rest with an index offset).
-  - The Expedition's navy helps against the Directorate and costs against the Authority and the Left Behind: matchup-scoped build orders would
-    need per-tier matchup keys (not built).
-
-- Session 61 lessons:
-  - **Check a ROADMAP item against git before planning it:** M15-11 had been done for 11 sessions (`git log --grep` on its BACKLOG id found it).
-  - **Fresh-seed checks beat delta estimates:** s60's "~62-63" cells were 57-59 on 256 fresh games.
-  - A per-faction tier key can look like the cause (cap 10 < wave 12) and still not be it: screen before concluding; watch the ladder row too.
-  - Contact sheets from the shipped sheets: `scratch/s61/contact61.py` (reads the sprite manifests, recolours house paint, 8 facings + walk).
+- Lessons of sessions 61-62: docs/archive/HANDOFF_LESSONS_s61-s62.md.

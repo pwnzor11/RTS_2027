@@ -18,6 +18,19 @@ to leave.
 unlock = "open"
 
 [[entry]]
+id = "exp_lance_team"
+category = "Unit"
+faction = "expedition"
+title = "Lance Team"
+subtitle = "Guided anti-tank infantry"
+field_note = "LANDING PARTY 3 // TWO TANKS ON THE BEACH ROAD, NOW NONE. THREE BOXES LEFT. KEEP THEIR RIFLES OFF US. TELEX ENDS."
+body = '''
+A marine with a wire-guided missile in a white shipping box, the first thing off the boats that can stop a tank. The operator has to
+stand still and watch the shot home, so a Lance Team without marines around it does not last.
+'''
+unlock = "campaign:exp_06" # s70 (M21): draft, assumed - confirm
+
+[[entry]]
 id = "exp_pathfinder"
 category = "Unit"
 faction = "expedition"

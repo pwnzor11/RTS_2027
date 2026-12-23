@@ -998,3 +998,37 @@ cost = 1100  # (tune)
 prerequisites = ["exp_flight_deck"]
 ammo = 4  # (tune) D-156
 rearm_ticks = 200  # (tune) D-156
+
+# s70 (M21, D-440): the pilot four, vehicles. Numbers are drafts until the cluster rows are read (docs/balance/s70_session.md).
+
+[auth_autocannon_car]   # T2 anti-swarm: light wheeled car with a twin autocannon turret
+tier = 2
+speed = 28  # (tune) s70
+max_health = 200  # (tune) s70
+locomotion = "wheeled"
+turn_rate = 10  # (tune) s70
+armor = "light"
+sight = 6  # (tune) s70
+primary_weapon = "auth_autocannon"
+has_turret = true
+turret_turn_rate = 14  # (tune) s70
+crusher = false
+cost = 600  # (tune) s70
+prerequisites = ["auth_factory"]
+
+[dir_flail_crawler]   # T2 anti-swarm: a tracked crawler behind a spinning chain drum
+tier = 2
+faction = "directorate"
+tunnel_size = "M"
+speed = 16  # (tune) s70
+max_health = 420  # (tune) s70
+locomotion = "tracked"
+turn_rate = 8  # (tune) s70
+armor = "heavy"
+sight = 4  # (tune) s70
+primary_weapon = "dir_flail"
+has_turret = false
+turret_turn_rate = 0
+crusher = true
+cost = 750  # (tune) s70
+prerequisites = ["dir_assembly_bore"]

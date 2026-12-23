@@ -40,7 +40,7 @@ public sealed class S48Exp06Tests
         Assert.Equal(1, m.Def.Act);
         Assert.Equal("exp_02", m.Def.Next[0]);
         Assert.Equal("tern_point.map.toml", m.Def.MapFile);
-        Assert.Equal(new[] { "exp_hover_yard", "exp_glide_tank", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_gun_battery" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "exp_hover_yard", "exp_glide_tank", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_gun_battery", "exp_lance_team" }, m.Def.UnlocksOnWin);
         var bot = new MissionBot(m);
         Assert.Equal(1, bot.Count("exp_command_ship"));
         Assert.Equal(0, bot.Count("exp_landing_depot"));

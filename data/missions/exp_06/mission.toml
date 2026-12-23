@@ -22,7 +22,7 @@ locale = "locale.toml"
 tech = ["exp_pile_house", "exp_billet", "exp_marine", "exp_pillbox", "exp_beacon", "exp_anchorage", "exp_dredge_works", "exp_skimmer", "exp_tank_farm", "exp_up_composite_armour", "exp_up_deep_survey", "exp_up_fast_charging", "exp_up_vacuum_cores", "exp_up_veteran_drill"]
 
 [unlocks_on_win]
-tech = ["exp_hover_yard", "exp_glide_tank", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_gun_battery"]
+tech = ["exp_hover_yard", "exp_glide_tank", "exp_hoverlander", "exp_provision_store", "exp_plotting_room", "exp_gun_battery", "exp_lance_team"]
 
 [[players]]
 slot = 0

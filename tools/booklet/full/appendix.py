@@ -130,11 +130,11 @@ def _licence_lines():
 
 # ---- page 1: counter chart -----------------------------------------------------------------------------------------------
 CSS = """
-.ap-ct { width:100%; border-collapse:collapse; font-size:6.2pt; line-height:1.1; margin-top:4pt; }
+.ap-ct { width:100%; border-collapse:collapse; font-size:6.2pt; line-height:1.0; margin-top:2pt; }
 .ap-ct th { font-family:'TeX Gyre Heros Cn',sans-serif; font-size:5.8pt; letter-spacing:.06em; text-transform:uppercase;
             text-align:center; border-bottom:1pt solid var(--rule); padding:1pt 1pt; }
 .ap-ct th:first-child { text-align:left; }
-.ap-ct td { padding:.5pt 2pt; border-bottom:.3pt solid #c9bd9c; text-align:center; font-variant-numeric: tabular-nums; }
+.ap-ct td { padding:.2pt 2pt; border-bottom:.3pt solid #c9bd9c; text-align:center; font-variant-numeric: tabular-nums; }
 .ap-ct td.ap-lbl { text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:1.9in; }
 .ap-ct tr.ap-fac td { text-align:left; font-family:'TeX Gyre Heros Cn',sans-serif; font-weight:700; text-transform:uppercase;
                       letter-spacing:.08em; font-size:5.8pt; color:var(--olive-d); padding-top:2.5pt; border-bottom:.6pt solid var(--olive-d); }

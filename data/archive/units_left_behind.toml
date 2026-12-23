@@ -46,6 +46,19 @@ caravans answer everything: with whatever is left over. They are brave in a quie
 unlock = "campaign:lb_01" # M8-13 (tune)
 
 [[entry]]
+id = "lb_pike_crew"
+category = "Unit"
+faction = "left_behind"
+title = "Pike Crew"
+subtitle = "Pole-charge anti-armour"
+field_note = "CHALK BOARD // LONG POLE, SHORT FUSE. WALK UP, SAY THE NAME, PUSH. COME BACK WITH THE POLE."
+body = '''
+One of the convoy folk with a shaped charge on the end of a tent pole. It is the cheapest way anyone has found to stop a tank, and the
+closest. They need cover, dust or company to arrive at all; riflemen in the open finish them long before they reach the plate.
+'''
+unlock = "campaign:lb_06" # s70 (M21): draft, assumed - confirm
+
+[[entry]]
 id = "lb_tinker"
 category = "Unit"
 faction = "left_behind"

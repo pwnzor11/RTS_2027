@@ -4,6 +4,10 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
+- 🟡 Q-s70-1 · 2026-12-23 · The four new units: names, looks, numbers and Archive text (D-440). Recommendation: keep; check by playing (USER_CHECKS session 70).
+- 🟡 Q-s70-2 · 2026-12-23 · Where they unlock: after auth_02, dir_02, lb_06 and exp_06; mission AIs do not use them (D-441). Recommendation: keep.
+- ⚪ Q-s70-3 · 2026-12-23 · The other eight types of the proposal: (a) **after 1.0, once you have played the four**; (b) before 1.0; (c) not at all. They close gaps a human can use (only the Expedition finds submarines, only the
+  Authority finds burrowers), not gaps in the AI tables.
 Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep. **Confirmed by the owner in session 67 (D-418): all eleven as recommended.**
 - Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
 - Q-s66-2 · 2026-12-16 · M-19 refund rule: a building with a free unit pays at most its price less that unit's price on sale (`Simulation.SellRefund`). Recommendation: keep → D-407.

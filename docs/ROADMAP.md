@@ -458,3 +458,12 @@ Art pass, music/SFX, balance, installer.
 - [x] M20-06 256-game check of tiers 4-5 on the cluster (session 69: docs/balance/s69_session.md, D-437)
 - [ ] M20-07 The AI has no use for engineers, transports and scouts (17 types still never built)
 - [x] M20-08 The Left Behind at tiers 4-5: one late Dust Sail, a later Second Drift, the early swarm cap (session 69, B-09, D-436, D-437)
+
+## M21 · Session 70: four new units before 1.0 (D-440, D-441)
+- [x] M21-01 Rules for the pilot four; `roster_infantry` / `roster_vehicles` as AI data keys; old games identical with the units off
+- [x] M21-02 Unit lists per tier in the matchup tables; upgrades cover the new infantry
+- [x] M21-03 Archive entries, sounds, campaign rewards (auth_02, dir_02, lb_06, exp_06), README, duel fixtures
+- [x] M21-04 Sprites and Field Manual pictures
+- [x] M21-05 Each AI brings its unit where it counters; army caps at tiers 1-4; tiers 1-2 measured and in the band for the first time
+- [x] M21-06 Field Manual rebuilt (152 pages)
+- [ ] M21-07 The other eight types of the proposal (detectors, anti-ship, siege, base-buster): owner decision after playing the four

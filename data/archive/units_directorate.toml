@@ -112,6 +112,19 @@ A tracked vehicle bristling with horn speakers, carrying the Voice into the fiel
 unlock = "campaign:dir_01" # M8-13 (tune)
 
 [[entry]]
+id = "dir_flail_crawler"
+category = "Unit"
+faction = "directorate"
+title = "Flail Crawler"
+subtitle = "Close-range crowd breaker"
+field_note = "VOICE: \"THE FLOOR IS TO BE CLEARED. THE FLOOR IS ALWAYS CLEARED.\""
+body = '''
+A gallery sweeper sent up to the surface: a squat crawler that pushes a drum of chains and hammer heads ahead of it. Infantry that let it come
+close do not get a second chance; anything that can hit it from across the road has all the time it needs.
+'''
+unlock = "campaign:dir_02" # s70 (M21): draft, assumed - confirm
+
+[[entry]]
 id = "dir_reactor_crawler"
 category = "Unit"
 faction = "directorate"

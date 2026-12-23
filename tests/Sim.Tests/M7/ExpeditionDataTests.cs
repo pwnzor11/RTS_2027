@@ -28,7 +28,7 @@ public sealed class ExpeditionDataTests
         Assert.All(s.Infantry.Where(i => i.Id.StartsWith("exp_", StringComparison.Ordinal)), i => Assert.Equal(Faction.Expedition, i.Faction));
         Assert.All(s.Buildings.Where(b => b.Id.StartsWith("exp_", StringComparison.Ordinal)), b => Assert.Equal(Faction.Expedition, b.Faction));
         Assert.All(s.Upgrades.Where(u => u.Id.StartsWith("exp_", StringComparison.Ordinal)), u => Assert.Equal(Faction.Expedition, u.Faction));
-        Assert.Equal(5, s.Infantry.Count(i => i.Faction == Faction.Expedition));
+        Assert.Equal(6, s.Infantry.Count(i => i.Faction == Faction.Expedition));   // s70: + exp_lance_team
         Assert.Equal(22, s.Vehicles.Count(v => v.Faction == Faction.Expedition));   // 8 hover/land (s23 Q-80: +1 canister skiff) + 9 ships + 5 aircraft
         Assert.Equal(20, s.Buildings.Count(b => b.Faction == Faction.Expedition));
         Assert.Equal(8, s.Upgrades.Count(u => u.Faction == Faction.Expedition));

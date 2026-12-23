@@ -122,7 +122,7 @@ cost = 500  # (tune)
 build_time = 100  # (tune)
 prerequisites = []
 tier = 2
-effects = ["lb_fx_ash_wraps_scavenger", "lb_fx_ash_wraps_hook_runner", "lb_fx_ash_wraps_slinger", "lb_fx_ash_wraps_tinker", "lb_fx_ash_wraps_veilwalker", "lb_fx_ash_wraps_drifter_brute"]
+effects = ["lb_fx_ash_wraps_scavenger", "lb_fx_ash_wraps_hook_runner", "lb_fx_ash_wraps_slinger", "lb_fx_ash_wraps_pike_crew", "lb_fx_ash_wraps_tinker", "lb_fx_ash_wraps_veilwalker", "lb_fx_ash_wraps_drifter_brute"]
 
 [lb_up_quick_pack]
 faction = "left_behind"
@@ -194,7 +194,7 @@ cost = 1500  # (tune)
 build_time = 150  # (tune)
 prerequisites = []
 tier = 3
-effects = ["exp_fx_composite_skimmer", "exp_fx_composite_hoverlander", "exp_fx_composite_glide_tank", "exp_fx_composite_canister_skiff", "exp_fx_composite_sparker", "exp_fx_composite_repair_hover", "exp_fx_composite_survey_hover", "exp_fx_composite_barrage_lander", "exp_fx_composite_marine", "exp_fx_composite_pioneer", "exp_fx_composite_diver", "exp_fx_composite_pathfinder", "exp_fx_composite_ironbound"]
+effects = ["exp_fx_composite_skimmer", "exp_fx_composite_hoverlander", "exp_fx_composite_glide_tank", "exp_fx_composite_canister_skiff", "exp_fx_composite_sparker", "exp_fx_composite_repair_hover", "exp_fx_composite_survey_hover", "exp_fx_composite_barrage_lander", "exp_fx_composite_marine", "exp_fx_composite_lance_team", "exp_fx_composite_pioneer", "exp_fx_composite_diver", "exp_fx_composite_pathfinder", "exp_fx_composite_ironbound"]
 
 [exp_up_guided_shells]   # Guided Shells: heavier, longer guns
 faction = "expedition"

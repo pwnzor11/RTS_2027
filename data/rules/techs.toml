@@ -300,6 +300,13 @@ attr = "rad_resist_permille"
 value = 900
 
 [[effect]]
+id = "lb_fx_ash_wraps_pike_crew"
+op = "set"
+target = "lb_pike_crew"
+attr = "rad_resist_permille"
+value = 900
+
+[[effect]]
 id = "lb_fx_ash_wraps_tinker"
 op = "set"
 target = "lb_tinker"
@@ -474,6 +481,13 @@ value = 1150
 id = "exp_fx_composite_marine"
 op = "mul"
 target = "exp_marine"
+attr = "max_health"
+value = 1150
+
+[[effect]]
+id = "exp_fx_composite_lance_team"
+op = "mul"
+target = "exp_lance_team"
 attr = "max_health"
 value = 1150
 

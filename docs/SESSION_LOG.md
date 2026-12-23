@@ -1155,3 +1155,13 @@ docs/balance/s69_session.md.
 **Decisions:** D-436..D-438. **Questions:** Q-s68-2 (now with numbers), Q-s69-1.
 **Helpers:** none. **Problems / notes:** about 13 700 games on 7 Pis and prince in 4.5 h; huntsman has been off the network since 2026-12-20; the laptop link dropped for about 1.5 h (the jobs ran on).
 **Next session should:** HANDOFF "Start here".
+
+## Session 70 · 2026-12-23 (four new units; tiers 1-2 in the band for the first time)
+**Outcome:** the pilot four are in: Autocannon Car, Flail Crawler, Pike Crew, Lance Team, with sprites, Archive entries, sounds, campaign rewards and Field Manual pages (M21-01..06). Each AI buys its unit only where it
+counters. The first measurement of all five tiers found tier 1 far out (Directorate 1 won 98 % v Expedition 1); army caps per pairing fixed it. Final table: all 30 pairings of tiers 1-5 between 38 and 62 % over
+Rust Belt and Glass Coast, all 16 ladder steps in order. Twelve rows on other maps and layout 2 got their own caps.
+Checks: suites on the cluster (Sim 2176, Scripting 1739 after one re-pin, AI 572, Tools 188, Net 203, Llm 237 passed; Game 3011 passed, 27 art and sound tests need LFS files); campaign walks 240 rows, tiers 1-3 all won; Windows CI on the branch;
+docs/balance/s70_session.md.
+**Decisions:** D-440..D-442. **Questions:** Q-s70-1..3.
+**Helpers:** none. **Problems / notes:** about 28 000 games in 9 h on 7 Pis and prince; huntsman still offline; LFS files pushed from the cloud box worked for the first time.
+**Next session should:** HANDOFF "Start here".

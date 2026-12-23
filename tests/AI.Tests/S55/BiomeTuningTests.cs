@@ -51,7 +51,7 @@ public class BiomeTuningTests
             "[matchup.layout2.directorate.left_behind]\narmy_before_tech = 12\nadapt_cash = 900\nbore_max = 1\nvehicle_bag = [\"a\"]\n" +
             "[matchup.layout2.mountains.authority.directorate]\narmy_before_adapt = 5\nadapt_max_production = 4\ntier2_gate_tick = 1800\nadapt_build = 1\n" +
             "adapt_rich_cash = 2000\nadapt_rich_max = 3\nbore_army = 2\nbore_gap_ticks = 600\nbore_dig_short = 9\nbore_sites = 2\nbore_min_cash = 50\n" +
-            "infantry_bag = [\"x\"]\ninfantry_tier2 = [\"y\"]\nvehicle_tier2 = [\"z\"]\nvehicle_tier3 = [\"w\"]\nnaval_min_tier = 2\nnaval_cruisers = 3\nnaval_carriers = 1\nnaval_minelayers = 2\nnaval_return_pct = 50");
+            "infantry_bag = [\"x\"]\ninfantry_tier2 = [\"y\"]\nvehicle_tier2 = [\"z\"]\nvehicle_tier3 = [\"w\"]\nroster_infantry = [\"ri\"]\nroster_vehicles = [\"rv\"]\nnaval_min_tier = 2\nnaval_cruisers = 3\nnaval_carriers = 1\nnaval_minelayers = 2\nnaval_return_pct = 50");
         MatchupOverride lay = k.Matchups.Single(m => m.Biome is null);
         Assert.Equal(12, lay.Tuning!.ArmyBeforeTech);
         Assert.Equal(900, lay.Tuning.AdaptCash);
@@ -63,6 +63,7 @@ public class BiomeTuningTests
         Assert.Equal((2, 600, 9, 2, 50), (p.BoreArmy!.Value, p.BoreGapTicks!.Value, p.BoreDigShort!.Value, p.BoreSites!.Value, p.BoreMinCash!.Value));
         Assert.Equal((2, 3, 1, 2, 50), (p.NavalMinTier!.Value, p.NavalCruisers!.Value, p.NavalCarriers!.Value, p.NavalMinelayers!.Value, p.NavalReturnPct!.Value));
         Assert.Equal(new[] { "x" }, p.InfantryBag); Assert.Equal(new[] { "y" }, p.InfantryTier2); Assert.Equal(new[] { "z" }, p.VehicleTier2); Assert.Equal(new[] { "w" }, p.VehicleTier3);
+        Assert.Equal(new[] { "ri" }, p.RosterInfantry); Assert.Equal(new[] { "rv" }, p.RosterVehicles);
     }
 
     [Theory]

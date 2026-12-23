@@ -40,6 +40,13 @@ color = "#E6E6DE"
 name = "white"
 palette_slot = 3
 
+[hero.auth_autocannon_car]
+faction = "authority"
+kind = "vehicle"
+script = "tools/art/build_vehicle.py"
+module = "tools/art/vehicles/auth_autocannon_car.py"
+status = "ok"
+
 [hero.auth_bomber]
 faction = "authority"
 kind = "vehicle"
@@ -307,6 +314,13 @@ faction = "directorate"
 kind = "vehicle"
 script = "tools/art/build_vehicle.py"
 module = "tools/art/vehicles/dir_dirigible.py"
+status = "ok"
+
+[hero.dir_flail_crawler]
+faction = "directorate"
+kind = "vehicle"
+script = "tools/art/build_vehicle.py"
+module = "tools/art/vehicles/dir_flail_crawler.py"
 status = "ok"
 
 [hero.dir_great_dirigible]
@@ -628,6 +642,13 @@ script = "tools/art/build_infantry.py"
 module = "tools/art/infantry/lb_hook_runner.py"
 status = "ok"
 
+[hero.lb_pike_crew]
+faction = "left_behind"
+kind = "infantry"
+script = "tools/art/build_infantry.py"
+module = "tools/art/infantry/lb_pike_crew.py"
+status = "ok"
+
 [hero.lb_scavenger]
 faction = "left_behind"
 kind = "infantry"
@@ -930,6 +951,13 @@ faction = "expedition"
 kind = "infantry"
 script = "tools/art/build_infantry.py"
 module = "tools/art/infantry/exp_ironbound.py"
+status = "ok"
+
+[hero.exp_lance_team]
+faction = "expedition"
+kind = "infantry"
+script = "tools/art/build_infantry.py"
+module = "tools/art/infantry/exp_lance_team.py"
 status = "ok"
 
 [hero.exp_marine]

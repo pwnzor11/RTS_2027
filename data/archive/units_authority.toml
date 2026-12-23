@@ -52,6 +52,19 @@ A wheeled scout with a pintle-mounted machine gun and a radio rack taller than t
 unlock = "open"
 
 [[entry]]
+id = "auth_autocannon_car"
+category = "Unit"
+faction = "authority"
+title = "Autocannon Car"
+subtitle = "Anti-infantry armoured car"
+field_note = "CAR 9 // CROWD AT THE CULVERT, ALL OF IT RUNNING. TWO DRUMS SPENT. SEND TWO MORE. STOP."
+body = '''
+A patrol car rebuilt around two feed-drum autocannon that were made to shoot at aircraft and never saw one. Against a rush of
+infantry nothing in the depot works faster. The plate is thin, and crews are taught to leave when they hear an engine heavier than theirs.
+'''
+unlock = "campaign:auth_02" # s70 (M21): draft, assumed - confirm
+
+[[entry]]
 id = "auth_tank"
 category = "Unit"
 faction = "authority"

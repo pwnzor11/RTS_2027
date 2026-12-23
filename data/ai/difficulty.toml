@@ -21,7 +21,7 @@
 #   shipped data leaves them at their defaults, so setting one is the only thing that changes play: retreat_ratio_pct, unit_reserve, grow_bags (follows
 #   respond_to_attacks), wave_reinforce_ticks, wave_search, army_before_tech, army_before_adapt, adapt_cash, adapt_max_production, tier2_gate_tick,
 #   bore_army, bore_gap_ticks, bore_dig_short, bore_sites, bore_min_cash, adapt_rich_max, infantry_bag, vehicle_bag, infantry_tier2, vehicle_tier2,
-#   vehicle_tier3, siege_commit_ratio, aa_needs_air, retreat_floor_pct, mopup_hunt. retreat_health_pct = 0 on every shipped tier: the health retreat
+#   vehicle_tier3, roster_infantry, roster_vehicles (s70: the roster_mix lists), siege_commit_ratio, aa_needs_air, retreat_floor_pct, mopup_hunt. retreat_health_pct = 0 on every shipped tier: the health retreat
 #   is off (only the Expedition keeps its built-in 40 percent floor). `harass` does nothing for Left Behind (it has no raiding party, so no
 #   harass_min_army either). A malformed file is an error, never ignored: the loader raises a RulesException naming this file and the key.
 # s44 (A-02, AI-04) NUMBERS STILL HELD IN CODE, keyed on the tier number (not data-driven; tuning them needs a code change): the Directorate tech hold at
@@ -304,12 +304,16 @@ adapt_build = 1
 # Its Sparker/Glide Tank spend lost to mass Conscripts there (Dir v Exp 77 % with F1); this table moves only that cell of the balance table
 # (docs/balance/s51_layout2.md). Layout 1 and every other pairing keep the [faction.expedition] keys above.
 [matchup.layout2.expedition.directorate]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]  # (tune) s70
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]  # (tune) s70
 naval_min_tier = 4  # (tune) s68 D-434: Drydock, Cruiser, Carrier and Minelayer at tiers 4-5; at 3 they cost the Expedition ~9 points (D-323)
 aa_needs_air = 1
 
 # S53 (D-357): on layout 2 the Expedition keeps at most 7 anti-air-only Sparkers (10 elsewhere) against an Authority until it sees aircraft.
 # Auth v Exp 56.1 -> 48.4 (seeds 65-128, l2ae) and 57.7 -> 49.8 (seeds 1-64, l2aed); docs/balance/s53_layout2.md.
 [matchup.layout2.expedition.authority]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]  # (tune) s70
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]  # (tune) s70
 naval_min_tier = 4  # (tune) s68 D-434: Drydock, Cruiser, Carrier and Minelayer at tiers 4-5; at 3 they cost the Expedition ~9 points (D-323)
 aa_cap_before_air = 7
 
@@ -390,12 +394,14 @@ build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig"
 expansion_tick = 6000
 
 [matchup.layout1.directorate.left_behind.tier4]
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck"]  # (tune) s70
 respond_to_attacks = 0
 
 [matchup.layout1.directorate.left_behind.tier5]
 respond_to_attacks = 0
 
 [matchup.layout1.left_behind.expedition.tier1]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
 grow_bags = 1
 build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_lookout", "lb_dynamo_rig", "lb_spike_nest"]
 
@@ -442,16 +448,20 @@ build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig"
 expansion_tick = 6000
 
 [matchup.layout2.directorate.left_behind.tier4]
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck"]  # (tune) s70
 respond_to_attacks = 0
 
 [matchup.layout2.directorate.left_behind.tier5]
 respond_to_attacks = 0
 
 [matchup.layout2.left_behind.expedition.tier1]
+army_cap = 29  # (tune) s70 map check
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
 grow_bags = 1
 build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_lookout", "lb_dynamo_rig", "lb_spike_nest"]
 
 [matchup.layout2.left_behind.expedition.tier2]
+army_cap = 32  # (tune) s70 map check
 expansion_tick = 6000
 
 [matchup.layout2.directorate.expedition.tier4]
@@ -463,24 +473,36 @@ respond_to_attacks = 0
 # S68 (D-434): the Expedition navy at tiers 4-5, skirmish only (matchup tables never reach a campaign mission). Not against the Left Behind: there it cost the
 # Expedition the row (Left Behind v Expedition 77 % with it, 65 % without; 24 games each).
 [matchup.layout1.expedition.authority]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]  # (tune) s70
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]  # (tune) s70
 naval_min_tier = 4
 
 [matchup.layout1.expedition.directorate]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]  # (tune) s70
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]  # (tune) s70
 naval_min_tier = 4
 
 [matchup.layout1.expedition.expedition]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]  # (tune) s70
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]  # (tune) s70
 naval_min_tier = 4
 
 [matchup.layout2.expedition.expedition]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]  # (tune) s70
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]  # (tune) s70
 naval_min_tier = 4
 
 # S69 (D-436, assumed - confirm): the Left Behind mirror at tier 5 without the extra production structures of adapt_build (only tier 5 has the flag; skirmish only). Its
 # yards have no army gate, so the flag put money into Muster and Garage Rigs during the first fights: 5 v 3 42 % with it, 64 % without (32 games). Not in the other pairings:
 # there it made the Left Behind far too strong (Directorate 5 v Left Behind 5 fell from about 50 % to 11 %). docs/balance/s69_session.md.
 [matchup.layout1.left_behind.left_behind]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]  # (tune) s70
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]  # (tune) s70
 adapt_build = 0
 
 [matchup.layout2.left_behind.left_behind]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]  # (tune) s70
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]  # (tune) s70
 adapt_build = 0
 
 # S69 (D-437, assumed - confirm): the Left Behind at tiers 4-5 against the Expedition keeps the early swarm cap its tier 3 has (D-186). Without it the Buggies and Scavengers
@@ -503,9 +525,199 @@ army_cap = 20
 army_cap_until_tick = 3600
 
 [matchup.layout1.left_behind.directorate.tier4]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]  # (tune) s70
 army_cap = 20
 army_cap_until_tick = 3600
 
 [matchup.layout2.left_behind.directorate.tier4]
+army_cap = 20  # (tune) s70 map check
+army_cap_until_tick = 6000  # (tune) s70 map check
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]  # (tune) s70
+
+# S70 (M21, D-441, assumed - confirm): the pilot four. Each AI brings its new unit only against what it counters (docs/balance/s70_session.md), on generator maps only, so the
+# campaign keeps the faction rows. The lists below are the built-in ones plus the new unit; a .tierN list without it takes it out again where it hurt: Pike Crews overran the
+# Authority and the Directorate at tiers 4-5, and they kill Flail Crawlers. Autocannon Car: not against the Directorate (rockets). Flail Crawler: not against tanks.
+# army_cap at tiers 1-2: the tier-1 Directorate massed Rocket Trucks (98 % v Expedition 1, 84 % v Authority 1, and it beat its own tier 2).
+[matchup.layout1.authority.authority.tier1]
+army_cap = 18
+
+[matchup.layout1.authority.authority]
+vehicle_bag = ["auth_tank", "auth_tank", "auth_tank", "auth_jeep", "auth_autocannon_car"]
+roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth_autocannon_car"]
+
+[matchup.layout1.authority.directorate.tier2]
+army_cap = 24
+
+[matchup.layout1.authority.directorate.tier4]
+army_cap = 36
+
+[matchup.layout1.authority.expedition.tier1]
+army_cap = 24
+
+[matchup.layout1.authority.expedition.tier3]
+army_cap = 34
+
+[matchup.layout1.authority.expedition]
+vehicle_bag = ["auth_tank", "auth_tank", "auth_tank", "auth_jeep", "auth_autocannon_car"]
+roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth_autocannon_car"]
+
+[matchup.layout1.authority.left_behind.tier1]
 army_cap = 20
-army_cap_until_tick = 3600
+
+[matchup.layout1.authority.left_behind]
+vehicle_bag = ["auth_tank", "auth_tank", "auth_tank", "auth_jeep", "auth_autocannon_car"]
+roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth_autocannon_car"]
+
+[matchup.layout1.directorate.authority.tier1]
+army_cap = 16
+
+[matchup.layout1.directorate.directorate.tier1]
+army_cap = 14
+
+[matchup.layout1.directorate.expedition.tier1]
+army_cap = 12
+
+[matchup.layout1.directorate.expedition.tier2]
+army_cap = 17
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck", "dir_flail_crawler"]
+
+[matchup.layout1.directorate.left_behind.tier1]
+army_cap = 14
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck"]
+
+[matchup.layout1.directorate.left_behind]
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck", "dir_flail_crawler"]
+roster_vehicles = ["dir_delver", "dir_ash_sower", "dir_landtrain", "dir_reactor_crawler", "dir_flail_crawler"]
+
+[matchup.layout1.expedition.left_behind]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]
+
+[matchup.layout1.left_behind.authority.tier4]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
+
+[matchup.layout1.left_behind.authority.tier5]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
+
+[matchup.layout1.left_behind.authority]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
+
+[matchup.layout1.left_behind.directorate.tier5]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
+
+[matchup.layout1.left_behind.directorate]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
+
+[matchup.layout1.left_behind.expedition]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
+
+[matchup.layout2.authority.authority.tier1]
+army_cap = 18
+
+[matchup.layout2.authority.authority]
+vehicle_bag = ["auth_tank", "auth_tank", "auth_tank", "auth_jeep", "auth_autocannon_car"]
+roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth_autocannon_car"]
+
+[matchup.layout2.authority.directorate.tier2]
+army_cap = 24
+
+[matchup.layout2.authority.directorate.tier4]
+army_cap = 36
+
+[matchup.layout2.authority.expedition.tier1]
+army_cap = 24
+
+[matchup.layout2.authority.expedition.tier3]
+army_cap = 34
+
+[matchup.layout2.authority.expedition]
+vehicle_bag = ["auth_tank", "auth_tank", "auth_tank", "auth_jeep", "auth_autocannon_car"]
+roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth_autocannon_car"]
+
+[matchup.layout2.authority.left_behind.tier1]
+army_cap = 20
+
+[matchup.layout2.authority.left_behind]
+vehicle_bag = ["auth_tank", "auth_tank", "auth_tank", "auth_jeep", "auth_autocannon_car"]
+roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth_autocannon_car"]
+
+[matchup.layout2.directorate.authority.tier1]
+army_cap = 11  # (tune) s70 map check
+
+[matchup.layout2.directorate.directorate.tier1]
+army_cap = 14
+
+[matchup.layout2.directorate.expedition.tier1]
+army_cap = 11  # (tune) s70 map check
+
+[matchup.layout2.directorate.expedition.tier2]
+army_cap = 17
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck", "dir_flail_crawler"]
+
+[matchup.layout2.directorate.left_behind.tier1]
+army_cap = 14
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck"]
+
+[matchup.layout2.directorate.left_behind]
+vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck", "dir_flail_crawler"]
+roster_vehicles = ["dir_delver", "dir_ash_sower", "dir_landtrain", "dir_reactor_crawler", "dir_flail_crawler"]
+
+[matchup.layout2.expedition.left_behind]
+infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]
+roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]
+
+[matchup.layout2.left_behind.authority.tier4]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
+
+[matchup.layout2.left_behind.authority.tier5]
+army_cap = 20  # (tune) s70 map check
+army_cap_until_tick = 2000  # (tune) s70 map check
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
+
+[matchup.layout2.left_behind.authority]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
+
+[matchup.layout2.left_behind.directorate.tier5]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
+
+[matchup.layout2.left_behind.directorate]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
+
+[matchup.layout2.left_behind.expedition]
+infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runner", "lb_scavenger", "lb_pike_crew"]
+roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
+
+# S70 (D-441, assumed - confirm): map checks after the main table. Second layout: the Left Behind's early swarm is held longer, the tier-1 Directorate smaller. Ash Plains and
+# Mountains (first layout): the low tiers there, and Directorate 3 v Expedition 3 (73-81 % without the cap). docs/balance/s70_session.md section 5.
+[matchup.layout2.left_behind.expedition.tier3]
+army_cap = 20  # (tune) s70 map check
+army_cap_until_tick = 6000  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.authority.expedition.tier1]
+army_cap = 30  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.left_behind.expedition.tier1]
+army_cap = 36  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.directorate.left_behind.tier1]
+army_cap = 16  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.left_behind.authority.tier2]
+army_cap = 30  # (tune) s70 map check
+
+[matchup.layout1.ash_plains.directorate.expedition.tier3]
+army_cap = 26  # (tune) s70 map check
+
+[matchup.layout1.mountains.directorate.expedition.tier3]
+army_cap = 26  # (tune) s70 map check

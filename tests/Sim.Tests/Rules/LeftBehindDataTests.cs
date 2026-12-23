@@ -60,7 +60,7 @@ public sealed class LeftBehindDataTests
     {
         SimRules s = LoadReal();
 
-        Assert.Equal(6, s.Infantry.Count(i => i.Faction == Faction.LeftBehind));
+        Assert.Equal(7, s.Infantry.Count(i => i.Faction == Faction.LeftBehind));   // design 06 §5 lists 6; s70: + lb_pike_crew
         Assert.Equal(9, s.Vehicles.Count(v => v.Faction == Faction.LeftBehind && !IsAir(v)));
         Assert.Equal(2, s.Vehicles.Count(v => v.Faction == Faction.LeftBehind && IsAir(v)));
         Assert.Equal(13 + 1 + 1, s.Buildings.Count(b => b.Faction == Faction.LeftBehind));   // design 06 §5 lists 13 structures plus the superweapon (the brief's "12" miscounts), plus the SUP-3 still rig

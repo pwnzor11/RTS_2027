@@ -116,3 +116,93 @@ budget = 8000
 min = 0
 max = 900
 why = "s68 D-432: the powered suit trades well with tanks"
+
+# s70 (M21, D-440): what each pilot unit is for, and what stops it.
+
+[[duel]]
+a = "auth_autocannon_car"
+b = "lb_scavenger"
+budget = 8000
+min = 400
+max = 1000
+why = "the Autocannon Car breaks a Scavenger swarm"
+
+[[duel]]
+a = "auth_autocannon_car"
+b = "dir_conscript"
+budget = 8000
+min = 400
+max = 1000
+why = "the Autocannon Car breaks a Conscript swarm"
+
+[[duel]]
+a = "auth_autocannon_car"
+b = "lb_harpoon_wagon"
+budget = 8000
+min = -1000
+max = -200
+why = "anti-armour stops the Autocannon Car"
+
+[[duel]]
+a = "auth_autocannon_car"
+b = "dir_rocket_truck"
+budget = 8000
+min = -1000
+max = -200
+why = "rockets stop the Autocannon Car"
+
+[[duel]]
+a = "dir_flail_crawler"
+b = "exp_marine"
+budget = 8000
+min = 400
+max = 1000
+why = "the Flail Crawler breaks Marines up close"
+
+[[duel]]
+a = "dir_flail_crawler"
+b = "lb_scavenger"
+budget = 8000
+min = 400
+max = 1000
+why = "the Flail Crawler breaks a Scavenger swarm"
+
+[[duel]]
+a = "dir_flail_crawler"
+b = "auth_tank"
+budget = 8000
+min = -1000
+max = -300
+why = "tanks stop the Flail Crawler before it arrives"
+
+[[duel]]
+a = "lb_pike_crew"
+b = "auth_tank"
+budget = 8000
+min = 200
+max = 1000
+why = "tier-1 anti-armour for the Left Behind"
+
+[[duel]]
+a = "lb_pike_crew"
+b = "auth_rifleman"
+budget = 8000
+min = -1000
+max = -300
+why = "rifles stop the Pike Crew"
+
+[[duel]]
+a = "exp_lance_team"
+b = "auth_tank"
+budget = 8000
+min = 300
+max = 1000
+why = "tier-1 anti-armour for the Expedition"
+
+[[duel]]
+a = "exp_lance_team"
+b = "dir_conscript"
+budget = 8000
+min = -1000
+max = -200
+why = "a swarm stops the Lance Team"
