@@ -40,6 +40,13 @@ color = "#E6E6DE"
 name = "white"
 palette_slot = 3
 
+[hero.auth_flak_halftrack]
+faction = "authority"
+kind = "vehicle"
+script = "tools/art/build_vehicle.py"
+module = "tools/art/vehicles/auth_flak_halftrack.py"
+status = "ok"
+
 [hero.auth_autocannon_car]
 faction = "authority"
 kind = "vehicle"
@@ -246,6 +253,13 @@ script = "tools/art/build_structure.py"
 module = "tools/art/structures/auth_searchlight.py"
 status = "ok"
 
+[hero.auth_shore_battery]
+faction = "authority"
+kind = "building"
+script = "tools/art/build_structure.py"
+module = "tools/art/structures/auth_shore_battery.py"
+status = "ok"
+
 [hero.auth_seismograph]
 faction = "authority"
 kind = "building"
@@ -321,6 +335,13 @@ faction = "directorate"
 kind = "vehicle"
 script = "tools/art/build_vehicle.py"
 module = "tools/art/vehicles/dir_flail_crawler.py"
+status = "ok"
+
+[hero.dir_storm_dirigible]
+faction = "directorate"
+kind = "vehicle"
+script = "tools/art/build_vehicle.py"
+module = "tools/art/vehicles/dir_storm_dirigible.py"
 status = "ok"
 
 [hero.dir_great_dirigible]
@@ -472,6 +493,13 @@ script = "tools/art/build_structure.py"
 module = "tools/art/structures/dir_isotope_works.py"
 status = "ok"
 
+[hero.dir_listening_gallery]
+faction = "directorate"
+kind = "building"
+script = "tools/art/build_structure.py"
+module = "tools/art/structures/dir_listening_gallery.py"
+status = "ok"
+
 [hero.dir_mast]
 faction = "directorate"
 kind = "building"
@@ -606,6 +634,14 @@ script = "tools/art/build_vehicle.py"
 module = "tools/art/vehicles/lb_organ.py"
 status = "ok"
 
+[hero.lb_long_sling_packed]
+faction = "left_behind"
+kind = "vehicle"
+script = "tools/art/build_vehicle.py"
+module = "tools/art/vehicles/lb_long_sling_packed.py"
+status = "ok"
+pilot = true
+
 [hero.lb_rolling_fort]
 faction = "left_behind"
 kind = "vehicle"
@@ -692,6 +728,13 @@ script = "tools/art/build_structure.py"
 module = "tools/art/structures/lb_dynamo_rig.py"
 status = "ok"
 
+[hero.lb_dowser_mast]
+faction = "left_behind"
+kind = "building"
+script = "tools/art/build_structure.py"
+module = "tools/art/structures/lb_dowser_mast.py"
+status = "ok"
+
 [hero.lb_flak_net]
 faction = "left_behind"
 kind = "building"
@@ -711,6 +754,13 @@ faction = "left_behind"
 kind = "building"
 script = "tools/art/build_structure.py"
 module = "tools/art/structures/lb_harpoon_post.py"
+status = "ok"
+
+[hero.lb_long_sling]
+faction = "left_behind"
+kind = "building"
+script = "tools/art/build_structure.py"
+module = "tools/art/structures/lb_long_sling.py"
 status = "ok"
 
 [hero.lb_lookout]
@@ -832,6 +882,13 @@ faction = "expedition"
 kind = "vehicle"
 script = "tools/art/build_vehicle.py"
 module = "tools/art/vehicles/exp_destroyer.py"
+status = "ok"
+
+[hero.exp_breacher]
+faction = "expedition"
+kind = "vehicle"
+script = "tools/art/build_vehicle.py"
+module = "tools/art/vehicles/exp_breacher.py"
 status = "ok"
 
 [hero.exp_glide_tank]
@@ -1052,6 +1109,13 @@ script = "tools/art/build_structure.py"
 module = "tools/art/structures/exp_landing_depot.py"
 status = "ok"
 pilot = true
+
+[hero.exp_geophone]
+faction = "expedition"
+kind = "building"
+script = "tools/art/build_structure.py"
+module = "tools/art/structures/exp_geophone.py"
+status = "ok"
 
 [hero.exp_picket]
 faction = "expedition"
