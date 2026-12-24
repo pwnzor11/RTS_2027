@@ -27,7 +27,7 @@ next = "auth_12"
 locale = "locale.toml"
 
 [starts_with]
-tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_autocannon_car", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps"]
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_autocannon_car", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps", "auth_flak_halftrack", "auth_shore_battery"]
 
 [unlocks_on_win]
 # Design 22 section 3.1: the same Q5 (b) upgrade as auth_11.
@@ -40,7 +40,7 @@ role = "human"
 team = 0
 cash = 0
 # Only these may be built (production chain prerequisites still apply). Nothing can be built here: no yard.
-tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_autocannon_car", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps"]
+tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_jeep", "auth_autocannon_car", "auth_wall", "auth_turret", "auth_factory", "auth_tank", "auth_engineer", "auth_ration_hall", "auth_engineering", "auth_searchlight", "auth_decon_truck", "auth_marksman", "auth_carrier", "auth_rocketeer", "auth_scraper", "auth_silo", "auth_seismograph", "auth_seismic_mortar", "auth_blockhouse", "auth_foam_truck", "auth_grouting", "auth_signals_hq", "auth_howitzer", "auth_bulwark", "auth_gate", "auth_flak", "auth_airfield", "auth_interceptor", "auth_bomber", "auth_up_composite_armour", "auth_up_convoy_drill", "auth_up_flak_vests", "auth_up_sodium_lamps", "auth_flak_halftrack", "auth_shore_battery"]
 
 [[players]]
 slot = 1

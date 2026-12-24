@@ -24,7 +24,7 @@ tech = ["lb_mother_rig", "lb_dynamo_rig", "lb_muster_rig", "lb_yard", "lb_scaven
 
 # D-337 Q4: the Tow hauls packed rigs (used from lb_08 on). Q5 (b): the Ash Wraps upgrade is this mission's reward (not yet moved from the earlier lists).
 [unlocks_on_win]
-tech = ["lb_tow", "lb_up_ash_wraps"]
+tech = ["lb_tow", "lb_up_ash_wraps", "lb_dowser_mast"]
 
 [[players]]
 slot = 0

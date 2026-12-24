@@ -125,6 +125,19 @@ close do not get a second chance; anything that can hit it from across the road 
 unlock = "campaign:dir_02" # s70 (M21): draft, assumed - confirm
 
 [[entry]]
+id = "dir_storm_dirigible"
+category = "Unit"
+faction = "directorate"
+title = "Storm Dirigible"
+subtitle = "Airship with depth charges"
+field_note = "VOICE: \"THE SEA HAS A FLOOR. WHAT RESTS ON IT CAN BE REACHED.\""
+body = '''
+A grey airship with a listening bell on a long cable and a rack of drums set to go off deep. It drifts over a fleet that thought itself out of reach,
+hears what is under the keels, and lets go. The drums are useless against anything on land, and anything that can shoot at the sky will bring it down.
+'''
+unlock = "campaign:dir_03" # s71 (M22): draft, assumed - confirm
+
+[[entry]]
 id = "dir_reactor_crawler"
 category = "Unit"
 faction = "directorate"

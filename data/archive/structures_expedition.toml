@@ -201,6 +201,19 @@ A buoy anchored offshore with a sonar array, a cable to the shore and a crew of 
 unlock = "campaign:exp_01" # M8-13 (tune)
 
 [[entry]]
+id = "exp_geophone"
+category = "Structure"
+faction = "expedition"
+title = "Geophone Post"
+subtitle = "Burrower alarm"
+field_note = "POST 6 // GROUND NOISE, BEARING NORTH, GETTING LOUDER. IT IS NOT THE GENERATOR. TELEX ENDS."
+body = '''
+A steel spike driven to bedrock with a white box on top and a rating who has been told not to walk about. It hears a tunnelling machine well before the
+floor of the mess tent does. The first beachheads were lost from underneath; no landing plan has gone without a box of these since.
+'''
+unlock = "campaign:exp_06" # s71 (M22): draft, assumed - confirm
+
+[[entry]]
 id = "exp_sam"
 category = "Structure"
 faction = "expedition"

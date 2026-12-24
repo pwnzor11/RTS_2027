@@ -188,6 +188,19 @@ A sandbagged ring around a quick-firing gun pointed at the sky. It exists becaus
 unlock = "open"
 
 [[entry]]
+id = "auth_shore_battery"
+category = "Structure"
+faction = "authority"
+title = "Shore Battery"
+subtitle = "Coastal gun and sonar"
+field_note = "BATTERY 2 // TWO CONTACTS, ONE OF THEM UNDER. FIRED ON THE SOUND. OIL ON THE WATER. STOP."
+body = '''
+A naval rifle in a concrete ring with a hydrophone cable run out past the breakwater. The cable hears a hull whether it floats or not, and the gun
+is laid on what the cable hears. It was sighted for the water and nothing else: land it does not even turn to look at. Place it where it can see the sea.
+'''
+unlock = "campaign:auth_10" # s71 (M22): draft, assumed - confirm
+
+[[entry]]
 id = "auth_airfield"
 category = "Structure"
 faction = "authority"

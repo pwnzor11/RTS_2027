@@ -27,9 +27,9 @@ skirmish against AI. Windows only; free software (GPL v3).
 This is version 1.0 (build version 1.0.0). It has four factions, a campaign for each, skirmish against AI, LAN play
 and the Field Manual. The [release notes](docs/RELEASE_NOTES_1.0.md) list what is in 1.0 and the known issues.
 
-**The game:** four playable factions with 81 units (infantry, vehicles, ships and aircraft), 72 structures and
+**The game:** four playable factions with 85 units (infantry, vehicles, ships and aircraft), 77 structures and
 28 upgrades between them. A tutorial and a campaign of 12 missions for each faction (two of them with an alternative
-mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 251-entry Archive,
+mission). Four map biomes in three sizes (64, 96 and 128 cells square), five AI difficulty tiers, a 260-entry Archive,
 three veterancy ranks and a supply cap of 200. Nearly 5,000 automated tests guard the simulation, the AI, the data files,
 the scripting and the tools.
 
@@ -173,7 +173,7 @@ All four are playable in skirmish and have their own campaign. They are built to
 | Movement | Roads, ramps, heavy tracks | Burrowing and tunnel networks | Wheels, sails, rotors | Sea, shallows, hover and air |
 | Strong at | Holding ground, armour, artillery, air | Swarms, surprise, radiation | Mobility, raids, income from wrecks | Naval power, air, accurate light units |
 | Weak at | Slow to move and rebuild | Fragile, short range | Light armour, no hardened walls | Inland, cost, low numbers, a raidable supply line |
-| Units / structures / upgrades | 16 / 18 / 7 | 19 / 19 / 7 | 18 / 15 / 6 | 28 / 20 / 8 |
+| Units / structures / upgrades | 17 / 19 / 7 | 20 / 20 / 7 | 19 / 17 / 6 | 29 / 21 / 8 |
 
 (See [The world](#the-world) above for who each faction is.)
 
@@ -241,11 +241,13 @@ Transports carry infantry across hostile ground.
 
 The Directorate lives under the map. Units enter a Hatch or Bore Head and come out of any other entrance on their
 network, and a Bore digs new entrances. Only the surface entrances can be hit; the Authority's Seismograph and Seismic
-Mortar exist to find and punish tunnels.
+Mortar exist to find and punish tunnels. The Left Behind's Dowser Mast and the Expedition's Geophone Post hear burrowing machines
+too, and the Directorate's own Listening Gallery hears burrowers, submarines and stealthed soldiers while it has power.
 
 ### Rigs and salvage (Left Behind)
 
-The Left Behind base is made of rigs that pack into slow vehicles and unpack somewhere else (press K). Destroyed
+The Left Behind base is made of rigs that pack into slow vehicles and unpack somewhere else (press K). The Long Sling Rig is a siege gun on the same principle: it can only
+fire while it stands unpacked. Destroyed
 vehicles and structures of any side leave wrecks for about a minute, and Salvage Haulers and Tinkers turn them into
 credits, so they do well where the fighting is.
 
@@ -275,6 +277,7 @@ Names are the in-game names. Cost is in credits; tier is the tech tier that unlo
 | Scraper | 700 | 1 | Armoured ashfall harvester |
 | Scout Car | 350 | 1 | Light recon vehicle |
 | Autocannon Car | 600 | 2 | Anti-infantry armoured car |
+| Flak Half-track | 550 | 2 | Mobile anti-air gun |
 | Heavy Tank | 800 | 1 | Main battle armour |
 | Decontamination Truck | 400 | 2 | Clean-up and ground restoration |
 | Sealed Carrier | 700 | 2 | Ashfall-proof transport |
@@ -300,6 +303,7 @@ Names are the in-game names. Cost is in credits; tier is the tech tier that unlo
 | Blockhouse | 300 | 1 | Garrison strongpoint |
 | Searchlight Tower | 300 | 2 | Anti-Blackout and night watch |
 | Flak Emplacement | 400 | 2 | Anti-air gun |
+| Shore Battery | 650 | 2 | Coastal gun and sonar |
 | Engineering Works | 500 | 2 | Research and standards bureau (tier 2 gate) |
 | Airfield | 2000 | 2 | Aircraft production |
 | Signals Headquarters | 2500 | 3 | Command and communications centre (tier 3 gate) |
@@ -332,6 +336,7 @@ Upgrades: Foundation Grouting, Composite Armour, Convoy Drill, Flak Vests, Signa
 | Reactor Crawler | 1500 | 3 | Heavy radiation vehicle |
 | Land-Train | 2000 | 3 | Mobile command and rail gun |
 | Great Dirigible | 600 | 3 | Heavy radiation bomber |
+| Storm Dirigible | 900 | 3 | Airship with depth charges |
 
 | Structures | Cost | Tier | Role |
 |---|---|---|---|
@@ -349,6 +354,7 @@ Upgrades: Foundation Grouting, Composite Armour, Convoy Drill, Flak Vests, Signa
 | Redoubt | 300 | 1 | Garrison strongpoint |
 | Radiation Mortar | 700 | 2 | Area denial battery |
 | Broadcast Mast | 400 | 2 | Static Broadcast tower |
+| Listening Gallery | 450 | 2 | Detector for the hidden |
 | Isotope Works | 800 | 2 | Research and weapons laboratory (tier 2 gate) |
 | Mooring Tower | 1200 | 2 | Dirigible dock |
 | Committee Chamber | 2500 | 3 | Tier 3 seat of government (tier 3 gate) |
@@ -377,6 +383,7 @@ Upgrades: Blackout Canisters, Fervour, Hot Cores, Lead Lining, Mass Conscription
 | Tow Truck | 600 | 2 | Transport and rig-tow |
 | Dust Sail | 600 | 2 | Wind-rigged screen |
 | Rolling Fort | 1400 | 3 | The caravans' heavy |
+| Long Sling Rig | 1000 | 3 | Siege gun; unpacks to fire |
 | Rotor | 1000 | 3 | Autogyro gunship |
 | Kite | 500 | 3 | One-use glider bomber |
 | Packed Rig | 1500 | 1 | Not built: the start-kit form of a rig |
@@ -396,6 +403,7 @@ Upgrades: Blackout Canisters, Fervour, Hot Cores, Lead Lining, Mass Conscription
 | Spike Nest | Basic defence |
 | Harpoon Post | Anti-armour emplacement |
 | Flak Net | Anti-air emplacement |
+| Dowser Mast | Finds what is under you |
 | Scrap Wall | Cheap barrier |
 | The Second Drift | Superweapon |
 
@@ -421,6 +429,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 | Mender | 550 | 2 | Field repair hover |
 | Grapeshot | 650 | 2 | Hover anti-infantry |
 | Barrage Lander | 1100 | 3 | Tracked rocket artillery |
+| Breacher | 1000 | 3 | Hover demolition vehicle |
 | Patrol Launch | 300 | 1 | Light scout boat |
 | Landing Craft | 500 | 1 | Beachable transport |
 | Supply Tender | 1500 | 1 | Not built: spawned by home shipments |
@@ -454,6 +463,7 @@ Upgrades: Scrap Plate, Ash Wraps, Quick Pack, Grapple Hooks, Salvage Rights, Pat
 | Flight Deck | Airfield and pads |
 | Gun Battery | Coastal artillery |
 | Sonar Picket | Submarine detection post |
+| Geophone Post | Burrower alarm |
 | SAM Mount | Surface-to-air battery |
 | Core Hall | Valve-computer research hall (tier 3 gate) |
 | Drydock | Unlocks the Cruiser and Carrier |
@@ -519,7 +529,7 @@ Every key can be rebound in Settings; **F1** or **?** lists them in game.
 
 ## The Archive
 
-An in-game encyclopaedia with 251 entries on history, the four factions, their units, structures and upgrades, the
+An in-game encyclopaedia with 260 entries on history, the four factions, their units, structures and upgrades, the
 technology and the leaders. Entries unlock as you play (some are open from the start), so it is safe to open without reading ahead.
 
 ---
