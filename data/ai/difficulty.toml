@@ -18,7 +18,7 @@
 #                           4, 5, 8, 10, 12 by tier; the shipped tier tables set these same numbers). Higher = builds earlier.
 #   build_repertoire        structure ids in build order (recruit: its fixed order; empty = the faction's built-in order)
 # s44 (A-02, AI-05) KEYS NOT SET BY ANY SHIPPED TIER OR FACTION: each is read by the AI code and kept as a tuning lever (tests and `ai match` use them); the
-#   shipped data leaves them at their defaults, so setting one is the only thing that changes play: retreat_ratio_pct, unit_reserve, grow_bags (follows
+#   shipped data leaves them at their defaults, so setting one is the only thing that changes play: retreat_ratio_pct, unit_reserve (s72: two Zoned tables set it), grow_bags (follows
 #   respond_to_attacks), wave_reinforce_ticks, wave_search, army_before_tech, army_before_adapt, adapt_cash, adapt_max_production, tier2_gate_tick,
 #   bore_army, bore_gap_ticks, bore_dig_short, bore_sites, bore_min_cash, adapt_rich_max, infantry_bag, vehicle_bag, infantry_tier2, vehicle_tier2,
 #   vehicle_tier3, roster_infantry, roster_vehicles (s70: the roster_mix lists), siege_commit_ratio, aa_needs_air, retreat_floor_pct, mopup_hunt. retreat_health_pct = 0 on every shipped tier: the health retreat
@@ -430,6 +430,7 @@ build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig"
 expansion_tick = 6000
 
 [matchup.layout2.directorate.authority.tier4]
+roster_mix = 0  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 respond_to_attacks = 0
 
 [matchup.layout2.directorate.authority.tier5]
@@ -533,9 +534,9 @@ army_cap = 20
 army_cap_until_tick = 3600
 
 [matchup.layout2.left_behind.expedition.tier4]
+army_cap = 28  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap_until_tick = 3100  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 field_gun_max = 1  # s71 M22
-army_cap = 20
-army_cap_until_tick = 3600
 
 [matchup.layout2.left_behind.expedition.tier5]
 field_gun_max = 1  # s71 M22
@@ -701,6 +702,8 @@ infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]
 roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]
 
 [matchup.layout2.left_behind.authority.tier4]
+army_cap = 20  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap_until_tick = 2700  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 
 [matchup.layout2.left_behind.authority.tier5]
@@ -714,6 +717,8 @@ infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runne
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
 
 [matchup.layout2.left_behind.directorate.tier5]
+army_cap = 20  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap_until_tick = 4000  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -728,8 +733,8 @@ roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_c
 # S70 (D-441, assumed - confirm): map checks after the main table. Second layout: the Left Behind's early swarm is held longer, the tier-1 Directorate smaller. Ash Plains and
 # Mountains (first layout): the low tiers there, and Directorate 3 v Expedition 3 (73-81 % without the cap). docs/balance/s70_session.md section 5.
 [matchup.layout2.left_behind.expedition.tier3]
-army_cap = 20  # (tune) s70 map check
-army_cap_until_tick = 6000  # (tune) s70 map check
+army_cap = 20  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap_until_tick = 4500  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 
 [matchup.layout1.ash_plains.authority.expedition.tier1]
 army_cap = 30  # (tune) s70 map check
@@ -766,6 +771,7 @@ extra_structures = ["auth_shore_battery"]  # s71 M22
 mobile_aa_max = 1  # s71 M22
 
 [matchup.layout2.authority.expedition.tier4]
+unit_reserve = 1700  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 extra_structures = ["auth_shore_battery"]  # s71 M22
 mobile_aa_max = 1  # s71 M22
 
@@ -779,6 +785,7 @@ extra_structures = ["auth_shore_battery"]  # s71 M22
 extra_structures = ["auth_shore_battery"]  # s71 M22
 
 [matchup.layout2.authority.expedition.tier5]
+unit_reserve = 2000  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 extra_structures = ["auth_shore_battery"]  # s71 M22
 
 [matchup.layout1.directorate.expedition.tier3]
@@ -786,6 +793,7 @@ fleet_hunter_max = 1  # s71 M22
 extra_structures = ["dir_listening_gallery"]  # s71 M22
 
 [matchup.layout2.directorate.expedition.tier3]
+army_cap = 32  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 fleet_hunter_max = 1  # s71 M22
 extra_structures = ["dir_listening_gallery"]  # s71 M22
 
