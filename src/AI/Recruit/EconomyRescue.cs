@@ -119,17 +119,35 @@ internal sealed class EconomyRescue
         if (_harv < 0 || _refinery < 0) return;
         int funds = k.Hud.Cash + k.Hud.Stored;
         int unpaid = -1;   // S15: credits still owed on a harvester that is in the queue but stalled for lack of money
+        // S73 (M23-03b): over the supply cap the harvester cannot be queued or finished, however much money there is
+        bool haveRefinery = k.BuildingCount[_refinery] > 0;
+        bool blocked = haveRefinery && SupplyBlocks(k, _harv);
         foreach (QueueItemView it in k.Queue(ProductionCategory.Vehicle).Items)
             if (it.TypeIndex == _harv)
             {
-                if (!it.Stalled) return;   // already bought and being built
+                if (!it.Stalled)
+                {
+                    if (blocked) Saving = false;   // waiting for supply: let normal play go on
+                    return;   // already bought and being built
+                }
                 unpaid = (int)((long)rules.Vehicles[_harv].Cost * (1000 - it.ProgressPermille) / 1000);
             }
         // a refinery brings a free harvester; with one standing a harvester is bought at the factory
-        int need = unpaid >= 0 ? unpaid : k.BuildingCount[_refinery] > 0 ? rules.Vehicles[_harv].Cost : rules.Buildings[_refinery].Cost;
+        int need = unpaid >= 0 ? unpaid : haveRefinery ? rules.Vehicles[_harv].Cost : rules.Buildings[_refinery].Cost;
         // s24 D-242: nothing to save for when the thing cannot be bought at all (the factory that builds the harvester is gone: s23 draw mirror s6g2,
         // 1345 credits unspent to the end because Saving held every lane)
-        if (!CanBuy(k, _harv, _refinery, k.BuildingCount[_refinery] > 0)) { Saving = false; return; }
+        if (!blocked && !CanBuy(k, _harv, _refinery, haveRefinery)) { Saving = false; return; }
+        if (haveRefinery && funds >= need)
+        {
+            // S73: money in hand and still no harvester: clear an item that cannot finish out of its way, and never hold everything behind the cap
+            QueueView veh = k.Queue(ProductionCategory.Vehicle);
+            if (veh.Items.Count > 0 && veh.Items[0].TypeIndex != _harv && (veh.Items[0].Held || blocked))
+            {
+                _last = tick; Cancelled++;
+                sink.Issue(CommandKind.Cancel, EntityId.None, (ActorKind)(int)ProductionCategory.Vehicle);
+            }
+            if (blocked) { Saving = false; return; }
+        }
         Saving = true;
         if (funds >= need) return;
         // money already sunk into a structure or unit in production comes back when it is cancelled (front items only)
@@ -138,7 +156,7 @@ internal sealed class EconomyRescue
             QueueView q = k.Queue(cat);
             if (q.Items.Count == 0) continue;
             int t = q.Items[0].TypeIndex;
-            if (cat == ProductionCategory.Structure && t == _refinery) continue;
+            if (cat == ProductionCategory.Structure && (t == _refinery || blocked)) continue;   // S73: the supply (or its power) is what unblocks
             if (cat == ProductionCategory.Vehicle && t == _harv) continue;
             _last = tick;
             Cancelled++;
@@ -146,7 +164,23 @@ internal sealed class EconomyRescue
             return;
         }
 
-        if (!SellOne(k, sink, faction, keepProduction: false)) Saving = false;   // nothing left to sell: spend what there is (Recruit rule)
+        if (!SellOne(k, sink, faction, keepProduction: false, supplyWanted: blocked || haveRefinery ? SupplyOf(k, _harv) : 0)) Saving = false;   // nothing left to sell: spend what there is (Recruit rule)
+    }
+
+    private static int SupplyOf(RecruitKnowledge k, int vehicleType) =>
+        k.Rules.Supply.Enabled ? k.Rules.Supply.SupplyOf(k.Rules.Vehicles[vehicleType].Cost, k.Rules.Vehicles[vehicleType].Supply) : 0;
+
+    /// <summary>S73 (M23-03b): true when this vehicle does not fit under the supply cap: the sim then leaves it out of the buildable list (the
+    /// option says why), or pauses it in its queue.</summary>
+    internal static bool SupplyBlocks(RecruitKnowledge k, int vehicleType)
+    {
+        SupplyView s = k.Hud.Supply;
+        if (s.Cap <= 0 || SupplyOf(k, vehicleType) <= 0) return false;
+        foreach (QueueItemView it in k.Queue(ProductionCategory.Vehicle).Items)
+            if (it.TypeIndex == vehicleType) return s.Used + SupplyOf(k, vehicleType) > s.Cap;
+        foreach (BuildOption o in k.Hud.Options)
+            if (o.Category == ProductionCategory.Vehicle && o.TypeIndex == vehicleType) return o.Blocked == QueueBlockReason.SupplyCap;
+        return false;
     }
 
     /// <summary>S73: true when the side has no armed unit, nothing in production and cannot pay for one.</summary>
@@ -199,7 +233,7 @@ internal sealed class EconomyRescue
 
     /// <summary>Sells the structure with the dearest refund that is not needed (yard, refinery, factory, last power plant, an occupied
     /// garrison; with <paramref name="keepProduction"/> also the barracks and any producer). False when there is none.</summary>
-    internal bool SellOne(RecruitKnowledge k, ICommandSink sink, RecruitFaction faction, bool keepProduction, bool defencesOnly = false)
+    internal bool SellOne(RecruitKnowledge k, ICommandSink sink, RecruitFaction faction, bool keepProduction, bool defencesOnly = false, int supplyWanted = 0)
     {
         SimRules rules = k.Rules;
         int powerPlants = 0;
@@ -217,7 +251,7 @@ internal sealed class EconomyRescue
             if (keepProduction && (bt.Produces != null || bt.Id == faction.BarracksId || bt.PrimaryWeapon >= 0)) continue;
             if (bt.Power > 0 && powerPlants <= 1) continue;
             if (!KeepsPower(k.Hud.PowerOut, k.Hud.PowerUse, bt.Power)) continue;   // M13-39: a sale must not push the base into low power
-            if (!KeepsSupply(k.Hud.Supply.Cap, k.Hud.Supply.Used, bt.SupplyProvided)) continue;   // S67 #57: nor below the supply in use
+            if (!KeepsSupply(k.Hud.Supply.Cap, k.Hud.Supply.Used + supplyWanted, bt.SupplyProvided)) continue;   // S67 #57: nor below the supply in use
             if (bt.Cost <= 0 || bt.Garrison > 0 && k.View.OccupantsOf(b.Id) > 0) continue;
             int refund = (int)((long)bt.Cost * rules.Economy.SellRefundPermille / 1000);
             if (refund > bestRefund) { bestRefund = refund; pick = b; }
