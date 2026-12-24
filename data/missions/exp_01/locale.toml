@@ -46,3 +46,6 @@
 "e1.radio.wave1" = "voice/leader_exp_strand/e1.radio.wave1.ogg"
 "e1.radio.wave2" = "voice/leader_exp_strand/e1.radio.wave2.ogg"
 "e1.radio.wave3" = "voice/leader_exp_strand/e1.radio.wave3.ogg"
+"e1.radio.remind" = "voice/leader_exp_strand/e1.radio.remind.ogg"
+"e1.radio.last" = "voice/leader_exp_strand/e1.radio.last.ogg"
+"e1.radio.auto" = "voice/leader_exp_strand/e1.radio.auto.ogg"
