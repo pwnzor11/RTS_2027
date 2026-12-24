@@ -1,33 +1,32 @@
 # Handoff: Session 72 — play the eight new types and the new ore fields, then the release candidate
-Last commit: `docs: Session 71 handoff` on integ-s71 (PR #163; the merge commit lands it). Laptop folder: `git checkout main; git pull`.
+Last commit: `docs: owner answers of session 71` (its PR follows #163). Laptop folder: `git checkout main; git pull`.
 Where things stand: all twelve new types of the proposal are in (D-440, D-443) and the ore fields are drawn as part of the ground (D-447). All 24 pairings of AI tiers 2-5 are in the 35-65 % band on the first map layout.
-**The second layout is not:** Authority v Expedition is about 90 % at tier 4 and 86 % at tier 5, Authority v Directorate 81 % at tier 4. That was so before the new types (docs/balance/s71_session.md section 4); session 70 had measured only three of those rows.
+**The second layout is not** (128 games a row): Authority v Expedition is 87 % at tier 4 and 76 % at tier 5, Authority v Directorate 73 % at tier 4, Left Behind v Expedition 31 % at tier 4, all the same without the new types.
+Directorate v Expedition at tier 3 is 67 % (60 % without them). Numbers: docs/balance/s71_session.md section 4.
 It touches only skirmish maps with the map style "Zoned", which is opt-in; the default style is layout 1.
 **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main.
 
 ## Start here (session 72; shown to the user as the plan; nothing starts until they say go)
-**Ask first:** Q-s71-1 (engine rules), Q-s71-2 (names, numbers, unlock missions), and whether M22-08 (the second layout) comes before or after the release candidate. Recommendation: after rc2, before v1.0.0 (it is AI data for an opt-in map style).
+**Nothing to ask first:** the owner accepted everything of session 71 (D-448).
 0. Owner: play the eight types and look at the ore fields (USER_CHECKS session 71).
-1. M22-08 (order as the owner chose): tiers 4-5 on layout 2, the map style "Zoned". Rows: Authority 4 and 5 v Expedition, Authority 4 v Directorate 4, Left Behind 4 v Expedition 4, Directorate 3 v Expedition 3. Measure all 30 rows at 128 games first; far-out rows get an army cap as in D-442.
-   Then the two layouts together at 256 games.
-2. Tag: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
+1. Owner tags the release candidate: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
+2. M22-08, after rc2 and before v1.0.0 (D-448): the five rows above on the map style "Zoned". Screen army caps for the far-out rows as in D-442, and Directorate 3 v Expedition 3 without the Listening Gallery and the Storm Dirigible; report at 256 games.
 3. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-71.
 4. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`). Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
 5. Leftovers by choice: M20-07 AI engineers and transports; tiers 4-5 on Mountains and Ash Plains; Directorate v Expedition draws (30-40 %); the s67 leftovers (#69, lb_11b walk home, #41 for exp_01 / exp_06, #58, PT-101, PT-102, PT-112).
 
 ## Half-finished work
-- Nothing in code. Cluster jobs s71-w (all rows on layout 2) and s71-x (the same without the new types) kept running when the laptop went offline; read them first:
-  `python3 cl.py k '-n work exec deploy/toolbox -- sh -c "python3 /work/in/s71/dt.py s71-x s71-w"'` in the laptop folder k3s-cluster/claude (tag C = shipped, O = without the eight types).
+- None. All cluster jobs of session 71 are finished and in the balance report.
 
 ## Waiting on the user
-- Q-s71-1, Q-s71-2; the release-candidate tag; the owner checks above.
-- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s71, integ-s67w2 to w4, docs-s69-answers, docs-s66-tag, wp/s67-voice, wp/s65-tut, exp/s66-a11k.
+- The release-candidate tag; the owner checks above.
+- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s71, docs-s71-answers, integ-s67w2 to w4, docs-s69-answers, docs-s66-tag, wp/s67-voice, wp/s65-tut, exp/s66-a11k.
 - Cluster: huntsman has been off the network since 2026-12-20: check its power brick and fan. queen stays cordoned for Tdarr.
 
 ## How to run this session
 - Session 71 lessons:
   - **A counter that wins nothing still costs army:** detectors and anti-air bought by the AI lost 5-20 points wherever the enemy did not bring what they counter. Buy expensive specialists only while ahead (`_planner.Ahead`).
-  - **Measure "without" on the same seeds before blaming a change:** Authority 4 v Expedition 4 on layout 2 read 93 % and looked like the new types' fault; without them it is the same.
+  - **Measure "without" on the same seeds before blaming a change:** Authority 4 v Expedition 4 on layout 2 read 93 % on 48 games and looked like the new types' fault; without them it is the same.
   - **Never edit data while a suite runs from that tree:** one baseline run showed 61 false failures.
   - **New mission rewards break the exact reward pins** (tests/Scripting.Tests S48-S53): `grep -rn UnlocksOnWin tests` before pushing.
   - **Render work can be judged without the game:** `tools/terrain_dump` writes a baked map; a small program that bakes one test field per density shows the whole range in a second. Then one real run in Xvfb: the full game needs more than the

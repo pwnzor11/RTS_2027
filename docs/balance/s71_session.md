@@ -12,8 +12,8 @@ With the AI not using the new types, sampled games are identical to main (4 of 4
 | Authority v Expedition | 57 (60/55) 128 | 57 (51/62) 160 | 43 128 | 38 (34/41) 160 |
 | Authority v Left Behind | 61 (59/62) 128 | 63 (60/66) 416 | 41 192 | 48 192 |
 | Directorate v Expedition | 45 (47/43) 96 | 62 (64/61) 144 | 52 112 | 47 (36/58) 160 |
-| Directorate v Left Behind | 39 (28/50) 96 | 54 (46/61) 256 | 50 (42/58) 256 | 40 (44/35) 416 |
-| Left Behind v Expedition | 56 (60/52) 96 | 58 (61/56) 400 | 43 (39/46) 256 | 47 (45/49) 256 |
+| Directorate v Left Behind | 39 (28/50) 96 | 54 (46/61) 256 | 50 (42/58) 256 | 38 (40/37) 512 |
+| Left Behind v Expedition | 56 (60/52) 96 | 60 (63/57) 512 | 43 (39/46) 256 | 47 (45/49) 256 |
 
 The last number is the games played. **All 24 rows are in the band.** Tier 1 has none of the eight, and the ladders (a faction against itself) have no setting for them, so those rows of docs/balance/s70_session.md stand; they were not
 measured again. Single maps outside the band: Authority 4 v Directorate 4 on Rust Belt 77 (73 in session 70), Directorate 2 v Left Behind 2 on Rust Belt 28 (48 games; 40 in session 70), Authority 5 v Expedition 5 on Rust Belt 34,
@@ -26,29 +26,31 @@ Authority 3 v Left Behind 3 on Glass Coast 66. The rows come from several builds
 | Long Sling Rig v the Authority at tier 5 | cost the Left Behind about 20 points on the same seeds | not used there; elsewhere one, only while ahead |
 | Flak Half-tracks v the Left Behind | cost the Authority about 10 points at tier 4 | not used |
 | Listening Gallery and Dowser Mast in Directorate 5 v Left Behind 5 | 41 with both, 22-25 with the Dowser Mast alone (16-48 games), 45 without (128 games) | neither used |
-| Long Sling Rig, Left Behind 3 v Expedition 3 | 65 with it (256 games), 58 without (400) | not used |
+| Long Sling Rig, Left Behind 3 v Expedition 3 | 65 with it (256 games), 60 without (512) | not used |
 
 Cheap detectors and anti-air cost the AI army money and win nothing unless the enemy brings what they counter. They are for human players first.
 
-## 4. Second layout: a gap that was there before
-Most tier 4-5 rows on layout 2 had not been measured (session 70 did three; Authority 4 v Directorate 4 already read 72 on 32 games). First look, 32-64 games a row, shipped settings:
+## 4. Second layout (map style "Zoned", opt-in): a gap that was there before
+Most tier 4-5 rows on layout 2 had not been measured (session 70 did three). 128 games a row, shipped settings; in brackets Rust Belt / Glass Coast. A dash: not run (no new type is used there).
 | Pairing | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
 |---|---|---|---|---|
-| Authority v Directorate | - | 44 | **81** | 59 |
-| Authority v Expedition | 54 | 53 | **93** | **86** |
-| Directorate v Expedition | 48 | **72** | 56 | 45 |
-| Directorate v Left Behind | 46 | 42 | 44 | - |
-| Left Behind v Expedition | 50 | - | **28** | 44 |
+| Authority v Directorate | - | 44 (49/38) | **73** (79/68) | 60 (58/62) |
+| Authority v Expedition | 54 (61/46) | 46 (48/45) | **87** (93/80) | **76** (77/74) |
+| Directorate v Expedition | 54 (53/54) | **67** (68/66) | 51 (55/47) | 50 (51/50) |
+| Directorate v Left Behind | 46 (40/53) | 54 (45/62) | 49 (54/44) | - |
+| Left Behind v Expedition | 54 (54/53) | - | **31** (27/35) | 41 (46/37) |
 
-The same seeds without the eight types (16 games a map):
+The five rows outside the band on the same seeds without the eight types (128 games):
 | Pairing (tier) | Without | Shipped |
 |---|---|---|
-| Authority v Expedition (4) | 92 (91/94) | 92 (94/91) |
-| Authority v Expedition (5) | 86 (84/88) | 86 (78/94) |
-| Left Behind v Expedition (4) | 30 (28/31) | 28 (25/31) |
-| Authority v Directorate (4) | 78 (88/69) | 78 (88/69) |
+| Authority v Expedition (4) | 90 | 87 |
+| Authority v Expedition (5) | 77 | 76 |
+| Authority v Directorate (4) | 73 | 73 |
+| Left Behind v Expedition (4) | 32 | 31 |
+| Directorate v Expedition (3) | 60 | **67** |
 
-So the eight types do not cause it and the keep rule holds. Default games are not affected: layout 2 is the map style "Zoned", which a player has to choose in the skirmish setup (D-335). Roadmap M22-08. Directorate 3 v Expedition 3 (72 on 32 games) was not compared.
+Four of the five are not caused by the eight types. Directorate 3 v Expedition 3 is: 60 without, 67 with the Listening Gallery, the Storm Dirigible and the Geophone Post, two points outside the band (the margin of 128 games is about 8 points).
+Default games are not affected: layout 2 has to be chosen in the skirmish setup (D-335). Both go to roadmap M22-08.
 
 ## 5. Checks
 - Campaign walks with the AI on (240 rows, twice): every mission is won at tiers 1-3. Mission AIs do not use the new types.
