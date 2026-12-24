@@ -1117,8 +1117,8 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 6. **Campaigns:** each unit can be built from the mission after its reward (auth_07, dir_07, lb_02, exp_02). The Archive shows its entry after the reward mission.
 7. **Sounds:** the Autocannon Car and the Flail Crawler share the machine-gun sound; say so if the Flail should have its own.
 
-## Session 71 (2026-12-23) - the other eight types (D-443..D-445)
-1. **Shore Battery** (Authority, 650, tier 2): place it near water; it sinks ships and submarines and ignores tanks beside it. With Range rings on (L), a dashed green square shows how far its sonar hears.
+## Session 71 (2026-12-23) - the other eight types and the ore fields (D-443..D-447)
+1. **Shore Battery** (Authority, 650, tier 2): place it near water; it sinks ships and submarines and ignores tanks beside it. In a skirmish, select it with Range rings on (L): a dashed green square shows how far its sonar hears (also while you place it).
 2. **Flak Half-track** (Authority, 550, tier 2, Vehicle Factory): drives with your tanks and shoots down aircraft; it never fires at the ground.
 3. **Listening Gallery** (Directorate, 450, tier 2): a dived submarine, a burrowed machine or a stealthed soldier nearby becomes visible; sell a Reactor Vent until power is short and they vanish again.
 4. **Storm Dirigible** (Directorate, 900, tier 3, Mooring Tower): order it over water; it finds a dived submarine and drops charges on it. It cannot hurt anything on land.
@@ -1127,3 +1127,5 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 7. **Breacher** (Expedition, 1000, tier 3, Hover Yard): flattens a building in a few shots; send it in behind Glide Tanks, a Heavy Tank beats it.
 8. **Tooltips:** each of the eight says in plain words what it hits or finds.
 9. **Campaigns:** each type can be built from the mission after its reward: auth_08, auth_10, dir_08, dir_03, lb_07, lb_03, exp_06, exp_10.
+10. **Ore fields:** on each biome, ashfall is slag and gravel in stained soil and pitchblende is dark rock with green crystals, with no square outlines. Watch a harvester: the lumps thin out as it digs, and a mined-out ashfall field
+   leaves only a faint stain. You can still tell at a glance where ore is left.

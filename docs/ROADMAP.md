@@ -473,6 +473,7 @@ Art pass, music/SFX, balance, installer.
 - [x] M22-02 AI: `SpecialistManager` behind data keys (extra_structures, mobile_aa_max, fleet_hunter_max, field_gun_max), all off by default
 - [x] M22-03 Archive entries, sounds, tooltips, detection outline, campaign rewards, README
 - [x] M22-04 Sprites and Field Manual pictures
-- [ ] M22-05 Each AI uses its types only where no row leaves 35-65 % (docs/balance/s71_session.md)
+- [x] M22-05 Each AI uses its types only where no row leaves 35-65 % (docs/balance/s71_session.md)
 - [x] M22-06 Field Manual rebuilt (156 pages)
 - [x] M22-07 Ore fields drawn as part of the ground on all four biomes (owner request, D-447)
+- [ ] M22-08 Tiers 4-5 on the second map layout (map style "Zoned", opt-in): Authority v Expedition is 86-93 %, Authority 4 v Directorate 4 81 %, Left Behind 4 v Expedition 4 28 % (older than M22; docs/balance/s71_session.md section 4)

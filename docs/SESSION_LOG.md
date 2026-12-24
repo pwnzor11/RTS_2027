@@ -1165,3 +1165,12 @@ docs/balance/s70_session.md.
 **Decisions:** D-440..D-442. **Questions:** Q-s70-1..3.
 **Helpers:** none. **Problems / notes:** about 28 000 games in 9 h on 7 Pis and prince; huntsman still offline; LFS files pushed from the cloud box worked for the first time.
 **Next session should:** HANDOFF "Start here".
+
+## Session 71 · 2026-12-23 to 2026-12-24 (the other eight types; ore fields in the ground)
+**Outcome:** the owner liked the four pilot units and held 1.0 for the other eight types: Shore Battery, Flak Half-track, Listening Gallery, Storm Dirigible, Dowser Mast, Long Sling Rig, Geophone Post, Breacher (M22-01..06), with sprites,
+Archive entries, sounds, tooltips, a detection outline, campaign rewards and Field Manual pages (156 pages). Each AI uses its types only where they do no harm (D-446). All 24 rows of tiers 2-5 are in 35-65 % on layout 1.
+Mid-session request: the ore fields are now drawn as part of the ground on all four biomes (M22-07, D-447). Found: tiers 4-5 on layout 2 are far out (Authority v Expedition about 90 %), with or without the new types (M22-08).
+Checks: Windows CI green; campaign walks 240 rows, tiers 1-3 all won; old games identical with the AI not using the types; both features looked at in the running game; docs/balance/s71_session.md.
+**Decisions:** D-443..D-447. **Questions:** Q-s71-1, Q-s71-2.
+**Problems / notes:** huntsman still offline; the laptop link dropped near the end, so the layout-2 comparison ran on the cloud box.
+**Next session should:** HANDOFF "Start here".
