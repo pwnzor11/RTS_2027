@@ -632,7 +632,6 @@ infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runne
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
 
 [matchup.layout1.left_behind.directorate.tier5]
-extra_structures = ["lb_dowser_mast"]  # s71 M22
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -715,7 +714,6 @@ infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runne
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
 
 [matchup.layout2.left_behind.directorate.tier5]
-extra_structures = ["lb_dowser_mast"]  # s71 M22
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -730,7 +728,6 @@ roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_c
 # S70 (D-441, assumed - confirm): map checks after the main table. Second layout: the Left Behind's early swarm is held longer, the tier-1 Directorate smaller. Ash Plains and
 # Mountains (first layout): the low tiers there, and Directorate 3 v Expedition 3 (73-81 % without the cap). docs/balance/s70_session.md section 5.
 [matchup.layout2.left_behind.expedition.tier3]
-field_gun_max = 1  # s71 M22
 army_cap = 20  # (tune) s70 map check
 army_cap_until_tick = 6000  # (tune) s70 map check
 
@@ -763,8 +760,6 @@ mobile_aa_max = 2  # s71 M22
 
 [matchup.layout2.authority.directorate.tier5]
 mobile_aa_max = 2  # s71 M22
-
-[matchup.layout2.authority.left_behind.tier5]
 
 [matchup.layout1.authority.expedition.tier4]
 extra_structures = ["auth_shore_battery"]  # s71 M22
@@ -801,9 +796,6 @@ extra_structures = ["lb_dowser_mast"]  # s71 M22
 [matchup.layout2.left_behind.directorate.tier3]
 field_gun_max = 1  # s71 M22
 extra_structures = ["lb_dowser_mast"]  # s71 M22
-
-[matchup.layout1.left_behind.expedition.tier3]
-field_gun_max = 1  # s71 M22
 
 [matchup.layout1.expedition.directorate.tier2]
 extra_structures = ["exp_geophone"]  # s71 M22

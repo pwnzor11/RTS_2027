@@ -133,8 +133,8 @@ public class MatchupKeysTests
         Assert.Equal(42, keys.Matchups.Count);
         Assert.Equal(6, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is null && m.Tuning is { NavalMinTier: 4 }));
         Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 2 }));   // the mirror
-        Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 4 }));   // v the Authority
-        Assert.Equal(4, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 5 }));   // v the Directorate and the Expedition
+        Assert.Equal(3, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 4 }));   // v the Authority, and the layout-1 one v the Expedition
+        Assert.Equal(3, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 5 }));   // v the Directorate, and the layout-2 one v the Expedition
         Assert.Single(keys.Matchups, m => m.Faction == Lb && m.Enemy == Exp && m.Layout == 2 && m.Biome is null && m.Tiers is { Count: 5 });
         Assert.Equal(8, keys.Matchups.Count(m => m.Faction == Dir && m.Biome is null && m.Tiers is { } t && t.Any(x => x.Tier == 1 && x.ArmyCap > 0) && t.Any(x => x.Tier == 5 && x.RespondToAttacks == 0)));
         Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Exp && m.Enemy == Dir && m.Biome is null && m.AaNeedsAir == 1 && m.Tiers is { Count: 4 });
