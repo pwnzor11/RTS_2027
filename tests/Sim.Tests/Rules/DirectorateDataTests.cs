@@ -125,10 +125,10 @@ public sealed class DirectorateDataTests
         // redoubt (T1 garrison defence) and committee_hall (T3 gate).
         string[] infantry = DirectorateInfantry.Concat(["dir_assessor", "dir_volunteer"]).OrderBy(x => x, StringComparer.Ordinal).ToArray();
         string[] vehicles = DirectorateVehicles.Concat(["dir_ash_sower", "dir_delver", "dir_great_dirigible", "dir_flail_crawler", "dir_storm_dirigible"]).OrderBy(x => x, StringComparer.Ordinal).ToArray();
-        string[] structures = DirectorateStructures.Concat(["dir_committee_hall", "dir_redoubt"]).OrderBy(x => x, StringComparer.Ordinal).ToArray();
+        string[] structures = DirectorateStructures.Concat(["dir_committee_hall", "dir_listening_gallery", "dir_redoubt"]).OrderBy(x => x, StringComparer.Ordinal).ToArray();
         Assert.Equal(7, infantry.Length);
         Assert.Equal(13, vehicles.Length);   // s70: + dir_flail_crawler; s71: + dir_storm_dirigible
-        Assert.Equal(19, structures.Length);   // SUP-2: + dir_bunk_gallery
+        Assert.Equal(20, structures.Length);   // SUP-2: + dir_bunk_gallery; s71: + dir_listening_gallery
         Assert.Equal(infantry, s.Infantry.Select(i => i.Id).Where(IsDir).OrderBy(x => x, StringComparer.Ordinal).ToArray());
         Assert.Equal(vehicles, s.Vehicles.Select(v => v.Id).Where(IsDir).OrderBy(x => x, StringComparer.Ordinal).ToArray());
         Assert.Equal(structures, s.Buildings.Select(b => b.Id).Where(IsDir).OrderBy(x => x, StringComparer.Ordinal).ToArray());

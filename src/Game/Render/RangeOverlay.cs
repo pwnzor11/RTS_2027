@@ -20,6 +20,7 @@ public static class RangeOverlay
     private const int LinePx = 2;
     private const int Segments = 96;
     private static readonly Color RangeColour = new(0x9F, 0xE0, 0xFF);
+    private static readonly Color DetectionColour = new(0xA8, 0xFF, 0x9A);
     private static readonly Color MinRangeColour = new(0xFF, 0x60, 0x60);
 
     /// <summary>Draws the range circles of the selected units that have a weapon.</summary>
@@ -68,6 +69,7 @@ public static class RangeOverlay
     /// <summary>M13-15: draws the range circles of one building (a selected defence), centred on its footprint.</summary>
     public static void DrawBuilding(SpriteBatch batch, Texture2D pixel, Camera camera, SimRules rules, BuildingView building)
     {
+        DrawDetection(batch, pixel, camera, rules, building.TypeIndex, building.Cell.X, building.Cell.Y);
         if (BuildingRange(rules, building.TypeIndex) is not { } r) return;
         Vector2 centre = camera.ScreenFromWorld(new Vector2((building.Cell.X + building.FootprintW / 2f) * Camera.CellPx, (building.Cell.Y + building.FootprintH / 2f) * Camera.CellPx));
         Shapes.Circle(batch, pixel, centre, LeptonsToScreen(r.Range, camera), RangeColour, LinePx, Segments);
@@ -82,10 +84,26 @@ public static class RangeOverlay
     {
         if (typeIndex < 0 || typeIndex >= rules.Buildings.Count) return;
         BuildingType bt = rules.Buildings[typeIndex];
+        DrawDetection(batch, pixel, camera, rules, typeIndex, cellX, cellY);
         if (BuildingRange(rules, typeIndex) is not { } r) return;
         Vector2 centre = camera.ScreenFromWorld(new Vector2((cellX + bt.FootprintW / 2f) * Camera.CellPx, (cellY + bt.FootprintH / 2f) * Camera.CellPx));
         Shapes.Circle(batch, pixel, centre, LeptonsToScreen(r.Range, camera), RangeColour, LinePx, Segments);
         if (r.MinRange > 0) Shapes.Circle(batch, pixel, centre, LeptonsToScreen(r.MinRange, camera), MinRangeColour, LinePx, Segments);
+    }
+
+    /// <summary>s71 (M22): how many cells a building type hears hidden enemies (the largest of sonar, seismic and stealth radius), 0 for none.</summary>
+    public static int DetectionCells(SimRules rules, int typeIndex) => (uint)typeIndex >= (uint)rules.Buildings.Count ? 0
+        : Math.Max(rules.Buildings[typeIndex].SonarRadius, Math.Max(rules.Buildings[typeIndex].SeismicRadius, rules.Buildings[typeIndex].StealthRadius));
+
+    /// <summary>s71 (M22): a dashed square, because detection counts whole cells in both directions and not a circle.</summary>
+    private static void DrawDetection(SpriteBatch batch, Texture2D pixel, Camera camera, SimRules rules, int typeIndex, int cellX, int cellY)
+    {
+        int cells = DetectionCells(rules, typeIndex);
+        if (cells <= 0) return;
+        BuildingType bt = rules.Buildings[typeIndex];
+        Vector2 a = camera.ScreenFromWorld(new Vector2(cellX - cells, cellY - cells) * Camera.CellPx);
+        Vector2 b = camera.ScreenFromWorld(new Vector2(cellX + bt.FootprintW + cells, cellY + bt.FootprintH + cells) * Camera.CellPx);
+        Shapes.DashedOutline(batch, pixel, new Rectangle((int)a.X, (int)a.Y, (int)(b.X - a.X), (int)(b.Y - a.Y)), DetectionColour, LinePx, 8, 6);
     }
 
     private static float LeptonsToScreen(int leptons, Camera camera) =>
