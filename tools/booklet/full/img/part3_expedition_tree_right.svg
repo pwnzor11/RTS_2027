@@ -11,242 +11,262 @@
 <!-- exp_anchorage -->
 <g id="node1" class="node">
 <title>exp_anchorage</title>
-<polygon fill="#dfe0c8" stroke="transparent" points="151.5,0 151.5,-19 232.5,-19 232.5,0 151.5,0"/>
-<text text-anchor="start" x="156" y="-7.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">ANCHORAGE</text>
-<text text-anchor="start" x="217" y="-7.1" font-family="TeX Gyre Heros Cn" font-size="8.00">400</text>
-<polygon fill="none" stroke="#1e1b16" points="151.5,0 151.5,-19 232.5,-19 232.5,0 151.5,0"/>
+<polygon fill="#dfe0c8" stroke="transparent" points="151.5,-345 151.5,-364 232.5,-364 232.5,-345 151.5,-345"/>
+<text text-anchor="start" x="156" y="-352.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">ANCHORAGE</text>
+<text text-anchor="start" x="217" y="-352.1" font-family="TeX Gyre Heros Cn" font-size="8.00">400</text>
+<polygon fill="none" stroke="#1e1b16" points="151.5,-345 151.5,-364 232.5,-364 232.5,-345 151.5,-345"/>
 </g>
 <!-- exp_billet -->
 <g id="node2" class="node">
 <title>exp_billet</title>
-<polygon fill="#dfe0c8" stroke="transparent" points="150.5,-249 150.5,-364 233.5,-364 233.5,-249 150.5,-249"/>
-<text text-anchor="start" x="155" y="-352.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">BILLET</text>
-<text text-anchor="start" x="218" y="-352.1" font-family="TeX Gyre Heros Cn" font-size="8.00">250</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="152,-329.5 152,-345.5 215,-345.5 215,-329.5 152,-329.5"/>
-<text text-anchor="start" x="155" y="-335.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Marine</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="215,-329.5 215,-345.5 233,-345.5 233,-329.5 215,-329.5"/>
-<text text-anchor="start" x="218" y="-335.6" font-family="TeX Gyre Heros Cn" font-size="8.00">130</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="152,-313.5 152,-329.5 215,-329.5 215,-313.5 152,-313.5"/>
-<text text-anchor="start" x="155" y="-319.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Pioneer</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="215,-313.5 215,-329.5 233,-329.5 233,-313.5 215,-313.5"/>
-<text text-anchor="start" x="218" y="-319.6" font-family="TeX Gyre Heros Cn" font-size="8.00">200</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="152,-297.5 152,-313.5 215,-313.5 215,-297.5 152,-297.5"/>
-<text text-anchor="start" x="155" y="-303.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Combat Diver</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="215,-297.5 215,-313.5 233,-313.5 233,-297.5 215,-297.5"/>
-<text text-anchor="start" x="218" y="-303.6" font-family="TeX Gyre Heros Cn" font-size="8.00">250</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="152,-281.5 152,-297.5 215,-297.5 215,-281.5 152,-281.5"/>
-<text text-anchor="start" x="155" y="-287.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Lance Team</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="215,-281.5 215,-297.5 233,-297.5 233,-281.5 215,-281.5"/>
-<text text-anchor="start" x="218" y="-287.6" font-family="TeX Gyre Heros Cn" font-size="8.00">280</text>
-<polygon fill="#efd9a0" stroke="transparent" points="152,-265.5 152,-281.5 215,-281.5 215,-265.5 152,-265.5"/>
-<text text-anchor="start" x="155" y="-271.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Pathfinder</text>
-<polygon fill="#efd9a0" stroke="transparent" points="215,-265.5 215,-281.5 233,-281.5 233,-265.5 215,-265.5"/>
-<text text-anchor="start" x="218" y="-271.6" font-family="TeX Gyre Heros Cn" font-size="8.00">350</text>
-<polygon fill="#e9bba4" stroke="transparent" points="152,-249.5 152,-265.5 215,-265.5 215,-249.5 152,-249.5"/>
-<text text-anchor="start" x="155" y="-255.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Ironbound Trooper</text>
-<polygon fill="#e9bba4" stroke="transparent" points="215,-249.5 215,-265.5 233,-265.5 233,-249.5 215,-249.5"/>
-<text text-anchor="start" x="218" y="-255.6" font-family="TeX Gyre Heros Cn" font-size="8.00">900</text>
-<polygon fill="none" stroke="#1e1b16" points="150.5,-249 150.5,-364 233.5,-364 233.5,-249 150.5,-249"/>
+<polygon fill="#dfe0c8" stroke="transparent" points="150.5,0 150.5,-115 233.5,-115 233.5,0 150.5,0"/>
+<text text-anchor="start" x="155" y="-103.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">BILLET</text>
+<text text-anchor="start" x="218" y="-103.1" font-family="TeX Gyre Heros Cn" font-size="8.00">250</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="152,-80.5 152,-96.5 215,-96.5 215,-80.5 152,-80.5"/>
+<text text-anchor="start" x="155" y="-86.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Marine</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="215,-80.5 215,-96.5 233,-96.5 233,-80.5 215,-80.5"/>
+<text text-anchor="start" x="218" y="-86.6" font-family="TeX Gyre Heros Cn" font-size="8.00">130</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="152,-64.5 152,-80.5 215,-80.5 215,-64.5 152,-64.5"/>
+<text text-anchor="start" x="155" y="-70.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Pioneer</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="215,-64.5 215,-80.5 233,-80.5 233,-64.5 215,-64.5"/>
+<text text-anchor="start" x="218" y="-70.6" font-family="TeX Gyre Heros Cn" font-size="8.00">200</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="152,-48.5 152,-64.5 215,-64.5 215,-48.5 152,-48.5"/>
+<text text-anchor="start" x="155" y="-54.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Combat Diver</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="215,-48.5 215,-64.5 233,-64.5 233,-48.5 215,-48.5"/>
+<text text-anchor="start" x="218" y="-54.6" font-family="TeX Gyre Heros Cn" font-size="8.00">250</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="152,-32.5 152,-48.5 215,-48.5 215,-32.5 152,-32.5"/>
+<text text-anchor="start" x="155" y="-38.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Lance Team</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="215,-32.5 215,-48.5 233,-48.5 233,-32.5 215,-32.5"/>
+<text text-anchor="start" x="218" y="-38.6" font-family="TeX Gyre Heros Cn" font-size="8.00">280</text>
+<polygon fill="#efd9a0" stroke="transparent" points="152,-16.5 152,-32.5 215,-32.5 215,-16.5 152,-16.5"/>
+<text text-anchor="start" x="155" y="-22.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Pathfinder</text>
+<polygon fill="#efd9a0" stroke="transparent" points="215,-16.5 215,-32.5 233,-32.5 233,-16.5 215,-16.5"/>
+<text text-anchor="start" x="218" y="-22.6" font-family="TeX Gyre Heros Cn" font-size="8.00">350</text>
+<polygon fill="#e9bba4" stroke="transparent" points="152,-0.5 152,-16.5 215,-16.5 215,-0.5 152,-0.5"/>
+<text text-anchor="start" x="155" y="-6.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Ironbound Trooper</text>
+<polygon fill="#e9bba4" stroke="transparent" points="215,-0.5 215,-16.5 233,-16.5 233,-0.5 215,-0.5"/>
+<text text-anchor="start" x="218" y="-6.6" font-family="TeX Gyre Heros Cn" font-size="8.00">900</text>
+<polygon fill="none" stroke="#1e1b16" points="150.5,0 150.5,-115 233.5,-115 233.5,0 150.5,0"/>
+</g>
+<!-- exp_geophone -->
+<g id="node4" class="node">
+<title>exp_geophone</title>
+<polygon fill="#efd9a0" stroke="transparent" points="292.5,-118 292.5,-137 391.5,-137 391.5,-118 292.5,-118"/>
+<text text-anchor="start" x="297" y="-125.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">GEOPHONE POST</text>
+<text text-anchor="start" x="376" y="-125.1" font-family="TeX Gyre Heros Cn" font-size="8.00">200</text>
+<polygon fill="none" stroke="#1e1b16" points="292.5,-118 292.5,-137 391.5,-137 391.5,-118 292.5,-118"/>
+</g>
+<!-- exp_billet&#45;&gt;exp_geophone -->
+<g id="edge5" class="edge">
+<title>exp_billet&#45;&gt;exp_geophone</title>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.92,-86.42C246.94,-94.7 261.68,-103.19 276,-109.5 281.66,-111.99 287.75,-114.22 293.86,-116.2"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="293.63,-118.14 299.46,-117.93 294.77,-114.46 293.63,-118.14"/>
 </g>
 <!-- exp_gun_battery -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>exp_gun_battery</title>
-<polygon fill="#efd9a0" stroke="transparent" points="299,-214 299,-233 385,-233 385,-214 299,-214"/>
-<text text-anchor="start" x="303" y="-221.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">GUN BATTERY</text>
-<text text-anchor="start" x="369" y="-221.1" font-family="TeX Gyre Heros Cn" font-size="8.00">700</text>
-<polygon fill="none" stroke="#1e1b16" points="299,-214 299,-233 385,-233 385,-214 299,-214"/>
+<polygon fill="#efd9a0" stroke="transparent" points="299,-83 299,-102 385,-102 385,-83 299,-83"/>
+<text text-anchor="start" x="303" y="-90.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">GUN BATTERY</text>
+<text text-anchor="start" x="369" y="-90.1" font-family="TeX Gyre Heros Cn" font-size="8.00">700</text>
+<polygon fill="none" stroke="#1e1b16" points="299,-83 299,-102 385,-102 385,-83 299,-83"/>
 </g>
 <!-- exp_billet&#45;&gt;exp_gun_battery -->
-<g id="edge5" class="edge">
+<g id="edge7" class="edge">
 <title>exp_billet&#45;&gt;exp_gun_battery</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.89,-269.31C246.67,-259.16 261.29,-248.92 276,-241.5 281.44,-238.75 287.36,-236.38 293.33,-234.34"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="294.19,-236.09 298.82,-232.56 293,-232.43 294.19,-236.09"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.83,-67.16C252.92,-71.67 275.71,-77.06 295.36,-81.71"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="295.02,-83.6 300.81,-83 295.9,-79.86 295.02,-83.6"/>
 </g>
 <!-- exp_picket -->
-<g id="node5" class="node">
+<g id="node6" class="node">
 <title>exp_picket</title>
-<polygon fill="#efd9a0" stroke="transparent" points="297.5,-284 297.5,-303 386.5,-303 386.5,-284 297.5,-284"/>
-<text text-anchor="start" x="302" y="-291.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SONAR PICKET</text>
-<text text-anchor="start" x="371" y="-291.1" font-family="TeX Gyre Heros Cn" font-size="8.00">300</text>
-<polygon fill="none" stroke="#1e1b16" points="297.5,-284 297.5,-303 386.5,-303 386.5,-284 297.5,-284"/>
+<polygon fill="#efd9a0" stroke="transparent" points="297.5,-48 297.5,-67 386.5,-67 386.5,-48 297.5,-48"/>
+<text text-anchor="start" x="302" y="-55.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SONAR PICKET</text>
+<text text-anchor="start" x="371" y="-55.1" font-family="TeX Gyre Heros Cn" font-size="8.00">300</text>
+<polygon fill="none" stroke="#1e1b16" points="297.5,-48 297.5,-67 386.5,-67 386.5,-48 297.5,-48"/>
 </g>
 <!-- exp_billet&#45;&gt;exp_picket -->
-<g id="edge7" class="edge">
+<g id="edge9" class="edge">
 <title>exp_billet&#45;&gt;exp_picket</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.83,-302.91C251.75,-301.34 272.93,-299.48 291.71,-297.83"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="292.14,-299.72 297.45,-297.33 291.81,-295.89 292.14,-299.72"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.83,-57.5C251.75,-57.5 272.93,-57.5 291.71,-57.5"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="291.95,-59.43 297.45,-57.5 291.95,-55.58 291.95,-59.43"/>
 </g>
 <!-- exp_pillbox -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>exp_pillbox</title>
-<polygon fill="#dfe0c8" stroke="transparent" points="276,-319 276,-338 408,-338 408,-319 276,-319"/>
-<text text-anchor="start" x="280" y="-326.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SEAWALL EMPLACEMENT</text>
-<text text-anchor="start" x="392" y="-326.1" font-family="TeX Gyre Heros Cn" font-size="8.00">200</text>
-<polygon fill="none" stroke="#1e1b16" points="276,-319 276,-338 408,-338 408,-319 276,-319"/>
+<polygon fill="#dfe0c8" stroke="transparent" points="276,-13 276,-32 408,-32 408,-13 276,-13"/>
+<text text-anchor="start" x="280" y="-20.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SEAWALL EMPLACEMENT</text>
+<text text-anchor="start" x="392" y="-20.1" font-family="TeX Gyre Heros Cn" font-size="8.00">200</text>
+<polygon fill="none" stroke="#1e1b16" points="276,-13 276,-32 408,-32 408,-13 276,-13"/>
 </g>
 <!-- exp_billet&#45;&gt;exp_pillbox -->
-<g id="edge9" class="edge">
+<g id="edge11" class="edge">
 <title>exp_billet&#45;&gt;exp_pillbox</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.83,-312.57C245.51,-314.31 258.58,-316.25 271.47,-318.16"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="271.25,-320.08 276.98,-318.98 271.82,-316.27 271.25,-320.08"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.83,-47.84C252.92,-43.33 275.71,-37.94 295.36,-33.29"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="295.9,-35.14 300.81,-32 295.02,-31.4 295.9,-35.14"/>
 </g>
 <!-- exp_sam -->
-<g id="node8" class="node">
+<g id="node9" class="node">
 <title>exp_sam</title>
-<polygon fill="#efd9a0" stroke="transparent" points="303,-249 303,-268 381,-268 381,-249 303,-249"/>
-<text text-anchor="start" x="307" y="-256.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SAM MOUNT</text>
-<text text-anchor="start" x="365" y="-256.1" font-family="TeX Gyre Heros Cn" font-size="8.00">350</text>
-<polygon fill="none" stroke="#1e1b16" points="303,-249 303,-268 381,-268 381,-249 303,-249"/>
+<polygon fill="#efd9a0" stroke="transparent" points="303,-153 303,-172 381,-172 381,-153 303,-153"/>
+<text text-anchor="start" x="307" y="-160.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SAM MOUNT</text>
+<text text-anchor="start" x="365" y="-160.1" font-family="TeX Gyre Heros Cn" font-size="8.00">350</text>
+<polygon fill="none" stroke="#1e1b16" points="303,-153 303,-172 381,-172 381,-153 303,-153"/>
 </g>
 <!-- exp_billet&#45;&gt;exp_sam -->
-<g id="edge11" class="edge">
+<g id="edge13" class="edge">
 <title>exp_billet&#45;&gt;exp_sam</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.74,-291.07C247.13,-286.19 262.13,-280.92 276,-276.5 283.52,-274.1 291.59,-271.72 299.4,-269.51"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="299.98,-271.35 304.75,-268.01 298.94,-267.64 299.98,-271.35"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.84,-102.35C252.05,-121.97 270.63,-141.28 276,-144.5 282.48,-148.38 289.83,-151.45 297.19,-153.87"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="296.99,-155.82 302.81,-155.6 298.12,-152.14 296.99,-155.82"/>
 </g>
 <!-- exp_drydock -->
 <g id="node3" class="node">
 <title>exp_drydock</title>
-<polygon fill="#e9bba4" stroke="transparent" points="432,-143 432,-162 505,-162 505,-143 432,-143"/>
-<text text-anchor="start" x="436.5" y="-150.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">DRYDOCK</text>
-<text text-anchor="start" x="485.5" y="-150.1" font-family="TeX Gyre Heros Cn" font-size="8.00">2000</text>
-<polygon fill="none" stroke="#1e1b16" points="432,-143 432,-162 505,-162 505,-143 432,-143"/>
+<polygon fill="#e9bba4" stroke="transparent" points="432,-230 432,-249 505,-249 505,-230 432,-230"/>
+<text text-anchor="start" x="436.5" y="-237.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">DRYDOCK</text>
+<text text-anchor="start" x="485.5" y="-237.1" font-family="TeX Gyre Heros Cn" font-size="8.00">2000</text>
+<polygon fill="none" stroke="#1e1b16" points="432,-230 432,-249 505,-249 505,-230 432,-230"/>
 </g>
 <!-- exp_quay -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>exp_quay</title>
-<polygon fill="#dfe0c8" stroke="transparent" points="148,-35 148,-198 236,-198 236,-35 148,-35"/>
-<text text-anchor="start" x="152" y="-186.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">QUAY</text>
-<text text-anchor="start" x="220" y="-186.1" font-family="TeX Gyre Heros Cn" font-size="8.00">600</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="149,-163.5 149,-179.5 213,-179.5 213,-163.5 149,-163.5"/>
-<text text-anchor="start" x="152" y="-169.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Patrol Launch</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="213,-163.5 213,-179.5 235,-179.5 235,-163.5 213,-163.5"/>
-<text text-anchor="start" x="220" y="-169.6" font-family="TeX Gyre Heros Cn" font-size="8.00">300</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="149,-147.5 149,-163.5 213,-163.5 213,-147.5 149,-147.5"/>
-<text text-anchor="start" x="152" y="-153.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Landing Craft</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="213,-147.5 213,-163.5 235,-163.5 235,-147.5 213,-147.5"/>
-<text text-anchor="start" x="220" y="-153.6" font-family="TeX Gyre Heros Cn" font-size="8.00">500</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="149,-131.5 149,-147.5 213,-147.5 213,-131.5 149,-131.5"/>
-<text text-anchor="start" x="152" y="-137.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Command Ship</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="213,-131.5 213,-147.5 235,-147.5 235,-131.5 213,-131.5"/>
-<text text-anchor="start" x="216" y="-137.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1500</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="149,-115.5 149,-131.5 213,-131.5 213,-115.5 149,-115.5"/>
-<text text-anchor="start" x="152" y="-121.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Supply Tender</text>
-<polygon fill="#f7f2e4" stroke="transparent" points="213,-115.5 213,-131.5 235,-131.5 235,-115.5 213,-115.5"/>
-<text text-anchor="start" x="216" y="-121.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1500</text>
-<polygon fill="#efd9a0" stroke="transparent" points="149,-99.5 149,-115.5 213,-115.5 213,-99.5 149,-99.5"/>
-<text text-anchor="start" x="152" y="-105.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Minelayer</text>
-<polygon fill="#efd9a0" stroke="transparent" points="213,-99.5 213,-115.5 235,-115.5 235,-99.5 213,-99.5"/>
-<text text-anchor="start" x="220" y="-105.6" font-family="TeX Gyre Heros Cn" font-size="8.00">500</text>
-<polygon fill="#efd9a0" stroke="transparent" points="149,-83.5 149,-99.5 213,-99.5 213,-83.5 149,-83.5"/>
-<text text-anchor="start" x="152" y="-89.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Destroyer</text>
-<polygon fill="#efd9a0" stroke="transparent" points="213,-83.5 213,-99.5 235,-99.5 235,-83.5 213,-83.5"/>
-<text text-anchor="start" x="220" y="-89.6" font-family="TeX Gyre Heros Cn" font-size="8.00">900</text>
-<polygon fill="#efd9a0" stroke="transparent" points="149,-67.5 149,-83.5 213,-83.5 213,-67.5 149,-67.5"/>
-<text text-anchor="start" x="152" y="-73.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Missile Submarine</text>
-<polygon fill="#efd9a0" stroke="transparent" points="213,-67.5 213,-83.5 235,-83.5 235,-67.5 213,-67.5"/>
-<text text-anchor="start" x="216" y="-73.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1100</text>
-<polygon fill="#e9bba4" stroke="transparent" points="149,-51.5 149,-67.5 213,-67.5 213,-51.5 149,-51.5"/>
-<text text-anchor="start" x="152" y="-57.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Cruiser</text>
-<polygon fill="#e9bba4" stroke="transparent" points="213,-51.5 213,-67.5 235,-67.5 235,-51.5 213,-51.5"/>
-<text text-anchor="start" x="216" y="-57.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1700</text>
-<polygon fill="#e9bba4" stroke="transparent" points="149,-35.5 149,-51.5 213,-51.5 213,-35.5 149,-35.5"/>
-<text text-anchor="start" x="152" y="-41.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Carrier</text>
-<polygon fill="#e9bba4" stroke="transparent" points="213,-35.5 213,-51.5 235,-51.5 235,-35.5 213,-35.5"/>
-<text text-anchor="start" x="216" y="-41.6" font-family="TeX Gyre Heros Cn" font-size="8.00">2200</text>
-<polygon fill="none" stroke="#1e1b16" points="148,-35 148,-198 236,-198 236,-35 148,-35"/>
+<polygon fill="#dfe0c8" stroke="transparent" points="148,-166 148,-329 236,-329 236,-166 148,-166"/>
+<text text-anchor="start" x="152" y="-317.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">QUAY</text>
+<text text-anchor="start" x="220" y="-317.1" font-family="TeX Gyre Heros Cn" font-size="8.00">600</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="149,-294.5 149,-310.5 213,-310.5 213,-294.5 149,-294.5"/>
+<text text-anchor="start" x="152" y="-300.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Patrol Launch</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="213,-294.5 213,-310.5 235,-310.5 235,-294.5 213,-294.5"/>
+<text text-anchor="start" x="220" y="-300.6" font-family="TeX Gyre Heros Cn" font-size="8.00">300</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="149,-278.5 149,-294.5 213,-294.5 213,-278.5 149,-278.5"/>
+<text text-anchor="start" x="152" y="-284.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Landing Craft</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="213,-278.5 213,-294.5 235,-294.5 235,-278.5 213,-278.5"/>
+<text text-anchor="start" x="220" y="-284.6" font-family="TeX Gyre Heros Cn" font-size="8.00">500</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="149,-262.5 149,-278.5 213,-278.5 213,-262.5 149,-262.5"/>
+<text text-anchor="start" x="152" y="-268.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Command Ship</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="213,-262.5 213,-278.5 235,-278.5 235,-262.5 213,-262.5"/>
+<text text-anchor="start" x="216" y="-268.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1500</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="149,-246.5 149,-262.5 213,-262.5 213,-246.5 149,-246.5"/>
+<text text-anchor="start" x="152" y="-252.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Supply Tender</text>
+<polygon fill="#f7f2e4" stroke="transparent" points="213,-246.5 213,-262.5 235,-262.5 235,-246.5 213,-246.5"/>
+<text text-anchor="start" x="216" y="-252.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1500</text>
+<polygon fill="#efd9a0" stroke="transparent" points="149,-230.5 149,-246.5 213,-246.5 213,-230.5 149,-230.5"/>
+<text text-anchor="start" x="152" y="-236.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Minelayer</text>
+<polygon fill="#efd9a0" stroke="transparent" points="213,-230.5 213,-246.5 235,-246.5 235,-230.5 213,-230.5"/>
+<text text-anchor="start" x="220" y="-236.6" font-family="TeX Gyre Heros Cn" font-size="8.00">500</text>
+<polygon fill="#efd9a0" stroke="transparent" points="149,-214.5 149,-230.5 213,-230.5 213,-214.5 149,-214.5"/>
+<text text-anchor="start" x="152" y="-220.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Destroyer</text>
+<polygon fill="#efd9a0" stroke="transparent" points="213,-214.5 213,-230.5 235,-230.5 235,-214.5 213,-214.5"/>
+<text text-anchor="start" x="220" y="-220.6" font-family="TeX Gyre Heros Cn" font-size="8.00">900</text>
+<polygon fill="#efd9a0" stroke="transparent" points="149,-198.5 149,-214.5 213,-214.5 213,-198.5 149,-198.5"/>
+<text text-anchor="start" x="152" y="-204.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Missile Submarine</text>
+<polygon fill="#efd9a0" stroke="transparent" points="213,-198.5 213,-214.5 235,-214.5 235,-198.5 213,-198.5"/>
+<text text-anchor="start" x="216" y="-204.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1100</text>
+<polygon fill="#e9bba4" stroke="transparent" points="149,-182.5 149,-198.5 213,-198.5 213,-182.5 149,-182.5"/>
+<text text-anchor="start" x="152" y="-188.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Cruiser</text>
+<polygon fill="#e9bba4" stroke="transparent" points="213,-182.5 213,-198.5 235,-198.5 235,-182.5 213,-182.5"/>
+<text text-anchor="start" x="216" y="-188.6" font-family="TeX Gyre Heros Cn" font-size="8.00">1700</text>
+<polygon fill="#e9bba4" stroke="transparent" points="149,-166.5 149,-182.5 213,-182.5 213,-166.5 149,-166.5"/>
+<text text-anchor="start" x="152" y="-172.3" font-family="TeX Gyre Heros Cn" font-size="9.00">Carrier</text>
+<polygon fill="#e9bba4" stroke="transparent" points="213,-166.5 213,-182.5 235,-182.5 235,-166.5 213,-166.5"/>
+<text text-anchor="start" x="216" y="-172.6" font-family="TeX Gyre Heros Cn" font-size="8.00">2200</text>
+<polygon fill="none" stroke="#1e1b16" points="148,-166 148,-329 236,-329 236,-166 148,-166"/>
 </g>
 <!-- exp_shipyard -->
-<g id="node9" class="node">
+<g id="node10" class="node">
 <title>exp_shipyard</title>
-<polygon fill="#efd9a0" stroke="transparent" points="306,-126 306,-145 378,-145 378,-126 306,-126"/>
-<text text-anchor="start" x="310" y="-133.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SHIPYARD</text>
-<text text-anchor="start" x="358" y="-133.1" font-family="TeX Gyre Heros Cn" font-size="8.00">1500</text>
-<polygon fill="none" stroke="#1e1b16" points="306,-126 306,-145 378,-145 378,-126 306,-126"/>
+<polygon fill="#efd9a0" stroke="transparent" points="306,-213 306,-232 378,-232 378,-213 306,-213"/>
+<text text-anchor="start" x="310" y="-220.5" font-family="TeX Gyre Heros Cn" font-weight="bold" font-size="10.00">SHIPYARD</text>
+<text text-anchor="start" x="358" y="-220.1" font-family="TeX Gyre Heros Cn" font-size="8.00">1500</text>
+<polygon fill="none" stroke="#1e1b16" points="306,-213 306,-232 378,-232 378,-213 306,-213"/>
 </g>
 <!-- exp_quay&#45;&gt;exp_shipyard -->
-<g id="edge14" class="edge">
+<g id="edge16" class="edge">
 <title>exp_quay&#45;&gt;exp_shipyard</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M236.21,-122.05C256.48,-124.65 280.51,-127.73 300.45,-130.29"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="300.25,-132.21 305.95,-131 300.74,-128.39 300.25,-132.21"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M236.21,-240.2C256.48,-236.78 280.51,-232.72 300.45,-229.35"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="300.85,-231.23 305.95,-228.42 300.21,-227.44 300.85,-231.23"/>
 </g>
 <!-- exp_shipyard&#45;&gt;exp_drydock -->
 <g id="edge4" class="edge">
 <title>exp_shipyard&#45;&gt;exp_drydock</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M378.01,-140.28C393,-142.33 410.61,-144.73 426.23,-146.87"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="426.18,-148.8 431.89,-147.64 426.7,-144.99 426.18,-148.8"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M378.01,-227.28C393,-229.33 410.61,-231.73 426.23,-233.87"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="426.18,-235.8 431.89,-234.64 426.7,-231.99 426.18,-235.8"/>
 </g>
 <!-- exp_core_hall -->
-<g id="node10" class="node">
+<g id="node11" class="node">
 <title>exp_core_hall</title>
-<polygon fill="#f3eedf" stroke="transparent" points="290.5,-161 290.5,-180 393.5,-180 393.5,-161 290.5,-161"/>
-<text text-anchor="start" x="295" y="-168.5" font-family="TeX Gyre Heros Cn" font-style="italic" font-size="10.00">Core Hall (see opposite)</text>
-<text text-anchor="start" x="388" y="-168.1" font-family="TeX Gyre Heros Cn" font-size="8.00"> </text>
-<polygon fill="none" stroke="#8a8270" stroke-dasharray="5,2" points="290.5,-161 290.5,-180 393.5,-180 393.5,-161 290.5,-161"/>
+<polygon fill="#f3eedf" stroke="transparent" points="290.5,-248 290.5,-267 393.5,-267 393.5,-248 290.5,-248"/>
+<text text-anchor="start" x="295" y="-255.5" font-family="TeX Gyre Heros Cn" font-style="italic" font-size="10.00">Core Hall (see opposite)</text>
+<text text-anchor="start" x="388" y="-255.1" font-family="TeX Gyre Heros Cn" font-size="8.00"> </text>
+<polygon fill="none" stroke="#8a8270" stroke-dasharray="5,2" points="290.5,-248 290.5,-267 393.5,-267 393.5,-248 290.5,-248"/>
 </g>
 <!-- exp_core_hall&#45;&gt;exp_drydock -->
 <g id="edge3" class="edge">
 <title>exp_core_hall&#45;&gt;exp_drydock</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M393.64,-163.18C404.43,-161.62 415.71,-159.99 426.1,-158.48"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="426.61,-160.36 431.78,-157.66 426.06,-156.55 426.61,-160.36"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M393.64,-250.18C404.43,-248.62 415.71,-246.99 426.1,-245.48"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="426.61,-247.36 431.78,-244.66 426.06,-243.55 426.61,-247.36"/>
 </g>
 <!-- exp_pile_house -->
-<g id="node11" class="node">
+<g id="node12" class="node">
 <title>exp_pile_house</title>
-<polygon fill="#f3eedf" stroke="transparent" points="0,-107 0,-126 108,-126 108,-107 0,-107"/>
-<text text-anchor="start" x="4" y="-114.5" font-family="TeX Gyre Heros Cn" font-style="italic" font-size="10.00">Pile House (see opposite)</text>
-<text text-anchor="start" x="102" y="-114.1" font-family="TeX Gyre Heros Cn" font-size="8.00"> </text>
-<polygon fill="none" stroke="#8a8270" stroke-dasharray="5,2" points="0,-107 0,-126 108,-126 108,-107 0,-107"/>
+<polygon fill="#f3eedf" stroke="transparent" points="0,-238 0,-257 108,-257 108,-238 0,-238"/>
+<text text-anchor="start" x="4" y="-245.5" font-family="TeX Gyre Heros Cn" font-style="italic" font-size="10.00">Pile House (see opposite)</text>
+<text text-anchor="start" x="102" y="-245.1" font-family="TeX Gyre Heros Cn" font-size="8.00"> </text>
+<polygon fill="none" stroke="#8a8270" stroke-dasharray="5,2" points="0,-238 0,-257 108,-257 108,-238 0,-238"/>
 </g>
 <!-- exp_pile_house&#45;&gt;exp_anchorage -->
 <g id="edge1" class="edge">
 <title>exp_pile_house&#45;&gt;exp_anchorage</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M60.63,-106.73C71.81,-88.22 98.63,-47.98 132,-26.5 136.28,-23.75 141.01,-21.43 145.88,-19.48"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="146.72,-21.22 151.21,-17.51 145.38,-17.61 146.72,-21.22"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M60.63,-257.27C71.81,-275.78 98.63,-316.02 132,-337.5 136.28,-340.25 141.01,-342.57 145.88,-344.52"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="145.38,-346.39 151.21,-346.49 146.72,-342.78 145.38,-346.39"/>
 </g>
 <!-- exp_pile_house&#45;&gt;exp_billet -->
 <g id="edge2" class="edge">
 <title>exp_pile_house&#45;&gt;exp_billet</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M60.22,-126.3C71.9,-147.91 101.52,-200.96 132,-241.5 136.61,-247.64 141.7,-253.88 146.88,-259.94"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="145.43,-261.2 150.49,-264.1 148.34,-258.68 145.43,-261.2"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M60.22,-237.7C71.9,-216.09 101.52,-163.04 132,-122.5 136.61,-116.36 141.7,-110.12 146.88,-104.06"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="148.34,-105.32 150.49,-99.9 145.43,-102.8 148.34,-105.32"/>
 </g>
 <!-- exp_pile_house&#45;&gt;exp_quay -->
-<g id="edge10" class="edge">
+<g id="edge12" class="edge">
 <title>exp_pile_house&#45;&gt;exp_quay</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M108.36,-116.5C119.51,-116.5 131.22,-116.5 142.2,-116.5"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="142.36,-118.43 147.86,-116.5 142.36,-114.58 142.36,-118.43"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M108.36,-247.5C119.51,-247.5 131.22,-247.5 142.2,-247.5"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="142.36,-249.43 147.86,-247.5 142.36,-245.58 142.36,-249.43"/>
 </g>
 <!-- exp_plotting_room -->
-<g id="node12" class="node">
+<g id="node13" class="node">
 <title>exp_plotting_room</title>
-<polygon fill="#f3eedf" stroke="transparent" points="132,-214 132,-233 252,-233 252,-214 132,-214"/>
-<text text-anchor="start" x="136" y="-221.5" font-family="TeX Gyre Heros Cn" font-style="italic" font-size="10.00">Plotting Room (see opposite)</text>
-<text text-anchor="start" x="246" y="-221.1" font-family="TeX Gyre Heros Cn" font-size="8.00"> </text>
-<polygon fill="none" stroke="#8a8270" stroke-dasharray="5,2" points="132,-214 132,-233 252,-233 252,-214 132,-214"/>
+<polygon fill="#f3eedf" stroke="transparent" points="132,-131 132,-150 252,-150 252,-131 132,-131"/>
+<text text-anchor="start" x="136" y="-138.5" font-family="TeX Gyre Heros Cn" font-style="italic" font-size="10.00">Plotting Room (see opposite)</text>
+<text text-anchor="start" x="246" y="-138.1" font-family="TeX Gyre Heros Cn" font-size="8.00"> </text>
+<polygon fill="none" stroke="#8a8270" stroke-dasharray="5,2" points="132,-131 132,-150 252,-150 252,-131 132,-131"/>
+</g>
+<!-- exp_plotting_room&#45;&gt;exp_geophone -->
+<g id="edge6" class="edge">
+<title>exp_plotting_room&#45;&gt;exp_geophone</title>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M252.34,-135.29C263.58,-134.3 275.28,-133.27 286.35,-132.3"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="286.77,-134.2 292.08,-131.8 286.44,-130.36 286.77,-134.2"/>
 </g>
 <!-- exp_plotting_room&#45;&gt;exp_gun_battery -->
-<g id="edge6" class="edge">
+<g id="edge8" class="edge">
 <title>exp_plotting_room&#45;&gt;exp_gun_battery</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M252.34,-223.5C266,-223.5 280.34,-223.5 293.42,-223.5"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="293.44,-225.43 298.94,-223.5 293.44,-221.58 293.44,-225.43"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M228.35,-130.98C236.24,-128.5 244.49,-125.64 252,-122.5 263.19,-117.82 264.72,-113.96 276,-109.5 281.57,-107.3 287.51,-105.3 293.46,-103.51"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="294.17,-105.31 298.91,-101.92 293.09,-101.61 294.17,-105.31"/>
 </g>
 <!-- exp_plotting_room&#45;&gt;exp_picket -->
-<g id="edge8" class="edge">
+<g id="edge10" class="edge">
 <title>exp_plotting_room&#45;&gt;exp_picket</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M236.52,-233.05C242.02,-235.3 247.34,-238.08 252,-241.5 267.21,-252.66 260.57,-265.65 276,-276.5 280.89,-279.94 286.44,-282.69 292.17,-284.88"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="291.65,-286.73 297.48,-286.73 292.93,-283.1 291.65,-286.73"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M238.48,-130.87C243.36,-128.64 247.99,-125.89 252,-122.5 270.22,-107.1 257.48,-89.52 276,-74.5 280.72,-70.67 286.2,-67.7 291.95,-65.39"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="292.78,-67.14 297.29,-63.45 291.46,-63.52 292.78,-67.14"/>
 </g>
 <!-- exp_plotting_room&#45;&gt;exp_sam -->
-<g id="edge12" class="edge">
+<g id="edge14" class="edge">
 <title>exp_plotting_room&#45;&gt;exp_sam</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M233.44,-233.06C253.23,-237.74 277.09,-243.39 297.3,-248.17"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="297.1,-250.1 302.9,-249.49 297.99,-246.35 297.1,-250.1"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M252.34,-149.32C267.4,-151.56 283.29,-153.92 297.4,-156.02"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="297.19,-157.93 302.92,-156.84 297.76,-154.13 297.19,-157.93"/>
 </g>
 <!-- exp_plotting_room&#45;&gt;exp_shipyard -->
-<g id="edge13" class="edge">
+<g id="edge15" class="edge">
 <title>exp_plotting_room&#45;&gt;exp_shipyard</title>
-<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M240.66,-213.86C244.75,-211.85 248.61,-209.43 252,-206.5 271.56,-189.58 256.35,-170.31 276,-153.5 282.93,-147.57 291.65,-143.59 300.44,-140.91"/>
-<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="301.11,-142.72 305.9,-139.4 300.09,-139.01 301.11,-142.72"/>
+<path fill="none" stroke="#4d4a40" stroke-width="1.1" d="M235.23,-150.07C241.04,-152.12 246.79,-154.58 252,-157.5 264.62,-164.58 264.6,-170.59 276,-179.5 290.12,-190.53 307.02,-201.66 320.05,-209.82"/>
+<polygon fill="#4d4a40" stroke="#4d4a40" stroke-width="1.1" points="319.34,-211.64 325.02,-212.92 321.37,-208.38 319.34,-211.64"/>
 </g>
 </g>
 </svg>

@@ -103,8 +103,8 @@ def stat_list(c):
         if r.get('unpacks_into') and not r.get('primary_weapon'): rows.append(('Fires', 'only while unpacked'))
     elif c['unit']:
         rows.append(('Weapon', 'none'))
-    finds = [(n, r.get(k, 0)) for n, k in (('submarines', 'sonar_radius'), ('burrowers', 'seismic_radius'), ('stealth', 'stealth_radius')) if r.get(k, 0)]   # s71
-    if finds: rows.append(('Finds', ', '.join(f'{n} {v}' for n, v in finds) + ' cells'))
+    for n, k in (('Finds subs', 'sonar_radius'), ('Finds burrowers', 'seismic_radius'), ('Finds stealth', 'stealth_radius')):   # s71
+        if r.get(k, 0): rows.append((n, f'{r[k]} cells'))
     rows.append(('Requires', c['prereq']))
     return rows
 
@@ -137,6 +137,7 @@ def versus(c):
 
 def use_line(c):
     if not c['weapon']: return ''
+    if c['weapon']['targets'] == 'air': return '<p style="font-size:7.6pt"><b>Use it for:</b> aircraft. <b>Keep it away from:</b> anything on the ground.</p>'   # s71
     return (f"<p style=\"font-size:7.6pt\"><b>Use it for:</b> {E(', '.join(c['strong']) or '—')}. "
             f"<b>Keep it away from:</b> {E(', '.join(c['weak']) or '—')}.</p>")
 

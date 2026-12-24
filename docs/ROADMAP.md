@@ -472,6 +472,6 @@ Art pass, music/SFX, balance, installer.
 - [x] M22-01 Rules: Shore Battery, Flak Half-track, Listening Gallery, Storm Dirigible, Dowser Mast, Long Sling Rig, Geophone Post, Breacher; powered detectors; siege guns that pack; old games identical with the AI not using them
 - [x] M22-02 AI: `SpecialistManager` behind data keys (extra_structures, mobile_aa_max, fleet_hunter_max, field_gun_max), all off by default
 - [x] M22-03 Archive entries, sounds, tooltips, detection outline, campaign rewards, README
-- [ ] M22-04 Sprites and Field Manual pictures
+- [x] M22-04 Sprites and Field Manual pictures
 - [ ] M22-05 Each AI uses its types only where no row leaves 35-65 % (docs/balance/s71_session.md)
-- [ ] M22-06 Field Manual rebuilt
+- [x] M22-06 Field Manual rebuilt (156 pages)
