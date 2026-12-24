@@ -3215,3 +3215,8 @@ unchanged. **Why:** owner request; replaces the field part of D-181. **Status:**
 **Decision:** D-444 (engine rules: powered detectors go deaf in a brown-out, a Long Sling Rig does not keep a beaten player alive and uses its supply in both forms), D-445 (names, numbers, unlock missions), D-446 (which AI uses which type)
 and D-447 (the look of the ore fields) are confirmed. M22-08, the balance of the opt-in map style "Zoned", comes after `v1.0.0-rc2` and before `v1.0.0`. **Why:** the recommendations of the session report ("looks great, accept all").
 **Status:** owner.
+
+### D-449 · 2026-12-24 · Session 72: the map style "Zoned" at tiers 3-5
+**Decision:** (1) M22-08 is done before `v1.0.0-rc2`, not after it: the owner asked to start at once (changes the order in D-448). (2) Five settings in the layout-2 matchup tier tables: Authority `unit_reserve` 1700 (tier 4) and 2000
+(tier 5) v the Expedition; Directorate `roster_mix = 0` at tier 4 v the Authority; Directorate `army_cap = 32` at tier 3 v the Expedition; Left Behind early cap 28 units until tick 3100 at tier 4 v the Expedition. **Why:** the five rows
+outside 35-65 % on Zoned maps; docs/balance/s72_zoned.md. **Alternatives:** army caps on the Authority (a cliff, and stalemates); a stronger Expedition (15 options, none helped). **Status:** (1) owner; (2) assumed — confirm.

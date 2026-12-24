@@ -1174,3 +1174,11 @@ Checks: Windows CI green; campaign walks 240 rows, tiers 1-3 all won; old games 
 **Decisions:** D-443..D-448; the owner accepted all of them (D-448).
 **Problems / notes:** huntsman still offline; the laptop link dropped near the end; the layout-2 rows were read from the cluster afterwards.
 **Next session should:** HANDOFF "Start here".
+
+## Session 72 · 2026-12-24 (the Zoned map style)
+**Outcome:** M22-08 done at the owner's request, before the release candidate. Five AI pairings on the opt-in map style "Zoned" were outside 35-65 % at tiers 3-5 (31-87 %); five settings in the layout-2 matchup tables bring them to
+51-56 % on 256-288 fresh games each. Higher tiers still beat lower ones. Classic maps and campaigns unchanged. PR #165.
+Checks: AI data and table tests; Windows CI; docs/balance/s72_zoned.md.
+**Decisions:** D-449. **Questions:** Q-s72-1.
+**Problems / notes:** a 32-game screen read 58 % and 256 fresh games 70 %; confirm every pick on new seeds.
+**Next session should:** HANDOFF "Start here".

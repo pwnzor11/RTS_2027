@@ -468,7 +468,7 @@ Art pass, music/SFX, balance, installer.
 - [x] M21-06 Field Manual rebuilt (152 pages)
 - [x] M21-07 The other eight types of the proposal: owner chose them for 1.0 (D-443) → M22
 
-## M22 · Session 71: the other eight types before 1.0 (D-443..D-448)
+## M22 · Session 71: the other eight types before 1.0 (D-443..D-449)
 - [x] M22-01 Rules: Shore Battery, Flak Half-track, Listening Gallery, Storm Dirigible, Dowser Mast, Long Sling Rig, Geophone Post, Breacher; powered detectors; siege guns that pack; old games identical with the AI not using them
 - [x] M22-02 AI: `SpecialistManager` behind data keys (extra_structures, mobile_aa_max, fleet_hunter_max, field_gun_max), all off by default
 - [x] M22-03 Archive entries, sounds, tooltips, detection outline, campaign rewards, README
@@ -476,4 +476,4 @@ Art pass, music/SFX, balance, installer.
 - [x] M22-05 Each AI uses its types only where no row leaves 35-65 % (docs/balance/s71_session.md)
 - [x] M22-06 Field Manual rebuilt (156 pages)
 - [x] M22-07 Ore fields drawn as part of the ground on all four biomes (owner request, D-447)
-- [ ] M22-08 Map style "Zoned" (layout 2, opt-in) at tiers 3-5: Authority v Expedition 87 % (4) and 76 % (5), Authority 4 v Directorate 4 73 %, Left Behind 4 v Expedition 4 31 %, Directorate 3 v Expedition 3 67 %; after rc2, before v1.0.0 (D-448; docs/balance/s71_session.md section 4)
+- [x] M22-08 Map style "Zoned" (layout 2, opt-in) at tiers 3-5: the five rows outside 35-65 % now read 51-56 % (D-449; docs/balance/s72_zoned.md)

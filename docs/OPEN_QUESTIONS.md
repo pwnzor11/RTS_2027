@@ -4,6 +4,7 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
+- 🟡 Q-s72-1 · 2026-12-24 · Zoned maps (D-449): the Elite and Commissar Authority holds 1700 / 2000 credits back before it buys units against the Expedition, so a human Expedition player meets a slower army there. Recommendation: keep; it is the only lever found that is not a cliff.
 Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep. **Confirmed by the owner in session 67 (D-418): all eleven as recommended.**
 - Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
 - Q-s66-2 · 2026-12-16 · M-19 refund rule: a building with a free unit pays at most its price less that unit's price on sale (`Simulation.SellRefund`). Recommendation: keep → D-407.
