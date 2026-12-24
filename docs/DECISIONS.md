@@ -3197,3 +3197,16 @@ code for one unit). **Status:** assumed — confirm (Q-s71-1).
 ### D-445 · 2026-12-23 · Session 71: where the eight types unlock in the campaigns
 **Decision:** reward of auth_08 / auth_08b (Flak Half-track), auth_10 (Shore Battery), dir_08 / dir_08b (Listening Gallery), dir_03 (Storm Dirigible), lb_07 (Dowser Mast), lb_03 (Long Sling Rig), exp_06 (Geophone Post), exp_10
 (Breacher), and on the lists of every later mission. Mission AIs do not use them. **Status:** assumed — confirm (Q-s71-2).
+
+### D-446 · 2026-12-24 · Session 71: which AI uses which of the eight, and against whom
+**Decision:** skirmish and LAN AIs use the new types only in these tables of data/ai/difficulty.toml (lines marked `# s71 M22`, both layouts, tiers in brackets). Authority: Flak Half-tracks v the Directorate (3-5, two at most) and the
+Expedition (4, one); Shore Battery v the Expedition (2-5). Directorate: Listening Gallery v the Expedition (3-4); Storm Dirigible v the Expedition (3-5, one). Left Behind: Dowser Mast v the Directorate (2-4) and the Expedition (2, 5);
+Long Sling Rig v the Directorate (3-4) and the Expedition (4-5), one. Expedition: Geophone Post v the Directorate (2-5); Breacher v the Authority (3-5), the Directorate and the Left Behind (4-5). A Storm Dirigible or a siege gun is bought
+only while the AI is ahead. **Why:** the keep rule of D-443, measured; docs/balance/s71_session.md. **Alternatives, measured and dropped:** Flak Half-tracks and the Listening Gallery v the Left Behind, siege guns v the Authority, the
+Dowser Mast v Directorate 5, a siege gun v Expedition 3. **Status:** follows the owner's rule (D-443); the exact rows assumed — confirm.
+
+### D-447 · 2026-12-24 · Session 71: ore fields are part of the ground
+**Decision:** the owner asked for it ("they still look like overlayed garbage they need to look like part of the terrain"). `[field] ground = true` in the four shipped theatre palettes: `TerrainField.cs` draws ashfall and
+pitchblende as one continuous shape per field instead of an outlined square per cell: a noise-bent border, soil stained by the ore, slag lumps and crystals on a lattice that ignores the cell grid and thins out with density. A
+mined-out ashfall field leaves a faint stain, not a solid patch of ash ground (Ash Plains keeps its ground). Decals keep one or two cells away from a field. The older square look stays in `variants/c`; rules, density and the minimap are
+unchanged. **Why:** owner request; replaces the field part of D-181. **Status:** owner (the look itself: check by playing).

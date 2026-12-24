@@ -85,6 +85,8 @@ level = 1
 kit = "rust"
 
 [field]
+# S71: ground = true draws the fields as stained soil, gravel and rock that thin out at the edge (TerrainField.cs); the three keys after it belong to the older square look.
+ground = true
 # Resource cells as deposits: a darker bed, a rim where the field meets other ground, 1..4 heaps per cell (more and bigger when richer).
 rim_texels = 1
 bed_permille = 200
