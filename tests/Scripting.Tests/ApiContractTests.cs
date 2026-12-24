@@ -16,6 +16,7 @@ public sealed class ApiContractTests
         ("Trigger.OnSeen", "'t1', 1, 'CbA'", "'nope', 1, 'CbA'"),
         ("Trigger.OnIdle", "'t1', 20, 'CbA'", "'t1', 0, 'CbA'"),
         ("Trigger.OnSuperweaponFired", "0, 'CbA'", "9, 'CbA'"),
+        ("Actor.Order", "'t1', 'deploy', {x=5, y=6}", "'t1', 'dig', {x=5, y=6}"),   // S73
         ("Objective.AddHidden", "'h1', 'Text', true", "'h1', 'Text', 'yes'"),
         ("Objective.Reveal", "'o1'", "'zz'"),
         ("Objective.Status", "'o1'", "'zz'"),
@@ -121,7 +122,7 @@ public sealed class ApiContractTests
             string? err = ErrorOf(good, i);
             // M8-04: the pilot map has no sea, so a ship has no water to appear on; that is a world problem, not an argument problem.
             if (Cases[i].Fn == "Reinforce.Naval" && err != null && err.Contains("no free cell near")) err = null;
-            if (entry.Status is ApiStatus.NoOp or ApiStatus.Implemented) Assert.True(err == null, Cases[i].Fn + " should accept good arguments: " + err);
+            if (entry.Status is ApiStatus.Exists or ApiStatus.NoOp or ApiStatus.Implemented) Assert.True(err == null, Cases[i].Fn + " should accept good arguments: " + err);
             else
             {
                 Assert.NotNull(err);

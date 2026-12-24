@@ -7,9 +7,15 @@ local SPEAKER = "leader_exp_strand"
 local SEA_EDGE = { x = 95, y = 82 }
 local SHORE = { x = 85, y = 84 }
 local HOLD = { x = 80, y = 82 }
+-- S73 [M23-04]: the player cannot wait at sea for ever. When the landing window closes the ship lands by itself.
+local LANDING_CELL = { x = 86, y = 82 }
+local LANDING_TICKS = 3600      -- 3:00
+local LANDING_REMIND = 1200     -- 1:00 gone
+local LANDING_LAST = 2700       -- 2:15 gone
 
 function OnInit()
   state.phase = "sea"
+  state.blockedSaid = -1
   state.built = false
   state.waves = 0
   state.waveTags = {}
@@ -29,7 +35,41 @@ function OnInit()
   Dialogue.Say(SPEAKER, SPEAKER, "e1.radio.start")
   Camera.Focus("flagship", 120)
 
+  Mission.Timer("landing", LANDING_TICKS, LandingDue, "e1.timer.landing")
+  Trigger.AfterDelay(LANDING_REMIND, LandingReminder)
+  Trigger.AfterDelay(LANDING_LAST, LandingLastCall)
   Trigger.Every(20, Poll)
+end
+
+function LandingReminder()
+  if state.phase ~= "sea" then return end
+  Media.MessageKey("e1.landing.remind")
+  Dialogue.Say(SPEAKER, SPEAKER, "e1.radio.remind")
+end
+
+function LandingLastCall()
+  if state.phase ~= "sea" then return end
+  Media.MessageKey("e1.landing.last")
+  Dialogue.Say(SPEAKER, SPEAKER, "e1.radio.last")
+end
+
+function LandingDue()
+  if state.phase ~= "sea" then return end
+  Media.MessageKey("e1.landing.auto")
+  Dialogue.Say(SPEAKER, SPEAKER, "e1.radio.auto")
+  Camera.Focus("flagship", 120)
+  Trigger.Every(10, ForceLanding)
+  ForceLanding()
+end
+
+-- From here the script holds the ship until it is ashore. A blocked beach is said at most every half minute and tried again.
+function ForceLanding()
+  if state.phase ~= "sea" or not Actor.Alive("flagship") then return end
+  if Actor.Order("flagship", "deploy", LANDING_CELL) then return end
+  if state.blockedSaid < 0 or Mission.Tick() - state.blockedSaid >= 600 then
+    state.blockedSaid = Mission.Tick()
+    Media.MessageKey("e1.landing.blocked")
+  end
 end
 
 -- One poll covers every lose check and the win check.
@@ -58,6 +98,7 @@ end
 
 function Landed()
   state.phase = "ashore"
+  Mission.TimerCancel("landing")
   Objective.Complete("landing")
   Media.MessageKey("e1.landed")
   Dialogue.Say(SPEAKER, SPEAKER, "e1.radio.landed")
