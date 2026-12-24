@@ -147,6 +147,8 @@ internal sealed class ExpeditionTactics : IFactionTactics
     /// <summary>S12: the per-tier Expedition flags (see <see cref="ExpeditionPlan"/>); every tier-dependent choice below reads this, never the tier number.</summary>
     private ExpeditionPlan Plan => ExpeditionPlan.For(Tier);
 
+    /// <summary>S73: army units ashore and credits left over before a Cruiser or Carrier is bought beyond the fleet limit.</summary>
+    private const int HeavyShipArmy = 10, HeavyShipSpare = 200;   // (tune) s73
     private int _minelayer = -1, _drydock = -1, _sub = -1;
 
     /// <summary>s44 (M16-M-03): the per-faction naval levers when this profile's tier reaches <c>naval_min_tier</c>, else the all-off default (the old play).</summary>
@@ -296,6 +298,14 @@ internal sealed class ExpeditionTactics : IFactionTactics
             // s44 (M16-M-03): at most nav.NavalMinelayers Minelayers, once a ship escorts the yard
             if (nav.NavalMinelayers > 0 && _minelayer >= 0 && k.Fleet.Count >= 1 && k.Buildable(ProductionCategory.Vehicle, _minelayer) && Count(k, q, _minelayer) < nav.NavalMinelayers)
                 return _minelayer;
+            // S73 (M23-02): by the time the Drydock stands the destroyers have filled the fleet, so the heavy ships it was built for never came (0 Cruisers and 1
+            // Carrier in 8 000 games). With the money in hand (no saving up while tanks wait) and an army ashore one goes ahead of the fleet limit.
+            if (RosterOn && ground >= HeavyShipArmy && k.Hud.Cash + k.Hud.Stored >= HeavyShipSpare)
+            {
+                int cash = k.Hud.Cash + k.Hud.Stored - HeavyShipSpare;
+                if (cruisers > 0 && _cruiser >= 0 && k.Buildable(ProductionCategory.Vehicle, _cruiser) && cash >= rules.Vehicles[_cruiser].Cost && Count(k, q, _cruiser) < cruisers) return _cruiser;
+                if (carriers > 0 && _carrier >= 0 && k.Buildable(ProductionCategory.Vehicle, _carrier) && cash >= rules.Vehicles[_carrier].Cost && Count(k, q, _carrier) < carriers) return _carrier;
+            }
             if (fleet < fleetCap)
             {
                 if (carriers > 0 && _carrier >= 0 && k.Buildable(ProductionCategory.Vehicle, _carrier) && Count(k, q, _carrier) < carriers) return _carrier;

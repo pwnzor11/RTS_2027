@@ -477,3 +477,13 @@ Art pass, music/SFX, balance, installer.
 - [x] M22-06 Field Manual rebuilt (156 pages)
 - [x] M22-07 Ore fields drawn as part of the ground on all four biomes (owner request, D-447)
 - [x] M22-08 Map style "Zoned" (layout 2, opt-in) at tiers 3-5: the eight rows outside 35-65 % now read 45-56 %, all 24 rows of tiers 2-5 measured (D-449; docs/balance/s72_zoned.md)
+
+## M23 · Session 73: the AI uses everything, and the leftovers (D-451)
+- [ ] M23-01 AI support crews: engineers, transports, scouts, clean-up trucks, Tow, Divers (17 types no AI ever built)
+- [ ] M23-02 AI: wider unit choice at tiers 2-3, heavy ships, structures no AI built
+- [ ] M23-03 AI games no longer stall when both sides are out of money
+- [ ] M23-04 Command Ship cannot stay at sea (Expedition 1, 6 and 12)
+- [ ] M23-05 Left Behind 11: the prisoners' walk home
+- [ ] M23-06 `AI.Wave`: an ordered list with its own zones per wave, so attack orders no longer overwrite each other
+- [ ] M23-07 Balance after the AI change, with tiers 4-5 on Mountains and Ash Plains; cause of the Directorate v Expedition draws
+- [x] M23-08 Menu cosmetics: key descriptions wrap, map editor header, one drill title, Settings scrolls at full text size (PT-101, PT-102, PT-112)

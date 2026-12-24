@@ -3223,3 +3223,8 @@ outside 35-65 % on Zoned maps; docs/balance/s72_zoned.md. **Alternatives:** army
 
 ### D-450 · 2026-12-24 · Session 72: the owner accepts the Zoned settings
 **Decision:** D-449 (2) is confirmed, including the Elite and Commissar Authority that holds money back before it buys units against the Expedition on Zoned maps. **Why:** the recommendation of the session report. **Status:** owner.
+
+### D-451 · 2026-12-24 · Session 73: the owner confirms every open assumption and sets the session's scope
+**Decision:** (1) every item still marked "assumed — confirm" is confirmed as it stands (D-435, D-436, D-437, D-441, D-442 and older ones). (2) Scope of session 73, in the owner's words: the AI plays with every unit and structure "it makes
+sense to play with in that situation"; tiers 4 and 5 fixed on Mountains and Ash Plains; the cause of the Directorate v Expedition draws and options for a fix; the player cannot leave the Command Ship at sea; no stall when the AIs are out of
+money; the prisoners' walk home polished; a fix for overlapping attack orders of missions; all open cosmetic issues. **Why:** "Confirm all assumptions ... Go". **Status:** owner.
