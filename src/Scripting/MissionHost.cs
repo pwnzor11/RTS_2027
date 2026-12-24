@@ -46,6 +46,8 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     private const int ReleasedFormatVersion = 7;
     /// <summary>S67 PT-72: version 7 plus the dialogue queue and the cursor that says which line is on screen. Written only while the queue or the cursor is in use.</summary>
     private const int DialogueFormatVersion = 8;
+    /// <summary>S73: adds the per-player AI wave list; written only when a list holds more than the latest wave (which the hooks already save).</summary>
+    private const int WaveListFormatVersion = 9;
 
     private readonly string _source;
     private readonly Script _script;
@@ -78,6 +80,8 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     // M8-02 additions (the version-2 tail of the part).
     private readonly List<MissionTimer> _timers = new();
     private readonly AiHookState[] _aiHooks;
+    private readonly List<AiWaveCall>[] _aiWaves;   // S73: the latest AI.Wave calls per player, oldest first
+    private readonly int[] _waveBurstTick, _waveBurst;   // S73: calls made this tick (only used inside one tick, so not saved)
     // M8-03 addition (version-3 tail): difficulty tier 1..5 for Mission.Difficulty().
     private int _difficulty = DefaultDifficulty;
     // S54 C-03 (D-359) addition (version-6 tail): the won mission id of every decided campaign choice slot, sorted ordinal, for Mission.Chose(id).
@@ -108,6 +112,9 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
         _restricted = new bool[n];
         _granted = new SortedSet<string>[n];
         _aiHooks = new AiHookState[n];
+        _aiWaves = new List<AiWaveCall>[n];
+        for (int p = 0; p < n; p++) _aiWaves[p] = new List<AiWaveCall>();
+        _waveBurstTick = new int[n]; _waveBurst = new int[n];
         Array.Fill(_aiHooks, AiHookState.None);
         for (int p = 0; p < n; p++)
         {
@@ -199,6 +206,9 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     }
 
     public AiHookState AiHookOf(int player) => player >= 0 && player < _aiHooks.Length ? _aiHooks[player] : AiHookState.None;
+
+    /// <summary>S73: the latest AI.Wave calls of one player since the last AI.Clear, oldest first.</summary>
+    public IReadOnlyList<AiWaveCall> AiWavesOf(int player) => player >= 0 && player < _aiWaves.Length ? _aiWaves[player] : Array.Empty<AiWaveCall>();
 
     /// <summary>Display text for an objective or timer label: the locale text when the label is a key in the mission's locale, else the label
     /// itself (s12). Display only; the hashed state keeps the label as written.</summary>
@@ -414,14 +424,15 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     internal void WriteState(BinaryWriter w)
     {
         // Each version appends to the one before, and each is written only when its state is in use, so older layouts keep their bytes.
-        bool v8 = _dialogue.Count > 0 || _cursor.NextSeq > 0 || _dialogueSeq > 0;   // S67 PT-72 dialogue queue
+        bool v9 = HasWaveList();                                // S73 AI wave list
+        bool v8 = v9 || _dialogue.Count > 0 || _cursor.NextSeq > 0 || _dialogueSeq > 0;   // S67 PT-72 dialogue queue
         bool v7 = v8 || _released.Count > 0;                    // S67 D-419 released actors
         bool v6 = v7 || _choices.Length > 0;                    // S54 C-03 campaign choices
         bool v5 = v6 || HasObjectiveTarget();                   // M11-05 objective targets
         bool v4 = v5 || _arrivals.Count > 0;                    // M8-04 arrivals
         bool v3 = v4 || _difficulty != DefaultDifficulty;       // M8-03 difficulty tier
         bool v2 = v3 || HasVersion2State();
-        w.Write(v8 ? DialogueFormatVersion : v7 ? ReleasedFormatVersion : v6 ? ChoicesFormatVersion : v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
+        w.Write(v9 ? WaveListFormatVersion : v8 ? DialogueFormatVersion : v7 ? ReleasedFormatVersion : v6 ? ChoicesFormatVersion : v5 ? TargetsFormatVersion : v4 ? ArrivalsFormatVersion : v3 ? TierFormatVersion : v2 ? FormatVersion : BaseFormatVersion);
         w.Write(SourceHash);
         w.Write(_initDone); w.Write(_halted); w.Write((byte)_outcome);
         w.Write(_rng); w.Write(_counter); w.Write(_messageSeq);
@@ -467,6 +478,18 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
             w.Write(_dialogue.Count);
             foreach (MissionDialogue d in _dialogue) { w.Write(d.Seq); w.Write(d.Tick); w.Write(d.Speaker); w.Write(d.Portrait); w.Write(d.Key); w.Write(d.Voice); }
         }
+        if (v9)   // ---- version 9 tail (S73) ----
+            foreach (List<AiWaveCall> waves in _aiWaves)
+            {
+                w.Write(waves.Count);
+                foreach (AiWaveCall c in waves) { w.Write(c.Seq); w.Write(c.Id); w.Write(c.Zone); }
+            }
+    }
+
+    private bool HasWaveList()
+    {
+        foreach (List<AiWaveCall> waves in _aiWaves) if (waves.Count > 1) return true;
+        return false;
     }
 
     private bool HasObjectiveTarget()
@@ -487,7 +510,7 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
     internal void ReadState(BinaryReader r)
     {
         int version = r.ReadInt32();
-        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion or ChoicesFormatVersion or ReleasedFormatVersion or DialogueFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
+        if (version is not (BaseFormatVersion or FormatVersion or TierFormatVersion or ArrivalsFormatVersion or TargetsFormatVersion or ChoicesFormatVersion or ReleasedFormatVersion or DialogueFormatVersion or WaveListFormatVersion)) throw new InvalidDataException("mission state: unsupported version");
         if (r.ReadUInt64() != SourceHash) throw new InvalidDataException("mission state: the save was made with a different mission script");
         _initDone = r.ReadBoolean(); _halted = r.ReadBoolean(); _outcome = (MissionOutcome)r.ReadByte();
         _rng = r.ReadUInt64(); _counter = r.ReadInt32(); _messageSeq = r.ReadInt32();
@@ -524,6 +547,7 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
         _timers.Clear();
         _arrivals.Clear();
         Array.Fill(_aiHooks, AiHookState.None);
+        foreach (List<AiWaveCall> waves in _aiWaves) waves.Clear();
         _difficulty = DefaultDifficulty;
         _choices = Array.Empty<string>();
         _released.Clear();
@@ -536,6 +560,8 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
         for (int i = 0; i < _objectives.Count; i++) _objectives[i] = _objectives[i] with { Hidden = r.ReadBoolean() };
         foreach (TriggerRecord t in _triggers) { t.B = r.ReadInt32(); t.Counter = r.ReadInt32(); }
         for (int p = 0; p < _aiHooks.Length; p++) _aiHooks[p] = new AiHookState(r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadInt32(), r.ReadString(), r.ReadString());
+        for (int p = 0; p < _aiHooks.Length; p++)   // S73: without the version 9 tail the list is at most the latest wave
+            if (_aiHooks[p] is { WaveSeq: > 0, WaveZone.Length: > 0 } h) _aiWaves[p].Add(new AiWaveCall(h.WaveSeq, h.WaveId, h.WaveZone));
         if (version >= TierFormatVersion) _difficulty = r.ReadInt32();
         if (version >= ArrivalsFormatVersion) ReadArrivals(r);   // M8-04
         if (version >= TargetsFormatVersion)
@@ -565,5 +591,11 @@ public sealed partial class MissionHost : ISimExtension, IScriptOnlyPlayers
             }
             _cursor.Restore(next, shown, until);
         }
+        if (version >= WaveListFormatVersion)   // S73
+            foreach (List<AiWaveCall> waves in _aiWaves)
+            {
+                waves.Clear();
+                for (int n = r.ReadInt32(), i = 0; i < n; i++) waves.Add(new AiWaveCall(r.ReadInt32(), r.ReadString(), r.ReadString()));
+            }
     }
 }

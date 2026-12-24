@@ -112,6 +112,87 @@ internal sealed class MilitaryManager
     /// ignoring the strength gate, thresholds, timers, cooldown, home guard and holds once. A request made while a wave is out waits for it to end.</summary>
     public void RequestWave(CellCoord cell) { _hookForce = true; _hookForceCell = cell; }
 
+    /// <summary>S73: drops a requested wave that has not launched yet (AI.Clear).</summary>
+    public void CancelRequest() => _hookForce = false;
+
+    /// <summary>S73: fewest idle units at home that leave as a second scripted group.</summary>
+    public const int FlankMinUnits = 4;   // (tune)
+    /// <summary>S73: ticks after which the second group's survivors rejoin the army.</summary>
+    public const int FlankTicks = 3600;   // (tune)
+
+    /// <summary>S73: the zone of the next scripted wave while the previous one is still out (set each decision, not saved).</summary>
+    public CellCoord? FlankOffer { get; set; }
+
+    private readonly HashSet<ulong> _flank = new();
+    private CellCoord _flankCell;
+    private int _flankUntil;
+    private bool _flankLaunched;
+
+    /// <summary>S73: true once after <see cref="FlankOffer"/> was taken up.</summary>
+    public bool TakeFlankLaunched() { bool v = _flankLaunched; _flankLaunched = false; return v; }
+
+    /// <summary>S73: true while a second group is out (decides whether a save carries it).</summary>
+    internal bool FlankDirty => _flank.Count > 0;
+
+    /// <summary>S73: takes the second group out of the army list; its survivors rejoin when its time is up.</summary>
+    public void DetachFlank(RecruitKnowledge k)
+    {
+        if (_flank.Count == 0) return;
+        if (k.View.Tick >= _flankUntil) { _flank.Clear(); return; }
+        var alive = new HashSet<ulong>();
+        for (int i = k.Army.Count - 1; i >= 0; i--)
+        {
+            ViewActor a = k.Army[i];
+            if (!_flank.Contains(Key(a))) continue;
+            alive.Add(Key(a));
+            k.Army.RemoveAt(i);
+            k.Detached.Add(a);
+        }
+        _flank.IntersectWith(alive);
+    }
+
+    /// <summary>
+    /// S73: a second scripted wave for another zone does not have to wait for the first: enough idle units outside the wave leave as their
+    /// own group. Else it stays pending and is served when the wave has ended.
+    /// </summary>
+    private void Flank(RecruitKnowledge k, ICommandSink sink, bool attacked)
+    {
+        if (!attacked && FlankOffer is CellCoord cell && _flank.Count == 0 && _hookWaveActive && !_hookForce && _phase != Phase.Gather && cell != _hookWaveCell)
+        {
+            bool Free(ViewActor a) => a.Idle && !a.Underground && !_roster.Contains(Key(a));
+            int free = 0;
+            foreach (ViewActor a in k.Army) if (Free(a)) free++;
+            if (free >= FlankMinUnits)
+            {
+                foreach (ViewActor a in k.Army) if (Free(a)) _flank.Add(Key(a));
+                _flankCell = cell;
+                _flankUntil = k.View.Tick + FlankTicks;
+                _flankLaunched = true;
+                Waves++;
+                DetachFlank(k);
+            }
+        }
+        FlankOffer = null;
+        foreach (ViewActor a in k.Detached)
+            if (a.Idle && _flank.Contains(Key(a)) && Chebyshev(a.Cell, _flankCell) > ReissueDistanceCells) sink.Issue(CommandKind.AttackMove, a.Id, a.Kind, _flankCell);
+    }
+
+    /// <summary>S73: writes the second group.</summary>
+    internal void SnapshotFlank(BinaryWriter w)
+    {
+        AiSnapshot.WriteKeys(w, _flank);
+        AiSnapshot.WriteCell(w, _flankCell);
+        w.Write(_flankUntil);
+    }
+
+    /// <summary>S73: reads what <see cref="SnapshotFlank"/> wrote.</summary>
+    internal void RestoreFlank(BinaryReader r)
+    {
+        AiSnapshot.ReadKeys(r, _flank);
+        _flankCell = AiSnapshot.ReadCell(r);
+        _flankUntil = r.ReadInt32();
+    }
+
     /// <summary>True when hook memory differs from a fresh manager (decides whether a save carries it).</summary>
     internal bool HookDirty => _hookForce || _hookWaveActive;
 
@@ -869,6 +950,7 @@ internal sealed class MilitaryManager
             if (ready || tick - _stageSince >= (_aheadWave ? AheadStageTimeoutTicks : StageTimeoutTicks)) _phase = Phase.Assault;
         }
 
+        Flank(k, sink, attacked is not null);   // S73 (before the call-up, which would take the same units)
         if (Options.WaveReinforceTicks > 0 && attacked is null) CallUp(k, tick, rally, _hookForce ? 0 : Bias.HomeGuard);   // s41
         if (Options.Respond) Unstick(k, sink);
         // S15: a siege wave attacks one building at a time, outside-in; long-range units shoot it from where the defences cannot reach back
