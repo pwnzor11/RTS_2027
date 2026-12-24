@@ -60,7 +60,7 @@ internal sealed class ProductionManager
 
     private static int LaneIndex(ProductionCategory cat) => cat == ProductionCategory.Infantry ? 0 : cat == ProductionCategory.Aircraft ? 2 : 1;
 
-    private void Spend(ProductionCategory cat, int cost) { if (Plan.Set) PlanSpent[LaneIndex(cat)] += cost; }
+    private void Spend(ProductionCategory cat, int cost) { Support?.Bought(cost, false); if (Plan.Set) PlanSpent[LaneIndex(cat)] += cost; }
 
     /// <summary>S56 A-09: true when a lane has spent more than its plan share allows (plus <see cref="PlanSlack"/>) and the other lane can still
     /// buy something, so the credits go there instead.</summary>
@@ -85,6 +85,24 @@ internal sealed class ProductionManager
 
     /// <summary>s71 (M22): special orders for anti-air, fleet hunters and siege guns; null in tests that build the manager alone.</summary>
     internal SpecialistManager? Specialists { get; set; }
+
+    /// <summary>S73 (M23-01): the support crews; null in tests that build the manager alone.</summary>
+    internal Support.SupportManager? Support { get; set; }
+
+    /// <summary>S73: orders the support unit a lane should build now, if any. True when one was ordered.</summary>
+    private bool SupportOrder(RecruitKnowledge k, ICommandSink sink, ProductionCategory lane, int reserve)
+    {
+        if (Support is not { On: true } || k.Queue(lane).Items.Count > 0) return false;
+        int t = Support.Wanted(k, lane);
+        if (t < 0) return false;
+        int cost = lane == ProductionCategory.Infantry ? k.Rules.Infantry[t].Cost : k.Rules.Vehicles[t].Cost;
+        if (k.Hud.Cash + k.Hud.Stored < cost + reserve) return false;
+        sink.Build(lane, t);
+        Support.Bought(cost, true);
+        if (Plan.Set) PlanSpent[LaneIndex(lane)] += cost;
+        Queued++;
+        return true;
+    }
 
     /// <summary>Units queued so far (infantry + vehicles).</summary>
     public int Queued { get; private set; }
@@ -208,6 +226,11 @@ internal sealed class ProductionManager
         {
             if (cat == ProductionCategory.Vehicle) _vehicleYielded = true;
             return;
+        }
+        if (!_noIncome && !(cat == ProductionCategory.Vehicle && _first))   // S73: before the army cap: a crew is not army
+        {
+            if (SupportOrder(k, sink, cat, reserve)) return;
+            if (cat == ProductionCategory.Vehicle) SupportOrder(k, sink, ProductionCategory.Aircraft, reserve);
         }
         if (ArmyCapped(k)) return;   // S15 lbknob: swarm cap
         if (cat == ProductionCategory.Infantry && _tactics != null && _tactics.HoldInfantry(k)) return;   // M7-10

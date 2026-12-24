@@ -2,6 +2,7 @@
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using Rts.Data;
 using Rts.AI.Recruit;
+using Rts.AI.Recruit.Support;
 using Rts.Sim.Core;
 using Rts.Sim.Rules;
 using Rts.Sim.View;
@@ -257,6 +258,13 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
 
     private CellCoord? _hookAttack, _hookDefend;
     private SpecialistManager? _special;   // s71 (M22)
+    private SupportManager? _support;   // S73 (M23-01)
+
+    /// <summary>S73 (tests, statistics): jobs done by each support role, by its name, in role order.</summary>
+    public IEnumerable<(string Role, int Jobs)> SupportJobs() { foreach (ISupportRole r in _support?.Roles ?? Array.Empty<ISupportRole>()) yield return (r.Id, r.Jobs); }
+
+    /// <summary>S73: jobs done by one support role.</summary>
+    public int SupportJobs(string role) { foreach (var j in SupportJobs()) if (j.Role == role) return j.Jobs; return 0; }
 
     /// <summary>M8-06 (diagnostics and tests): the tier of the profile in force (follows AI.SetTier).</summary>
     public int ActiveTier => _profile.Tier;
@@ -327,6 +335,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _production = new ProductionManager(_faction, _tactics, _planner);
         _special = new SpecialistManager(_faction, _planner);   // s71
         _production.Specialists = _special;
+        _support = new SupportManager(_faction, _planner, _ctx is null ? Array.Empty<CellCoord>() : StartRoute.For(_ctx, centreSecond: false));   // S73
+        _production.Support = _support;
         if (_ctx is not null) _production.StartAt(_ctx.StartCell);   // s32 start-corner bias: never rally to the unset (0,0)
         _production.Start(_ctx!.Rng);
         if (!ReferenceEquals(_profile, bp)) _planner.SetProfile(_profile);   // M8-06: a tier forced before the first decision
@@ -369,6 +379,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     public void Think(PlayerView view, ICommandSink sink)
     {
         if (_faction is null) Init(view.Faction);
+        _support!.Prepare(_k, view.Rules);   // S73
         _k.Refresh(view, _faction!.YardId);
         if (_k.Hud.Defeated) return;
         int tier = view.Tier;
@@ -414,6 +425,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _planner.ExtendBuild(_k, _build!);
         _special!.Observe(_k, _knownBuildings, _military.WaveCentre(_k)?.ToCell());   // s71
         _special.ExtendBuild(_k, _build!);
+        _support.Observe(_k, _knownBuildings, _military.WaveCentre(_k)?.ToCell(), _production!.Rally);   // S73
         if (_profile.ReplaceHarvesters) _rescue.Think(_k, sink, _faction);   // M4-12: no harvester and no money: sell for one
         _build!.HoldExcept = _rescue.Saving ? _rescue.RefineryType : _rescue.Broke ? (_rescue.LifelineAffordable ? _rescue.LifelineType : -1) : int.MinValue;   // s43 (A43-AI-01): a broke side may still rebuild its refinery / factory
         _production!.Hold = _rescue.Saving || _rescue.LifelineSaving;
@@ -425,6 +437,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
             : bias.Mix == DirectiveCodec.MixAntiInfantry ? _planner.ArmorSharePct(ArmorClass.Unarmored) : -1;   // S58 (D-379)
         _production!.Think(_k, sink, _build.PendingCost);
         if (_profile.UseUpgrades) _upgrades.Think(_k, sink, _build.PendingCost, _planner.Behind);   // M4-16: no research while behind
+        _support.Think(_k, sink);   // S73: before the army is counted
         // squads: pull units out of the wave pool before the military manager counts and orders it
         _retreat.Think(_k, sink, _squads, _production.Rally, bias.RetreatPct(RetreatBase));
         if (_profile.RespondToAttacks) _garrison.Think(_k, sink, AllIn());   // M4-12: before the waves count the army
@@ -466,6 +479,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     private const int PlanStateFlag = 0x800;
     /// <summary>s71 (M22): set when the specialists' memory follows (written only once a ship was seen or a siege gun unpacked, so other saves are unchanged).</summary>
     private const int SpecialStateFlag = 0x1000;
+    /// <summary>S73 (M23-01): set when the support crews' memory follows (written only while they are on and something was bought, so other saves are unchanged).</summary>
+    private const int SupportStateFlag = 0x2000;
 
     /// <inheritdoc />
     public void SaveState(BinaryWriter w)
@@ -477,7 +492,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool waved = thinking && _military.WaveDirty;   // s41
         bool planned = thinking && _planApplied >= 0;   // S56
         bool special = thinking && _special is { Dirty: true };   // s71
-        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0) | (special ? SpecialStateFlag : 0));
+        bool support = thinking && _support is { Dirty: true };   // S73
+        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0) | (special ? SpecialStateFlag : 0) | (support ? SupportStateFlag : 0));
         w.Write(_id);
         w.Write(thinking);
         if (!thinking) return;   // never decided anything: a fresh AI is the same AI
@@ -508,6 +524,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (waved) _military.SnapshotWave(w);   // s41
         if (planned) { w.Write(_planApplied); foreach (long v in _production!.PlanSpent) w.Write(v); }   // S56 A-09
         if (special) _special!.Snapshot(w);   // s71
+        if (support) _support!.Snapshot(w);   // S73
     }
 
     /// <inheritdoc />
@@ -520,7 +537,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool waved = (version & WaveStateFlag) != 0;   // s41
         bool planned = (version & PlanStateFlag) != 0;   // S56
         bool special = (version & SpecialStateFlag) != 0;   // s71
-        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag | SpecialStateFlag);
+        bool support = (version & SupportStateFlag) != 0;   // S73
+        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag | SpecialStateFlag | SupportStateFlag);
         if (version is not (StateVersion or HookStateVersion or CancelStateVersion or CancelHookStateVersion or MopupStateVersion or MopupHookStateVersion or EndgameStateVersion or EndgameHookStateVersion)) throw new InvalidDataException("AI state of another layout");
         if (r.ReadString() != _id) throw new InvalidDataException("AI state of another AI");
         if (!r.ReadBoolean()) return;
@@ -550,5 +568,6 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (waved) _military.RestoreWave(r);   // s41
         if (planned) { _planApplied = r.ReadInt32(); for (int i = 0; i < _production!.PlanSpent.Length; i++) _production.PlanSpent[i] = r.ReadInt64(); }   // S56 A-09
         if (special) _special!.Restore(r);   // s71
+        if (support) _support!.Restore(r);   // S73
     }
 }

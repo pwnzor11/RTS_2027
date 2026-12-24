@@ -43,6 +43,11 @@ internal sealed class RecruitKnowledge
     public readonly List<ViewActor> Utility = new();
     /// <summary>M7-10: own aircraft docked in a carrier's hangar (hidden, cannot be ordered like army). Empty for other factions.</summary>
     public readonly List<ViewActor> Hangar = new();
+    /// <summary>S73 (M23-01): own support crews (engineers, transports, scouts ...) and the soldiers they borrowed: never army. Empty unless support crews are on.</summary>
+    public readonly List<ViewActor> Crew = new();
+    /// <summary>S73: the types and the borrowed units that count as <see cref="Crew"/>, set by the support manager before <see cref="Refresh"/>; null = none.</summary>
+    public HashSet<(ActorKind, int)>? CrewTypes;
+    public HashSet<ulong>? Claimed;
     /// <summary>S67 (D-419): the actors the mission script owns, or null (skirmish, or a mission host with none). Set by the AI before each decision.</summary>
     public IHeldActors? Held;
     /// <summary>S67 (D-419): own script-held units and harvesters. Not in any list above (never ordered); they still fight where they stand.</summary>
@@ -65,12 +70,13 @@ internal sealed class RecruitKnowledge
         if (Held is not null)
             for (int i = Own.Count - 1; i >= 0; i--)   // S67 (D-419): script-held units are taken out of the AI's own list: no gather, wave, harvest or retreat order reaches them
                 if (Own[i].Kind != ActorKind.Building && Held.IsHeld(Own[i].Kind, Own[i].Id)) { HeldUnits.Add(Own[i]); Own.RemoveAt(i); }
-        Buildings.Clear(); Army.Clear(); Harvesters.Clear(); Bores.Clear(); Support.Clear(); Garrisoned.Clear(); PackedRigs.Clear(); FieldGuns.Clear(); FleetHunters.Clear(); Salvagers.Clear(); Fleet.Clear(); Utility.Clear(); Hangar.Clear();
+        Buildings.Clear(); Army.Clear(); Harvesters.Clear(); Bores.Clear(); Support.Clear(); Garrisoned.Clear(); PackedRigs.Clear(); FieldGuns.Clear(); FleetHunters.Clear(); Salvagers.Clear(); Fleet.Clear(); Utility.Clear(); Hangar.Clear(); Crew.Clear();
         if (BuildingCount.Length != Rules.Buildings.Count) BuildingCount = new int[Rules.Buildings.Count];
         Array.Clear(BuildingCount);
         HaveYard = false;
         foreach (ViewActor a in Own)
         {
+            if (CrewTypes is not null && a.Kind != ActorKind.Building && (CrewTypes.Contains((a.Kind, a.TypeIndex)) || Claimed!.Contains(KeyOf(a)))) { Crew.Add(a); continue; }   // S73
             switch (a.Kind)
             {
                 case ActorKind.Building:

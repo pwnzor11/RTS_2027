@@ -1009,6 +1009,7 @@ public static class AiCommands
                     {
                         endSim = sim;
                         _ledger?.Observe(sim, p => p == sa ? 0 : 1);
+                        _ledger?.Watch(x, y);
                         trace?.Observe(sim, x, y, sa, sb); lbx?.Observe(sim, x, y, sa, sb);
                         for (int q = 0; q < 2; q++)
                         {

@@ -132,6 +132,13 @@ public sealed record DifficultyProfile(
     /// <summary>S68: the roster mix in force (percent; 0 = off).</summary>
     public int RosterPct => RosterOn ? RosterMix : 0;
 
+    /// <summary>S73 (D-451) <c>support_crews</c>: most percent of the unit credits spent on support crews (engineers, transports, scouts ...; 0 = none). Like
+    /// <see cref="RosterMix"/> it acts only while <see cref="RosterOn"/>.</summary>
+    public int SupportCrews { get; init; }
+
+    /// <summary>S73: the support share in force (percent; 0 = off).</summary>
+    public int SupportPct => RosterOn ? SupportCrews : 0;
+
     /// <summary>S68: a copy with <see cref="RosterOn"/> set, in the faction versions too.</summary>
     public DifficultyProfile WithRoster()
     {
