@@ -766,17 +766,9 @@ mobile_aa_max = 2  # s71 M22
 [matchup.layout2.authority.directorate.tier5]
 mobile_aa_max = 2  # s71 M22
 
-[matchup.layout1.authority.left_behind.tier4]
-mobile_aa_max = 1  # s71 M22
-
 [matchup.layout1.authority.left_behind.tier5]
-mobile_aa_max = 1  # s71 M22
-
-[matchup.layout2.authority.left_behind.tier4]
-mobile_aa_max = 1  # s71 M22
 
 [matchup.layout2.authority.left_behind.tier5]
-mobile_aa_max = 1  # s71 M22
 
 [matchup.layout1.authority.expedition.tier4]
 extra_structures = ["auth_shore_battery"]  # s71 M22
