@@ -8,6 +8,12 @@ local SPEAKER = "leader_exp_strand"
 local SEA_EDGE = { x = 48, y = 95 }
 local SHORE = { x = 48, y = 87 }
 local HOLD = { x = 48, y = 82 }
+-- S73 [M23-04b]: once the beach is clear the ship cannot wait at sea for ever. When the landing window closes it lands by itself.
+local LANDING_CELL = { x = 49, y = 89 }
+local LANDING_TICKS = 3600      -- 3:00
+local LANDING_REMIND = 1200     -- 1:00 gone
+local LANDING_LAST = 2700       -- 2:15 gone
+local FLEET_WAITING = 6000      -- 5:00 from the start with the beach still held: one line, nothing more
 
 function OnInit()
   state.phase = "sea"
@@ -15,6 +21,7 @@ function OnInit()
   state.hold = false
   state.waves = 0
   state.lowSent = false
+  state.blockedSaid = -1
 
   Objective.Add("guns", "e12.obj.guns", true)
   Objective.Add("garrison", "e12.obj.garrison", true)
@@ -47,7 +54,50 @@ function OnInit()
   GarrisonExtras()
   Mission.Timer("col1", Pick({ 4600, 4400, 4200, 3800, 3000 }), WaveOne, "e12.timer.col1")
   Trigger.OnEnter("old_quarter", 0, QuarterReached)
+  Trigger.AfterDelay(FLEET_WAITING, FleetWaiting)
   Trigger.Every(20, Poll)
+end
+
+function FleetWaiting()
+  if state.phase ~= "sea" or Objective.Status("garrison") ~= "active" then return end
+  Media.MessageKey("e12.waiting")
+end
+
+function StartLandingWindow()
+  Mission.Timer("landing", LANDING_TICKS, LandingDue, "e12.timer.landing")
+  Trigger.AfterDelay(LANDING_REMIND, LandingReminder)
+  Trigger.AfterDelay(LANDING_LAST, LandingLastCall)
+end
+
+function LandingReminder()
+  if state.phase ~= "sea" then return end
+  Media.MessageKey("e12.landing.remind")
+  Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.remind")
+end
+
+function LandingLastCall()
+  if state.phase ~= "sea" then return end
+  Media.MessageKey("e12.landing.last")
+  Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.last")
+end
+
+function LandingDue()
+  if state.phase ~= "sea" then return end
+  Media.MessageKey("e12.landing.auto")
+  Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.auto")
+  Camera.Focus("flagship", 120)
+  Trigger.Every(10, ForceLanding)
+  ForceLanding()
+end
+
+-- From here the script holds the ship until it is ashore. A blocked beach is said at most every half minute and tried again.
+function ForceLanding()
+  if state.phase ~= "sea" or not Actor.Alive("flagship") then return end
+  if Actor.Order("flagship", "deploy", LANDING_CELL) then return end
+  if state.blockedSaid < 0 or Mission.Tick() - state.blockedSaid >= 600 then
+    state.blockedSaid = Mission.Tick()
+    Media.MessageKey("e12.landing.blocked")
+  end
 end
 
 -- Tiers 3-5 add riflemen of the Directorate to the beach itself. Unit count only.
@@ -123,12 +173,14 @@ function CheckGarrison()
     Objective.Complete("garrison")
     Media.MessageKey("e12.garrison")
     Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.garrison")
+    if state.phase == "sea" then StartLandingWindow() end
   end
 end
 
 -- The Command Ship has deployed: the depot stands. Shipments start and the columns are on their way.
 function Landed()
   state.phase = "ashore"
+  Mission.TimerCancel("landing")
   Media.MessageKey("e12.landed")
   Dialogue.Say(SPEAKER, SPEAKER, "e12.radio.landed")
   Camera.Focus("beachhead", 120)
