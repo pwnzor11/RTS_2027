@@ -24,6 +24,10 @@ internal sealed class RecruitKnowledge
     public readonly List<ViewActor> Support = new();
     /// <summary>M6-10: own packed rigs (vehicles that unpack into a building): not army, never sent on waves. Empty for Authority / Directorate.</summary>
     public readonly List<ViewActor> PackedRigs = new();
+    /// <summary>s71 (M22): own packed siege guns (the Long Sling Rig): no base in transit, no army; <see cref="SpecialistManager"/> drives them.</summary>
+    public readonly List<ViewActor> FieldGuns = new();
+    /// <summary>s71 (M22): own aircraft whose weapon hits only ships: useless in a land wave.</summary>
+    public readonly List<ViewActor> FleetHunters = new();
     /// <summary>M6-10: own wreck-salvaging vehicles (Haulers): not harvesters, not army; the Left Behind tactics send them to wrecks.</summary>
     public readonly List<ViewActor> Salvagers = new();
     public readonly List<ViewActor> Visible = new();
@@ -61,7 +65,7 @@ internal sealed class RecruitKnowledge
         if (Held is not null)
             for (int i = Own.Count - 1; i >= 0; i--)   // S67 (D-419): script-held units are taken out of the AI's own list: no gather, wave, harvest or retreat order reaches them
                 if (Own[i].Kind != ActorKind.Building && Held.IsHeld(Own[i].Kind, Own[i].Id)) { HeldUnits.Add(Own[i]); Own.RemoveAt(i); }
-        Buildings.Clear(); Army.Clear(); Harvesters.Clear(); Bores.Clear(); Support.Clear(); Garrisoned.Clear(); PackedRigs.Clear(); Salvagers.Clear(); Fleet.Clear(); Utility.Clear(); Hangar.Clear();
+        Buildings.Clear(); Army.Clear(); Harvesters.Clear(); Bores.Clear(); Support.Clear(); Garrisoned.Clear(); PackedRigs.Clear(); FieldGuns.Clear(); FleetHunters.Clear(); Salvagers.Clear(); Fleet.Clear(); Utility.Clear(); Hangar.Clear();
         if (BuildingCount.Length != Rules.Buildings.Count) BuildingCount = new int[Rules.Buildings.Count];
         Array.Clear(BuildingCount);
         HaveYard = false;
@@ -72,6 +76,12 @@ internal sealed class RecruitKnowledge
                 case ActorKind.Building:
                     Buildings.Add(a);
                     BuildingCount[a.TypeIndex]++;
+                    break;
+                case ActorKind.Vehicle when Rules.Vehicles[a.TypeIndex] is { UnpacksInto: >= 0 } gun && Rules.Buildings[gun.UnpacksInto].IsFieldGun:
+                    FieldGuns.Add(a);   // s71
+                    break;
+                case ActorKind.Vehicle when Rules.Vehicles[a.TypeIndex] is { Locomotion: Locomotion.Air } air && SpecialistManager.ShipsOnly(Rules, air.PrimaryWeapon):
+                    FleetHunters.Add(a);   // s71
                     break;
                 case ActorKind.Vehicle when Rules.Vehicles[a.TypeIndex] is { UnpacksInto: >= 0, Locomotion: not Locomotion.Burrow }:
                     PackedRigs.Add(a);   // M6-10

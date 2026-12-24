@@ -83,6 +83,9 @@ internal sealed class ProductionManager
         _tier is { Profile.ArmyCap: > 0 } && (_tier.Profile.ArmyCapUntilTick == 0 || k.View.Tick < _tier.Profile.ArmyCapUntilTick)
         && k.Army.Count + k.Home.Count + k.Detached.Count >= _tier.Profile.ArmyCap;
 
+    /// <summary>s71 (M22): special orders for anti-air, fleet hunters and siege guns; null in tests that build the manager alone.</summary>
+    internal SpecialistManager? Specialists { get; set; }
+
     /// <summary>Units queued so far (infantry + vehicles).</summary>
     public int Queued { get; private set; }
 
@@ -215,9 +218,11 @@ internal sealed class ProductionManager
         // M3-11 (flag Air) / M4-04: aircraft are air-locomotion vehicle types built in the Aircraft lane; the next aircraft is a
         // special order like a Bore: it goes ahead of the vehicle bag and does not advance it
         bool aircraft = false;
+        if (wanted < 0 && cat == ProductionCategory.Vehicle && Specialists is not null) wanted = Specialists.WantedVehicle(k);   // s71
         if (wanted < 0 && cat == ProductionCategory.Vehicle && _tier != null)
         {
-            wanted = _tier.WantedAircraft(k);
+            wanted = Specialists?.WantedAircraft(k) ?? -1;   // s71
+            if (wanted < 0) wanted = _tier.WantedAircraft(k);
             aircraft = wanted >= 0;
         }
         if (wanted >= 0)

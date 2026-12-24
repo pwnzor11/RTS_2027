@@ -199,6 +199,9 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     /// <summary>M6-10: Left Behind relocations abandoned on the timeout.</summary>
     public int RelocationsAborted => (_tactics as LeftBehindTactics)?.RelocationsAborted ?? 0;
 
+    /// <summary>s71: siege guns unpacked so far (0 for factions without one).</summary>
+    public int SiegeUnpacks => _special?.Unpacks ?? 0;
+
     /// <summary>M6-10: Second Drift orders.</summary>
     public int StormOrders => (_tactics as LeftBehindTactics)?.StormOrders ?? 0;
 
@@ -253,6 +256,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     }
 
     private CellCoord? _hookAttack, _hookDefend;
+    private SpecialistManager? _special;   // s71 (M22)
 
     /// <summary>M8-06 (diagnostics and tests): the tier of the profile in force (follows AI.SetTier).</summary>
     public int ActiveTier => _profile.Tier;
@@ -321,6 +325,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
                 && _k.Army.Count + _k.Home.Count + _k.Detached.Count < _planner.Plan.ArmyBeforeLateTech;
         }
         _production = new ProductionManager(_faction, _tactics, _planner);
+        _special = new SpecialistManager(_faction, _planner);   // s71
+        _production.Specialists = _special;
         if (_ctx is not null) _production.StartAt(_ctx.StartCell);   // s32 start-corner bias: never rally to the unset (0,0)
         _production.Start(_ctx!.Rng);
         if (!ReferenceEquals(_profile, bp)) _planner.SetProfile(_profile);   // M8-06: a tier forced before the first decision
@@ -406,6 +412,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         }
         _planner.Plan = plan; _production.Plan = plan;
         _planner.ExtendBuild(_k, _build!);
+        _special!.Observe(_k, _knownBuildings, _military.WaveCentre(_k)?.ToCell());   // s71
+        _special.ExtendBuild(_k, _build!);
         if (_profile.ReplaceHarvesters) _rescue.Think(_k, sink, _faction);   // M4-12: no harvester and no money: sell for one
         _build!.HoldExcept = _rescue.Saving ? _rescue.RefineryType : _rescue.Broke ? (_rescue.LifelineAffordable ? _rescue.LifelineType : -1) : int.MinValue;   // s43 (A43-AI-01): a broke side may still rebuild its refinery / factory
         _production!.Hold = _rescue.Saving || _rescue.LifelineSaving;
@@ -429,6 +437,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _military.Ahead = _planner.Ahead;   // M4-16
         _military.OwnValue = _planner.OwnArmyValue; _military.EnemyValueSeen = _planner.EnemyArmyLong;
         _military.Think(_k, sink, _production.Rally, _knownBuildings);
+        _special.Think(_k, sink, _production.Rally);   // s71
         if (_profile.Scatter) _scatter.Think(_k, sink);
         if (_profile.Superweapons && _tactics is not LeftBehindTactics) _superweapons.Think(_k, sink, _knownBuildings);
         _tactics?.Think(_k, sink, _military.Goal(_k, _knownBuildings), _production.Rally, _military.WaveCentre(_k));
@@ -455,6 +464,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     private const int WaveStateFlag = 0x400;
     /// <summary>S56 A-09: set when the build-plan block follows (written only once a plan was applied, so other saves are unchanged).</summary>
     private const int PlanStateFlag = 0x800;
+    /// <summary>s71 (M22): set when the specialists' memory follows (written only once a ship was seen or a siege gun unpacked, so other saves are unchanged).</summary>
+    private const int SpecialStateFlag = 0x1000;
 
     /// <inheritdoc />
     public void SaveState(BinaryWriter w)
@@ -465,7 +476,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool hunted = thinking && _military.HuntDirty;
         bool waved = thinking && _military.WaveDirty;   // s41
         bool planned = thinking && _planApplied >= 0;   // S56
-        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0));
+        bool special = thinking && _special is { Dirty: true };   // s71
+        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0) | (special ? SpecialStateFlag : 0));
         w.Write(_id);
         w.Write(thinking);
         if (!thinking) return;   // never decided anything: a fresh AI is the same AI
@@ -495,6 +507,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (hunted) _military.SnapshotHunt(w);   // s30
         if (waved) _military.SnapshotWave(w);   // s41
         if (planned) { w.Write(_planApplied); foreach (long v in _production!.PlanSpent) w.Write(v); }   // S56 A-09
+        if (special) _special!.Snapshot(w);   // s71
     }
 
     /// <inheritdoc />
@@ -506,7 +519,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool hunted = (version & HuntStateFlag) != 0;   // s30
         bool waved = (version & WaveStateFlag) != 0;   // s41
         bool planned = (version & PlanStateFlag) != 0;   // S56
-        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag);
+        bool special = (version & SpecialStateFlag) != 0;   // s71
+        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag | SpecialStateFlag);
         if (version is not (StateVersion or HookStateVersion or CancelStateVersion or CancelHookStateVersion or MopupStateVersion or MopupHookStateVersion or EndgameStateVersion or EndgameHookStateVersion)) throw new InvalidDataException("AI state of another layout");
         if (r.ReadString() != _id) throw new InvalidDataException("AI state of another AI");
         if (!r.ReadBoolean()) return;
@@ -535,5 +549,6 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (hunted) _military.RestoreHunt(r);   // s30
         if (waved) _military.RestoreWave(r);   // s41
         if (planned) { _planApplied = r.ReadInt32(); for (int i = 0; i < _production!.PlanSpent.Length; i++) _production.PlanSpent[i] = r.ReadInt64(); }   // S56 A-09
+        if (special) _special!.Restore(r);   // s71
     }
 }

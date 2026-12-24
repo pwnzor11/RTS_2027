@@ -64,6 +64,16 @@ public sealed record FactionTuning(int ArmyBeforeTech, int ArmyBeforeAdapt, int 
     public int NavalMinelayers { get; init; } = 0;
     /// <summary>An idle ship below this health percent sails to an own Drydock and returns repaired (<c>naval_return_pct</c>; 0 = off).</summary>
     public int NavalReturnPct { get; init; } = 0;
+
+    // s71 (M22, D-443): specialists (SpecialistManager). All off by default.
+    /// <summary>Structures added once the army stands, one at a time; an id listed twice is built twice (<c>extra_structures</c>).</summary>
+    public IReadOnlyList<string>? ExtraStructures { get; init; }
+    /// <summary>Most mobile anti-air vehicles alive once enemy aircraft were seen (<c>mobile_aa_max</c>).</summary>
+    public int MobileAaMax { get; init; }
+    /// <summary>Most airships that hunt ships alive once an enemy ship was seen (<c>fleet_hunter_max</c>).</summary>
+    public int FleetHunterMax { get; init; }
+    /// <summary>Most siege guns alive, packed or not, once an enemy defence is known (<c>field_gun_max</c>).</summary>
+    public int FieldGunMax { get; init; }
 }
 
 /// <summary>
@@ -98,6 +108,10 @@ public sealed record TuningPatch
     public int? NavalCarriers { get; init; }
     public int? NavalMinelayers { get; init; }
     public int? NavalReturnPct { get; init; }
+    public IReadOnlyList<string>? ExtraStructures { get; init; }
+    public int? MobileAaMax { get; init; }
+    public int? FleetHunterMax { get; init; }
+    public int? FieldGunMax { get; init; }
 
     /// <summary>True when no key is named.</summary>
     public bool IsEmpty => this == new TuningPatch();
@@ -115,5 +129,7 @@ public sealed record TuningPatch
         RosterInfantry = RosterInfantry ?? t.RosterInfantry, RosterVehicles = RosterVehicles ?? t.RosterVehicles,
         NavalMinTier = NavalMinTier ?? t.NavalMinTier, NavalCruisers = NavalCruisers ?? t.NavalCruisers, NavalCarriers = NavalCarriers ?? t.NavalCarriers,
         NavalMinelayers = NavalMinelayers ?? t.NavalMinelayers, NavalReturnPct = NavalReturnPct ?? t.NavalReturnPct,
+        ExtraStructures = ExtraStructures ?? t.ExtraStructures, MobileAaMax = MobileAaMax ?? t.MobileAaMax, FleetHunterMax = FleetHunterMax ?? t.FleetHunterMax,
+        FieldGunMax = FieldGunMax ?? t.FieldGunMax,
     };
 }

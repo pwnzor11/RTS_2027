@@ -176,7 +176,8 @@ public static class DifficultyLoader
     }
 
     /// <summary>s70 (M21-02): the unit-list keys a matchup tier subtable may set besides <see cref="OverrideKeys"/>.</summary>
-    public static readonly IReadOnlyList<string> UnitListKeys = ["infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3", "roster_infantry", "roster_vehicles"];
+    public static readonly IReadOnlyList<string> UnitListKeys = ["infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3", "roster_infantry", "roster_vehicles",
+        "extra_structures", "mobile_aa_max", "fleet_hunter_max", "field_gun_max"];   // s71 M22
 
     /// <summary>S64 (Q-s63-1 a): one <c>[matchup....&lt;enemy&gt;.tier&lt;N&gt;]</c> subtable: the <see cref="OverrideKeys"/> it names, with the
     /// same ranges and errors as a <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> table; keys it does not name stay null. <paramref name="f"/> indexes <see cref="FactionIds"/>.</summary>
@@ -196,6 +197,8 @@ public static class DifficultyLoader
             InfantryTier2 = Ids(table, id, "infantry_tier2", file, problems), VehicleTier2 = Ids(table, id, "vehicle_tier2", file, problems),
             VehicleTier3 = Ids(table, id, "vehicle_tier3", file, problems),
             RosterInfantry = Ids(table, id, "roster_infantry", file, problems), RosterVehicles = Ids(table, id, "roster_vehicles", file, problems),
+            ExtraStructures = Ids(table, id, "extra_structures", file, problems), MobileAaMax = OptN(table, id, "mobile_aa_max", 0, 6, file, problems),   // s71
+            FleetHunterMax = OptN(table, id, "fleet_hunter_max", 0, 6, file, problems), FieldGunMax = OptN(table, id, "field_gun_max", 0, 6, file, problems),
         };
         var patch = new TierPatch(tier)
         {
@@ -226,7 +229,9 @@ public static class DifficultyLoader
         "bore_max", "bore_army", "bore_gap_ticks", "bore_dig_short", "bore_sites", "bore_min_cash", "adapt_rich_cash", "adapt_rich_max",   // s39: Directorate Bore levers
         "infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3",   // s41 M13-42: unit lists
         "roster_infantry", "roster_vehicles",   // s70 M21-01: the roster_mix lists
-        "naval_min_tier", "naval_cruisers", "naval_carriers", "naval_minelayers", "naval_return_pct"];   // s44 M16-M-03: Expedition naval use
+        "naval_min_tier", "naval_cruisers", "naval_carriers", "naval_minelayers", "naval_return_pct",
+        "extra_structures", "mobile_aa_max", "fleet_hunter_max", "field_gun_max"];   // s71 M22: specialists
+      // s44 M16-M-03: Expedition naval use
 
     /// <summary>S55 (M16-A-06): the <see cref="FactionTuning"/> keys present in <paramref name="t"/> (a <c>[faction.&lt;id&gt;]</c> or a matchup table), each null when missing
     /// or invalid (an invalid one is a problem). One parser for both table kinds, so names, ranges and errors cannot drift apart.</summary>
@@ -258,6 +263,10 @@ public static class DifficultyLoader
         NavalCarriers = OptN(t, id, "naval_carriers", 0, 4, file, problems),
         NavalMinelayers = OptN(t, id, "naval_minelayers", 0, 3, file, problems),
         NavalReturnPct = OptN(t, id, "naval_return_pct", 0, 100, file, problems),
+        ExtraStructures = Ids(t, id, "extra_structures", file, problems),
+        MobileAaMax = OptN(t, id, "mobile_aa_max", 0, 6, file, problems),
+        FleetHunterMax = OptN(t, id, "fleet_hunter_max", 0, 6, file, problems),
+        FieldGunMax = OptN(t, id, "field_gun_max", 0, 6, file, problems),
     };
 
     private static FactionAiKeys ParseFactions(TomlTable root, string file, List<RulesProblem> problems, List<(int Faction, int Tier, TomlTable Table, string Id)> overrides)

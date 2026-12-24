@@ -253,6 +253,7 @@ internal sealed class TierPlanner
             VehicleType v = rules.Vehicles[i];
             if (v.Locomotion != Locomotion.Air || !SameFaction(v.Faction) || !k.Buildable(ProductionCategory.Aircraft, i)) continue;
             int w = v.PrimaryWeapon;
+            if (SpecialistManager.ShipsOnly(rules, w)) continue;   // s71: a fleet hunter is a special order (fleet_hunter_max)
             if (w < 0 && _p.RosterPct > 0) continue;   // S68: alternating types would reach the unarmed scout and transport
             bool antiAirOnly = w >= 0 && rules.Weapons[w].Targets == WeaponTargets.Air;
             bool hurts = w >= 0 && rules.Weapons[w].Damage > 0;
