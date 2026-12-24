@@ -91,6 +91,24 @@ public sealed class BriefingModel
         return progress.IsUnlocked(e) ? e.Title : e.Title + " (locked)";
     });
 
+    /// <summary>
+    /// S73 PT-112: the briefing text without a first heading that repeats the title (a drill's "# Drill: Raid" line), because the
+    /// briefing screen already shows the title at its top. Any other text comes back unchanged.
+    /// </summary>
+    public static string WithoutTitleHeading(string text, string title)
+    {
+        var lines = text.Replace("\r", "").Split('\n').ToList();
+        int first = lines.FindIndex(l => l.Trim().Length > 0);
+        if (first < 0) return text;
+        string line = lines[first].Trim();
+        if (!line.StartsWith('#')) return text;
+        string heading = line.TrimStart('#').Trim();
+        if (!string.Equals(heading, title.Trim(), StringComparison.OrdinalIgnoreCase)) return text;
+        lines.RemoveAt(first);
+        while (first < lines.Count && lines[first].Trim().Length == 0) lines.RemoveAt(first);
+        return string.Join("\n", lines);
+    }
+
     /// <summary>The five tier names from difficulty.toml ("Tier N" when unreadable).</summary>
     public static IReadOnlyList<string> LoadTierNames(string rulesDir)
     {
