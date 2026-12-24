@@ -60,6 +60,11 @@
 #   s71 (M22, D-443) specialists, all off by default, for [faction.<id>], matchup and matchup tier tables (SpecialistManager): extra_structures (structure ids added one at a time
 #   once 8 army units stand; an id listed twice is built twice; a gun that hits only ships waits until a ship was seen), mobile_aa_max 0..6 (anti-air cars once enemy aircraft were
 #   seen), fleet_hunter_max 0..6 (Storm Dirigibles once an enemy ship was seen), field_gun_max 0..6 (Long Sling Rigs once an enemy defence is known).
+#   S73 (M23, D-452) support_crews 0..50 (missing = 0 = off; tier tables, [faction.<id>.tier<N>] and matchup tier tables; skirmish and LAN only, like roster_mix): most
+#   percent of the unit credits spent on support crews, units bought only while there is work for them (src/AI/Recruit/Support): engineer (repair, capture), recon (Informant,
+#   Survey Hover, Gyro), cleanup (Decon and Foam Truck), tow, transport (Carrier, Mole, Hoverlander, Skyhook), diver. The same key lets the AI add the structures no AI
+#   built before when the game calls for them (SituationalStructures). support_roles = [...] (faction and matchup tables) limits a side to the named roles (missing = all).
+#   finish_beaten 0/1 (faction and matchup tables, 0 = off): a wave does not turn back on its losses while the enemy has no army left.
 # S51 (Q-102 a, D-353; optional): [matchup.layout<1|2>.<faction>.<enemy>] tables give <faction> other values of the per-faction keys
 #   harass_min_army, siege_commit_ratio, aa_needs_air, retreat_floor_pct, aa_cap_before_air, mopup_hunt only on maps of that generator layout and
 #   only when one of its enemies plays <enemy>; keys not named keep the faction's own value. Every other game (other layouts, other enemies,
