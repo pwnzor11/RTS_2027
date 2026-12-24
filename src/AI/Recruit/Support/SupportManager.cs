@@ -19,6 +19,7 @@ internal sealed class SupportManager
     private readonly HashSet<(ActorKind, int)> _crew = new();
     private readonly HashSet<ulong> _claimed = new();
     private readonly List<ulong> _gone = new();
+    private readonly SituationalStructures _structures = new();   // M23-02
     private bool _resolved;
     private long _spent, _all;
 
@@ -61,6 +62,7 @@ internal sealed class SupportManager
         if (!On) return;
         Context.Known.Clear(); Context.Known.AddRange(known);
         Context.Wave = wave; Context.Rally = rally;
+        _structures.Observe(k, Context);
         if (_claimed.Count == 0) return;
         _gone.Clear();
         foreach (ulong key in _claimed)   // order is irrelevant: the set only answers membership
@@ -70,6 +72,17 @@ internal sealed class SupportManager
             if (!alive) _gone.Add(key);
         }
         foreach (ulong key in _gone) _claimed.Remove(key);
+    }
+
+    /// <summary>S73 (M23-02): the structures the situation calls for go into the build order.</summary>
+    public void ExtendBuild(RecruitKnowledge k, BuildOrderManager build) { if (On) _structures.ExtendBuild(k, Context, _faction.Faction, build); }
+
+    /// <summary>S73 (M23-02): true while an own garrison structure stands, so it is manned even by a tier that does not answer attacks otherwise.</summary>
+    public bool Garrisons(RecruitKnowledge k)
+    {
+        if (!On) return false;
+        foreach (ViewActor b in k.Buildings) if (k.Rules.Buildings[b.TypeIndex].Garrison > 0) return true;
+        return false;
     }
 
     /// <summary>Notes every unit purchase (support or not): the share is one of all unit credits.</summary>
@@ -103,6 +116,7 @@ internal sealed class SupportManager
     {
         w.Write(_spent); w.Write(_all);
         AiSnapshot.WriteKeys(w, _claimed);
+        _structures.Snapshot(w);
         w.Write(_roles.Length);
         foreach (ISupportRole r in _roles) { w.Write(r.Id); r.Snapshot(w); }
     }
@@ -111,6 +125,7 @@ internal sealed class SupportManager
     {
         _spent = r.ReadInt64(); _all = r.ReadInt64();
         AiSnapshot.ReadKeys(r, _claimed);
+        _structures.Restore(r);
         int n = AiSnapshot.Count(r);
         if (n != _roles.Length) throw new InvalidDataException("support roles of another build");
         foreach (ISupportRole role in _roles)

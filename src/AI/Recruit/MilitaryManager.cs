@@ -713,9 +713,14 @@ internal sealed class MilitaryManager
     /// (a harvester with nothing left to mine, money the bags cannot spend) will not clear by itself.</summary>
     public const int IdleSideTicks = 6000;
 
-    // Not saved, like the S67 count: a loaded game starts the count again.
     private int _idleSince = -1, _idleFunds;
-    private int _strandedSince = -1;   // mission AIs only (the S67 rule, unchanged for the campaign)
+
+    /// <summary>S73: true while the idle count runs (decides whether a save carries it).</summary>
+    internal bool IdleDirty => _idleSince >= 0;
+    internal void SnapshotIdle(BinaryWriter w) { w.Write(_idleSince); w.Write(_idleFunds); w.Write(_allIn); }
+    internal void RestoreIdle(BinaryReader r) { _idleSince = r.ReadInt32(); _idleFunds = r.ReadInt32(); _allIn = r.ReadBoolean(); }
+
+    private int _strandedSince = -1;   // mission AIs only (the S67 rule, unchanged for the campaign); not saved, as before
     private bool _allIn;
 
     /// <summary>S73: true while something in a queue is still being worked on: an item short of money or on hold does not move by itself.</summary>
