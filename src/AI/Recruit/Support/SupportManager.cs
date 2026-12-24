@@ -97,7 +97,7 @@ internal sealed class SupportManager
     }
 
     /// <summary>True when there is something to save; other saves keep their old layout.</summary>
-    internal bool Dirty => _all != 0;
+    internal bool Dirty => _resolved && On;
 
     internal void Snapshot(BinaryWriter w)
     {
