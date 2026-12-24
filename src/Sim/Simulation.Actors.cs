@@ -119,7 +119,7 @@ public sealed partial class Simulation
     private LeptonCoord ShooterPos(ActorKind kind, int i) => PositionAt(kind, i);
 
     /// <summary>The cell an actor reveals vision from: its own cell, or for a building the footprint's middle cell.</summary>
-    private CellCoord VisionCellOf(ActorKind kind, int i)
+    internal CellCoord VisionCellOf(ActorKind kind, int i)
     {
         if (kind != ActorKind.Building) return PositionAt(kind, i).ToCell();
         BuildingType bt = RulesOf(_buildings.Player[i]).Buildings[_buildings.TypeIndex[i]];

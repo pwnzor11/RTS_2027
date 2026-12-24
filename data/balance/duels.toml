@@ -206,3 +206,12 @@ budget = 8000
 min = -1000
 max = -200
 why = "a swarm stops the Lance Team"
+
+# s71 (M22, D-443): the other eight types.
+[[duel]]
+a = "exp_breacher"
+b = "auth_tank"
+budget = 8000
+min = -1000
+max = -300
+why = "tanks stop the Breacher"

@@ -492,7 +492,7 @@ cost = 600  # (tune)
 prerequisites = ["lb_garage_rig"]
 passengers = 6
 aura_radius = 2  # (tune)
-aura_targets = ["lb_mother_rig_packed"]
+aura_targets = ["lb_mother_rig_packed", "lb_long_sling_packed"]
 tow_bonus_permille = 2400  # S67 #51: 1750 -> 2400: the packed rig (speed 10) now keeps pace with the Tow Truck (speed 24); at x1.75 it fell behind, left the 2-cell tow aura and the tow broke. D-205 (LE-08) had raised 1000 -> 1750 (1000 was a no-op)
 
 [lb_dust_sail]   # wind-rigged Blackout layer
@@ -708,7 +708,7 @@ cost = 550  # (tune)
 prerequisites = ["exp_hover_yard"]
 aura_radius = 3  # (tune)
 aura_repair_permille = 5  # (tune) permille of max HP per 10 ticks # s22 M13-13 (D-223): 10 -> 5
-aura_targets = ["exp_canister_skiff", "exp_supply_tender", "exp_skimmer", "exp_hoverlander", "exp_survey_hover", "exp_glide_tank", "exp_sparker", "exp_repair_hover", "exp_barrage_lander", "exp_launch", "exp_landing_craft", "exp_destroyer", "exp_missile_sub", "exp_cruiser", "exp_carrier", "exp_minelayer", "exp_command_ship"]  # s45: the Canister Skiff and Supply Tender (added after this list was written) are healed again (S44 M-11 had dropped them)
+aura_targets = ["exp_canister_skiff", "exp_supply_tender", "exp_skimmer", "exp_hoverlander", "exp_survey_hover", "exp_glide_tank", "exp_sparker", "exp_repair_hover", "exp_barrage_lander", "exp_launch", "exp_landing_craft", "exp_destroyer", "exp_missile_sub", "exp_cruiser", "exp_carrier", "exp_minelayer", "exp_command_ship", "exp_breacher"]  # s45: the Canister Skiff and Supply Tender (added after this list was written) are healed again (S44 M-11 had dropped them)
 
 [exp_barrage_lander]   # tracked rocket artillery, loads onto a landing craft
 faction = "expedition"
@@ -1032,3 +1032,72 @@ turret_turn_rate = 0
 crusher = true
 cost = 750  # (tune) s70
 prerequisites = ["dir_assembly_bore"]
+
+# s71 (M22, D-443): the other eight types. Numbers are drafts until the cluster rows are read (docs/balance/s71_session.md).
+
+[auth_flak_halftrack]   # T2 mobile anti-air
+tier = 2
+speed = 24  # (tune) s71
+max_health = 260  # (tune) s71
+locomotion = "tracked"
+turn_rate = 8  # (tune) s71
+armor = "light"
+sight = 7  # (tune) s71
+primary_weapon = "auth_halftrack_flak"
+has_turret = true
+turret_turn_rate = 14  # (tune) s71
+crusher = false
+cost = 550  # (tune) s71
+prerequisites = ["auth_factory"]
+
+[dir_storm_dirigible]   # T3 slow airship: sonar and depth charges against a fleet
+tier = 3
+faction = "directorate"
+tunnel_size = "none"
+speed = 14  # (tune) s71
+max_health = 340  # (tune) s71
+locomotion = "air"
+turn_rate = 4  # (tune) s71
+armor = "light"
+sight = 8  # (tune) s71
+primary_weapon = "dir_storm_charge"
+has_turret = false
+turret_turn_rate = 0
+crusher = false
+cost = 900  # (tune) s71
+prerequisites = ["dir_mooring"]
+sonar_radius = 6  # (tune) s71
+
+[lb_long_sling_packed]   # T3 siege sling, packed: unarmed until it unpacks into lb_long_sling
+faction = "left_behind"
+tier = 3
+speed = 16  # (tune) s71
+max_health = 420  # (tune) s71
+locomotion = "tracked"
+turn_rate = 6  # (tune) s71
+armor = "light"
+sight = 5  # (tune) s71
+primary_weapon = ""
+has_turret = false
+turret_turn_rate = 0
+crusher = false
+cost = 1000  # (tune) s71
+prerequisites = ["lb_garage_rig"]
+unpacks_into = "lb_long_sling"
+pack_ticks = 80  # (tune) s71
+
+[exp_breacher]   # T3 hover demolition vehicle
+faction = "expedition"
+tier = 3
+speed = 26  # (tune) s71
+max_health = 450  # (tune) s71
+locomotion = "hover"
+turn_rate = 8  # (tune) s71
+armor = "heavy"
+sight = 5  # (tune) s71
+primary_weapon = "exp_breacher_spigot"
+has_turret = false
+turret_turn_rate = 0
+crusher = false
+cost = 1000  # (tune) s71
+prerequisites = ["exp_hover_yard"]

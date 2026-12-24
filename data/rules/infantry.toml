@@ -207,7 +207,7 @@ engineer = true
 salvage_rate = 6  # (tune)
 aura_radius = 3  # (tune)
 aura_repair_permille = 5  # (tune) permille of max HP per 10 ticks # s22 M13-13 (D-223): 10 -> 5
-aura_targets = ["lb_gleaner", "lb_hauler", "lb_buggy", "lb_harpoon_wagon", "lb_organ", "lb_tow", "lb_dust_sail", "lb_rolling_fort", "lb_mother_rig_packed"]
+aura_targets = ["lb_gleaner", "lb_hauler", "lb_buggy", "lb_harpoon_wagon", "lb_organ", "lb_tow", "lb_dust_sail", "lb_rolling_fort", "lb_mother_rig_packed", "lb_long_sling_packed"]
 
 [lb_veilwalker]   # stealth scout and sniper, stealthier in ash
 faction = "left_behind"

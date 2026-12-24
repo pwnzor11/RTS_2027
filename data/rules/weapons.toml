@@ -581,3 +581,48 @@ min_range = 0
 rate_of_fire = 75  # (tune) s70
 projectile_speed = 128
 warhead = "exp_guided_ap"
+
+# s71 (M22, D-443): the other eight types. Numbers are drafts until the cluster rows are read (docs/balance/s71_session.md).
+
+[auth_shore_gun]   # Shore Battery: ships and dived boats its sonar has found
+damage = 75  # (tune) s71
+range = 2560  # (tune) s71
+min_range = 0
+rate_of_fire = 50  # (tune) s71
+projectile_speed = 96
+warhead = "auth_shore_shell"
+targets = "naval_submerged"
+
+[auth_halftrack_flak]   # Flak Half-track: anti-air only
+damage = 34  # (tune) s71
+range = 1536  # (tune) s71
+min_range = 0
+rate_of_fire = 26  # (tune) s71
+projectile_speed = 128
+warhead = "auth_flak_burst"
+targets = "air"
+
+[dir_storm_charge]   # Storm Dirigible: depth charges, ships and submarines only
+damage = 95  # (tune) s71
+range = 640  # (tune) s71
+min_range = 0
+rate_of_fire = 60  # (tune) s71
+projectile_speed = 48
+warhead = "dir_depth_charge"
+targets = "naval_submerged"
+
+[lb_long_sling_stone]   # Long Sling Rig: siege stone, only while unpacked
+damage = 55  # (tune) s71
+range = 2304  # (tune) s71
+min_range = 640
+rate_of_fire = 90  # (tune) s71
+projectile_speed = 64
+warhead = "lb_sling_stone"
+
+[exp_breacher_spigot]   # Breacher: short-range demolition
+damage = 110  # (tune) s71
+range = 832  # (tune) s71
+min_range = 0
+rate_of_fire = 60  # (tune) s71
+projectile_speed = 48
+warhead = "exp_breaching_charge"

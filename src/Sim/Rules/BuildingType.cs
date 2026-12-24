@@ -75,6 +75,13 @@ public sealed record BuildingType(string Id, int FootprintW, int FootprintH, int
     /// <summary>Seismograph radius in cells: reveals enemy burrowed units and in-progress telegraphs to the owner (0 = none).</summary>
     public int SeismicRadius { get; init; }
 
+    /// <summary>s71 (M22): radius in cells in which this building reveals stealthed enemies (Listening Gallery; TOML <c>stealth_radius</c>, 0 = none).</summary>
+    public int StealthRadius { get; init; }
+
+    /// <summary>s71 (M22): an armed defence that packs into a vehicle (the Long Sling Rig). It is a gun, not a base: neither form keeps a player alive,
+    /// it uses the supply of its vehicle in both forms, and a base that moves leaves it where it stands.</summary>
+    public bool IsFieldGun => PacksInto >= 0 && Category == ProductionCategory.Defence;
+
     /// <summary>This building's sight reveals cells inside a Blackout cloud (Searchlight).</summary>
     public bool SeesThroughBlackout { get; init; }
 

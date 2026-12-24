@@ -257,3 +257,30 @@ hits_allies = false
 versus = [100, 60, 25, 40, 15, 100, 100, 100]  # (tune) s70
 splash = 1
 hits_allies = false
+
+# s71 (M22, D-443): the other eight types. Numbers are drafts until the cluster rows are read (docs/balance/s71_session.md).
+
+[auth_shore_shell]   # Shore Battery: hulls and dived boats only
+versus = [0, 0, 0, 0, 0, 110, 100, 100]  # (tune) s71
+splash = 0
+hits_allies = false
+
+[auth_flak_burst]   # Flak Half-track: small bursts, poor v anything on the ground (it cannot aim there)
+versus = [60, 100, 80, 40, 40, 80, 60, 0]  # (tune) s71
+splash = 0
+hits_allies = false
+
+[dir_depth_charge]   # Storm Dirigible: dropped on hulls, set shallow or deep
+versus = [0, 0, 0, 0, 0, 110, 90, 100]  # (tune) s71
+splash = 1
+hits_allies = false
+
+[lb_sling_stone]   # Long Sling Rig: a wrapped stone the size of an engine block
+versus = [80, 70, 60, 130, 100, 100, 100, 0]  # (tune) s71
+splash = 1
+hits_allies = true
+
+[exp_breaching_charge]   # Breacher: spigot charge against concrete, poor v anything that moves
+versus = [30, 35, 40, 200, 180, 40, 40, 0]  # (tune) s71
+splash = 1
+hits_allies = false

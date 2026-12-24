@@ -29,8 +29,8 @@ public sealed class ExpeditionDataTests
         Assert.All(s.Buildings.Where(b => b.Id.StartsWith("exp_", StringComparison.Ordinal)), b => Assert.Equal(Faction.Expedition, b.Faction));
         Assert.All(s.Upgrades.Where(u => u.Id.StartsWith("exp_", StringComparison.Ordinal)), u => Assert.Equal(Faction.Expedition, u.Faction));
         Assert.Equal(6, s.Infantry.Count(i => i.Faction == Faction.Expedition));   // s70: + exp_lance_team
-        Assert.Equal(22, s.Vehicles.Count(v => v.Faction == Faction.Expedition));   // 8 hover/land (s23 Q-80: +1 canister skiff) + 9 ships + 5 aircraft
-        Assert.Equal(20, s.Buildings.Count(b => b.Faction == Faction.Expedition));
+        Assert.Equal(23, s.Vehicles.Count(v => v.Faction == Faction.Expedition));   // 8 hover/land (s23 Q-80: +1 canister skiff) + 9 ships + 5 aircraft; s71: + exp_breacher
+        Assert.Equal(21, s.Buildings.Count(b => b.Faction == Faction.Expedition));   // s71: + exp_geophone
         Assert.Equal(8, s.Upgrades.Count(u => u.Faction == Faction.Expedition));
         Assert.DoesNotContain(s.Vehicles, v => v.Id is "exp_skyfreighter");
         Assert.DoesNotContain(s.Buildings, b => b.Id is "exp_airhead");
@@ -49,11 +49,11 @@ public sealed class ExpeditionDataTests
     }
 
     [Fact]
-    public void Picket_HasSonar_AndOtherBuildingsDoNot()
+    public void Picket_HasSonar_AndOtherExpeditionBuildingsDoNot()
     {
         SimRules s = LoadReal().Sim;
         Assert.True(s.Buildings.First(b => b.Id == "exp_picket").SonarRadius > 0);
-        Assert.All(s.Buildings.Where(b => b.Id != "exp_picket"), b => Assert.Equal(0, b.SonarRadius));
+        Assert.All(s.Buildings.Where(b => b.Faction == Faction.Expedition && b.Id != "exp_picket"), b => Assert.Equal(0, b.SonarRadius));
     }
 
     [Fact]

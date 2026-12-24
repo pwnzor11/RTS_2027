@@ -10,32 +10,17 @@ namespace Rts.Sim.Tests.S18;
 /// surface, so every Expedition weapon does the 1-point minimum to it.</summary>
 public sealed class SubmarineAuditTests
 {
-    private static readonly string[] LandPrefixes = ["auth_", "dir_", "lb_"];
-
-    private static bool IsLandFactionId(string id) => LandPrefixes.Any(p => id.StartsWith(p, StringComparison.Ordinal));
-
     [Fact]
-    public void Audit_NoLandFactionWeaponCanTargetSubmerged_AndNoLandFactionTypeHasSonar()
+    public void Audit_TheWholeAntiSubmarineKit_IsKnown()
     {
-        // S18 audit: pins current behaviour of FACTION-LE-05 / FACTION-MATH-02; flip the assertion when fixed.
+        // S18 pinned that only the Expedition could find or hit a dived boat (FACTION-LE-05 / FACTION-MATH-02). s71 (M22, D-443) gives the Authority a Shore
+        // Battery, the Directorate a Listening Gallery and a Storm Dirigible, and the Left Behind a Dowser Mast; the list is pinned so nothing else joins unnoticed.
         SimRules r = S18World.RealRules;
-        WeaponType[] land = r.Weapons.Where(w => IsLandFactionId(w.Id)).ToArray();
-        Assert.True(land.Length >= 20, $"only {land.Length} land-faction weapons found");
-        Assert.All(land, w => Assert.True(w.Targets is not (WeaponTargets.Submerged or WeaponTargets.NavalAndSubmerged), w.Id));
-
-        // every weapon actually mounted (primary or death weapon) on a land-faction type, whatever its id
-        var mounted = new List<int>();
-        foreach (VehicleType v in r.Vehicles.Where(v => v.Faction != Faction.Expedition)) { mounted.Add(v.PrimaryWeapon); mounted.Add(v.DeathWeapon); }
-        foreach (InfantryType i in r.Infantry.Where(i => i.Faction != Faction.Expedition)) { mounted.Add(i.PrimaryWeapon); mounted.Add(i.DeathWeapon); }
-        foreach (BuildingType b in r.Buildings.Where(b => b.Faction != Faction.Expedition)) mounted.Add(b.PrimaryWeapon);
-        Assert.All(mounted.Where(x => x >= 0), x => Assert.True(r.Weapons[x].Targets is not (WeaponTargets.Submerged or WeaponTargets.NavalAndSubmerged), r.Weapons[x].Id));
-
-        Assert.DoesNotContain(r.Vehicles, v => v.Faction != Faction.Expedition && v.SonarRadius > 0);
-        Assert.DoesNotContain(r.Buildings, b => b.Faction != Faction.Expedition && b.SonarRadius > 0);
-        // the whole anti-submarine kit in the game: one weapon, two sonar carriers, all Expedition
-        Assert.Equal(new[] { "exp_launch_charge", "exp_sub_torpedo" }, r.Weapons.Where(w => w.Targets is WeaponTargets.Submerged or WeaponTargets.NavalAndSubmerged).Select(w => w.Id));   // S44 M-18: plus the sub torpedo
-        Assert.Equal(new[] { "exp_destroyer" }, r.Vehicles.Where(v => v.SonarRadius > 0).Select(v => v.Id));
-        Assert.Equal(new[] { "exp_picket" }, r.Buildings.Where(b => b.SonarRadius > 0).Select(b => b.Id));
+        Assert.Equal(new[] { "auth_shore_gun", "dir_storm_charge", "exp_launch_charge", "exp_sub_torpedo" },
+            r.Weapons.Where(w => w.Targets is WeaponTargets.Submerged or WeaponTargets.NavalAndSubmerged).Select(w => w.Id).OrderBy(x => x, StringComparer.Ordinal));
+        Assert.Equal(new[] { "dir_storm_dirigible", "exp_destroyer" }, r.Vehicles.Where(v => v.SonarRadius > 0).Select(v => v.Id).OrderBy(x => x, StringComparer.Ordinal));
+        Assert.Equal(new[] { "auth_shore_battery", "dir_listening_gallery", "exp_picket", "lb_dowser_mast" },
+            r.Buildings.Where(b => b.SonarRadius > 0).Select(b => b.Id).OrderBy(x => x, StringComparer.Ordinal));
     }
 
     /// <summary>An Expedition sub 4 cells off an Authority shore held by a powered Turret and a Tank.</summary>

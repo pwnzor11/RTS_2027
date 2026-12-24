@@ -1225,3 +1225,91 @@ provides = []
 superweapon = "exp_salvo_array"
 superweapon_charge_ticks = 4800  # (tune) 4 min # s22 M13-13 (D-223): 7200 -> 4800
 superweapon_entrance_range = 0  # fire anywhere (no entrance building)
+
+# s71 (M22, D-443): the other eight types. Numbers are drafts until the cluster rows are read (docs/balance/s71_session.md).
+
+[auth_shore_battery]   # T2 coastal gun with its own sonar: ships and submarines only
+tier = 2
+footprint_w = 2
+footprint_h = 2
+max_health = 500  # (tune) s71
+armor = "fortified"
+sight = 9  # (tune) s71
+primary_weapon = "auth_shore_gun"
+cost = 650  # (tune) s71
+power = -20  # (tune) s71
+prerequisites = ["auth_barracks"]
+provides = []
+category = "defence"
+needs_power = true
+sonar_radius = 8  # (tune) s71
+
+[dir_listening_gallery]   # T2 detector: submarines, burrowers and stealth, while it has power
+faction = "directorate"
+tier = 2
+footprint_w = 2
+footprint_h = 2
+max_health = 320  # (tune) s71
+armor = "structure"
+sight = 7  # (tune) s71
+primary_weapon = ""
+cost = 450  # (tune) s71
+power = -30  # (tune) s71
+prerequisites = ["dir_muster_hatch"]
+provides = []
+category = "defence"
+needs_power = true
+sonar_radius = 8  # (tune) s71
+seismic_radius = 8  # (tune) s71
+stealth_radius = 6  # (tune) s71
+
+[lb_dowser_mast]   # T2 detector: burrowers and submarines
+faction = "left_behind"
+tier = 2
+footprint_w = 1
+footprint_h = 1
+max_health = 220  # (tune) s71
+armor = "structure"
+sight = 6  # (tune) s71
+primary_weapon = ""
+cost = 250  # (tune) s71
+power = 0  # (tune) s71
+prerequisites = ["lb_mother_rig"]
+provides = []
+category = "defence"
+sonar_radius = 7  # (tune) s71
+seismic_radius = 7  # (tune) s71
+
+[lb_long_sling]   # the Long Sling Rig unpacked: a siege gun. Made at the Garage Rig as lb_long_sling_packed
+faction = "left_behind"
+tier = 3
+footprint_w = 2
+footprint_h = 2
+max_health = 420  # (tune) s71
+armor = "structure"
+sight = 6  # (tune) s71
+primary_weapon = "lb_long_sling_stone"
+cost = 1000  # (tune) s71
+power = 0
+prerequisites = ["lb_garage_rig"]
+provides = []
+category = "defence"
+buildable = false
+packs_into = "lb_long_sling_packed"
+pack_ticks = 80  # (tune) s71
+
+[exp_geophone]   # T2 detector: burrowers near the beachhead
+faction = "expedition"
+tier = 2
+footprint_w = 1
+footprint_h = 1
+max_health = 200  # (tune) s71
+armor = "fortified"
+sight = 6  # (tune) s71
+primary_weapon = ""
+cost = 200  # (tune) s71
+power = 0  # (tune) s71
+prerequisites = ["exp_billet"]
+provides = []
+category = "defence"
+seismic_radius = 8  # (tune) s71
