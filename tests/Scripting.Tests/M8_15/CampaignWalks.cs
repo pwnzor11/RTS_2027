@@ -1972,7 +1972,7 @@ internal static partial class CampaignWalks
         {
             CellCoord target = bot.Done("pen") ? beacon : pen;
             OrderTypes(bot, strike, CommandKind.AttackMove, target);
-            if (bot.Done("pen")) SendFreedHome(bot, new CellCoord(49, 11), new CellCoord(56, 16), new CellCoord(29, 18));   // S67 W3 (#32): the freed wait in the pen until sent
+            if (bot.Done("pen")) SendFreedHome(bot, new CellCoord(43, 11), new CellCoord(56, 16), new CellCoord(29, 18));   // S67 W3 (#32): the freed wait until sent (S73: gathered west of the pen)
             bot.Idle(99);
         }
     }
