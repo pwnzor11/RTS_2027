@@ -60,7 +60,7 @@ BUILDING_DEFAULTS = dict(category="structure", produces="", build_time=0, storag
                          superweapon_charge_ticks=0, superweapon_entrance_range=0, morphs_into="", morph_ticks=0, tier=1,
                          garrison=0, garrison_range_bonus=256, garrison_rof_permille=750, packs_into="", pack_ticks=0,
                          supply_provided=0, supply_unstocked=-1, water_building=False, beachhead_source=False,
-                         beachhead_radius=0, shipment_dock=False, sonar_radius=0,
+                         beachhead_radius=0, shipment_dock=False, sonar_radius=0, stealth_radius=0,   # SHOWN (s71: detection)
                          heavy_yard=False,          # SHOWN (capability: builds heavy vehicles)
                          ship_repair_permille=0,    # SHOWN (repair rate for ships)
                          ship_repair_radius=2)      # SHOWN (repair range in cells)

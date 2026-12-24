@@ -55,6 +55,8 @@ def _prereq(r):
 def _weapon(r):
     R = rules()
     wid = r.get('primary_weapon')
+    into = R['buildings'].get(r.get('unpacks_into') or '')
+    if not wid and into: wid = into.get('primary_weapon')   # s71: the Long Sling Rig fires in its unpacked form
     w = R['weapons'].get(wid) if wid else None
     if not w: return None
     return {'range': w['range_cells'], 'damage': w['damage'], 'reload': w['reload_seconds'], 'targets': w['targets'],
@@ -72,7 +74,7 @@ def card(uid):
         c['speed'] = round(r['speed'] * 20 / 256, 2); c['loco'] = r['locomotion']
     w = c['weapon']
     if w:
-        classes = SHIPS if r.get('domain') == 'naval' else BASE
+        classes = SHIPS if r.get('domain') == 'naval' or 'naval' in w['targets'] else BASE
         c['classes'] = classes
         c['strong'] = [ARMN[a] for a in classes if w['vs'][a] >= 75]
         c['weak'] = [ARMN[a] for a in classes if w['vs'][a] <= 40]
@@ -97,9 +99,12 @@ def stat_list(c):
     if w:
         rows.append(('Weapon range', f"{w['range']:g} cells"))
         rows.append(('Damage / reload', f"{w['damage']} / {w['reload']:g} s"))
-        if w['targets'] != 'ground': rows.append(('Fires at', w['targets']))
+        if w['targets'] != 'ground': rows.append(('Fires at', {'naval_submerged': 'ships, submarines'}.get(w['targets'], w['targets'])))
+        if r.get('unpacks_into') and not r.get('primary_weapon'): rows.append(('Fires', 'only while unpacked'))
     elif c['unit']:
         rows.append(('Weapon', 'none'))
+    finds = [(n, r.get(k, 0)) for n, k in (('submarines', 'sonar_radius'), ('burrowers', 'seismic_radius'), ('stealth', 'stealth_radius')) if r.get(k, 0)]   # s71
+    if finds: rows.append(('Finds', ', '.join(f'{n} {v}' for n, v in finds) + ' cells'))
     rows.append(('Requires', c['prereq']))
     return rows
 

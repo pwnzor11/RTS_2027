@@ -112,7 +112,7 @@ def g_head(S, dmg, i):
         K.beam(S, f"tine{s}a", tip, (tip[0] + s * 0.17, 0.0, tip[2] + 0.22), 0.05, "copper")
         K.beam(S, f"tine{s}b", tip, (tip[0] + s * 0.17, 0.0, tip[2] - 0.22), 0.05, "copper")
     # cloth pennant on a short pole behind the crown (house colour)
-    S.bb("pennantpole", -0.025, 0.025, 0.27, 0.33, LEG_TOP + 0.2, 3.9, "wood", 0.0)
+    S.bb("pennantpole", -0.08, 0.08, 0.22, 0.38, LEG_TOP + 0.1, 3.95, "wood", 0.0)
     if dmg:
         S.box("pennant", (0.3, 0.04, 0.22), (0.2, 0.3, 3.7), "house", 0.0, rot=(0, 0, -12), stretch=True)
     else:
