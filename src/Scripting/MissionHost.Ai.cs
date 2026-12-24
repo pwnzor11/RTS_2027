@@ -22,7 +22,12 @@ public sealed partial class MissionHost
                 int p = AiPlayerArg(a, 0);
                 string id = IdArg(a, 1, "wave id");
                 string z = ZoneName(a, 2);
+                // S73: a burst in one tick longer than the list would lose its first calls before the AI could ever read them
+                if (_waveBurstTick[p] != _sim!.Tick) { _waveBurstTick[p] = _sim.Tick; _waveBurst[p] = 0; }
+                if (++_waveBurst[p] > AiHookState.MaxWaves) throw Err("more than " + AiHookState.MaxWaves + " AI.Wave calls for player " + p + " in one tick");
                 _aiHooks[p] = _aiHooks[p] with { WaveSeq = _aiHooks[p].WaveSeq + 1, WaveId = id, WaveZone = z };
+                if (_aiWaves[p].Count == AiHookState.MaxWaves) _aiWaves[p].RemoveAt(0);
+                _aiWaves[p].Add(new AiWaveCall(_aiHooks[p].WaveSeq, id, z));
                 ReleaseOf(p, buildings: false);   // S67 D-419: a scripted wave is "the army the AI has": the script's units of that slot join it
                 return DynValue.Nil;
             }),
@@ -54,7 +59,7 @@ public sealed partial class MissionHost
                 ReleaseOf(AiPlayerArg(a, 0), buildings: true);
                 return DynValue.Nil;
             }),
-            ("Clear", a => { int p = AiPlayerArg(a, 0); _aiHooks[p] = AiHookState.None with { WaveSeq = _aiHooks[p].WaveSeq }; return DynValue.Nil; }));
+            ("Clear", a => { int p = AiPlayerArg(a, 0); _aiHooks[p] = AiHookState.None with { WaveSeq = _aiHooks[p].WaveSeq }; _aiWaves[p].Clear(); return DynValue.Nil; }));
     }
 
     private void ReleaseOf(int player, bool buildings)

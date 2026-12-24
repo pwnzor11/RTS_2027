@@ -15,6 +15,12 @@ namespace Rts.Scripting;
 /// <param name="WaveZone">Zone the latest wave spawns at or attacks, or empty.</param>
 public readonly record struct AiHookState(string AttackZone, string DefendZone, int Tier, int WaveSeq, string WaveId, string WaveZone)
 {
+    /// <summary>S73: how many of the latest AI.Wave calls are kept per player, and the most one tick may make.</summary>
+    public const int MaxWaves = 16;
+
     /// <summary>No hooks set.</summary>
     public static AiHookState None { get; } = new("", "", 0, 0, "", "");
 }
+
+/// <summary>S73: one AI.Wave call. The list of them (oldest first) lets every wave go to its own zone; the AI knows which it has served.</summary>
+public readonly record struct AiWaveCall(int Seq, string Id, string Zone);

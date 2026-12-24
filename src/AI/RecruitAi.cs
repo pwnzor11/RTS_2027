@@ -19,6 +19,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     private DifficultyProfile _profile;
     private DifficultyProfile _baseProfile;     // M8-06: the profile the AI was created with; Init builds from it so a restored AI rebuilds identically; S51 D-353: Start may swap in the layout + matchup faction keys
     private int _servedWaveSeq;   // M8-06: last AI.Wave sequence number served (saved)
+    private int _offeredSeq;   // S73: the call offered as a second group this decision (not saved: set and used in one decision)
     private readonly RecruitKnowledge _k = new();
     private readonly EconomyManager _economy = new();
     private readonly MilitaryManager _military;
@@ -240,19 +241,41 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _military.MissionBot = true;   // S22: a mission AI (the driver reads script hooks) never mops up: campaign behaviour unchanged
         _hookAttack = hooks.AttackCell; _hookDefend = hooks.DefendCell;
         _k.Held = hooks.Held;   // S67 (D-419): script-owned actors are never sold or ordered
-        if (hooks.WaveSeq > _servedWaveSeq)
+        ServeWaves(hooks);
+    }
+
+    /// <summary>
+    /// S67 #69 / S73: every AI.Wave call is one wave to its own zone, in the order called. The next one is requested once the previous wave has
+    /// ended; while that wave is still out, a call for another zone is offered to the military as a second group.
+    /// </summary>
+    private void ServeWaves(AiHooks hooks)
+    {
+        _military.FlankOffer = null;
+        IReadOnlyList<AiWave> waves = hooks.PendingWaves ?? SameZone(hooks);
+        if (_servedWaveSeq > 0)
         {
-            // S67 #69: one wave per AI.Wave call. Two calls between two decisions used to be served as one (the sequence jumped by 2 and a single
-            // request was made); now each call is served on its own, the next one as soon as the previous wave has ended (a request waits, as before,
-            // while a wave is out). The hook state keeps only the latest zone, so every wave of the burst goes to that zone.
-            if (hooks.WaveCell is CellCoord wc)
-            {
-                if (_military.HookDirty) return;   // the previous request is still pending or its wave is out: serve the next call after it
-                _servedWaveSeq++;
-                _military.RequestWave(wc);
-            }
-            else _servedWaveSeq = hooks.WaveSeq;   // without a usable zone the sequence is still served
+            bool listed = false;
+            foreach (AiWave w in waves) listed |= w.Seq == _servedWaveSeq;
+            if (!listed) _military.CancelRequest();   // AI.Clear: a wave asked for but not yet launched is off
         }
+        foreach (AiWave w in waves)
+        {
+            if (w.Seq <= _servedWaveSeq) continue;
+            if (w.Cell is not CellCoord cell) { _servedWaveSeq = w.Seq; continue; }   // without a usable zone the call is still served
+            if (_military.HookDirty) { _military.FlankOffer = cell; _offeredSeq = w.Seq; return; }
+            _servedWaveSeq = w.Seq;
+            _military.RequestWave(cell);
+            return;
+        }
+        _servedWaveSeq = Math.Max(_servedWaveSeq, hooks.WaveSeq);
+    }
+
+    /// <summary>S73: a hook source without a call list (test sources): every unserved call goes to the latest zone.</summary>
+    private static List<AiWave> SameZone(AiHooks hooks)
+    {
+        var list = new List<AiWave>();
+        for (int seq = 1; seq <= hooks.WaveSeq; seq++) list.Add(new AiWave(seq, hooks.WaveCell));
+        return list;
     }
 
     private CellCoord? _hookAttack, _hookDefend;
@@ -378,6 +401,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         view.CopyKnownEnemyBuildings(_knownBuildings);
         _squads.Apply(_k);
         _raid.Detach(_k);   // S24: a commander-order raid group is not part of the army
+        _military.DetachFlank(_k);   // S73: nor is a second scripted group
         _planner!.Observe(_k, _knownBuildings);   // s36: before the directive (it reads no directive value), so the guard below sees this decision's armies
         // M5-02: the commander's directive, as knob values for this decision (Directive.None gives the values the managers always used)
         DirectiveBias bias = DirectiveBias.For(view.Directive);
@@ -437,6 +461,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _military.Ahead = _planner.Ahead;   // M4-16
         _military.OwnValue = _planner.OwnArmyValue; _military.EnemyValueSeen = _planner.EnemyArmyLong;
         _military.Think(_k, sink, _production.Rally, _knownBuildings);
+        if (_military.TakeFlankLaunched()) _servedWaveSeq = _offeredSeq;   // S73
         _special.Think(_k, sink, _production.Rally);   // s71
         if (_profile.Scatter) _scatter.Think(_k, sink);
         if (_profile.Superweapons && _tactics is not LeftBehindTactics) _superweapons.Think(_k, sink, _knownBuildings);
@@ -466,6 +491,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     private const int PlanStateFlag = 0x800;
     /// <summary>s71 (M22): set when the specialists' memory follows (written only once a ship was seen or a siege gun unpacked, so other saves are unchanged).</summary>
     private const int SpecialStateFlag = 0x1000;
+    /// <summary>S73: set when the second scripted group follows (written only while one is out, so other saves are unchanged).</summary>
+    private const int FlankStateFlag = 0x2000;
 
     /// <inheritdoc />
     public void SaveState(BinaryWriter w)
@@ -477,7 +504,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool waved = thinking && _military.WaveDirty;   // s41
         bool planned = thinking && _planApplied >= 0;   // S56
         bool special = thinking && _special is { Dirty: true };   // s71
-        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0) | (special ? SpecialStateFlag : 0));
+        bool flanked = thinking && _military.FlankDirty;   // S73
+        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0) | (special ? SpecialStateFlag : 0) | (flanked ? FlankStateFlag : 0));
         w.Write(_id);
         w.Write(thinking);
         if (!thinking) return;   // never decided anything: a fresh AI is the same AI
@@ -508,6 +536,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (waved) _military.SnapshotWave(w);   // s41
         if (planned) { w.Write(_planApplied); foreach (long v in _production!.PlanSpent) w.Write(v); }   // S56 A-09
         if (special) _special!.Snapshot(w);   // s71
+        if (flanked) _military.SnapshotFlank(w);   // S73
     }
 
     /// <inheritdoc />
@@ -520,7 +549,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool waved = (version & WaveStateFlag) != 0;   // s41
         bool planned = (version & PlanStateFlag) != 0;   // S56
         bool special = (version & SpecialStateFlag) != 0;   // s71
-        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag | SpecialStateFlag);
+        bool flanked = (version & FlankStateFlag) != 0;   // S73
+        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag | SpecialStateFlag | FlankStateFlag);
         if (version is not (StateVersion or HookStateVersion or CancelStateVersion or CancelHookStateVersion or MopupStateVersion or MopupHookStateVersion or EndgameStateVersion or EndgameHookStateVersion)) throw new InvalidDataException("AI state of another layout");
         if (r.ReadString() != _id) throw new InvalidDataException("AI state of another AI");
         if (!r.ReadBoolean()) return;
@@ -550,5 +580,6 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (waved) _military.RestoreWave(r);   // s41
         if (planned) { _planApplied = r.ReadInt32(); for (int i = 0; i < _production!.PlanSpent.Length; i++) _production.PlanSpent[i] = r.ReadInt64(); }   // S56 A-09
         if (special) _special!.Restore(r);   // s71
+        if (flanked) _military.RestoreFlank(r);   // S73
     }
 }
