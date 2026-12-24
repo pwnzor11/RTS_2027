@@ -17,7 +17,7 @@ skirmish against AI. Windows only; free software (GPL v3).
 > **New session? Start with [`docs/00_START_HERE.md`](docs/00_START_HERE.md).**
 > **Build from source: see [Build from source](#build-from-source) below.**
 > **The Field Manual: [`docs/field_manual/RTS_2027_Field_Manual.pdf`](docs/field_manual/RTS_2027_Field_Manual.pdf)**
-> (152 pages, the 1990s-style game booklet) and the **[quick-reference card](docs/field_manual/RTS_2027_Quick_Reference.pdf)**
+> (156 pages, the 1990s-style game booklet) and the **[quick-reference card](docs/field_manual/RTS_2027_Quick_Reference.pdf)**
 > (2 pages). The manual lists each faction's campaign missions with a one-line premise, but no plot and no endings.
 
 ---
@@ -540,7 +540,7 @@ A printed-style game booklet in the manner of a 1990s strategy-game manual (half
 world, each faction's lore and tech tree, every unit and structure with an illustration and its stats, the theatres and
 the campaigns (premises only, no spoilers).
 
-- **[`docs/field_manual/RTS_2027_Field_Manual.pdf`](docs/field_manual/RTS_2027_Field_Manual.pdf)**: the full manual, 152 pages (about 39 MB).
+- **[`docs/field_manual/RTS_2027_Field_Manual.pdf`](docs/field_manual/RTS_2027_Field_Manual.pdf)**: the full manual, 156 pages (about 41 MB).
 - **[`docs/field_manual/RTS_2027_Quick_Reference.pdf`](docs/field_manual/RTS_2027_Quick_Reference.pdf)**: the 2-page quick-reference card.
 
 | Cover | Inside page |

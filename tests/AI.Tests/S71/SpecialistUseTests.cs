@@ -75,7 +75,7 @@ public class SpecialistUseTests(Xunit.Abstractions.ITestOutputHelper log)
     [Fact]
     public void LeftBehind_BringsAtMostTwoSiegeGuns_AndUnpacksThemInRange()
     {
-        var on = Play(4, Faction.LeftBehind, Faction.LeftBehind, new() { FieldGunMax = 2 }, Biome.RustBelt, 1, ["lb_long_sling_packed", "lb_long_sling"]);
+        var on = Play(4, Faction.LeftBehind, Faction.LeftBehind, new() { FieldGunMax = 2 }, Biome.RustBelt, 2, ["lb_long_sling_packed", "lb_long_sling"], enemyTier: 2);   // bought only while ahead
         Assert.InRange(on["lb_long_sling_packed"], 1, 2);
         Assert.InRange(on["lb_long_sling"], 1, 2);
         Assert.True(_unpacks > 0);

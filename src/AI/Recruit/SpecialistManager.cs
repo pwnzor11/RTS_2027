@@ -93,13 +93,14 @@ internal sealed class SpecialistManager
         return n;
     }
 
-    /// <summary>A vehicle the lane should build ahead of its bag, or -1.</summary>
+    /// <summary>A vehicle the lane should build ahead of its bag, or -1. A siege gun only while the army is ahead: bought as soon as the tech allowed it, two of them cost
+    /// the tier-5 Left Behind 20 points against the Authority (s71, 52 -> 32 % on the same seeds).</summary>
     public int WantedVehicle(RecruitKnowledge k)
     {
         FactionTuning tune = Tune;
         if (_aa >= 0 && tune.MobileAaMax > 0 && _planner.SeenEnemyAir && k.Army.Count >= ArmyBeforeAa && k.Buildable(ProductionCategory.Vehicle, _aa)
             && Count(k, ProductionCategory.Vehicle, _aa) < tune.MobileAaMax) return _aa;
-        if (_gun >= 0 && tune.FieldGunMax > 0 && _known.Count > 0 && !_planner.Behind && k.Army.Count >= ArmyBeforeGun && k.Buildable(ProductionCategory.Vehicle, _gun)
+        if (_gun >= 0 && tune.FieldGunMax > 0 && _known.Count > 0 && _planner.Ahead && k.Army.Count >= ArmyBeforeGun && k.Buildable(ProductionCategory.Vehicle, _gun)
             && Count(k, ProductionCategory.Vehicle, _gun) + k.BuildingCount[_gunBuilding] < tune.FieldGunMax) return _gun;
         return -1;
     }

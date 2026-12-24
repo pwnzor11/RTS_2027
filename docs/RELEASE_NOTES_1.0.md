@@ -26,7 +26,7 @@ An optional LLM commander can run the AI's strategy and talk in character. You s
 **Map generator.** Four biomes: Rust Belt, Glass Coast, Mountains and Ash Plains. Three sizes: 64, 96 and 128 cells
 square.
 
-**Field Manual.** A 152-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
+**Field Manual.** A 156-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
 with a two-page quick-reference card beside it.
 
 **Unit voices.** Units answer when you select them and when you order a move or an attack. Settings > Unit voices turns them off.
