@@ -3210,3 +3210,8 @@ Dowser Mast v Directorate 5, a siege gun v Expedition 3. **Status:** follows the
 pitchblende as one continuous shape per field instead of an outlined square per cell: a noise-bent border, soil stained by the ore, slag lumps and crystals on a lattice that ignores the cell grid and thins out with density. A
 mined-out ashfall field leaves a faint stain, not a solid patch of ash ground (Ash Plains keeps its ground). Decals keep one or two cells away from a field. The older square look stays in `variants/c`; rules, density and the minimap are
 unchanged. **Why:** owner request; replaces the field part of D-181. **Status:** owner (the look itself: check by playing).
+
+### D-448 · 2026-12-24 · Session 71: the owner accepts the session's decisions
+**Decision:** D-444 (engine rules: powered detectors go deaf in a brown-out, a Long Sling Rig does not keep a beaten player alive and uses its supply in both forms), D-445 (names, numbers, unlock missions), D-446 (which AI uses which type)
+and D-447 (the look of the ore fields) are confirmed. M22-08, the balance of the opt-in map style "Zoned", comes after `v1.0.0-rc2` and before `v1.0.0`. **Why:** the recommendations of the session report ("looks great, accept all").
+**Status:** owner.
