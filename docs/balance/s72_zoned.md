@@ -1,5 +1,5 @@
 # Session 72 balance notes (2026-12-24): the map style "Zoned" at tiers 3-5 (M22-08)
-Five AI pairings on layout 2 ("Zoned", opt-in) were outside 35-65 % after session 71. Five settings fix them (D-449); all are in `[matchup.layout2...]` tier tables of data/ai/difficulty.toml, so Classic maps and campaign missions do not
+Eight AI pairings on layout 2 ("Zoned", opt-in) were outside 35-65 %: five known from session 71 and three found when the remaining rows were measured. Eight settings fix them (D-449); all are in `[matchup.layout2...]` tier tables of data/ai/difficulty.toml, so Classic maps and campaign missions do not
 change. Cluster: 7 Pis and prince, size 96, 30 000 ticks, starts swapped. First side's wins plus half the draws in %; brackets: Rust Belt / Glass Coast.
 
 ## 1. Result
@@ -11,8 +11,19 @@ Screened on seeds 101-116 (64 games an option), confirmed on fresh seeds from 20
 | Authority 4 v Directorate 4 | 73 (79/68) | 52 (50/54) | 256 | 3 % | Directorate `roster_mix = 0` |
 | Left Behind 4 v Expedition 4 | 31 (27/35) | 51 (52/49) | 256 | 4 % | Left Behind early cap 28 units until tick 3100 (was 20 until 3600) |
 | Directorate 3 v Expedition 3 | 67 (68/66) | 51 (55/48) | 256 | 33 % | Directorate `army_cap = 32` |
+| Authority 4 v Left Behind 4 | 18 (16/19) | 49 (52/47) | 240 | 11 % | Left Behind early cap 20 units until tick 2700 (was none) |
+| Directorate 5 v Left Behind 5 | 10 (9/10) | 45 (50/41) | 240 | 18 % | Left Behind early cap 20 units until tick 4000 (was none) |
+| Left Behind 3 v Expedition 3 | 32 (41/23) | 55 (51/59) | 240 | 3 % | Left Behind early cap 20 units until tick 4500 (was 6000) |
 
-The other Zoned rows are in docs/balance/s71_session.md section 4 and did not change.
+All 24 Zoned rows, both maps together (128 games a row, the eight above on 240-288); **all are inside 39-60 %**:
+| Pairing | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
+|---|---|---|---|---|
+| Authority v Directorate | 41 | 44 | 52 | 60 |
+| Authority v Expedition | 54 | 46 | 52 | 56 |
+| Authority v Left Behind | 39 | 43 | 49 | 43 |
+| Directorate v Expedition | 54 | 51 | 51 | 50 |
+| Directorate v Left Behind | 46 | 54 | 49 | 45 |
+| Left Behind v Expedition | 54 | 55 | 51 | 41 |
 
 ## 2. What the screens showed
 - **Nothing on the Expedition's side helps it against the Authority 4** (15 options, 16-64 games each: no navy, cheaper units, more Marines, no roster mix, earlier expansion, bigger waves, defending its base, fewer anti-air
@@ -30,6 +41,9 @@ Shipped settings, one tier apart, 128 games a row:
 | Authority 5 v Expedition 4 | 62 |
 | Directorate 4 v Authority 3 | 54 |
 | Left Behind 4 v Expedition 3 | 61 |
+| Left Behind 3 v Expedition 2 | 66 (112 games) |
+| Left Behind 5 v Directorate 4 | 75 |
+| Left Behind 4 v Authority 3 | 50: level, not better |
 
 ## 4. Side effect
-A human Expedition player on a Zoned map meets an Elite or Commissar Authority that buys its army more slowly than before (and still builds, researches and uses its superweapon). Every other opponent is unchanged or stronger.
+A human Expedition player on a Zoned map meets an Elite or Commissar Authority that buys its army more slowly than before (and still builds, researches and uses its superweapon). The Left Behind's first rush is also held back a little at tier 4 v the Authority and tier 5 v the Directorate.

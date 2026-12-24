@@ -476,4 +476,4 @@ Art pass, music/SFX, balance, installer.
 - [x] M22-05 Each AI uses its types only where no row leaves 35-65 % (docs/balance/s71_session.md)
 - [x] M22-06 Field Manual rebuilt (156 pages)
 - [x] M22-07 Ore fields drawn as part of the ground on all four biomes (owner request, D-447)
-- [x] M22-08 Map style "Zoned" (layout 2, opt-in) at tiers 3-5: the five rows outside 35-65 % now read 51-56 % (D-449; docs/balance/s72_zoned.md)
+- [x] M22-08 Map style "Zoned" (layout 2, opt-in) at tiers 3-5: the eight rows outside 35-65 % now read 45-56 %, all 24 rows of tiers 2-5 measured (D-449; docs/balance/s72_zoned.md)

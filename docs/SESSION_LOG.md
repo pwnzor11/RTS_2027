@@ -1176,8 +1176,8 @@ Checks: Windows CI green; campaign walks 240 rows, tiers 1-3 all won; old games 
 **Next session should:** HANDOFF "Start here".
 
 ## Session 72 · 2026-12-24 (the Zoned map style)
-**Outcome:** M22-08 done at the owner's request, before the release candidate. Five AI pairings on the opt-in map style "Zoned" were outside 35-65 % at tiers 3-5 (31-87 %); five settings in the layout-2 matchup tables bring them to
-51-56 % on 256-288 fresh games each. Higher tiers still beat lower ones. Classic maps and campaigns unchanged. PR #165.
+**Outcome:** M22-08 done at the owner's request, before the release candidate. Eight AI pairings on the opt-in map style "Zoned" were outside 35-65 % at tiers 3-5 (10-87 %; three of them found by measuring the rows nobody had); eight settings in the
+layout-2 matchup tables bring them to 45-56 % on 240-288 fresh games each. Higher tiers beat lower ones, except Left Behind 4 v Authority 3, which is level. Classic maps and campaigns unchanged. PR #165.
 Checks: AI data and table tests; Windows CI; docs/balance/s72_zoned.md.
 **Decisions:** D-449. **Questions:** Q-s72-1.
 **Problems / notes:** a 32-game screen read 58 % and 256 fresh games 70 %; confirm every pick on new seeds.

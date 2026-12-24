@@ -702,6 +702,8 @@ infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]
 roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]
 
 [matchup.layout2.left_behind.authority.tier4]
+army_cap = 20  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap_until_tick = 2700  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 
 [matchup.layout2.left_behind.authority.tier5]
@@ -715,6 +717,8 @@ infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runne
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
 
 [matchup.layout2.left_behind.directorate.tier5]
+army_cap = 20  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap_until_tick = 4000  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -729,8 +733,8 @@ roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_c
 # S70 (D-441, assumed - confirm): map checks after the main table. Second layout: the Left Behind's early swarm is held longer, the tier-1 Directorate smaller. Ash Plains and
 # Mountains (first layout): the low tiers there, and Directorate 3 v Expedition 3 (73-81 % without the cap). docs/balance/s70_session.md section 5.
 [matchup.layout2.left_behind.expedition.tier3]
-army_cap = 20  # (tune) s70 map check
-army_cap_until_tick = 6000  # (tune) s70 map check
+army_cap = 20  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap_until_tick = 4500  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
 
 [matchup.layout1.ash_plains.authority.expedition.tier1]
 army_cap = 30  # (tune) s70 map check

@@ -24,6 +24,7 @@ and Zoned (docs/balance/s72_zoned.md).
 - Session 72 lessons:
   - **Try `unit_reserve` before `army_cap`:** the reserve is a slope (500 to 2500 credits), the cap a cliff (18 to 22 units) that also makes stalemates.
   - **Screen on 64 games, confirm the pick on 256 fresh seeds:** one pick of five did not survive that.
+  - **Measure every row before writing "all in the band":** the six rows left out of session 71 held three of the worst (10, 18 and 32 %).
   - **Strengthen the loser first, then weaken the winner:** Directorate 4 v Authority 4 was fixed by giving the Directorate its plain unit mix back; the Expedition had no such lever.
   - A matchup tier subtable cannot set the naval keys or `aa_cap_before_air`; those go in the table without a tier.
   - Scripts: laptop folder k3s-cluster `claude/rts/s72/` (gen72.py variants, dt.py tally).
