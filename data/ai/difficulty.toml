@@ -402,7 +402,6 @@ vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "d
 respond_to_attacks = 0
 
 [matchup.layout1.directorate.left_behind.tier5]
-extra_structures = ["dir_listening_gallery"]  # s71 M22
 respond_to_attacks = 0
 
 [matchup.layout1.left_behind.expedition.tier1]
@@ -462,7 +461,6 @@ vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "d
 respond_to_attacks = 0
 
 [matchup.layout2.directorate.left_behind.tier5]
-extra_structures = ["dir_listening_gallery"]  # s71 M22
 respond_to_attacks = 0
 
 [matchup.layout2.left_behind.expedition.tier1]
