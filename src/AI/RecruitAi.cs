@@ -472,6 +472,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _raid.Think(_k, sink, orders, _knownBuildings, _production.Rally);   // S24: Raid (ExpandTo / TechTo / Reserve: s24-dai2)
         _military.Broke = _rescue.Broke;
         _military.Ahead = _planner.Ahead;   // M4-16
+        _military.FinishBeaten = _profile.FactionKeys.TuningOf((int)_faction.Faction).FinishBeaten == 1;   // S73
         _military.OwnValue = _planner.OwnArmyValue; _military.EnemyValueSeen = _planner.EnemyArmyLong;
         _military.Think(_k, sink, _production.Rally, _knownBuildings);
         if (_military.TakeFlankLaunched()) _servedWaveSeq = _offeredSeq;   // S73

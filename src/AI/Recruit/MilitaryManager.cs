@@ -329,6 +329,10 @@ internal sealed class MilitaryManager
 
     /// <summary>S22: tick since which the enemy has counted as beaten without a break (-1 = not beaten).</summary>
     private int _beatenSince = -1;
+
+    /// <summary>S73 (M23-07, <c>finish_beaten</c>): a wave is not called home by its losses while the enemy counts as beaten. Directorate v Expedition on Glass Coast drew one
+    /// game in six even at 60 000 ticks: the Expedition's 85 % health floor sent 40 waves home at the first shot of the last structure. Set each decision.</summary>
+    public bool FinishBeaten { get; set; }
     /// <summary>S22: last tick a threat showed at home (own building hit, or an armed enemy unit near the base).</summary>
     private int _threatTick = int.MinValue / 2;
     /// <summary>S22: per 8-cell block of the map, the last tick (+1) at which any of it was in view (0 = never). Own memory: the view only knows shroud / fog / visible.</summary>
@@ -1212,6 +1216,7 @@ internal sealed class MilitaryManager
         long now = 0;
         foreach (ViewActor a in k.Army) if (_roster.Contains(Key(a))) now += a.Health;
         if (now * 100 >= _launchHealth * (retreatPct + GroupRetreatMarginPct)) return false;
+        if (FinishBeaten && Sweeping) return false;   // S73: nothing left to be afraid of (PredictedLoss still counts the enemy's guns)
         if (Committed(k)) return false;   // s29
         foreach (ViewActor a in k.Army)
             if (_roster.Contains(Key(a))) sink.Issue(CommandKind.Move, a.Id, a.Kind, rally);
