@@ -129,15 +129,17 @@ public class MatchupKeysTests
         // S69 (D-437): the Left Behind's early swarm cap at tiers 4-5 against the Expedition and at tier 4 against the Directorate (rows in existing tables).
         // S70 (D-441): ten more tables carry the pilot four's unit lists and the tier 1-4 army caps; the Left Behind tables gained tier rows.
         // plus six Ash Plains / Mountains tables with one tier-scoped army cap each.
+        // S71 (D-446): tier rows for the eight new types in existing tables, and the Expedition v Left Behind tables gained their first.
         Assert.Equal(42, keys.Matchups.Count);
         Assert.Equal(6, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is null && m.Tuning is { NavalMinTier: 4 }));
         Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 2 }));   // the mirror
-        Assert.Equal(5, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 4 }));
+        Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 4 }));   // v the Authority
+        Assert.Equal(4, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 5 }));   // v the Directorate and the Expedition
         Assert.Single(keys.Matchups, m => m.Faction == Lb && m.Enemy == Exp && m.Layout == 2 && m.Biome is null && m.Tiers is { Count: 5 });
         Assert.Equal(8, keys.Matchups.Count(m => m.Faction == Dir && m.Biome is null && m.Tiers is { } t && t.Any(x => x.Tier == 1 && x.ArmyCap > 0) && t.Any(x => x.Tier == 5 && x.RespondToAttacks == 0)));
-        Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Exp && m.Enemy == Dir && m.Biome is null && m.AaNeedsAir == 1 && m.Tiers is null);
-        Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Exp && m.Enemy == Auth && m.Biome is null && m.AaCapBeforeAir == 7 && m.Tiers is { Count: 2 });
-        Assert.Contains(keys.Matchups, m => m.Layout == 1 && m.Faction == Exp && m.Enemy == Auth && m.Biome is null && m.AaCapBeforeAir is null && m.Tiers is { Count: 2 });
+        Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Exp && m.Enemy == Dir && m.Biome is null && m.AaNeedsAir == 1 && m.Tiers is { Count: 4 });
+        Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Exp && m.Enemy == Auth && m.Biome is null && m.AaCapBeforeAir == 7 && m.Tiers is { Count: 5 });
+        Assert.Contains(keys.Matchups, m => m.Layout == 1 && m.Faction == Exp && m.Enemy == Auth && m.Biome is null && m.AaCapBeforeAir is null && m.Tiers is { Count: 5 });
         Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Lb && m.Enemy == Dir && m.Biome == Rts.Data.Biome.AshPlains && m.RetreatFloor == 15);
         Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Dir && m.Enemy == Auth && m.Biome == Rts.Data.Biome.Mountains && m.RetreatFloor == 40);
         Assert.Contains(keys.Matchups, m => m.Layout == 1 && m.Faction == Dir && m.Enemy == Auth && m.Biome == Rts.Data.Biome.AshPlains && m.RetreatFloor == 40);
