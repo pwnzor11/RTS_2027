@@ -108,7 +108,8 @@ internal sealed class SpecialistManager
     public int WantedAircraft(RecruitKnowledge k)
     {
         int max = Tune.FleetHunterMax;
-        return _hunter >= 0 && max > 0 && SeenShips && k.Buildable(ProductionCategory.Aircraft, _hunter) && Count(k, ProductionCategory.Aircraft, _hunter) < max ? _hunter : -1;
+        return _hunter >= 0 && max > 0 && SeenShips && _planner.Ahead &&   // it hits nothing on land: only money the army does not need
+             k.Buildable(ProductionCategory.Aircraft, _hunter) && Count(k, ProductionCategory.Aircraft, _hunter) < max ? _hunter : -1;
     }
 
     /// <summary>Orders for the siege guns and the fleet hunters.</summary>

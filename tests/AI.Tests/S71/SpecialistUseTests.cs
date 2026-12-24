@@ -28,12 +28,12 @@ public class SpecialistUseTests(Xunit.Abstractions.ITestOutputHelper log)
     }
 
     /// <summary>Most alive at once of each watched type, and the damage the enemy's structures or ships took from range while it stood.</summary>
-    private Dictionary<string, int> Play(int tier, Faction self, Faction enemy, TuningPatch? keys, Biome biome, ulong seed, params string[] watch)
+    private Dictionary<string, int> Play(int tier, Faction self, Faction enemy, TuningPatch? keys, Biome biome, ulong seed, string[] watch, int enemyTier = 0)
     {
         var most = watch.ToDictionary(w => w, _ => 0);
         OceanEdges ocean = self == Faction.Expedition || enemy == Faction.Expedition ? OceanEdges.North | OceanEdges.South : OceanEdges.None;
         var g = MapGenerator.GenerateWithMeta(new MapGenParams(biome, MapSize.Medium, 2, seed, null, ocean));
-        AiMatchRunner.Play(g.Map, R, TestWorld.Rules.RulesHash, seed, Side(tier, self, keys), Side(tier, enemy, null), true, 24000, start: AiStartMode.Economy,
+        AiMatchRunner.Play(g.Map, R, TestWorld.Rules.RulesHash, seed, Side(tier, self, keys), Side(enemyTier > 0 ? enemyTier : tier, enemy, null), true, 24000, start: AiStartMode.Economy,
             landing: g.Meta.Landing, mapLayout: 1, mapBiome: biome,
             observe: (sim, ai, _, a, _) =>
             {
@@ -56,7 +56,7 @@ public class SpecialistUseTests(Xunit.Abstractions.ITestOutputHelper log)
     [Fact]
     public void Authority_BuildsAntiAirCarsAndAShoreBattery_AgainstTheExpedition()
     {
-        var on = Play(4, Faction.Authority, Faction.Expedition, new() { MobileAaMax = 2, ExtraStructures = ["auth_shore_battery"] }, Biome.GlassCoast, 1, "auth_flak_halftrack", "auth_shore_battery");
+        var on = Play(4, Faction.Authority, Faction.Expedition, new() { MobileAaMax = 2, ExtraStructures = ["auth_shore_battery"] }, Biome.GlassCoast, 1, ["auth_flak_halftrack", "auth_shore_battery"]);
         Assert.InRange(on["auth_flak_halftrack"], 1, 2);
         Assert.Equal(1, on["auth_shore_battery"]);
     }
@@ -64,17 +64,18 @@ public class SpecialistUseTests(Xunit.Abstractions.ITestOutputHelper log)
     [Fact]
     public void Directorate_BuildsAStormDirigibleAndAGallery_OnlyWithTheKeys()
     {
-        var on = Play(4, Faction.Directorate, Faction.Expedition, new() { FleetHunterMax = 2, ExtraStructures = ["dir_listening_gallery"] }, Biome.GlassCoast, 1, "dir_storm_dirigible", "dir_listening_gallery");
+        // against a weaker Expedition: the airship is bought only while the Directorate is ahead
+        var on = Play(4, Faction.Directorate, Faction.Expedition, new() { FleetHunterMax = 2, ExtraStructures = ["dir_listening_gallery"] }, Biome.GlassCoast, 1, ["dir_storm_dirigible", "dir_listening_gallery"], enemyTier: 2);
         Assert.InRange(on["dir_storm_dirigible"], 1, 2);
         Assert.Equal(1, on["dir_listening_gallery"]);
         // tier 5 alternates its aircraft (roster_mix): without the key it must never pick the airship that cannot hit land
-        Assert.Equal(0, Play(5, Faction.Directorate, Faction.Authority, new() { FleetHunterMax = 0 }, Biome.RustBelt, 3, "dir_storm_dirigible")["dir_storm_dirigible"]);
+        Assert.Equal(0, Play(5, Faction.Directorate, Faction.Authority, new() { FleetHunterMax = 0 }, Biome.RustBelt, 3, ["dir_storm_dirigible"])["dir_storm_dirigible"]);
     }
 
     [Fact]
     public void LeftBehind_BringsAtMostTwoSiegeGuns_AndUnpacksThemInRange()
     {
-        var on = Play(4, Faction.LeftBehind, Faction.LeftBehind, new() { FieldGunMax = 2 }, Biome.RustBelt, 1, "lb_long_sling_packed", "lb_long_sling");
+        var on = Play(4, Faction.LeftBehind, Faction.LeftBehind, new() { FieldGunMax = 2 }, Biome.RustBelt, 1, ["lb_long_sling_packed", "lb_long_sling"]);
         Assert.InRange(on["lb_long_sling_packed"], 1, 2);
         Assert.InRange(on["lb_long_sling"], 1, 2);
         Assert.True(_unpacks > 0);
