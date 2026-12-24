@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
 using Rts.Sim.Core;
+using Rts.Sim.Map;
 using Rts.Sim.Missions;
+using Rts.Sim.Movement;
 using Rts.Sim.Rules;
 
 namespace Rts.Sim;
@@ -81,5 +83,41 @@ public sealed partial class Simulation
         if (into < 0 || !UnpackSiteOk(_units.Player[i], into, topLeft, i)) return false;
         ApplyPack(new Command(Tick, _units.Player[i], 0, CommandKind.Pack, rig, default, topLeft, 0));
         return _units.NextMission[i] == MissionKind.Pack;
+    }
+
+    // S73 [M23-04]: how far (in cells) from the wanted cell the scripted landing looks for a place, and still deploys on the way there.
+    private const int ShipDeployReach = 8;
+
+    /// <summary>Scripting entry: brings a ship that deploys into a building (the Command Ship) ashore near <paramref name="near"/>. If it can
+    /// deploy where it is, within reach of that cell, it does so (the player's Deploy command); else it sails to the first legal water cell
+    /// around it, rings outward in a fixed order. Call again until the ship is gone. False, and nothing queued, when the vehicle is not such a
+    /// ship or there is no legal place right now.</summary>
+    public bool ScriptDeployShip(EntityId ship, CellCoord near)
+    {
+        RequireSetupPhase();
+        if (!_units.Slots.IsAlive(ship) || !InMap(near)) return false;
+        int i = ship.Index;
+        byte owner = _units.Player[i];
+        VehicleType vt = RulesOf(owner).Vehicles[_units.TypeIndex[i]];
+        if (_units.Health[i] <= 0 || vt.Locomotion != Locomotion.Naval || vt.DeploysInto < 0) return false;
+        CellCoord at = _units.Position[i].ToCell();
+        if (Math.Max(Math.Abs(at.X - near.X), Math.Abs(at.Y - near.Y)) <= ShipDeployReach && CheckDeployInPlace(i, out _) == DeployRefusal.None)
+        {
+            Apply(new Command(Tick, owner, 0, CommandKind.Deploy, ship, default, at, (int)ActorKind.Vehicle));
+            if (!_units.Slots.IsAlive(ship)) return true;
+        }
+
+        int cells = (2 * ShipDeployReach + 1) * (2 * ShipDeployReach + 1);
+        for (int n = 0; n < cells && Spiral.Cell(near, n, out CellCoord c); n++)
+        {
+            if (!InMap(c) || c.Equals(at) || _map.LandAt(c) is not (LandType.Water or LandType.Shallow) || !_map.VehicleAt(c).IsNone) continue;
+            if (MoveGoalRefused(ActorKind.Vehicle, _units, i, c) || CheckDeployAt(i, c, out _) != DeployRefusal.None) continue;
+            _combat.ClearWaypoints(ActorKind.Vehicle, i);   // a queued player order must not take over after the move
+            bool heading = (_units.NextMission[i] == MissionKind.Move && _units.NextCell[i].Equals(c))
+                || (_units.NextMission[i] == MissionKind.None && _units.Mission[i] == MissionKind.Move && _units.Destination[i].ToCell().Equals(c));
+            if (!heading) Queue(_units, i, MissionKind.Move, c, default);
+            return true;
+        }
+        return false;
     }
 }

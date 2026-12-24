@@ -16,13 +16,18 @@ Binding for M8-03..M8-06. Source of truth for the function list is `MissionApiCo
 
 ## Pilot functions (exist, do not change)
 `Trigger.AfterDelay(ticks, fn)`, `Trigger.Every(period, fn)`, `Trigger.OnEnter(zone, player, fn)`, `Trigger.OnDestroyed(tag, fn)`,
-`Trigger.OnAllDestroyed(player, fn)`, `Actor.Create(type, player, cell[, tag])`, `Actor.Order(tag, "move"|"attackmove", cell)`,
+`Trigger.OnAllDestroyed(player, fn)`, `Actor.Create(type, player, cell[, tag])`, `Actor.Order(tag, "move"|"attackmove"|"deploy", cell)` (see below),
 `Actor.Alive(tag)`, `Actor.Count(player[, type])`, `Actor.CountInZone(zone, player[, type])`, `Actor.Cell(tag)`,
 `Reinforce.Edge(player, {types}, edgeCell, destCell)`, `Objective.Add(id, text, primary)`, `Objective.Complete(id)`, `Objective.Fail(id)`,
 `Tech.Grant(player, type)`, `Tech.Revoke(player, type)`, `Tech.Has(player, type)`, `Media.Message(text)`, `Player.Cash(player)`,
 `Player.Funds(player)` (M8-17),
 `Player.AddCash(player, delta)`, `Map.Zone(name)`, `Map.Center(zone)`, `Map.Width()`, `Map.Height()`, `Mission.Win(player)`,
 `Mission.Lose(player)`, `Mission.Tick()`, `Random.Next(n)`.
+
+`Actor.Order` returns a boolean. `"deploy"` (S73) is for a ship that deploys into a building (the Expedition Command Ship) and does what the
+player's Deploy command does, with the same beach rule. If the ship can deploy where it is, within 8 cells of `cell`, it does; otherwise it
+sails to the first water cell around `cell` (rings outward, fixed order, up to 8 cells) from which it could. It does not finish by itself:
+call it again (every few ticks) until the ship is gone. False when nothing was done: not such a ship, or no legal place right now.
 
 ## New functions
 Common argument kinds: `id` = 1-64 characters, no spaces. `fn` = global function name or top-level function value.

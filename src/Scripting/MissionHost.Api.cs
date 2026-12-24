@@ -352,7 +352,9 @@ public sealed partial class MissionHost
         {
             "move" => _sim!.AssignMission(actor, Rts.Sim.Missions.MissionKind.Move, cell),
             "attackmove" => _sim!.AssignAttackMove(actor, cell),
-            _ => throw Err("order must be \"move\" or \"attackmove\", got \"" + order + "\""),
+            // S73: ships that deploy into a building; the cell is the landing place to make for.
+            "deploy" => actor.Kind == ActorKind.Vehicle && _sim!.ScriptDeployShip(actor.Id, cell),
+            _ => throw Err("order must be \"move\", \"attackmove\" or \"deploy\", got \"" + order + "\""),
         };
         return DynValue.NewBoolean(ok);
     }
