@@ -65,6 +65,19 @@ infantry nothing in the depot works faster. The plate is thin, and crews are tau
 unlock = "campaign:auth_02" # s70 (M21): draft, assumed - confirm
 
 [[entry]]
+id = "auth_flak_halftrack"
+category = "Unit"
+faction = "authority"
+title = "Flak Half-track"
+subtitle = "Mobile anti-air gun"
+field_note = "FLAK 11 // HE CAME IN LOW TO SEE WHAT WE WERE. NOW HE KNOWS. MOVING WITH THE TANKS. STOP."
+body = '''
+The gun of the Flak Emplacement's younger sister, bolted to the bed of a supply half-track so that a column on the road has something to answer
+the sky with. The mount will not point below the horizon, and nobody has found the drawing that would let it. Keep it behind the armour.
+'''
+unlock = "campaign:auth_08" # s71 (M22): draft, assumed - confirm
+
+[[entry]]
 id = "auth_tank"
 category = "Unit"
 faction = "authority"

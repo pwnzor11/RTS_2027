@@ -42,7 +42,7 @@ public sealed class S49Exp10Tests
         Assert.Equal("exp_11", m.Def.Next[0]);
         Assert.Equal("glass_coast_e1.map.toml", m.Def.MapFile);
         Assert.Equal(0, m.Sim.Players.Cash[0]);
-        Assert.Equal(new[] { "exp_barrage_lander", "exp_repair_hover" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "exp_barrage_lander", "exp_repair_hover", "exp_breacher" }, m.Def.UnlocksOnWin);
         var bot = new MissionBot(m);
         Assert.Equal(0, bot.Count("exp_landing_depot") + bot.Count("exp_command_ship"));   // no base, no ship
         Assert.Equal(5, bot.Count("exp_diver"));

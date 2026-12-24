@@ -12,6 +12,7 @@ auth_ration_hall
 auth_refinery
 auth_searchlight
 auth_seismograph
+auth_shore_battery
 auth_signals_hq
 auth_silo
 auth_turret
@@ -24,6 +25,7 @@ dir_cistern
 dir_committee_hall
 dir_hatch
 dir_isotope_works
+dir_listening_gallery
 dir_mast
 dir_mooring
 dir_muster_hatch
@@ -42,6 +44,7 @@ exp_core_hall
 exp_dredge_works
 exp_drydock
 exp_flight_deck
+exp_geophone
 exp_gun_battery
 exp_hover_yard
 exp_landing_depot
@@ -56,10 +59,12 @@ exp_sam
 exp_shipyard
 exp_tank_farm
 lb_bench
+lb_dowser_mast
 lb_dynamo_rig
 lb_flak_net
 lb_garage_rig
 lb_harpoon_post
+lb_long_sling
 lb_lookout
 lb_mother_rig
 lb_muster_rig

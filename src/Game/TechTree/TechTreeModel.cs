@@ -48,7 +48,7 @@ public sealed class TechTreeModel
         var startBuildings = new HashSet<string>(StringComparer.Ordinal);
         if (kit is not null && kit.Conyard.Length > 0) startBuildings.Add(kit.Conyard);
         foreach (VehicleType v in rules.Vehicles)
-            if (v.Faction == faction && v.UnpacksInto >= 0 && v.UnpacksInto < rules.Buildings.Count) startBuildings.Add(rules.Buildings[v.UnpacksInto].Id);
+            if (v.Faction == faction && v.UnpacksInto >= 0 && v.UnpacksInto < rules.Buildings.Count && !rules.Buildings[v.UnpacksInto].IsFieldGun) startBuildings.Add(rules.Buildings[v.UnpacksInto].Id);
         foreach (VehicleType v in rules.Vehicles)
             if (v.Faction == faction && v.DeploysInto >= 0 && v.DeploysInto < rules.Buildings.Count) startBuildings.Add(rules.Buildings[v.DeploysInto].Id);
 

@@ -109,6 +109,7 @@ public static class DecorBake
                 if (pick is null) continue;
                 int lo = Math.Max(2, pick.SizeMin * s / 16), hi = Math.Max(lo, pick.SizeMax * s / 16);
                 int size = lo + (int)(DecorHash.Mix(seed, cx, cy, 2) % (uint)(hi - lo + 1));
+                if (palette.Style.FieldGround && FieldWithin(map, cx, cy, size > s ? 2 : 1)) continue;   // S71: a decal cut off at the field's cells drew a straight edge
                 int jitter = Math.Max(1, s / 4);
                 int px = cx * s + s / 2 + (int)(DecorHash.Mix(seed, cx, cy, 3) % (uint)(2 * jitter + 1)) - jitter;
                 int py = cy * s + s / 2 + (int)(DecorHash.Mix(seed, cx, cy, 4) % (uint)(2 * jitter + 1)) - jitter;
@@ -117,6 +118,14 @@ public static class DecorBake
         }
 
         return new Result(tw, th, rgba, count);
+    }
+
+    private static bool FieldWithin(MapData map, int cx, int cy, int reach)
+    {
+        for (int y = Math.Max(0, cy - reach); y <= Math.Min(map.Height - 1, cy + reach); y++)
+            for (int x = Math.Max(0, cx - reach); x <= Math.Min(map.Width - 1, cx + reach); x++)
+                if (OverlayKinds.IsResource(map.Overlay[y * map.Width + x])) return true;
+        return false;
     }
 
     private sealed class Canvas

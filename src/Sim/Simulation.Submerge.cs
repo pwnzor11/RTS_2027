@@ -52,7 +52,7 @@ public sealed partial class Simulation
         {
             if (_buildings.Health[i] <= 0 || !IsFriendly(viewer, _buildings.Player[i])) continue;
             BuildingType bt = RulesOf(_buildings.Player[i]).Buildings[_buildings.TypeIndex[i]];
-            if (bt.SonarRadius <= 0) continue;
+            if (bt.SonarRadius <= 0 || IsUnpowered(ActorKind.Building, i)) continue;   // s71 M22: a sonar with needs_power goes deaf in a brown-out
             CellCoord tl = _buildings.Cell[i];
             // Chebyshev distance from the cell to the footprint rectangle
             int dx = Math.Max(0, Math.Max(tl.X - cell.X, cell.X - (tl.X + bt.FootprintW - 1)));

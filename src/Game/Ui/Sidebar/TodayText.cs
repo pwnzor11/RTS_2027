@@ -16,6 +16,16 @@ public static class TodayText
         ["exp_drydock"] = "Builds the Cruiser and Carrier and slowly repairs friendly ships beside it.",
         ["exp_destroyer"] = "Gun warship that detects submarines, with depth charges and an anti-air mount.",
         ["lb_harpoon_wagon"] = "Anti-armour harpoon gun. A hit tethers the target at half speed for 3 seconds.",
+        // s71 (M22): the detectors and the types that hit only one kind of target
+        ["auth_shore_battery"] = "Shoots ships and submarines only. Its sonar finds submarines within 8 cells. Needs power.",
+        ["auth_flak_halftrack"] = "Shoots aircraft only. Moves with the army.",
+        ["dir_listening_gallery"] = "Reveals submarines and burrowers within 8 cells, stealth within 6. Deaf without power.",
+        ["dir_storm_dirigible"] = "Depth charges: hits ships and submarines only. Finds submarines within 6 cells.",
+        ["lb_dowser_mast"] = "Reveals burrowers and submarines within 7 cells. Unarmed.",
+        ["lb_long_sling_packed"] = "Siege gun, 9 cells. Unpack it (K) to fire; it cannot hit anything close.",
+        ["lb_long_sling"] = "Siege gun, 9 cells. Pack it (K) to move.",
+        ["exp_geophone"] = "Reveals burrowing machines within 8 cells. Unarmed.",
+        ["exp_breacher"] = "Wrecks buildings at 3 cells; weak against anything that moves.",
     };
 
     private static readonly Dictionary<string, string[]> Upgrades = new(StringComparer.Ordinal)

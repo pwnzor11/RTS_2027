@@ -440,7 +440,7 @@ public sealed partial class MissionHost
             }
 
         for (int i = 0; i < rules.Vehicles.Count && rig < 0; i++)
-            if (rules.Vehicles[i].Faction == Faction.LeftBehind && rules.Vehicles[i].UnpacksInto >= 0) rig = i;
+            if (rules.Vehicles[i].Faction == Faction.LeftBehind && rules.Vehicles[i].UnpacksInto >= 0 && !rules.Buildings[rules.Vehicles[i].UnpacksInto].IsFieldGun) rig = i;
         if (rig < 0) throw Err("the rules have no packed rig vehicle for Left Behind");
 
         string tag = SpawnNear(player, rules.Vehicles[rig].Id, edge, FreeCellRing);

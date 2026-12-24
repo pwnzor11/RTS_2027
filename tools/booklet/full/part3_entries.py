@@ -55,6 +55,8 @@ def _prereq(r):
 def _weapon(r):
     R = rules()
     wid = r.get('primary_weapon')
+    into = R['buildings'].get(r.get('unpacks_into') or '')
+    if not wid and into: wid = into.get('primary_weapon')   # s71: the Long Sling Rig fires in its unpacked form
     w = R['weapons'].get(wid) if wid else None
     if not w: return None
     return {'range': w['range_cells'], 'damage': w['damage'], 'reload': w['reload_seconds'], 'targets': w['targets'],
@@ -72,7 +74,7 @@ def card(uid):
         c['speed'] = round(r['speed'] * 20 / 256, 2); c['loco'] = r['locomotion']
     w = c['weapon']
     if w:
-        classes = SHIPS if r.get('domain') == 'naval' else BASE
+        classes = SHIPS if r.get('domain') == 'naval' or 'naval' in w['targets'] else BASE
         c['classes'] = classes
         c['strong'] = [ARMN[a] for a in classes if w['vs'][a] >= 75]
         c['weak'] = [ARMN[a] for a in classes if w['vs'][a] <= 40]
@@ -97,9 +99,12 @@ def stat_list(c):
     if w:
         rows.append(('Weapon range', f"{w['range']:g} cells"))
         rows.append(('Damage / reload', f"{w['damage']} / {w['reload']:g} s"))
-        if w['targets'] != 'ground': rows.append(('Fires at', w['targets']))
+        if w['targets'] != 'ground': rows.append(('Fires at', {'naval_submerged': 'ships, submarines'}.get(w['targets'], w['targets'])))
+        if r.get('unpacks_into') and not r.get('primary_weapon'): rows.append(('Fires', 'only while unpacked'))
     elif c['unit']:
         rows.append(('Weapon', 'none'))
+    for n, k in (('Finds subs', 'sonar_radius'), ('Finds burrowers', 'seismic_radius'), ('Finds stealth', 'stealth_radius')):   # s71
+        if r.get(k, 0): rows.append((n, f'{r[k]} cells'))
     rows.append(('Requires', c['prereq']))
     return rows
 
@@ -132,6 +137,7 @@ def versus(c):
 
 def use_line(c):
     if not c['weapon']: return ''
+    if c['weapon']['targets'] == 'air': return '<p style="font-size:7.6pt"><b>Use it for:</b> aircraft. <b>Keep it away from:</b> anything on the ground.</p>'   # s71
     return (f"<p style=\"font-size:7.6pt\"><b>Use it for:</b> {E(', '.join(c['strong']) or '—')}. "
             f"<b>Keep it away from:</b> {E(', '.join(c['weak']) or '—')}.</p>")
 

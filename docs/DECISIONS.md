@@ -3180,3 +3180,33 @@ unlock missions assumed — confirm.
 **Decision:** after the main table (D-441) twelve rows on the second layout, Ash Plains and Mountains get their own army cap (docs/balance/s70_session.md section 5). The cap is not used to polish single cells near its
 cliff (Authority 4 v Directorate 4 on Rust Belt stays at 73 %; both maps together 62 %). **Why:** Left Behind 3 v Expedition 3 was 80 % on layout 2, Authority 1 v Directorate 1 19 %. **Alternatives:** no Pike Crews on
 layout 2 (tried: 76 %, no help). **Status:** assumed — confirm.
+
+### D-443 · 2026-12-23 · Session 71: the other eight types before 1.0
+**Decision:** the owner played the four units of D-440 ("loved the 4 new units": Q-s70-1 and Q-s70-2 keep) and chose to add the other eight types of the proposal and to hold version 1.0 for all twelve: Shore Battery and Flak
+Half-track (Authority), Listening Gallery and Storm Dirigible (Directorate), Dowser Mast and Long Sling Rig (Left Behind), Geophone Post and Breacher (Expedition). Keep rule, replacing the one of D-440 for these eight: **do no
+harm**: a type stays if no AI row leaves 35-65 % because of it; the AI uses it only where it helps, otherwise it is for human players only. The Long Sling Rig is a real rig: it drives packed and unarmed (made at the Garage Rig) and
+fires only while unpacked. **Status:** owner.
+
+### D-444 · 2026-12-23 · Session 71: engine rules the eight types needed
+**Decision:** (1) a detector with `needs_power` goes deaf in a brown-out (seismic, sonar and the new `stealth_radius`); the Seismograph and the Sonar Picket have no such key and keep working unpowered. (2) `BuildingType.IsFieldGun`: an
+armed defence that packs into a vehicle is a gun, not a base: neither form keeps a beaten player alive, it uses its vehicle's supply in both forms, and a moving base leaves it where it stands. (3) The AI drives these types through
+`SpecialistManager`, switched on by data keys (`extra_structures`, `mobile_aa_max`, `fleet_hunter_max`, `field_gun_max`), all off by default; an aircraft that hits only ships is never part of the normal aircraft choice.
+**Why:** a siege gun left in a corner would otherwise have kept a game going, and the tier-5 aircraft rotation would have bought an airship that cannot hit land. **Alternatives:** a new "set up to fire" state for vehicles (more engine
+code for one unit). **Status:** assumed — confirm (Q-s71-1).
+
+### D-445 · 2026-12-23 · Session 71: where the eight types unlock in the campaigns
+**Decision:** reward of auth_08 / auth_08b (Flak Half-track), auth_10 (Shore Battery), dir_08 / dir_08b (Listening Gallery), dir_03 (Storm Dirigible), lb_07 (Dowser Mast), lb_03 (Long Sling Rig), exp_06 (Geophone Post), exp_10
+(Breacher), and on the lists of every later mission. Mission AIs do not use them. **Status:** assumed — confirm (Q-s71-2).
+
+### D-446 · 2026-12-24 · Session 71: which AI uses which of the eight, and against whom
+**Decision:** skirmish and LAN AIs use the new types only in these tables of data/ai/difficulty.toml (lines marked `# s71 M22`, both layouts, tiers in brackets). Authority: Flak Half-tracks v the Directorate (3-5, two at most) and the
+Expedition (4, one); Shore Battery v the Expedition (2-5). Directorate: Listening Gallery v the Expedition (3-4); Storm Dirigible v the Expedition (3-5, one). Left Behind: Dowser Mast v the Directorate (2-4) and the Expedition (2, 5);
+Long Sling Rig v the Directorate (3-4) and the Expedition (4-5), one. Expedition: Geophone Post v the Directorate (2-5); Breacher v the Authority (3-5), the Directorate and the Left Behind (4-5). A Storm Dirigible or a siege gun is bought
+only while the AI is ahead. **Why:** the keep rule of D-443, measured; docs/balance/s71_session.md. **Alternatives, measured and dropped:** Flak Half-tracks and the Listening Gallery v the Left Behind, siege guns v the Authority, the
+Dowser Mast v Directorate 5, a siege gun v Expedition 3. **Status:** follows the owner's rule (D-443); the exact rows assumed — confirm.
+
+### D-447 · 2026-12-24 · Session 71: ore fields are part of the ground
+**Decision:** the owner asked for it ("they still look like overlayed garbage they need to look like part of the terrain"). `[field] ground = true` in the four shipped theatre palettes: `TerrainField.cs` draws ashfall and
+pitchblende as one continuous shape per field instead of an outlined square per cell: a noise-bent border, soil stained by the ore, slag lumps and crystals on a lattice that ignores the cell grid and thins out with density. A
+mined-out ashfall field leaves a faint stain, not a solid patch of ash ground (Ash Plains keeps its ground). Decals keep one or two cells away from a field. The older square look stays in `variants/c`; rules, density and the minimap are
+unchanged. **Why:** owner request; replaces the field part of D-181. **Status:** owner (the look itself: check by playing).

@@ -626,7 +626,7 @@ public sealed partial class Simulation
         RevertEmptyRuins();   // M4-15: emptied flipped neutral ruins go back to neutral first
         for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
             if (_garrison.HomeOwner[i] == GarrisonState.NoOwner   // M4-15: a flipped ruin is no base
-                && !(BuildingTypeAt(i).Wall || BuildingTypeAt(i).Gate)) has[_buildings.Player[i]] = true;
+                && !(BuildingTypeAt(i).Wall || BuildingTypeAt(i).Gate || BuildingTypeAt(i).IsFieldGun)) has[_buildings.Player[i]] = true;
         EnsureLifelineTypes();   // A43 SIMECON-04: the same root-type test as the no-rebuild rule
         bool[] rootBuilding = _lifelineBuilding!;
         for (int v = _units.Slots.NextAlive(1); v < _units.Capacity; v = _units.Slots.NextAlive(v + 1))   // M6-03: a packed rig is a base in transit, not a lost one
@@ -635,7 +635,7 @@ public sealed partial class Simulation
             // S19 M13-02 (D-173/D-205): a live founder (Command Ship, MCV) is a base too, but only if it deploys into a base-capable building
             // (A43 SIMECON-04: the Directorate Bore deploys into a Hatch, a tunnel entrance, which is not a base).
             int into = RulesOf(_units.Player[v]).Vehicles[_units.TypeIndex[v]].DeploysInto;
-            if (_rigs.IsPackedRig(v) || (into >= 0 && (into < rootBuilding.Length && rootBuilding[into])))
+            if ((_rigs.IsPackedRig(v) && !IsPackedFieldGun(v)) || (into >= 0 && (into < rootBuilding.Length && rootBuilding[into])))
                 has[_units.Player[v]] = true;
         }
         for (int p = 0; p < n; p++)

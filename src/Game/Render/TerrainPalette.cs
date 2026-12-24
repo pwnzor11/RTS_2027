@@ -345,11 +345,14 @@ public sealed class TerrainPalette
                 FieldRimTexels = OptInt(f, "rim_texels", st.FieldRimTexels, 0, 4),
                 FieldBedPermille = OptInt(f, "bed_permille", st.FieldBedPermille, 0, 1000),
                 FieldMaxHeaps = OptInt(f, "max_heaps", st.FieldMaxHeaps, 1, 8),
+                FieldGround = f.TryGetValue("ground", out object? fg) && (fg is bool on ? on : throw new InvalidDataException("palette [field] ground must be true or false")),
                 Ashfall = OptField(f, "ashfall"),
                 Pitchblende = OptField(f, "pitchblende"),
             };
         }
 
+        // Drawn over the detail pass's textured ground, so without it (or without both ore looks) the square look stays.
+        if (st.FieldGround && (st.Detail == 0 || st.Ashfall is null || st.Pitchblende is null)) st = st with { FieldGround = false };
         return st;
     }
 
@@ -488,6 +491,9 @@ public sealed class TerrainPalette
 
         /// <summary>Crystal look for pitchblende; null keeps the chunk speckle.</summary>
         public FieldLook? Pitchblende { get; init; }
+
+        /// <summary>S71: draw the fields as part of the ground (<see cref="TerrainField"/>) instead of one marked square per cell. Needs a detail level and both field looks.</summary>
+        public bool FieldGround { get; init; }
 
         /// <summary>Terrain detail level (S43): 0 = the D-181 look; 1 = multi-octave noise, per-land features, soft land-to-land blends, ragged shore, road edge and cliff lip (see <see cref="TerrainDetail"/>); 2 = the same, calmer (no cracks or grass, half the pebbles).</summary>
         public int Detail { get; init; }

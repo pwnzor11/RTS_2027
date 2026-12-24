@@ -26,3 +26,5 @@ lb_mother_rig_packed
 exp_barrage_lander
 auth_autocannon_car
 dir_flail_crawler
+auth_flak_halftrack
+lb_long_sling_packed

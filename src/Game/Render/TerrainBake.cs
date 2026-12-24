@@ -105,6 +105,16 @@ public static class TerrainBake
         bool fields = style.Ashfall is not null || style.Pitchblende is not null;
         bool edges = style.HasEdgeEffects;
 
+        if (style.FieldGround && TerrainField.Touches(palette, map, tx / s, ty / s))
+        {
+            int gcx = tx / s, gcy = ty / s;
+            LandType own = map.Land[gcy * w + gcx];
+            TerrainPalette.Rgb ground = GroundShade(palette, own, tx, ty, true);
+            if (!TerrainField.IsFieldSoil(palette, map, gcy * w + gcx)) ground = TerrainDetail.Blend(palette, map, own, ground, gcx, gcy, tx, ty, skipFields: true);
+            ground = TerrainField.Paint(palette, map, gcx, gcy, tx, ty, ground);
+            return edges ? TerrainDetail.Decorate(ground, map, style, gcx, gcy, tx % s, ty % s, s) : ground;
+        }
+
         int cx = tx / s, sx = tx % s, cy = ty / s, sy = ty % s;
         int k = cy * w + cx;
         LandType land = map.Land[k];
@@ -164,6 +174,9 @@ public static class TerrainBake
 
         return col;
     }
+
+    /// <summary>The textured ground of a land type at a texel, tone included and before any blend with neighbours.</summary>
+    internal static TerrainPalette.Rgb GroundShade(TerrainPalette palette, LandType land, int tx, int ty, bool features) => Shade(palette, land, tx, ty, features);
 
     private static TerrainPalette.Rgb Shade(TerrainPalette palette, LandType land, int tx, int ty, bool features)
     {

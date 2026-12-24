@@ -60,6 +60,15 @@ public sealed partial class Simulation
         return from >= 0 ? from : RulesOf(_units.Player[v]).Vehicles[_units.TypeIndex[v]].UnpacksInto;
     }
 
+    /// <summary>s71 (M22): a packed rig that unpacks into a siege gun (<see cref="BuildingType.IsFieldGun"/>), so it is a weapon and not a base in transit.</summary>
+    internal bool IsPackedFieldGun(int v)
+    {
+        if (!_rigs.IsPackedRig(v)) return false;
+        int into = UnpackTypeOf(v);
+        IReadOnlyList<BuildingType> all = RulesOf(_units.Player[v]).Buildings;
+        return into >= 0 && into < all.Count && all[into].IsFieldGun;
+    }
+
     /// <summary>pack_ticks scaled by the owner's Quick Pack upgrades (min 1).</summary>
     internal int ScaledPackTicks(byte player, int baseTicks) =>
         (int)Math.Max(1L, (long)baseTicks * UpgradePermille(player, u => u.PackTicksPermille) / 1000);

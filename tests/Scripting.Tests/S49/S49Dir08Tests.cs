@@ -40,7 +40,7 @@ public sealed class S49Dir08Tests
         Assert.Equal("annex_foothills.map.toml", m.Def.MapFile);
         Assert.Equal("dir_09", m.Def.Next[0]);
         Assert.Equal(0, m.Sim.Players.Cash[0]);
-        Assert.Equal(new[] { "dir_informant" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "dir_informant", "dir_listening_gallery" }, m.Def.UnlocksOnWin);
         var bot = new MissionBot(m);
         Assert.Equal(10, bot.Count("dir_conscript"));
         Assert.Equal(2, bot.Count("dir_ashthrower"));

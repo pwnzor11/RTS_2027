@@ -77,7 +77,7 @@ public sealed class DecalTests
         Assert.Equal(a.Rgba, b.Rgba);
         Assert.Equal(a.Count, b.Count);
         Assert.NotEqual(a.Rgba, other.Rgba);
-        Assert.True(a.Count > map.Width * map.Height / 40, $"{biome}: {a.Count} decals on {map.Width}x{map.Height}");
+        Assert.True(a.Count > map.Width * map.Height / 50, $"{biome}: {a.Count} decals on {map.Width}x{map.Height}");
         Assert.True(a.Count < map.Width * map.Height / 4, $"{biome}: {a.Count} decals is too many");
     }
 

@@ -32,7 +32,7 @@ tech = ["dir_reactor_vent", "dir_muster_hatch", "dir_hatch", "dir_pillbox", "dir
 
 [unlocks_on_win]
 # D-337 Q4: the Commissariat's informant is the reward of the redistribution, whichever way it is carried out.
-tech = ["dir_informant"]
+tech = ["dir_informant", "dir_listening_gallery"]
 
 [[players]]
 slot = 0

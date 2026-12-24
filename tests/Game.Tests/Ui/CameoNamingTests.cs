@@ -58,7 +58,8 @@ public sealed class CameoNamingTests
     {
         SimRules rules = ArchiveTestData.Rules();
         var ids = AllIds(rules).ToHashSet(StringComparer.Ordinal);
-        foreach (string id in new[] { "exp_minelayer", "exp_diver", "exp_drydock", "exp_destroyer", "lb_harpoon_wagon" })
+        foreach (string id in new[] { "exp_minelayer", "exp_diver", "exp_drydock", "exp_destroyer", "lb_harpoon_wagon", "auth_shore_battery", "auth_flak_halftrack",
+            "dir_listening_gallery", "dir_storm_dirigible", "lb_dowser_mast", "lb_long_sling_packed", "lb_long_sling", "exp_geophone", "exp_breacher" })
             Assert.Contains(id, ids);
         foreach (string id in new[] { "lb_up_scrap_plate", "lb_up_patchwork", "lb_up_quick_pack", "lb_up_grapple", "lb_up_salvage_rights", "exp_up_sonar_nets" })
         {

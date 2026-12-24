@@ -160,6 +160,19 @@ A tall lattice mast with a rotating dish and a ring of horns. It drowns enemy ra
 unlock = "campaign:dir_01" # M8-13 (tune)
 
 [[entry]]
+id = "dir_listening_gallery"
+category = "Structure"
+faction = "directorate"
+title = "Listening Gallery"
+subtitle = "Detector for the hidden"
+field_note = "VOICE: \"SPEAK SOFTLY IF YOU LIKE. THE INTERIOR HEARS THE BREATH BEFORE THE WORD.\""
+body = '''
+A chamber lined with clay horns, with an operator at each and one long table where they compare what they heard. Between them they place a boat on
+the bed, a machine in the soil and a man under a grey cloak who believes he is alone. The amplifiers need current; in a brown-out the gallery is only a quiet room.
+'''
+unlock = "campaign:dir_08" # s71 (M22): draft, assumed - confirm
+
+[[entry]]
 id = "dir_isotope_works"
 category = "Structure"
 faction = "directorate"

@@ -42,7 +42,7 @@ public sealed class S49Lb07Tests
         Assert.Equal("left_behind", m.Def.Faction);
         Assert.Equal(2, m.Def.Act);
         Assert.Equal("lb_08", m.Def.Next[0]);
-        Assert.Equal(new[] { "lb_tow", "lb_up_ash_wraps" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "lb_tow", "lb_up_ash_wraps", "lb_dowser_mast" }, m.Def.UnlocksOnWin);
 
         string toml = File.ReadAllText(Path.Combine(TestData.DataDir, "campaigns", "left_behind.toml"));
         var ids = Regex.Matches(toml, "(?m)^id = \"([a-z0-9_]+)\"").Select(x => x.Groups[1].Value).ToList();

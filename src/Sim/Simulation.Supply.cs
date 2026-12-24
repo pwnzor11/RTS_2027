@@ -100,10 +100,11 @@ public sealed partial class Simulation
         }
         for (int i = _buildings.Slots.NextAlive(1); i < _buildings.Capacity; i = _buildings.Slots.NextAlive(i + 1))
         {
-            if (_rigs.PackTicksLeft[i] != 0) continue;   // a packing rig stops counting at once
             byte p = _buildings.Player[i];
+            if (_rigs.PackTicksLeft[i] != 0 && !BuildingTypeAt(i).IsFieldGun) continue;   // a packing rig stops counting at once
             if (p >= n) continue;
             BuildingType bt = rules.Buildings[_buildings.TypeIndex[i]];
+            if (bt.IsFieldGun) { VehicleType gun = rules.Vehicles[bt.PacksInto]; _supplyUsed[p] += sr.SupplyOf(gun.Cost, gun.Supply); }   // s71 M22: an unpacked siege gun still needs its crew
             _supplyCap[p] += bt.SupplyUnstocked >= 0 && !StoreStocked((byte)p) ? bt.SupplyUnstocked : bt.SupplyProvided;
         }
         for (int p = 0; p < n; p++) _supplyCap[p] = Math.Min(_supplyCap[p], sr.Ceiling);

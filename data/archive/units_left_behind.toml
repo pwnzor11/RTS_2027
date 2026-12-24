@@ -218,6 +218,19 @@ Any rig folded for the road: a single flatbed with its walls, towers and worksho
 '''
 unlock = "encounter:lb_mother_rig_packed"
 
+[[entry]]
+id = "lb_long_sling_packed"
+category = "Unit"
+faction = "left_behind"
+title = "Long Sling Rig (packed)"
+subtitle = "Siege gun on the road"
+field_note = "CHALK BOARD // ARM DOWN, STONES ABOARD. DO NOT LET THEM CATCH US LIKE THIS."
+body = '''
+The Long Sling folded on its wagon, arm lashed flat and stones in the bed. Packed it is a slow load of timber and spring steel and cannot throw anything
+at anyone. It wants a flat patch the size of two wagons, a few seconds to unpack, and friends between it and whoever is coming.
+'''
+unlock = "campaign:lb_03" # s71 (M22): draft, assumed - confirm
+
 # S9 draft, approved by the owner (D-134) (docs/lore/left_behind.md).
 [[entry]]
 id = "lb_rotor"

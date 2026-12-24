@@ -161,6 +161,32 @@ A cluster of light guns strung across a net of cable and tin cans, which rings l
 '''
 unlock = "encounter:lb_flak_net"
 
+[[entry]]
+id = "lb_dowser_mast"
+category = "Structure"
+faction = "left_behind"
+title = "Dowser Mast"
+subtitle = "Finds what is under you"
+field_note = "CHALK BOARD // ROD DIPPED TWICE AT SUPPER. SOMETHING BIG. MOVE THE CHILDREN TO THE FAR WAGONS."
+body = '''
+Three poles, two forked rods and a bronze weight on a chain over a ring of buried tins. The caravans say the weight feels the machines; a Tinker will tell
+you it is the tins, and that you should listen anyway. It points out burrowers and boats that are down deep. It cannot do a thing about them.
+'''
+unlock = "campaign:lb_07" # s71 (M22): draft, assumed - confirm
+
+[[entry]]
+id = "lb_long_sling"
+category = "Structure"
+faction = "left_behind"
+title = "Long Sling Rig"
+subtitle = "Siege gun, unpacked"
+field_note = "CHALK BOARD // ARM UP. FIRST STONE IS FOR THE RANGE. SECOND STONE IS FOR THE WALL."
+body = '''
+A throwing arm as long as a bus, wound back on the springs of six dead trucks. It outreaches every gun turret and bunker the big two ever poured and it is
+patient about it. It throws only while it stands unpacked, not at anything close, and it is as easy to burn as any other wagon.
+'''
+unlock = "campaign:lb_03" # s71 (M22): draft, assumed - confirm
+
 # S9 draft, approved by the owner (D-134) (docs/lore/left_behind.md).
 [[entry]]
 id = "lb_scrap_wall"

@@ -330,6 +330,8 @@ auth_marksman_rifle = "sniper"
 auth_seismic_mortar_gun = "mortar"
 auth_foam_spray = "spray"
 auth_flak_gun = "flak"
+auth_halftrack_flak = "flak"   # s71 M22
+auth_shore_gun = "naval_shell"   # s71 M22
 auth_interceptor_gun = "rocket"
 auth_howitzer_gun = "howitzer"
 auth_autocannon = "mg"   # s70 M21
@@ -352,9 +354,11 @@ dir_ash_sow = "spray"
 dir_volunteer_burst = "silent"
 dir_delver_gun = "energy"
 dir_rad_bomb = "bomb"
+dir_storm_charge = "depth_charge"   # s71 M22
 # Left Behind
 lb_rifle = "small_arms"
 lb_sling_charge = "mortar"
+lb_long_sling_stone = "howitzer"   # s71 M22
 lb_pike_charge = "mortar"   # s70 M21
 lb_flame_hammer = "flame"
 lb_veil_rifle = "sniper"
@@ -391,6 +395,7 @@ exp_gunship_rockets = "rocket"
 exp_bomb_run = "bomb"
 exp_pillbox_gun = "mg"
 exp_battery_gun = "naval_shell"
+exp_breacher_spigot = "mortar"   # s71 M22
 exp_sam_missile = "sam"
 
 # BEGIN sfx-generated (tools/audio/sfx/make_sfx.py --pick; do not edit by hand, rerun the tool)

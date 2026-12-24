@@ -200,6 +200,19 @@ A boxy skirted carrier with room for five soldiers, a roof hatch for a light gun
 unlock = "open"
 
 [[entry]]
+id = "exp_breacher"
+category = "Unit"
+faction = "expedition"
+title = "Breacher"
+subtitle = "Hover demolition vehicle"
+field_note = "BREACHER 4 // ONE CHARGE, ONE DOOR. THE DOOR WAS A BUNKER. TELEX ENDS."
+body = '''
+A glide hull with the turret taken off and a stub-barrelled spigot put in its place, throwing a charge the size of a fuel drum across the width of a street.
+Concrete does not survive it. Tanks mostly do, and the crew carries nothing for them: it goes in behind the Glide Tanks or it does not come back.
+'''
+unlock = "campaign:exp_10" # s71 (M22): draft, assumed - confirm
+
+[[entry]]
 id = "exp_sparker"
 category = "Unit"
 faction = "expedition"

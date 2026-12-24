@@ -240,6 +240,12 @@ public sealed partial class Simulation
                 if (kind == ActorKind.Building && BuildingTypeAt(i).SeesThroughBlackout && !IsUnpowered(kind, i) && d <= SightOf(kind, i)) return true;
             }
         }
+        for (int b = _buildings.Slots.NextAlive(1); b < _buildings.Capacity; b = _buildings.Slots.NextAlive(b + 1))   // s71 M22: the Listening Gallery
+        {
+            int rad = BuildingTypeAt(b).StealthRadius;
+            if (rad > 0 && _buildings.Health[b] > 0 && IsFriendly(viewer, _buildings.Player[b]) && !IsUnpowered(ActorKind.Building, b)
+                && LeptonMath.ChebyshevCells(cell, VisionCellOf(ActorKind.Building, b)) <= rad) return true;
+        }
         return false;
     }
 
@@ -292,7 +298,7 @@ public sealed partial class Simulation
         RefreshEmitters();
         foreach ((ActorKind kind, int i) in _emitters)
         {
-            if (!SlotsOf(kind).IsIndexAlive(i) || !IsFriendly(viewer, PlayerAt(kind, i))) continue;
+            if (!SlotsOf(kind).IsIndexAlive(i) || !IsFriendly(viewer, PlayerAt(kind, i)) || IsUnpowered(kind, i)) continue;   // s71 M22: a detector with needs_power goes deaf
             int rad = SeismicRadiusOf(kind, i);
             if (rad > 0 && LeptonMath.ChebyshevCells(cell, VisionCellOf(kind, i)) <= rad) return true;
         }
@@ -321,7 +327,7 @@ public sealed partial class Simulation
             SlotArray slots = SlotsOf(kind);
             for (int i = slots.NextAlive(1); i < slots.Capacity; i = slots.NextAlive(i + 1))
             {
-                if (!IsFriendly(viewer, PlayerAt(kind, i))) continue;
+                if (!IsFriendly(viewer, PlayerAt(kind, i)) || IsUnpowered(kind, i)) continue;
                 int rad = SeismicRadiusOf(kind, i);
                 if (rad > 0 && LeptonMath.ChebyshevCells(cell, VisionCellOf(kind, i)) <= rad) return true;
             }

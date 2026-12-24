@@ -580,7 +580,7 @@ internal sealed class LeftBehindTactics : IFactionTactics
             if (_threatStreak < ThreatStreakNeeded) return;
             // any packable rig to take along?
             int packable = 0;
-            foreach (ViewActor b in k.Buildings) if (rules.Buildings[b.TypeIndex].PacksInto >= 0) packable++;
+            foreach (ViewActor b in k.Buildings) if (rules.Buildings[b.TypeIndex] is { PacksInto: >= 0, IsFieldGun: false }) packable++;
             if (packable == 0) return;
             _dest = ChooseFallback(k, enemyCentre);
             if (Cheb(_dest, k.Yard) < RelocateMinCells) return;
@@ -592,7 +592,7 @@ internal sealed class LeftBehindTactics : IFactionTactics
                 if (rules.Buildings[b.TypeIndex].PacksInto >= 0 && b.TypeIndex == _mother) sink.Issue(CommandKind.Pack, b.Id, ActorKind.Building);
             bool capNear = BuildOrderManager.SupplyShort(k, _profile is null ? BuildOrderManager.MarginForTier(Tier) : BuildOrderManager.MarginFor(_profile));   // SUP-5: a still is not packed while the cap is near
             foreach (ViewActor b in k.Buildings)
-                if (rules.Buildings[b.TypeIndex].PacksInto >= 0 && b.TypeIndex != _mother && !(capNear && rules.Buildings[b.TypeIndex].SupplyProvided > 0))
+                if (rules.Buildings[b.TypeIndex] is { PacksInto: >= 0, IsFieldGun: false } && b.TypeIndex != _mother && !(capNear && rules.Buildings[b.TypeIndex].SupplyProvided > 0))
                     sink.Issue(CommandKind.Pack, b.Id, ActorKind.Building);
             return;
         }
@@ -615,7 +615,7 @@ internal sealed class LeftBehindTactics : IFactionTactics
         }
         bool packing = false;
         foreach (ViewActor b in k.Buildings)
-            if (rules.Buildings[b.TypeIndex].PacksInto >= 0 && view.PackProgressPermille(b.Ref) > 0) packing = true;
+            if (rules.Buildings[b.TypeIndex] is { PacksInto: >= 0, IsFieldGun: false } && view.PackProgressPermille(b.Ref) > 0) packing = true;
         if (_seenPacked && !packing && k.PackedRigs.Count == 0 && tick - _relocStart >= 60)
         {
             _reloc = Reloc.Idle; _relocCooldownUntil = tick + RelocateCooldownTicks;

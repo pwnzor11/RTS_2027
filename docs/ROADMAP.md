@@ -466,4 +466,14 @@ Art pass, music/SFX, balance, installer.
 - [x] M21-04 Sprites and Field Manual pictures
 - [x] M21-05 Each AI brings its unit where it counters; army caps at tiers 1-4; tiers 1-2 measured and in the band for the first time
 - [x] M21-06 Field Manual rebuilt (152 pages)
-- [ ] M21-07 The other eight types of the proposal (detectors, anti-ship, siege, base-buster): owner decision after playing the four
+- [x] M21-07 The other eight types of the proposal: owner chose them for 1.0 (D-443) → M22
+
+## M22 · Session 71: the other eight types before 1.0 (D-443..D-447)
+- [x] M22-01 Rules: Shore Battery, Flak Half-track, Listening Gallery, Storm Dirigible, Dowser Mast, Long Sling Rig, Geophone Post, Breacher; powered detectors; siege guns that pack; old games identical with the AI not using them
+- [x] M22-02 AI: `SpecialistManager` behind data keys (extra_structures, mobile_aa_max, fleet_hunter_max, field_gun_max), all off by default
+- [x] M22-03 Archive entries, sounds, tooltips, detection outline, campaign rewards, README
+- [x] M22-04 Sprites and Field Manual pictures
+- [x] M22-05 Each AI uses its types only where no row leaves 35-65 % (docs/balance/s71_session.md)
+- [x] M22-06 Field Manual rebuilt (156 pages)
+- [x] M22-07 Ore fields drawn as part of the ground on all four biomes (owner request, D-447)
+- [ ] M22-08 Tiers 4-5 on the second map layout (map style "Zoned", opt-in): Authority v Expedition is 86-93 %, Authority 4 v Directorate 4 81 %, Left Behind 4 v Expedition 4 28 % (older than M22; docs/balance/s71_session.md section 4)

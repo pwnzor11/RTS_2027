@@ -291,7 +291,7 @@ public static class TerrainDetail
     /// Soft transition: toward each differing neighbour among the eight around the cell, mix in that land's textured ground, up to 50 % at the
     /// boundary and fading over about three eighths of a cell, with the distance warped by noise so the border is organic, not a straight line.
     /// </summary>
-    public static TerrainPalette.Rgb Blend(TerrainPalette palette, CellGrid map, LandType land, TerrainPalette.Rgb col, int cx, int cy, int tx, int ty)
+    public static TerrainPalette.Rgb Blend(TerrainPalette palette, CellGrid map, LandType land, TerrainPalette.Rgb col, int cx, int cy, int tx, int ty, bool skipFields = false)
     {
         int s = palette.TexelCells, w = map.Width, h = map.Height;
         int sx = tx % s, sy = ty % s;
@@ -312,6 +312,7 @@ public static class TerrainDetail
                 if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
                 LandType nl = map.Land[ny * w + nx];
                 if (!SoftPair(land, nl)) continue;
+                if (skipFields && TerrainField.IsFieldSoil(palette, map, ny * w + nx)) continue;   // TerrainField draws that border
                 int ddx = ox < 0 ? sx + 1 : ox > 0 ? s - sx : 0, ddy = oy < 0 ? sy + 1 : oy > 0 ? s - sy : 0;
                 int d16 = (int)Math.Sqrt((double)(ddx * ddx + ddy * ddy) * 256.0) - 8;   // texels * 16, 0 at the boundary
                 bool road = land == LandType.Road || nl == LandType.Road;

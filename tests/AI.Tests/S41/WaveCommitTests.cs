@@ -117,7 +117,7 @@ public sealed class WaveCommitTests
         // s70 re-pin (four new unit rows shift the type indices; end tick and winner unchanged; with the old unit tables the old hash comes back): 3658827159817305762 -> 12394708846814607014
         Assert.Equal(6412, r.EndTick);
         Assert.Equal(1, r.Winner);
-        Assert.Equal(12394708846814607014UL, r.FinalHash);
+        Assert.Equal(4587864346747043714UL, r.FinalHash);   // s71 M22: eight more type rows; the old data tree still gives 12394708846814607014
     }
 
     // (b) reinforce on: a unit idle at the rally when the call-up falls due joins the roster

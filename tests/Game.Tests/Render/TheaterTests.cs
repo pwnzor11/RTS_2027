@@ -94,9 +94,9 @@ public sealed class TheaterTests
     [InlineData("ash_plains")]
     public void ShippedPaletteIsVariantCAndRustBeltAliasesAgree(string file)
     {
-        // S43: the shipped file may add a [detail] table (the terrain detail pass); everything else is still variant C.
+        // S43: the shipped file may add a [detail] table (the terrain detail pass), S71: and draw its fields into the ground; everything else is still variant C.
         string Body(string path) => System.Text.RegularExpressions.Regex.Replace(
-            string.Join("\n", File.ReadAllText(RepoFile(path)).Replace("\r\n", "\n").Split('\n').Skip(2)), @"\[detail\]\n(?:[^\n]*\n)*?level = \d\n\n", "");
+            string.Join("\n", File.ReadAllText(RepoFile(path)).Replace("\r\n", "\n").Split('\n').Skip(2)), @"\[detail\]\n(?:[^\n]*\n)*?level = \d\n\n|# S71: ground = true[^\n]*\nground = true\n", "");
         Assert.Equal(Body($"data/theaters/variants/c/{file}.toml"), Body($"data/theaters/{file}.toml"));
 
         Assert.Same(TerrainPalette.Load("rustbelt"), TerrainPalette.Load("rust_belt"));
@@ -129,6 +129,16 @@ public sealed class TheaterTests
                 }
 
             // S43: detail-pass features (snow, pebbles, drifts) shift a cell's mean a little, so 26 (was 22).
+            if (land == LandType.Ash && palette.Style.FieldGround && palette.Style.Kit != TerrainPalette.DetailKit.Ash)
+            {
+                // S71: outside the ash biome, bare ash ground is what a mined-out field leaves: a stain on the open ground, so its mean lies between the two.
+                TerrainPalette.Rgb open = palette.ShadesFor(LandType.Clear).Base;
+                Assert.InRange(r / n, Math.Min(mini.R, open.R) - 26, Math.Max(mini.R, open.R) + 26);
+                Assert.InRange(g / n, Math.Min(mini.G, open.G) - 26, Math.Max(mini.G, open.G) + 26);
+                Assert.InRange(bl / n, Math.Min(mini.B, open.B) - 26, Math.Max(mini.B, open.B) + 26);
+                continue;
+            }
+
             Assert.InRange(Math.Abs(r / n - mini.R), 0, 26);
             Assert.InRange(Math.Abs(g / n - mini.G), 0, 26);
             Assert.InRange(Math.Abs(bl / n - mini.B), 0, 26);

@@ -9,8 +9,10 @@
 - The Left Behind
 - Overseas Expedition (Expedition)
 
-**81 units.** The newest four answer what each faction lacked: the Authority's Autocannon Car and the Directorate's Flail Crawler break up infantry swarms, the Left Behind's Pike Crew
-and the Expedition's Lance Team stop tanks from the first tier.
+**85 units.** The newest four answer what each faction lacked: the Authority's Autocannon Car and the Directorate's Flail Crawler break up infantry swarms, the Left Behind's Pike Crew
+and the Expedition's Lance Team stop tanks from the first tier. Eight more types close the remaining gaps: every faction can now find
+submarines or burrowers, the Authority has mobile anti-air and a Shore Battery, the Directorate a Storm Dirigible against fleets, the Left Behind the Long Sling Rig that
+out-ranges turrets, and the Expedition the Breacher against concrete.
 
 **Campaigns.** There is a tutorial. Each faction has a campaign of 12 main missions. Two steps in each campaign offer an
 alternative mission, option B.
@@ -24,7 +26,7 @@ An optional LLM commander can run the AI's strategy and talk in character. You s
 **Map generator.** Four biomes: Rust Belt, Glass Coast, Mountains and Ash Plains. Three sizes: 64, 96 and 128 cells
 square.
 
-**Field Manual.** A 152-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
+**Field Manual.** A 156-page game booklet in [`field_manual/RTS_2027_Field_Manual.pdf`](field_manual/RTS_2027_Field_Manual.pdf),
 with a two-page quick-reference card beside it.
 
 **Unit voices.** Units answer when you select them and when you order a move or an attack. Settings > Unit voices turns them off.

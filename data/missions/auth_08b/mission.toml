@@ -33,7 +33,7 @@ tech = ["auth_power", "auth_refinery", "auth_barracks", "auth_rifleman", "auth_j
 
 [unlocks_on_win]
 # Design 22 section 3.1 (D-337 Q4). The (Q5 b) upgrade auth_up_sodium_lamps is listed in starts_with (all upgrades are, Q-94).
-tech = ["auth_blockhouse", "auth_foam_truck", "auth_up_sodium_lamps"]
+tech = ["auth_blockhouse", "auth_foam_truck", "auth_up_sodium_lamps", "auth_flak_halftrack"]
 
 [[players]]
 slot = 0

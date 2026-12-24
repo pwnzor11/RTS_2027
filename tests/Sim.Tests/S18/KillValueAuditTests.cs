@@ -93,7 +93,7 @@ public sealed class KillValueAuditTests
         Assert.Equal(1000, packed.MaxHealth);
         Assert.Equal(ArmorClass.Heavy, packed.Armor);
         int packedIndex = SimRules.IndexOf(r.Vehicles, "lb_mother_rig_packed", v => v.Id);
-        BuildingType[] rigs = r.Buildings.Where(b => b.PacksInto >= 0).ToArray();
+        BuildingType[] rigs = r.Buildings.Where(b => b.PacksInto >= 0 && !b.IsFieldGun).ToArray();   // s71: the Long Sling Rig is a gun with a packed form of its own
         Assert.True(rigs.Length >= 6);
         Assert.All(rigs, b => Assert.Equal(packedIndex, b.PacksInto));           // one generic packed vehicle for all of them
         Assert.Contains(rigs, b => b.MaxHealth <= 300);                           // e.g. a 250-300 hp rig drives around with 1000

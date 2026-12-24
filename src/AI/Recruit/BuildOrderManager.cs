@@ -365,6 +365,7 @@ internal sealed class BuildOrderManager
             if (!_search.FindNear(k, type, aim, out cell) && !_search.Find(k, type, front, out cell)) { Unplaceable++; return false; }
             _expandPlaced = true;
         }
+        else if (SpecialistManager.ShipsOnly(k.Rules, bt.PrimaryWeapon) && NearestWater(k) is CellCoord sea && _search.FindNear(k, type, sea, out cell)) { }   // s71: a Shore Battery stands at the water
         else if (!_search.Find(k, type, front, out cell)) { Unplaceable++; return false; }   // M13-06: S18-AI-NEW-2, no site at all counts too
         if (!k.View.CanPlace(type, cell)) { Unplaceable++; _expandPlaced = false; return false; }
         sink.Place(type, cell);
@@ -372,6 +373,25 @@ internal sealed class BuildOrderManager
         Placed++;
         return true;
     }
+    private CellCoord? _water;
+    private bool _waterKnown;
+
+    /// <summary>s71 (M22): the water cell ships can sail nearest to the yard (the map is known from the start), or null on a dry map. Ties: lower y, then lower x.</summary>
+    private CellCoord? NearestWater(RecruitKnowledge k)
+    {
+        if (_waterKnown) return _water;
+        _waterKnown = true;
+        long best = long.MaxValue;
+        for (int y = 0; y < k.View.MapHeight; y++)
+            for (int x = 0; x < k.View.MapWidth; x++)
+            {
+                long dx = x - k.Yard.X, dy = y - k.Yard.Y, d = dx * dx + dy * dy;
+                if (d >= best || !k.View.IsPassable(new CellCoord(x, y), Rts.Sim.Rules.Locomotion.Naval)) continue;
+                best = d; _water = new CellCoord(x, y);
+            }
+        return _water;
+    }
+
     // ---- M3-21: AI save/restore. Appended at the end of the class; the format is private to the matching Restore. ----
 
     /// <summary>M3-21: writes the build order (including what the tier planner appended) and the placement counters.</summary>

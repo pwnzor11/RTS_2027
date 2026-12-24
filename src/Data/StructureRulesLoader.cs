@@ -17,7 +17,7 @@ internal static class StructureRulesLoader
         "prerequisites", "provides",
         "category", "produces", "build_time", "storage", "refinery", "dock", "exit", "free_unit", "wall", "needs_power", "buildable",
         // schema v3 (M3-01)
-        "faction", "entrance", "ticks_per_point", "researches", "gate", "seismic_radius", "sees_through_blackout",
+        "faction", "entrance", "ticks_per_point", "researches", "gate", "seismic_radius", "stealth_radius", "sees_through_blackout",
         "jam_radius", "superweapon", "superweapon_charge_ticks", "superweapon_entrance_range",
         "morphs_into", "morph_ticks",
         // schema v4 (M4-01)
@@ -103,6 +103,8 @@ internal static class StructureRulesLoader
         bool? beachheadSource = f.OptBool("beachhead_source", false);
         int? beachheadRadius = f.OptInt("beachhead_radius", 0, SimConstants.MaxMapCells, 0);
         bool? shipmentDock = f.OptBool("shipment_dock", false);   // M7-06
+        int? stealthRadius = f.OptInt("stealth_radius", 0, SimConstants.MaxMapCells, 0);   // s71 M22
+        if (stealthRadius is null) return null;
         int? sonarRadius = f.OptInt("sonar_radius", 0, SimConstants.MaxMapCells, 0);   // simfu-4
         bool? heavyYard = f.OptBool("heavy_yard", false);   // S44 M-03
         int? shipRepair = f.OptInt("ship_repair_permille", 0, 1000, 0);
@@ -233,6 +235,7 @@ internal static class StructureRulesLoader
             BeachheadRadius = beachheadRadius.Value,
             ShipmentDock = shipmentDock.Value,
             SonarRadius = sonarRadius.Value,
+            StealthRadius = stealthRadius.Value,
             HeavyYard = heavyYard.Value,
             ShipRepairPermille = shipRepair.Value,
             ShipRepairRadius = shipRepairRadius.Value,
