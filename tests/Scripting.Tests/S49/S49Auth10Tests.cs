@@ -39,7 +39,7 @@ public sealed class S49Auth10Tests
         Assert.Equal(3, m.Def.Act);
         Assert.Equal("auth_11", m.Def.Next[0]);
         Assert.Equal("tern_point.map.toml", m.Def.MapFile);
-        Assert.Equal(new[] { "auth_up_composite_armour" }, m.Def.UnlocksOnWin);
+        Assert.Equal(new[] { "auth_up_composite_armour", "auth_shore_battery" }, m.Def.UnlocksOnWin);
         var bot = new MissionBot(m);
         Assert.Equal(1, bot.Count("auth_conyard"));
         Assert.Equal(1, bot.Count("auth_factory"));
@@ -57,7 +57,8 @@ public sealed class S49Auth10Tests
         foreach (string t in d.Players.Single(p => p.Role == "human").Tech ?? Array.Empty<string>()) allow.Add(t);
         foreach (string id in new[] { "auth_howitzer", "auth_airfield", "auth_signals_hq" }) Assert.Contains(id, allow);
         Assert.DoesNotContain("auth_up_composite_armour", allow);   // Q5 (b): the reward upgrade is gated up to and including its own mission
-        foreach (string id in d.UnlocksOnWin.Where(x => !CampaignOrder.Rewards.Values.Contains(x))) Assert.Contains(id, allow);
+        foreach (string id in d.UnlocksOnWin.Where(x => !CampaignOrder.Rewards.Values.Contains(x) && x != "auth_shore_battery"))   // s71: the Shore Battery comes with the win
+             Assert.Contains(id, allow);
     }
 
     [Fact]
