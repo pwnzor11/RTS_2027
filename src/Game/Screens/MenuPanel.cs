@@ -81,6 +81,7 @@ public sealed class MenuPanel : IUiRegion
     private readonly string _title;
     private readonly IReadOnlyList<MenuItem> _items;
     private Layout _layout = new(Rectangle.Empty, Array.Empty<Rectangle>(), Array.Empty<IReadOnlyList<Rectangle>>(), Array.Empty<Rectangle>(), Array.Empty<Rectangle>(), 1);
+    private int _scroll;   // S73 PT-112b: the first row of a scrolling list
 
     /// <summary>Creates the panel.</summary>
     public MenuPanel(string title, IReadOnlyList<MenuItem> items)
@@ -94,6 +95,31 @@ public sealed class MenuPanel : IUiRegion
 
     /// <summary>Index of the highlighted row.</summary>
     public int Selected { get; set; }
+
+    /// <summary>
+    /// S73 PT-112b (opt-in): when the rows do not all fit the window, the panel keeps the text size it would have and shows as many rows
+    /// as fit, with a scrollbar. Scrolls with the wheel and PageUp/PageDown, and follows the keyboard selection. Other menus keep their layout.
+    /// </summary>
+    public bool Scrolls { get; init; }
+
+    /// <summary>S73 PT-112b: the scroll position of a scrolling list (the first row the page wants; a layout keeps it inside the list).</summary>
+    public int Scroll
+    {
+        get => _scroll;
+        set => _scroll = Math.Max(0, value);
+    }
+
+    /// <summary>S73 PT-112b: the first row shown (a scrolling list only; always 0 for a list that fits).</summary>
+    public int FirstRow => _layout.First;
+
+    /// <summary>S73 PT-112b: how many rows the last layout showed.</summary>
+    public int VisibleRows => _layout.Visible;
+
+    /// <summary>S73 PT-112b: true when the last layout showed fewer rows than the panel holds.</summary>
+    public bool Windowed => _layout.Visible < _items.Count;
+
+    /// <summary>S73 PT-112b: lays the panel out for a viewport and scale, as Update and Draw do (for tests and callers that need the rectangles).</summary>
+    public void Relayout(Viewport viewport, UiUnit scale) => _layout = Measure(viewport, Fitted(viewport, scale));
 
     /// <inheritdoc />
     public bool HitTest(Point screen) => _layout.Panel.Contains(screen);
@@ -133,11 +159,27 @@ public sealed class MenuPanel : IUiRegion
 
         Selected = Math.Clamp(Selected, 0, count - 1);
         if (_items[Selected].Info) Selected = Step(Selected, 1);
+        int before = Selected;
         if (input.ConsumePressed(Keys.Down)) Selected = Step(Selected, 1);
         if (input.ConsumePressed(Keys.Up)) Selected = Step(Selected, -1);
+        if (Scrolls && input.ConsumePressed(Keys.PageDown)) Selected = PageStep(Selected, _layout.Visible);
+        if (Scrolls && input.ConsumePressed(Keys.PageUp)) Selected = PageStep(Selected, -_layout.Visible);
         if (input.ConsumePressed(Keys.Left)) _items[Selected].Adjust?.Invoke(-1);
         if (input.ConsumePressed(Keys.Right)) _items[Selected].Adjust?.Invoke(1);
         if (input.ConsumePressed(Keys.Enter)) _items[Selected].Activate?.Invoke();
+
+        if (Scrolls)
+        {
+            // S73 PT-112b: the wheel scrolls the page; the keyboard moves the page only as far as the selection needs
+            if (input.WheelDelta != 0)
+            {
+                _scroll -= Math.Sign(input.WheelDelta) * 3;
+                input.ConsumeWheel();
+            }
+
+            if (Selected != before) _scroll = MenuWindow.ShowRow(_scroll, Selected, _layout.Visible);
+            _layout = Measure(viewport, scale);
+        }
 
         Point mouse = input.MousePosition;
         if (input.MouseDelta != Point.Zero)
@@ -174,6 +216,13 @@ public sealed class MenuPanel : IUiRegion
         input.ConsumeMouseOver(this);
     }
 
+    // S73 PT-112b: a page step from <from> by <by> rows, kept inside the list and off information lines.
+    private int PageStep(int from, int by)
+    {
+        int target = Math.Clamp(from + by, 0, _items.Count - 1);
+        return _items[target].Info ? Step(target, by < 0 ? -1 : 1) : target;
+    }
+
     // The next row from <from> in direction <d> that is not an information line (wrapping); <from> itself when every row is one.
     private int Step(int from, int d)
     {
@@ -200,6 +249,7 @@ public sealed class MenuPanel : IUiRegion
         for (int i = 0; i < _items.Count; i++)
         {
             Rectangle row = layout.Rows[i];
+            if (row.Height == 0) continue;   // S73 PT-112b: off the page
             bool info = _items[i].Info;
             bool selected = i == Selected && !info;
             if (selected) Shapes.Fill(sb, pixel, row, SelectedFill);
@@ -224,6 +274,16 @@ public sealed class MenuPanel : IUiRegion
                 BitmapFont.Draw(sb, pixel, label, new Vector2(lx, textY), TextColour, scale);
             }
         }
+
+        if (Windowed)
+        {
+            // S73 PT-112b: the scrollbar sits in the right margin of the panel, as the Controls list draws its own
+            var list = new Rectangle(layout.Panel.X + Pad(scale), layout.Panel.Y + Pad(scale) + RowHeight(scale) + Pad(scale) / 2,
+                layout.Panel.Width - 2 * Pad(scale), layout.Visible * (RowHeight(scale) + scale) - scale);
+            Rectangle track = ControlsScreen.ScrollTrack(list, scale);
+            Shapes.Fill(sb, pixel, track, ButtonFill);
+            Shapes.Fill(sb, pixel, ControlsScreen.ThumbRect(track, _items.Count, layout.Visible, layout.First), BorderColour);
+        }
     }
 
     private static int Pad(UiUnit scale) => 4 * scale;
@@ -239,9 +299,20 @@ public sealed class MenuPanel : IUiRegion
     /// <summary>The largest unit not above <paramref name="scale"/> (in 5 % steps) at which the panel, its rows and their buttons fit the window (M11-10h: a tall page at 200 % or Extra large text shrinks instead of running off screen).</summary>
     private UiUnit Fitted(Viewport viewport, UiUnit scale)
     {
+        if (Scrolls && FitsPage(viewport, scale, Math.Min(MinPageRows, _items.Count))) return scale;   // S73 PT-112b: rows scroll instead of shrinking
         float v = scale.Value, floor = scale.Value * FloorShare;
         while (v > floor && !Fits(viewport, new UiUnit(v))) v -= scale.Value * 0.05f;
         return new UiUnit(Math.Max(v, floor));
+    }
+
+    /// <summary>S73 PT-112b: the fewest rows a scrolling list shows.</summary>
+    public const int MinPageRows = 3;
+
+    private bool FitsPage(Viewport viewport, UiUnit scale, int rows)
+    {
+        int fixedH = Pad(scale) + RowHeight(scale) + Pad(scale) / 2 + Pad(scale);
+        if (fixedH + rows * (RowHeight(scale) + scale) > viewport.Height - 8) return false;
+        return Measure(viewport, scale).Panel.Width <= viewport.Width - 8;
     }
 
     private bool Fits(Viewport viewport, UiUnit scale)
@@ -272,7 +343,13 @@ public sealed class MenuPanel : IUiRegion
         }
         width = Math.Max(width, MinWidthChars * BitmapFont.Advance * scale / 2) + 2 * pad;
 
-        int height = pad + rowH + pad / 2 + _items.Count * (rowH + scale) + pad;
+        // S73 PT-112b: a scrolling list that does not fit shows the rows that fit, from its scroll position.
+        int fixedHeight = pad + rowH + pad / 2 + pad;
+        bool windowed = Scrolls && fixedHeight + _items.Count * (rowH + scale) > viewport.Height - 8;
+        int visible = windowed ? Math.Clamp((viewport.Height - 8 - fixedHeight) / (rowH + scale), 1, _items.Count) : _items.Count;
+        _scroll = MenuWindow.Clamp(_scroll, _items.Count, visible);
+        int first = windowed ? _scroll : 0;
+        int height = pad + rowH + pad / 2 + visible * (rowH + scale) + pad;
         var panel = new Rectangle((viewport.Width - width) / 2, (viewport.Height - height) / 2 + OffsetY, width, height);
         var rows = new Rectangle[_items.Count];
         var buttonRects = new IReadOnlyList<Rectangle>[_items.Count];
@@ -281,6 +358,15 @@ public sealed class MenuPanel : IUiRegion
         int y = panel.Y + pad + rowH + pad / 2;
         for (int i = 0; i < _items.Count; i++)
         {
+            if (i < first || i >= first + visible)
+            {
+                // a row off the page is not drawn and cannot be clicked
+                rows[i] = Rectangle.Empty;
+                buttonRects[i] = Array.Empty<Rectangle>();
+                swatches[i] = Rectangle.Empty;
+                textAreas[i] = Rectangle.Empty;
+                continue;
+            }
             rows[i] = new Rectangle(panel.X + pad, y, width - 2 * pad, rowH);
             int[] widths = rowButtonWidths[i];
             var rects = new Rectangle[widths.Length];
@@ -303,8 +389,31 @@ public sealed class MenuPanel : IUiRegion
             textAreas[i] = new Rectangle(left, y, Math.Max(0, right - left), rowH);
             y += rowH + scale;
         }
-        return new Layout(panel, rows, buttonRects, swatches, textAreas, scale);
+        return new Layout(panel, rows, buttonRects, swatches, textAreas, scale, first, visible);
     }
 
-    private sealed record Layout(Rectangle Panel, Rectangle[] Rows, IReadOnlyList<Rectangle>[] Buttons, Rectangle[] Swatches, Rectangle[] TextAreas, UiUnit Scale);
+    private sealed record Layout(Rectangle Panel, Rectangle[] Rows, IReadOnlyList<Rectangle>[] Buttons, Rectangle[] Swatches, Rectangle[] TextAreas, UiUnit Scale, int First = 0, int Visible = int.MaxValue);
+}
+
+/// <summary>S73 PT-112b: the rules of a scrolling menu list, as plain functions of row counts (tested without a window).</summary>
+public static class MenuWindow
+{
+    /// <summary>The first row of a page of <paramref name="visible"/> rows, kept so the page stays inside a list of <paramref name="count"/> rows.</summary>
+    public static int Clamp(int first, int count, int visible) => Math.Clamp(first, 0, Math.Max(0, count - visible));
+
+    /// <summary>The first row after the page moves just enough to show <paramref name="row"/>.</summary>
+    public static int ShowRow(int first, int row, int visible)
+    {
+        if (row < first) return row;
+        if (row >= first + visible) return row - visible + 1;
+        return first;
+    }
+
+    /// <summary>The row drawn <paramref name="y"/> pixels below the top of the list (rows <paramref name="pitch"/> pixels apart), or -1 when no row is drawn there.</summary>
+    public static int RowAt(int first, int visible, int count, int y, int pitch)
+    {
+        if (y < 0 || pitch <= 0) return -1;
+        int k = y / pitch;
+        return k < visible && first + k < count ? first + k : -1;
+    }
 }
