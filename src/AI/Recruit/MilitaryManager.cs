@@ -705,20 +705,115 @@ internal sealed class MilitaryManager
     private int _dbgPool, _dbgHome, _dbgDet; private string _dbgDetTxt = "";   // s25: pool / home guard / detached counts of the last Think (trace only, not saved)
     public string Debug => $"{(int)_phase}:{_scoutIdx}/{_scoutRoute.Count}@{(_scoutRoute.Count > 0 ? _scoutRoute[Math.Min(_scoutIdx, _scoutRoute.Count - 1)] : default)} goal {_lastGoal} stage {_stage} roster {_roster.Count} pool {_dbgPool} home {_dbgHome} det {_dbgDet} [{_dbgDetTxt}] siege {(SiegeActive ? "wave" : _siegeOn ? "on" : "off")} need {_siegeNeed} waves {SiegeWaves} holds {SiegeHolds} tgt {(_siegeHave ? _siegeCell.ToString() : "-")} mopup {(MopupOn ? "on" : "off")} beaten {_beatenSince} mops {Mopups} nstall {NearStalls} found {_sweepFound} kb {_targetBuildings.Count}{(Hunting ? $" hunt {_huntCell}@{_huntTick} dep {_depVal}" : "")}";
 
-    /// <summary>S67 #58: true when the side can never add to its army: no harvester, nothing in any production lane, and funds below the price of
-    /// every unit it could build now. Directorate tier 2 v tier 1 on Glass Coast (seed 8) ended with two units idling at home against one enemy
-    /// building, both sides at 0 income: below <see cref="DesperateWave"/> units a side waited for reinforcements that could never be paid for.</summary>
-    /// <summary>Ticks a side must stay <see cref="Stranded"/> before its last units go out (so a new game or a short money gap never triggers it).</summary>
+    /// <summary>S67 #58: ticks a side that can buy nothing must stay idle before its last units go out (so a new game or a short money gap never
+    /// triggers it). Directorate tier 2 v tier 1 on Glass Coast (seed 8) ended with units idling at home, both sides at 0 income.</summary>
     public const int StrandedTicks = 1800;
-    private int _strandedSince = -1;   // not saved: a loaded game starts the count again
 
-    private bool StrandedLong(RecruitKnowledge k, int tick)
+    /// <summary>S73: the same for a side that looks able to buy something or to earn, but has done neither for this long: whatever blocks it
+    /// (a harvester with nothing left to mine, money the bags cannot spend) will not clear by itself.</summary>
+    public const int IdleSideTicks = 6000;
+
+    // Not saved, like the S67 count: a loaded game starts the count again.
+    private int _idleSince = -1, _idleFunds;
+    private int _strandedSince = -1;   // mission AIs only (the S67 rule, unchanged for the campaign)
+    private bool _allIn;
+
+    /// <summary>S73: true while something in a queue is still being worked on: an item short of money or on hold does not move by itself.</summary>
+    private static bool Producing(RecruitKnowledge k)
     {
-        if (!Stranded(k)) { _strandedSince = -1; return false; }
-        if (_strandedSince < 0) _strandedSince = tick;
-        return tick - _strandedSince >= StrandedTicks;
+        foreach (QueueView q in k.Hud.Queues) if (q.Items.Count > 0 && !q.Items[0].Stalled && !q.Items[0].Held) return true;
+        return false;
     }
 
+    /// <summary>S73: price of the cheapest armed unit that can be built now, or <see cref="int.MaxValue"/> (a harvester or an engineer is no help in a last stand).</summary>
+    internal static int CheapestFighter(RecruitKnowledge k)
+    {
+        int best = int.MaxValue;
+        foreach ((ProductionCategory cat, int type) in k.Hud.Buildable)
+        {
+            if (cat == ProductionCategory.Infantry && k.Rules.Infantry[type] is { PrimaryWeapon: >= 0 } man) best = Math.Min(best, man.Cost);
+            else if (cat is ProductionCategory.Vehicle or ProductionCategory.Aircraft && k.Rules.Vehicles[type] is { PrimaryWeapon: >= 0, HarvestCapacity: <= 0 } machine) best = Math.Min(best, machine.Cost);
+        }
+        return best;
+    }
+
+    /// <summary>S73: true once the side has been idle (nothing in production, no money coming in) long enough to give up on reinforcements.
+    /// Also gets back the money held by half-paid items when that money can buy a fighter.</summary>
+    private bool StrandedLong(RecruitKnowledge k, ICommandSink sink, int tick)
+    {
+        int funds = k.Hud.Cash + k.Hud.Stored;
+        bool idle = !Producing(k) && funds <= _idleFunds;
+        _idleFunds = funds;
+        if (!idle) { _idleSince = -1; return false; }
+        if (_idleSince < 0) _idleSince = tick;
+        bool noIncome = k.Harvesters.Count == 0 || Broke;
+        int fighter = CheapestFighter(k);
+        if (noIncome && tick - _idleSince >= StrandedTicks) CancelForFighter(k, sink, funds, fighter);
+        else if (tick - _idleSince >= IdleSideTicks) SpendOnFighters(k, sink, funds);
+        return tick - _idleSince >= (noIncome && funds < fighter ? StrandedTicks : IdleSideTicks);
+    }
+
+    /// <summary>S73: money that has sat unspent all this time (the bags wait for something dearer) buys the dearest armed unit it covers,
+    /// one per lane. A side with no income already does this in the production manager.</summary>
+    private static void SpendOnFighters(RecruitKnowledge k, ICommandSink sink, int funds)
+    {
+        foreach (ProductionCategory lane in new[] { ProductionCategory.Vehicle, ProductionCategory.Infantry })
+        {
+            if (k.Queue(lane).Items.Count > 0) continue;
+            int best = -1, bestCost = 0;
+            foreach ((ProductionCategory cat, int type) in k.Hud.Buildable)
+            {
+                if (cat != lane) continue;
+                int cost;
+                if (cat == ProductionCategory.Infantry)
+                {
+                    if (k.Rules.Infantry[type].PrimaryWeapon < 0) continue;
+                    cost = k.Rules.Infantry[type].Cost;
+                }
+                else
+                {
+                    if (k.Rules.Vehicles[type] is not { PrimaryWeapon: >= 0, HarvestCapacity: <= 0 }) continue;
+                    cost = k.Rules.Vehicles[type].Cost;
+                }
+                if (cost <= funds && cost > bestCost) { best = type; bestCost = cost; }
+            }
+            if (best < 0) continue;
+            sink.Build(lane, best);
+            funds -= bestCost;
+        }
+    }
+
+    /// <summary>S73: cancels items stalled for money (their refund comes back) when the refunds and the funds together buy a fighter. Harvesters,
+    /// refineries and factories stay: they are how a side earns again.</summary>
+    private static void CancelForFighter(RecruitKnowledge k, ICommandSink sink, int funds, int fighter)
+    {
+        long money = funds;
+        List<ProductionCategory>? lanes = null;
+        foreach (QueueView q in k.Hud.Queues)
+        {
+            if (q.Items.Count == 0 || q.Category == ProductionCategory.Upgrade || !ProductionManager.IsMoneyStall(q.Items[0])) continue;
+            int type = q.Items[0].TypeIndex, cost;
+            if (q.Category == ProductionCategory.Infantry) cost = k.Rules.Infantry[type].Cost;
+            else if (q.Category is ProductionCategory.Vehicle or ProductionCategory.Aircraft)
+            {
+                if (k.Rules.Vehicles[type].HarvestCapacity > 0) continue;
+                cost = k.Rules.Vehicles[type].Cost;
+            }
+            else
+            {
+                BuildingType bt = k.Rules.Buildings[type];
+                if (bt.Refinery || bt.Produces != null) continue;
+                cost = bt.Cost;
+            }
+            money += (long)cost * q.Items[0].ProgressPermille / 1000;
+            (lanes ??= new()).Add(q.Category);
+        }
+        if (lanes is null || money < fighter) return;
+        foreach (ProductionCategory cat in lanes) sink.Issue(CommandKind.Cancel, EntityId.None, (ActorKind)(int)cat);   // Arg = category, front item
+    }
+
+    /// <summary>S67 #58: true when the side can never add to its army: no harvester, nothing being produced, and funds below the price of
+    /// every unit it could build now.</summary>
     internal static bool Stranded(RecruitKnowledge k)
     {
         if (k.Harvesters.Count > 0) return false;
@@ -735,6 +830,13 @@ internal sealed class MilitaryManager
             if (cost <= funds) return false;
         }
         return true;
+    }
+
+    private bool MissionStrandedLong(RecruitKnowledge k, int tick)
+    {
+        if (!Stranded(k)) { _strandedSince = -1; return false; }
+        if (_strandedSince < 0) _strandedSince = tick;
+        return tick - _strandedSince >= StrandedTicks;
     }
 
     /// <summary>M4-12: set by the AI while its income has stalled (map mined out): waves go out at <see cref="DesperateWave"/> units.</summary>
@@ -808,6 +910,15 @@ internal sealed class MilitaryManager
         ChooseTarget(k, allKnownEnemyBuildings);
         List<ViewActor> knownEnemyBuildings = _targetBuildings;
         AssessSiege(k);   // S15
+        // S73: a side that will never get another unit sends everything, home guard and special parties too, as one wave
+        bool wasAllIn = _allIn;
+        _allIn = !MissionBot && StrandedLong(k, sink, tick);
+        if (_allIn)
+        {
+            k.Army.AddRange(k.Home); k.Home.Clear();
+            k.Army.AddRange(k.Detached); k.Detached.Clear();
+            if (!wasAllIn) { _phase = Phase.Gather; _roster.Clear(); _squadB.Clear(); _cooldownUntil = 0; }
+        }
         ViewActor? attacked = FindAttacked(k);
         int n = k.Army.Count;
         _dbgPool = n; _dbgHome = k.Home.Count; _dbgDet = k.Detached.Count; _dbgDetTxt = string.Join(",", k.Detached.Select(d => d.Kind == ActorKind.Vehicle ? k.Rules.Vehicles[d.TypeIndex].Id.Replace("exp_", "") + ":" + (d.Health * 100 / Math.Max(1, d.MaxHealth)) : "inf:" + (d.Health * 100 / Math.Max(1, d.MaxHealth))));   // s25 trace only
@@ -833,13 +944,13 @@ internal sealed class MilitaryManager
         }
 
         int retreatPct = Bias.RetreatPct(Options.RetreatPct);   // M5-02
-        if (_phase != Phase.Gather && retreatPct > 0 && _launchHealth > 0 && CallOff(k, sink, rally, retreatPct))
+        if (!_allIn && _phase != Phase.Gather && retreatPct > 0 && _launchHealth > 0 && CallOff(k, sink, rally, retreatPct))
         {
             alive = 0;
             n = k.Army.Count;
         }
 
-        if (_phase == Phase.Assault && Options.PredictedRetreat && _launchHealth > 0 && PredictedLoss(k, sink, rally))
+        if (!_allIn && _phase == Phase.Assault && Options.PredictedRetreat && _launchHealth > 0 && PredictedLoss(k, sink, rally))
         {
             alive = 0;
             n = k.Army.Count;
@@ -850,7 +961,7 @@ internal sealed class MilitaryManager
         if (_phase == Phase.Gather)
         {
             // with no scraper left there is no income to rebuild with: whatever is left goes out as soon as there are a few units
-            bool desperate = (k.Harvesters.Count == 0 || Broke) && (n >= DesperateWave || (n >= 1 && StrandedLong(k, tick)));   // M4-12: also when income has stalled; S67 #58: and a side that can buy nothing more sends what it has
+            bool desperate = (k.Harvesters.Count == 0 || Broke) && (n >= DesperateWave || (MissionBot && n >= 1 && MissionStrandedLong(k, tick))) || (_allIn && n >= 1);   // M4-12: also when income has stalled; S67 #58 / S73: and a side that will get nothing more sends what it has
             int guard = _hookForce ? 0 : Bias.HomeGuard;   // M5-02 (M8-06: a scripted wave takes everything): units that stay home (the wave waits for them too)
             // S15: against a defended base the escalated requirement of the last lost wave (200 percent of its value, up to 12 000, measured: 4 000 ticks of idling
             // at home against an enemy with no army) is replaced by the siege requirement: the defence value, a little more after each lost wave
@@ -910,7 +1021,7 @@ internal sealed class MilitaryManager
                 _progressScore = int.MaxValue; _progressTick = tick;
             }
         }
-        else if (alive < Math.Max(2, _launchSize / 4))
+        else if (alive < (_allIn ? 1 : Math.Max(2, _launchSize / 4)))   // S73: a last wave of one unit is still a wave
         {
             WaveFailed();
             _phase = Phase.Gather;
