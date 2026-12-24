@@ -30,7 +30,7 @@ All 24 Zoned rows, both maps together (128 games a row, the eight above on 240-2
   units, a harvester target of 4): 81-97 % for the Authority. Income is equal; the Authority ends with about twice the units.
 - **An army cap is a cliff here:** 18 units 27 %, 20 units 64 %, 22 units 78 %, 36 units 84 %, and a permanent cap near 20 ends a third of the games in draws.
 - **A cash reserve is a slope:** the Authority keeps this much money for buildings and research before it buys a unit. 500 credits 81 %, 1300 72 %, 1700 56 %, 2500 12 %.
-- **A 64-game screen can mislead:** "cap 20 until tick 10 000" read 58 % at tier 5 on 32 games and 70 % on 256 fresh ones; it was dropped.
+- **A small screen can mislead:** "cap 20 until tick 10 000" read 58 % at tier 5 on 32 games and 70 % on 256 fresh ones; it was dropped.
 - Session 71's new types were not the lever for Directorate 3 v Expedition 3: without the Listening Gallery 64, without the Storm Dirigible 62.
 
 ## 3. Harder tiers stay harder

@@ -1129,3 +1129,8 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 9. **Campaigns:** each type can be built from the mission after its reward: auth_08, auth_10, dir_08, dir_03, lb_07, lb_03, exp_06, exp_10.
 10. **Ore fields:** on each biome, ashfall is slag and gravel in stained soil and pitchblende is dark rock with green crystals, with no square outlines. Watch a harvester: the lumps thin out as it digs, and a mined-out ashfall field
    leaves only a faint stain. You can still tell at a glance where ore is left.
+
+## Session 72 (2026-12-24) - the Zoned map style (D-449)
+1. **Skirmish as the Expedition against an Elite or Commissar Authority, "Map style: Zoned":** the Authority still attacks and keeps building; say so if it feels too passive (it holds 1700 / 2000 credits back before it buys units).
+2. **Skirmish against an Elite Left Behind, "Map style: Zoned":** against the Authority its early army is held to 20 units until about 2 minutes in (tick 2700); against the Expedition the early army is bigger than before (28 units, was 20). At Veteran
+   against the Expedition the early limit ends sooner (tick 4500, was 6000).

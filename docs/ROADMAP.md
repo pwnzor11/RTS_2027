@@ -468,7 +468,7 @@ Art pass, music/SFX, balance, installer.
 - [x] M21-06 Field Manual rebuilt (152 pages)
 - [x] M21-07 The other eight types of the proposal: owner chose them for 1.0 (D-443) → M22
 
-## M22 · Session 71: the other eight types before 1.0 (D-443..D-449)
+## M22 · Session 71: the other eight types before 1.0 (D-443..D-450)
 - [x] M22-01 Rules: Shore Battery, Flak Half-track, Listening Gallery, Storm Dirigible, Dowser Mast, Long Sling Rig, Geophone Post, Breacher; powered detectors; siege guns that pack; old games identical with the AI not using them
 - [x] M22-02 AI: `SpecialistManager` behind data keys (extra_structures, mobile_aa_max, fleet_hunter_max, field_gun_max), all off by default
 - [x] M22-03 Archive entries, sounds, tooltips, detection outline, campaign rewards, README
