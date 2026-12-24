@@ -480,7 +480,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     /// <summary>s71 (M22): set when the specialists' memory follows (written only once a ship was seen or a siege gun unpacked, so other saves are unchanged).</summary>
     private const int SpecialStateFlag = 0x1000;
     /// <summary>S73 (M23-01): set when the support crews' memory follows (written only while they are on and something was bought, so other saves are unchanged).</summary>
-    private const int SupportStateFlag = 0x2000;
+    private const int SupportStateFlag = 0x4000;
 
     /// <inheritdoc />
     public void SaveState(BinaryWriter w)
