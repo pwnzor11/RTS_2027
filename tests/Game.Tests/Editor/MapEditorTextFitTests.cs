@@ -40,3 +40,31 @@ public sealed class MapEditorStoredNameTests
     public void A_typed_map_name_is_stored_in_its_safe_file_stem_form(string typed, string stored)
         => Assert.Equal(stored, MapEditorScreen.StoredMapName(typed));
 }
+
+// S73 PT-102: the validation header wraps inside the issues panel like the rows under it, and is not cut.
+public sealed class MapEditorValidationHeaderTests
+{
+    [Theory]
+    [InlineData(1)]
+    [InlineData(3.2f)]   // the largest scale 1280x720 holds (200 % setting, clamped to 1.6)
+    public void A_long_validation_header_wraps_inside_the_issues_panel(float units)
+    {
+        UiUnit scale = new(units);
+        EditorLayout layout = EditorLayout.Compute(1280, 720, scale);
+        int room = layout.Issues.Width - scale * 4;
+        const string summary = "120 error(s), 345 warning(s)";
+
+        IReadOnlyList<string> lines = MapEditorScreen.ValidationHeaderLines(summary, room, scale);
+
+        Assert.InRange(lines.Count, 1, MapEditorScreen.MaxHeaderLines);
+        Assert.All(lines, l => Assert.True(BitmapFont.Measure(l, scale) <= room, $"\"{l}\" is wider than the issues panel"));
+    }
+
+    [Fact]
+    public void A_short_header_stays_on_one_line_and_is_not_cut()
+    {
+        IReadOnlyList<string> lines = MapEditorScreen.ValidationHeaderLines("No issues", 500, 1);
+
+        Assert.Equal(new[] { "Validation: No issues" }, lines);
+    }
+}

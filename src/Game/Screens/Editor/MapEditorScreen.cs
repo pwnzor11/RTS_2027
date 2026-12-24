@@ -483,10 +483,11 @@ public sealed class MapEditorScreen : IScreen
     {
         Texture2D px = _s.Pixel;
         Rectangle r = layout.Issues;
-        int room = r.Width - scale * 4;
-        string header = TextWrap.Ellipsize("Validation: " + _report.Summary, room, t => BitmapFont.Measure(t, scale));
-        BitmapFont.Draw(sb, px, header, new Vector2(r.X + scale * 2, r.Y + scale * 2), _report.ErrorCount > 0 ? ErrorColour : Text, scale);
         int lineH = BitmapFont.LineHeight(scale, FontWeight.Regular);
+        // S73 PT-102: the header wraps like the rows under it instead of being cut with "...".
+        IReadOnlyList<string> header = ValidationHeaderLines(_report.Summary, r.Width - scale * 4, scale);
+        for (int k = 0; k < header.Count; k++)
+            BitmapFont.Draw(sb, px, header[k], new Vector2(r.X + scale * 2, r.Y + scale * 2 + k * lineH), _report.ErrorCount > 0 ? ErrorColour : Text, scale);
         foreach (var (i, rect, lines) in IssueRows(layout, scale))
         {
             ValidationRow row = _report.Rows[i];
@@ -502,6 +503,26 @@ public sealed class MapEditorScreen : IScreen
     /// <summary>Most wrapped lines one validation message takes.</summary>
     private const int MaxIssueLines = 6;
 
+    /// <summary>Most wrapped lines the validation header takes (S73 PT-102).</summary>
+    public const int MaxHeaderLines = 2;
+
+    /// <summary>
+    /// S73 PT-102: the validation header ("Validation: ...") as the lines it is drawn on, wrapped to <paramref name="room"/>; at most
+    /// <see cref="MaxHeaderLines"/>, the last one cut with "..." when the text is longer.
+    /// </summary>
+    public static IReadOnlyList<string> ValidationHeaderLines(string summary, int room, UiUnit scale)
+    {
+        IReadOnlyList<string> wrapped = TextWrap.Wrap("Validation: " + summary, room, t => BitmapFont.Measure(t, scale));
+        if (wrapped.Count <= MaxHeaderLines) return wrapped;
+        var rows = wrapped.Take(MaxHeaderLines - 1).ToList();
+        rows.Add(TextWrap.Ellipsize(string.Join(" ", wrapped.Skip(MaxHeaderLines - 1)), room, t => BitmapFont.Measure(t, scale)));
+        return rows;
+    }
+
+    /// <summary>S73 PT-102: the height of the header block with <paramref name="lineCount"/> lines; one line keeps the old height.</summary>
+    private static int HeaderBlockHeight(int lineCount, UiUnit scale) =>
+        Math.Max(EditorLayout.HeaderHeight(scale), 2 * scale + lineCount * BitmapFont.LineHeight(scale, FontWeight.Regular) + scale);
+
     /// <summary>
     /// The validation rows that fit under the header, from the scroll position. A row is as tall as its wrapped message;
     /// drawing and clicks both use this so they agree.
@@ -512,7 +533,7 @@ public sealed class MapEditorScreen : IScreen
         Rectangle r = layout.Issues;
         int room = r.Width - scale * 4;
         int rowH = EditorLayout.RowHeight(scale), lineH = BitmapFont.LineHeight(scale, FontWeight.Regular);
-        int y = r.Y + EditorLayout.HeaderHeight(scale);
+        int y = r.Y + HeaderBlockHeight(ValidationHeaderLines(_report.Summary, room, scale).Count, scale);
         for (int i = _issueScroll; i < _report.Rows.Count; i++)
         {
             IReadOnlyList<string> lines = TextWrap.Wrap(_report.Rows[i].Text, room, m => BitmapFont.Measure(m, scale)).Take(MaxIssueLines).ToList();

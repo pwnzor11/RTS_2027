@@ -83,7 +83,7 @@ public sealed class BriefingScreen : IScreen
         _model = model;
         _coop = coop;
         _matchFactory = matchFactory;
-        foreach (string raw in model.Text.Split('\n'))
+        foreach (string raw in BriefingModel.WithoutTitleHeading(model.Text, model.Title).Split('\n'))   // S73 PT-112: the title is shown once
             _lines.AddRange(MarkdownLines.Wrap(MarkdownLines.Parse(raw), WrapChars));
 
         if (model.Objectives.Count > 0)
