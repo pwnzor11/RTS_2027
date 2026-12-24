@@ -105,7 +105,8 @@ internal sealed class EconomyRescue
                 if (!SellOne(k, sink, faction, keepProduction: false)) LifelineSaving = false;   // nothing left to sell: spend what there is
                 return;
             }
-            if (tick - _last >= GapTicks * 5) SellOne(k, sink, faction, keepProduction: true);
+            // S73 (#58): with no unit left and too little for one, the defences are the last thing to turn into a fighter
+            if (tick - _last >= GapTicks * 5 && !SellOne(k, sink, faction, keepProduction: true) && NoFighterLeft(k)) SellOne(k, sink, faction, keepProduction: false, defencesOnly: true);
             return;
         }
         if (k.Harvesters.Count > 0) _hadHarvester = true;
@@ -148,6 +149,19 @@ internal sealed class EconomyRescue
         if (!SellOne(k, sink, faction, keepProduction: false)) Saving = false;   // nothing left to sell: spend what there is (Recruit rule)
     }
 
+    /// <summary>S73: true when the side has no armed unit, nothing in production and cannot pay for one.</summary>
+    internal static bool NoFighterLeft(RecruitKnowledge k)
+    {
+        foreach (ViewActor a in k.Own)
+        {
+            if (a.Kind == ActorKind.Infantry && k.Rules.Infantry[a.TypeIndex].PrimaryWeapon >= 0) return false;
+            if (a.Kind == ActorKind.Vehicle && k.Rules.Vehicles[a.TypeIndex] is { PrimaryWeapon: >= 0, HarvestCapacity: <= 0 }) return false;
+        }
+        foreach (QueueView q in k.Hud.Queues) if (q.Items.Count > 0 && !q.Items[0].Stalled && !q.Items[0].Held) return false;
+        int fighter = MilitaryManager.CheapestFighter(k);
+        return fighter != int.MaxValue && k.Hud.Cash + k.Hud.Stored < fighter;
+    }
+
     /// <summary>s43 (A43-AI-01): sets <see cref="LifelineType"/> (refinery first, then the war factory) when it is missing and buildable.</summary>
     private void FindLifeline(RecruitKnowledge k, RecruitFaction faction)
     {
@@ -185,7 +199,7 @@ internal sealed class EconomyRescue
 
     /// <summary>Sells the structure with the dearest refund that is not needed (yard, refinery, factory, last power plant, an occupied
     /// garrison; with <paramref name="keepProduction"/> also the barracks and any producer). False when there is none.</summary>
-    internal bool SellOne(RecruitKnowledge k, ICommandSink sink, RecruitFaction faction, bool keepProduction)
+    internal bool SellOne(RecruitKnowledge k, ICommandSink sink, RecruitFaction faction, bool keepProduction, bool defencesOnly = false)
     {
         SimRules rules = k.Rules;
         int powerPlants = 0;
@@ -199,6 +213,7 @@ internal sealed class EconomyRescue
             if (entering && bt.Entrance != TunnelSize.None) continue;   // s23 D-235 (B3): units still walk to a hatch; selling it strands them (d13: 10 conscripts, 10 000 ticks)
             if (bt.SuperweaponChargeTicks > 0 || k.IsHeld(b)) continue;   // S67 (D-419): never sell a superweapon or a building the mission script owns
             if (bt.Id == faction.YardId || bt.Id == faction.RefineryId || bt.Id == faction.FactoryId || bt.Wall || bt.Gate) continue;
+            if (defencesOnly && bt.PrimaryWeapon < 0) continue;
             if (keepProduction && (bt.Produces != null || bt.Id == faction.BarracksId || bt.PrimaryWeapon >= 0)) continue;
             if (bt.Power > 0 && powerPlants <= 1) continue;
             if (!KeepsPower(k.Hud.PowerOut, k.Hud.PowerUse, bt.Power)) continue;   // M13-39: a sale must not push the base into low power

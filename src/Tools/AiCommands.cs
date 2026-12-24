@@ -21,7 +21,7 @@ public static class AiCommands
 {
     private const int DefaultTier = 2;
     private const string Usage =
-        "usage: ai match --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seeds 8] [--ticks 30000] [--size 64] [--out file.md] [--record-dir dir] [--flat 1] [--starts alt|slot|swap] [--start economy|army] [--first 1] [--faction-a authority|directorate|left_behind|expedition] [--faction-b ...] [--layout 1|2] [--biome rust_belt|glass_coast|mountains|ash_plains] [--income 1] [--mopup on|off] [--ledger 1] [--trace N --game G [--econ 1]]\n" +
+        "usage: ai match --a <aiId>[:<tier>] --b <aiId>[:<tier>] [--seeds 8] [--ticks 30000] [--size 64] [--out file.md] [--record-dir dir] [--flat 1] [--starts alt|slot|swap] [--start economy|army] [--first 1] [--faction-a authority|directorate|left_behind|expedition] [--faction-b ...] [--layout 1|2] [--biome rust_belt|glass_coast|mountains|ash_plains] [--income 1] [--mopup on|off] [--ledger 1] [--frozen 6000] [--trace N --game G [--econ 1]]\n" +
         "         --layout / --biome (M12-12) build the map with the biome generator (size 64 = small, 96 = medium, else large) instead of the synthetic map; layout 2 is the zoned layout, no flag = unchanged. --income prints harvested credits at 3/5/10 min.\n" +
         "         example (M7-10): ai match --a tiered:2 --b tiered:2 --faction-a expedition --faction-b authority --size 96 --seeds 4   (an Expedition side gets ocean north+south edges; 96 = medium)\n" +
         "       ai matrix --ai <aiId> [--faction authority|directorate] [--tiers 1-5] [--seeds 4] [--ticks 30000] [--size 64] [--layout 1|2] [--out file.md]\n" +
@@ -33,7 +33,7 @@ public static class AiCommands
         "         (s32) a mirror game, both AIs on one random stream: prints the first tick at which player 0 is no longer the 180-degree image of player 1\n" +
         "  <tier> is 1..5 or recruit|regular|veteran|elite|commissar (default regular). Seeds are first..first+N-1 (first defaults to 1).";
 
-    private static readonly string[] MatchOptions = ["a", "b", "seeds", "ticks", "size", "out", "record-dir", "flat", "starts", "start", "first", "faction-a", "faction-b", "trace", "game", "extras", "layout", "biome", "income", "gaps", "mopup", "ledger", "econ", "handicap-a", "handicap-b"];
+    private static readonly string[] MatchOptions = ["a", "b", "seeds", "ticks", "size", "out", "record-dir", "flat", "starts", "start", "first", "faction-a", "faction-b", "trace", "game", "extras", "layout", "biome", "income", "gaps", "mopup", "ledger", "econ", "frozen", "handicap-a", "handicap-b"];
     private static readonly string[] TimelineOptions = ["a", "b", "seed", "ticks", "size", "swap", "trace", "dump", "faction-a", "faction-b", "layout", "biome"];
     private static readonly string[] MirrorOptions = ["a", "seed", "ticks", "size", "faction", "layout", "biome", "show"];
     private static readonly string[] DuelsOptions = ["units", "a", "b", "budget", "seeds", "ticks", "out", "shard", "mirror"];
@@ -105,6 +105,9 @@ public static class AiCommands
         _ledger = null;   // S23: per-type made/lost (created on the first game)
         _ledgerOn = flags.ContainsKey("ledger");
         _econ = flags.ContainsKey("econ");   // S23 (M13-23): with --trace, an economy line per side (EconDiag)
+        // S73: --frozen N reports games where nothing was bought, built or lost for N ticks or more
+        if (!Int(flags, "frozen", 0, out _frozenTicks)) return UsageError("--frozen must be a non-negative integer");
+        _frozenDraws = 0;
         _extraSum = new long[2, 4];
         var clock = Stopwatch.StartNew();
         MatchTally tally;
@@ -118,6 +121,7 @@ public static class AiCommands
 
         string table = MatchTable(a!, b!, tally, seeds, ticks, size, choice);
         Console.WriteLine(table);
+        if (_frozenTicks > 0) Console.WriteLine($"frozen: {_frozenDraws} of {tally.Draws} draws (nothing bought or lost for the last {_frozenTicks} ticks or more)");
         if (_extras)
             for (int side = 0; side < 2; side++)
                 Console.WriteLine($"Left Behind extras, side {(side == 0 ? "A" : "B")}: games with a Hauler {_extraSum[side, 0]}/{tally.Games}, salvage orders {_extraSum[side, 1]}, ash drained from wrecks {_extraSum[side, 2]}, Second Drift orders {_extraSum[side, 3]}");
@@ -1004,10 +1008,12 @@ public static class AiCommands
                 var shipMarks = new int[2, 3];             // M7-14: shipment credits paid by 3/5/10 min
                 bool expo = a.Faction == Faction.Expedition || b.Faction == Faction.Expedition;
                 var gapCount = new int[2];
-                if (trace is not null || lbx is not null || expo || _income || _ledgerOn || _gapsOn)
+                StallWatch? stall = _frozenTicks > 0 ? new StallWatch() : null;
+                if (trace is not null || lbx is not null || expo || _income || _ledgerOn || _gapsOn || stall is not null)
                     obs = (sim, x, y, sa, sb) =>
                     {
                         endSim = sim;
+                        stall?.Observe(sim);
                         _ledger?.Observe(sim, p => p == sa ? 0 : 1);
                         trace?.Observe(sim, x, y, sa, sb); lbx?.Observe(sim, x, y, sa, sb);
                         for (int q = 0; q < 2; q++)
@@ -1075,6 +1081,17 @@ public static class AiCommands
                     if (start == AiStartMode.Economy)
                         Console.WriteLine($"    A: {Stats(r.StatsA)} | B: {Stats(r.StatsB)}");
                     if (_gapsOn) Console.WriteLine($"    gaps at 12000 (1-wide passable cells between own buildings): A {gapCount[0]} | B {gapCount[1]}");
+                    if (stall is not null && endSim is not null)
+                    {
+                        bool frozen = r.Winner == -1 && stall.Quiet(endSim.Tick) >= _frozenTicks;
+                        if (frozen) _frozenDraws++;
+                        if (stall.Longest >= _frozenTicks || frozen)
+                        {
+                            Console.WriteLine($"    stall: longest quiet {stall.Longest} ticks from t{stall.LongestFrom}{(frozen ? $", FROZEN since t{endSim.Tick - stall.Quiet(endSim.Tick)}" : "")}");
+                            for (int q = 0; q < 2; q++) Console.WriteLine($"      {(q == 0 ? "A" : "B")} now: {EconDiag.Line(endSim, w.Rules, (byte)(q == 0 ? slotOfA : 1 - slotOfA), endSim.Setup.Map.StartPositions[0])}");
+                            for (int q = 0; q < 2; q++) Console.WriteLine($"      {(q == 0 ? "A" : "B")} now: {EconDiag.Where(endSim, w.Rules, (byte)(q == 0 ? slotOfA : 1 - slotOfA))}");
+                        }
+                    }
                     // M-28 (s66): opt-in end-of-game state hash, to prove a sim speed-up changes nothing
                     if (endSim is not null && Environment.GetEnvironmentVariable("RTS_MATCH_HASH") == "1")
                         Console.WriteLine($"    end state: tick {endSim.Tick} hash 0x{endSim.ComputeStateHash():x16}");
@@ -1114,6 +1131,33 @@ public static class AiCommands
                 if (!any[y * mw + x] && ((own[(y - 1) * mw + x] && own[(y + 1) * mw + x]) || (own[y * mw + x - 1] && own[y * mw + x + 1]))) n++;
         return n;
     }
+    private static int _frozenTicks, _frozenDraws;
+
+    /// <summary>S73: the longest time with the same set of living units and structures (nothing bought, built, sold or lost).</summary>
+    private sealed class StallWatch
+    {
+        private const int Every = 100;
+        private long _sig;
+        private int _since;
+        public int Longest { get; private set; }
+        public int LongestFrom { get; private set; }
+        public int Quiet(int tick) => tick - _since;
+
+        public void Observe(Simulation sim)
+        {
+            if (sim.Tick % Every != 0) return;
+            long sig = 17;
+            for (int i = 1; i < sim.Units.Capacity; i++)
+                if (sim.Units.Slots.IsIndexAlive(i)) sig = sig * 31 + (i * 4 + 1) * 1009L + sim.Units.Slots.GenerationOf(i);
+            for (int i = 1; i < sim.Infantry.Capacity; i++)
+                if (sim.Infantry.Slots.IsIndexAlive(i)) sig = sig * 31 + (i * 4 + 2) * 1009L + sim.Infantry.Slots.GenerationOf(i);
+            for (int i = 1; i < sim.Buildings.Capacity; i++)
+                if (sim.Buildings.Slots.IsIndexAlive(i)) sig = sig * 31 + (i * 4 + 3) * 1009L + sim.Buildings.Slots.GenerationOf(i);
+            if (sig != _sig) { _sig = sig; _since = sim.Tick; }
+            else if (sim.Tick - _since > Longest) { Longest = sim.Tick - _since; LongestFrom = _since; }
+        }
+    }
+
     private static UnitLedger? _ledger;
     private static long[,] _extraSum = new long[2, 4];
 
