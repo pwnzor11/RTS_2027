@@ -18,9 +18,9 @@
 #                           4, 5, 8, 10, 12 by tier; the shipped tier tables set these same numbers). Higher = builds earlier.
 #   build_repertoire        structure ids in build order (recruit: its fixed order; empty = the faction's built-in order)
 # s44 (A-02, AI-05) KEYS NOT SET BY ANY SHIPPED TIER OR FACTION: each is read by the AI code and kept as a tuning lever (tests and `ai match` use them); the
-#   shipped data leaves them at their defaults, so setting one is the only thing that changes play: retreat_ratio_pct, unit_reserve (s72: two Zoned tables set it), grow_bags (follows
+#   shipped data leaves them at their defaults, so setting one is the only thing that changes play: retreat_ratio_pct, unit_reserve (s72, s73: matchup tables set it), grow_bags (follows
 #   respond_to_attacks), wave_reinforce_ticks, wave_search, army_before_tech, army_before_adapt, adapt_cash, adapt_max_production, tier2_gate_tick,
-#   bore_army, bore_gap_ticks, bore_dig_short, bore_sites, bore_min_cash, adapt_rich_max, infantry_bag, vehicle_bag, infantry_tier2, vehicle_tier2,
+#   bore_gap_ticks, bore_dig_short, adapt_rich_max, infantry_bag, vehicle_bag, infantry_tier2, vehicle_tier2,
 #   vehicle_tier3, roster_infantry, roster_vehicles (s70: the roster_mix lists), siege_commit_ratio, aa_needs_air, retreat_floor_pct, mopup_hunt. retreat_health_pct = 0 on every shipped tier: the health retreat
 #   is off (only the Expedition keeps its built-in 40 percent floor). `harass` does nothing for Left Behind (it has no raiding party, so no
 #   harass_min_army either). A malformed file is an error, never ignored: the loader raises a RulesException naming this file and the key.

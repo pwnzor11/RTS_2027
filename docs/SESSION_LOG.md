@@ -1182,3 +1182,12 @@ Checks: AI data and table tests; Windows CI; docs/balance/s72_zoned.md.
 **Decisions:** D-449, D-450 (the owner accepted it). **Questions:** none open.
 **Problems / notes:** a 32-game screen read 58 % and 256 fresh games 70 %; confirm every pick on new seeds.
 **Next session should:** HANDOFF "Start here".
+
+## Session 73 · 2026-12-24 → 2026-12-25 (the AI uses everything; leftovers closed)
+**Outcome:** M23 done, all of the owner's list. The AI of skirmish and LAN tiers 2-5 builds and uses the 17 units and 13 structures it never touched (engineers, transports, scouts, clean-up trucks, Tow, Divers, Bore; Seismograph, Searchlight, coast
+guns and so on). Mountains and Ash Plains at tiers 4-5 are contests again (the Expedition lost 83-100 % there). AI sides no longer freeze with or without money. Expedition 1, 6 and 12 land the Command Ship after 3:00; Left Behind 11's walk home; attack
+waves of missions get their own zones; four menu fixes looked at in the running game; 14 new radio lines. PR #167.
+Checks: full suites on the cluster and Windows CI; campaign walks of tiers 1-3 all won; balance table docs/balance/s73_session.md.
+**Decisions:** D-451 to D-455. **Questions:** Q-s73-1 (Directorate v Expedition draws), Q-s73-2 (assumed values).
+**Problems / notes:** two projects using the cluster swapped files through one temp name in kjob.py (fixed); a hand-copied archive was corrupt (one run thrown away).
+**Next session should:** HANDOFF "Start here".
