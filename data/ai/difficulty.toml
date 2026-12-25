@@ -848,6 +848,7 @@ extra_structures = ["exp_geophone"]  # s71 M22
 extra_structures = ["exp_geophone"]  # s71 M22
 
 [matchup.layout1.expedition.directorate.tier4]
+unit_reserve = 300  # (tune) S73 D-453
 roster_vehicles = ["exp_glide_tank", "exp_barrage_lander", "exp_canister_skiff", "exp_breacher"]  # s71 M22
 vehicle_tier3 = ["exp_barrage_lander", "exp_breacher"]  # s71 M22
 extra_structures = ["exp_geophone"]  # s71 M22
@@ -879,6 +880,7 @@ unit_reserve = 300  # (tune) S73 D-453
 vehicle_tier3 = ["exp_barrage_lander", "exp_breacher"]  # s71 M22
 
 [matchup.layout1.expedition.authority.tier4]
+unit_reserve = 300  # (tune) S73 D-453
 roster_vehicles = ["exp_glide_tank", "exp_barrage_lander", "exp_canister_skiff", "exp_breacher"]  # s71 M22
 vehicle_tier3 = ["exp_barrage_lander", "exp_breacher"]  # s71 M22
 
@@ -903,6 +905,7 @@ roster_vehicles = ["exp_glide_tank", "exp_barrage_lander", "exp_canister_skiff",
 vehicle_tier3 = ["exp_barrage_lander", "exp_breacher"]  # s71 M22
 
 [matchup.layout1.expedition.left_behind.tier5]
+unit_reserve = 300  # (tune) S73 D-453
 roster_vehicles = ["exp_glide_tank", "exp_barrage_lander", "exp_canister_skiff", "exp_breacher"]  # s71 M22
 vehicle_tier3 = ["exp_barrage_lander", "exp_breacher"]  # s71 M22
 
@@ -972,7 +975,7 @@ unit_reserve = 1000  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.expedition.authority.tier5]
-unit_reserve = 700  # (tune) S73 D-453
+unit_reserve = 720  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.expedition.directorate.tier5]
@@ -981,7 +984,7 @@ unit_reserve = 1000  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.expedition.left_behind.tier5]
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
-unit_reserve = 700  # (tune) S73 D-453
+unit_reserve = 740  # (tune) S73 D-453
 
 [matchup.layout1.mountains.expedition.authority.tier3]
 unit_reserve = 800  # (tune) S73 D-453
@@ -1129,7 +1132,7 @@ unit_reserve = 500  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout2.mountains.expedition.left_behind.tier4]
-unit_reserve = 750  # (tune) S73 D-453
+unit_reserve = 690  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout2.mountains.expedition.authority.tier5]
@@ -1153,7 +1156,7 @@ unit_reserve = 250  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout2.ash_plains.expedition.left_behind.tier4]
-unit_reserve = 1000  # (tune) S73 D-453
+unit_reserve = 900  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout2.ash_plains.expedition.authority.tier5]
