@@ -50,6 +50,10 @@ rect = [22, 12, 36, 24]
 [zones.pen]
 rect = [49, 11, 56, 16]
 
+# S73: where the freed gather, on the camp side of the pen (the centre is the spot).
+[zones.gather]
+rect = [44, 13, 46, 15]
+
 [zones.base]
 rect = [57, 10, 72, 20]
 

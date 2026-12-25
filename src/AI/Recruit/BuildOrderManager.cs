@@ -210,7 +210,7 @@ internal sealed class BuildOrderManager
         }
 
         int next = NextType(k);
-        if (HoldExcept != int.MinValue && next != HoldExcept) next = HoldExcept >= 0 && k.BuildingCount[HoldExcept] + _queued[HoldExcept] == 0 ? HoldExcept : -1;
+        if (HoldExcept != int.MinValue && next != HoldExcept && !HarvesterOutOfReach(k, next)) next = HoldExcept >= 0 && k.BuildingCount[HoldExcept] + _queued[HoldExcept] == 0 ? HoldExcept : -1;
         // SUP-5: a supply structure that cannot start yet (the lane is busy) does not hold units back: it is cheap, and a tier gate under way is reserved already
         PendingCost = (next < 0 || (next == _supplyPick && laneBusy) ? 0 : rules.Buildings[next].Cost) + inProgress + OrderReserve;   // S24: the order reserve stays untouched by units and research
         if (laneBusy || next < 0) return;
@@ -218,6 +218,25 @@ internal sealed class BuildOrderManager
         if (!k.Buildable(bt.Category, next)) return;
         if (OrderReserve > 0 && HoldExcept == int.MinValue && k.Hud.Cash + k.Hud.Stored < bt.Cost + OrderReserve) return;   // S24 Reserve (the rescue's refinery is exempt)
         sink.Build(bt.Category, next);
+    }
+
+    /// <summary>S73 (M23-03b): true when the rescue's hold must not stop this structure. A side with no harvester that cannot buy one (the
+    /// supply cap, for one) would otherwise wait for it for ever: with the price already in hand normal play goes on, and short of it the supply
+    /// structure that makes room (or the power it needs) is still built.</summary>
+    private bool HarvesterOutOfReach(RecruitKnowledge k, int next)
+    {
+        if (k.Harvesters.Count > 0) return false;
+        if (HoldExcept >= 0 && k.BuildingCount[HoldExcept] + _queued[HoldExcept] == 0) return false;   // the refinery comes first
+        foreach (BuildOption o in k.Hud.Options)
+        {
+            if (o.Category != ProductionCategory.Vehicle || k.Rules.Vehicles[o.TypeIndex].HarvestCapacity <= 0) continue;
+            bool queued = false;
+            foreach (QueueItemView it in k.Queue(ProductionCategory.Vehicle).Items) queued |= it.TypeIndex == o.TypeIndex;
+            bool blocked = EconomyRescue.SupplyBlocks(k, o.TypeIndex);
+            if (queued ? !blocked : o.Blocked == QueueBlockReason.None) return false;   // it is on its way, or can be bought now
+            return k.Hud.Cash + k.Hud.Stored >= o.Cost || blocked && next >= 0 && (next == _supplyPick || next == _powerType);
+        }
+        return false;
     }
 
     /// <summary>The structure to start next, or -1: the first unmet and buildable order step, with a power plant first when

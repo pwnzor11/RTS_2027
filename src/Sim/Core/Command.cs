@@ -28,7 +28,7 @@ public enum CommandKind : byte
     /// <summary>S19 D-205 (FAD-05): fire at a ground cell. Subject = a vehicle or soldier (Arg low byte = its <see cref="ActorKind"/>),
     /// Cell = the aim point. The unit closes to weapon range and fires at the cell until given another order (the classic force-fire);
     /// it is how a Decon Truck cleans bare hot ground. Refused for an anti-air-only weapon, an unarmed unit or an off-map cell.
-    /// Never sent by the AI.</summary>
+    /// The AI sends it for its Decon and Foam Trucks only (S73).</summary>
     AttackGround = 26,
     /// <summary>S19 D-205 (M13-15): Shift+right-click. Subject = a vehicle or soldier (Arg low byte = its <see cref="ActorKind"/>), Cell = the
     /// waypoint, Arg bit 8 set = it is an attack-move (clear = a plain move). An idle unit starts it at once; a busy one appends it to its

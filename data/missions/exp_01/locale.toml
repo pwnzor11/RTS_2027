@@ -1,6 +1,13 @@
 # Expedition 01 "First Landing" locale. Speaker: Commissioner Imelda Strand (leader_exp_strand), who sets the Commander's objectives by telex.
 "e1.start" = "The Command Ship is in the shallows. Deploy it on the beach."
 "e1.radio.start" = "Commander, this is Commissioner Strand. We would be grateful if you would put the flagship ashore. Deploy it on the beach."
+"e1.landing.remind" = "The Command Ship is still at sea."
+"e1.radio.remind" = "Commander, the flagship is still at sea. Please put her ashore."
+"e1.landing.last" = "The landing window is closing. Deploy the Command Ship on the beach."
+"e1.radio.last" = "Commander, the window is closing. If the flagship is not ashore shortly, her captain will take her in."
+"e1.landing.auto" = "The landing window has closed. The Command Ship is going ashore."
+"e1.radio.auto" = "We can wait no longer, Commander. Her captain is taking the flagship in."
+"e1.landing.blocked" = "The landing place is blocked. Clear the beach."
 "e1.landed" = "Landing Depot established. The first shipment is coming in."
 "e1.radio.landed" = "The depot is down, Commander. The first shipment is on its way in. Please raise the beachhead."
 "e1.ship1" = "First shipment landing on the beach."
@@ -26,6 +33,7 @@
 "e1.obj.build" = "Raise the beachhead: a Pile House, a Billet and a Seawall Emplacement"
 "e1.obj.hold" = "Hold the beachhead until the Authority response is beaten"
 "e1.obj.craft" = "Bring both shipments in without losing a Landing Craft"
+"e1.timer.landing" = "Landing window"
 "e1.timer.ship2" = "Second shipment"
 
 [voice]
@@ -38,3 +46,6 @@
 "e1.radio.wave1" = "voice/leader_exp_strand/e1.radio.wave1.ogg"
 "e1.radio.wave2" = "voice/leader_exp_strand/e1.radio.wave2.ogg"
 "e1.radio.wave3" = "voice/leader_exp_strand/e1.radio.wave3.ogg"
+"e1.radio.remind" = "voice/leader_exp_strand/e1.radio.remind.ogg"
+"e1.radio.last" = "voice/leader_exp_strand/e1.radio.last.ogg"
+"e1.radio.auto" = "voice/leader_exp_strand/e1.radio.auto.ogg"

@@ -1,26 +1,39 @@
-# Handoff: Session 73 — the owner's checks, then the release candidate and 1.0.0
-Last commit: `docs: Session 72 wrap-up` (its PR follows #165). Laptop folder: `git checkout main; git pull`.
-Where things stand: all twelve new types are in (D-440, D-443), the ore fields are drawn as part of the ground (D-447), and the AI pairings of tiers 2-5 are in the 35-65 % band on both map styles: Classic (docs/balance/s71_session.md)
-and Zoned (docs/balance/s72_zoned.md).
+# Handoff: Session 74 — the owner's play-test, then the release candidate and 1.0.0
+Last commit: `docs: Session 73 handoff` (in PR #167). Laptop folder: `git checkout main; git pull`.
+Where things stand: the AI uses every unit and structure that has a job in a skirmish (D-452), tiers 4-5 on Mountains and Ash Plains are contests again (D-453), an AI side no longer freezes (D-454), the mission and menu leftovers of session 67 are done
+(D-455). Balance table: docs/balance/s73_session.md.
 **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main.
 
-## Start here (session 73; shown to the user as the plan; nothing starts until they say go)
-**Nothing to ask first:** the owner accepted everything of sessions 71 and 72 (D-448, D-450). Start by asking what the play-test turned up.
-0. Owner: play the eight types and look at the ore fields (USER_CHECKS session 71).
+## Start here (session 74; shown to the user as the plan; nothing starts until they say go)
+**Ask first:** Q-s73-1 (Directorate v Expedition draws: leave it, or switch on `finish_beaten`) and Q-s73-2 (keep the assumed values of D-452 to D-455), then what the play-test turned up.
+0. Owner: play a skirmish at Veteran or Elite and look at what the AI builds (USER_CHECKS session 73).
 1. Owner tags the release candidate: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
-2. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-72.
+2. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-73.
 3. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`). Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
-4. Leftovers by choice: M20-07 AI engineers and transports; tiers 4-5 on Mountains and Ash Plains; Directorate v Expedition draws (30-40 %); the s67 leftovers (#69, lb_11b walk home, #41 for exp_01 / exp_06, #58, PT-101, PT-102, PT-112).
+4. Leftovers by choice: single maps that are not even (docs/balance/s73_session.md §2: every row is in the band only as the mean of its maps); Directorate 3 beats its own tier 2 in only 46 % of AI games; the campaign walk script does not win 36 of the 96 tier 4-5 walks (measured only, D-420); #58 (one seed that draws).
 
 ## Half-finished work
-- None. All cluster jobs of sessions 71 and 72 are finished and in the balance reports.
+- None. All cluster jobs of session 73 are finished and in the balance report.
 
 ## Waiting on the user
-- The release-candidate tag; the owner checks above.
-- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s71, docs-s71-answers, integ-s72, docs-s72-wrap, integ-s67w2 to w4, docs-s69-answers, docs-s66-tag, wp/s67-voice, wp/s65-tut, exp/s66-a11k.
+- Q-s73-1 and Q-s73-2; the release-candidate tag; the owner checks above.
+- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s73, docs-s71-answers, docs-s72-wrap, integ-s67w2 to w4, docs-s69-answers, docs-s66-tag, wp/s67-voice, wp/s65-tut, exp/s66-a11k.
 - Cluster: huntsman has been off the network since 2026-12-20: check its power brick and fan. queen stays cordoned for Tdarr.
+- Laptop folder k3s-cluster: `claude/kjob.py` was changed in session 73 (see below); `claude/rts/s73/voice/nomodem-nrf46/` and `voice73.tgz` there are stray copies and can be deleted.
 
 ## How to run this session
+- Session 73 lessons:
+  - **Count what is built before tuning what is bought:** `Tools ai match --ledger` now counts structures too; a count over the old games found 17 units and 13 structures no AI had ever built.
+  - **A frozen winner looks like a balance problem:** a side with 28 000 credits bought nothing for 44 000 ticks because it was over its supply cap and the build order waited for a harvester. Trace one drawn game (`--frozen N`) before changing numbers.
+  - **"Undecided at 30 000 ticks" is not a draw:** most of those games finish by 60 000. Quote both.
+  - **Ships are wasted on strips of sea:** the Expedition lost 83-100 % at tiers 4-5 on Mountains and Ash Plains because a third of its money went into a navy.
+  - **The Left Behind answers to an early `army_cap`, hardly to `unit_reserve`;** the other factions the other way round, but on Ash Plains the reserve is a cliff too (20 credits moved one row from 6 to 76 %). Biome tables beat layout tables.
+  - **An AI feature must not draw from the shared random numbers when it is off,** or every old game changes. Prove it: keys off, same games as main.
+  - **Tests that wait for the AI to do something must look through several seeds** (`SupportHarness.ShowsUp`), or the next balance change breaks them.
+  - **A new `[regular]` key reaches the campaign too:** put skirmish-only behaviour behind the skirmish / LAN check.
+  - **Two projects share the cluster:** `kjob.py put/fetch` used one temp name and swapped files between them; it now uses a new name per call. Compare md5 after a copy, and never type a base64 blob by hand.
+  - **The real game runs in the cloud box** (Xvfb, a throwaway worktree with the LFS pointer files removed from its output folder). Focus the window with `xdotool windowfocus` and hold each key and click for about 0.35 s.
+  - Scripts: laptop folder k3s-cluster `claude/rts/s73/` (sub.sh, dtl.py tally per map style, late.py, never.py, dtrace.py).
 - Session 72 lessons:
   - **Try `unit_reserve` before `army_cap`:** the reserve is a slope (500 to 2500 credits), the cap a cliff (18 to 22 units) that also makes stalemates.
   - **Screen on 64 games, confirm the pick on 256 fresh seeds:** one pick of five did not survive that.
@@ -37,48 +50,5 @@ and Zoned (docs/balance/s72_zoned.md).
     cloud box's 8 GB, so use a throwaway worktree with most unit sprites deleted from its output folder.
   - **A texel may read only the 3x3 cells around it** (`CellGrid.RepaintSet`), or mining leaves stale edges; TerrainFieldTests proves it.
   - New detector or gun that needs water, power or set-up: see `SpecialistManager` and D-444.
-- Session 70 lessons:
-  - **Measure every tier, not only 3-5:** tier 1 had been out of the band since it was built, and no table showed it.
-  - **A new unit is a counter, so give it to the AI per enemy:** the same unit helped one pairing by 10 points and hurt another by 12. Unit lists work in `[matchup...]` tables and their `.tierN` subtables.
-  - **`army_cap` has a cliff:** 22 units 72 %, 18 units 39 %. Use it for rows that are far out, never to polish.
-  - **Two counters can cancel:** Pike Crews kill Flail Crawlers; screen the units together before shipping.
-  - **Pause the series before a build:** series pods that wait for the build hold its slots (`par.sh <job> 0`). A `--cpu 800m` build gets in; a 2-CPU one waits for ever.
-  - **Check the size of an uploaded file:** one `kjob.py put` left a 143-byte patch as 9 MB of padding on the share, and its pods failed on every retry.
-  - `rts/s70/cutrow.py` adds a skip line to a running job; `tab.py` and `md.py` print the tables.
-  - Adding a unit row shifts the type indices: three pinned hashes move (Game SkirmishDefaultHash and MissionAiMove, Scripting MissionBotAi, AI WaveCommit). Prove it by putting the old data/rules back once.
-  - **LFS art can be pushed from the cloud box now** (`git push` uploaded sprites and pictures); the bundle route through the laptop is not needed.
-  - New unit checklist: rules, sounds, Archive, sprites (tools/art), booklet hero, techs that list types, mission rewards, README counts, roster tests, duel fixtures, AI lists.
-- Session 69 lessons:
-  - **Put settings back one at a time.** Nine variants that each returned one tier-4/5 setting to its tier-3 value (`mkk.py`) named the cause in one 30-minute screen; s66 had tried one lever.
-  - **8-24 games are not a measurement:** Left Behind v Expedition read 65 % on 24 games and 77 % on 64. Use 64 to choose, 256 to report.
-  - **Run one game of a new build by hand before submitting a list.** Two submissions did nothing: the runner looked for the build in another folder, and Tools finds `data/mapgen` beside its own
-    program but `data/ai` from the working folder. Identical results for different variants mean the variant was not read.
-  - **`Tools ai match` gives the same games on the cloud box and on both cluster architectures**, so small screens run here (16 Left Behind mirror games a minute on 2 cores) while the cluster does long rows.
-  - Experiment builds without a commit: `x69.sh` runs any Tools folder put in `/work/bin/rts/s69exp/` (with a `data` link).
-  - `kjob.py submit ... --priority screen` (new) takes the next free slot before other batch pods and never evicts one: small screens pass a long series.
-  - The jobs keep running when the laptop is offline; only the results wait.
-  - Matchup tier tables accept `army_cap` / `army_cap_until_tick`; the lever is steep (1 200 ticks more moved a row by 17-37 points).
-- Session 68 lessons:
-  - **"Fixed" in an audit table can mean "text reworded":** ROSTER-AD-01 closed the slow Interceptor by dropping the word "fast". Check the data, not the status column.
-  - **The AI holds its own profile:** a change to `AiDriver`'s profile reaches the AI only through `RecruitAi.Start`. Compare two builds game by game: 15 of 24
-    identical games showed the new key did nothing.
-  - **A share of purchases is not a share of money:** 30 % of the buys at 3x the price took half the credits. `roster_mix` counts credits.
-  - **A unit's numbers live in missions too:** a tougher Great Dirigible lost exp_11 at tiers 1-3, a fast Interceptor lost exp_09. Run the walks after every unit change.
-  - Without the cluster: size-96 games run at about 4 a minute on the 2-core cloud box; full suites take about 50 minutes with games running beside them.
-  - Lessons of sessions 4-60 are in docs/archive/HANDOFF_LESSONS_s4-s60.md.
-- Session 67 lessons:
-  - **Verify a playtest report before fixing it:** 13 of 161 items were wrong or not reproducible; ten Haiku helpers with the rig took ~1 h.
-  - **Walks must play with the AI on:** without it, 15 missions "won" that a player could not; with it, every number change must be re-walked.
-  - **Walk results are timing-sensitive:** a 19 v 20 tick re-order period flipped drill_raid; lb_12 flipped on an unrelated engine fix. Retune
-    with margin (win well inside the limit) and check by nudging the walk's re-order period (e.g. 97/99/101) — the verdict must not change.
-  - **A "tests v game" difference is usually different input:** prove it with a per-tick state-hash parity test before suspecting the harness
-    (tests/Game.Tests/S67/WalkGamePathParityTests.cs).
-  - **Run full suites on the cluster, not on the 2-core cloud box:** one job, one test project per index (claude/rts/s67/tst67.sh), ~40 min;
-    the whole AI-on walk table is ~4 min as 60 indices. Never `pkill -f` a pattern helpers also use.
-  - **A data wave can break tests far away:** the voice wave broke 40 mission tests that asserted "text only"; a tier-5 pass broke two tier-5
-    "wins" tests; check `grep` for assertions on the thing you change before a wave lands.
-  - **Golden hashes:** re-pin only after reverting each suspected cause once (s67 did this three times: D-419/PT-46, PT-72/PT-121, wave 3).
-  - **Plain per-tier tables hide from a `Pick(` regex:** the first tier-5 pass missed nine `{a,b,c,d,e}` tables.
-  - The Field Manual builds in the cloud box: `git lfs pull --include "art/booklet/**"` works through the proxy; Playwright Chromium is there.
-  - Read GitHub Actions logs in the built-in browser (`/commit/<sha>/checks/<job>/logs`), and open PRs with `gh api .../pulls` (no GraphQL).
+- Lessons of sessions 67-70: docs/archive/HANDOFF_LESSONS_s67-s70.md.
 - Lessons of sessions 63-66: docs/archive/HANDOFF_LESSONS_s63-s66.md; of sessions 61-62: docs/archive/HANDOFF_LESSONS_s61-s62.md.

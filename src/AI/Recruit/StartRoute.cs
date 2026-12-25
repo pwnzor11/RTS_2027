@@ -14,8 +14,9 @@ internal static class StartRoute
 {
     private const int SameStopCells = 8;
 
-    /// <summary>Builds the route for an AI that started at <see cref="AiContext.StartCell"/>.</summary>
-    public static List<CellCoord> For(AiContext ctx, bool centreSecond = true)
+    /// <summary>Builds the route for an AI that started at <see cref="AiContext.StartCell"/>. With <paramref name="draw"/> false no random number is drawn for equally
+    /// near starts (S73: the support crews ask for a route of their own, and an extra draw would change every 3-4 player game).</summary>
+    public static List<CellCoord> For(AiContext ctx, bool centreSecond = true, bool draw = true)
     {
         int w = ctx.MapWidth, h = ctx.MapHeight, sx = ctx.StartCell.X, sy = ctx.StartCell.Y;
         var route = new List<CellCoord>();
@@ -33,7 +34,7 @@ internal static class StartRoute
             bool tie = false;
             for (int a = 0; a < others.Count; a++)
                 for (int b = a + 1; b < others.Count; b++) tie |= others[a].D == others[b].D;
-            if (tie) for (int a = 0; a < others.Count; a++) others[a] = (others[a].D, ctx.Rng.Next(1024), others[a].I);
+            if (tie) for (int a = 0; a < others.Count; a++) others[a] = (others[a].D, draw ? ctx.Rng.Next(1024) : (others[a].I * 7 + own * 13) % 11, others[a].I);
             others.Sort();   // (distance, seeded tie, map index): a total order, deterministic
             foreach (var (_, _, i) in others) Add(route, starts[i]);
         }

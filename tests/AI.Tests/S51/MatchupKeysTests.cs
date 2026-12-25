@@ -130,7 +130,10 @@ public class MatchupKeysTests
         // S70 (D-441): ten more tables carry the pilot four's unit lists and the tier 1-4 army caps; the Left Behind tables gained tier rows.
         // plus six Ash Plains / Mountains tables with one tier-scoped army cap each.
         // S71 (D-446): tier rows for the eight new types in existing tables, and the Expedition v Left Behind tables gained their first.
-        Assert.Equal(42, keys.Matchups.Count);
+        // S73 (D-453): the Expedition without a fleet on Mountains and Ash Plains against the three other factions, on both layouts (12 tables), and
+        // tier rows for the other factions there; more tier rows in existing tables.
+        Assert.Equal(59, keys.Matchups.Count);
+        Assert.Equal(12, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is Rts.Data.Biome.Mountains or Rts.Data.Biome.AshPlains && m.Tuning is { NavalMinTier: 0 }));
         Assert.Equal(6, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is null && m.Tuning is { NavalMinTier: 4 }));
         Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 2 }));   // the mirror
         Assert.Equal(3, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 4 }));   // v the Authority, and the layout-1 one v the Expedition

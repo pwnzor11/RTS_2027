@@ -37,6 +37,8 @@ public static class DifficultyLoader
         "supply_margin",
         // s68 (D-434): share of the unit credits spent on the whole combat roster
         "roster_mix",
+        // S73 (D-451): most percent of the unit credits spent on support crews
+        "support_crews",
     ];
 
     /// <summary>S15 lbknob: the profile keys a <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> table may override (numbers the AI reads at run time; the driver's
@@ -47,6 +49,7 @@ public static class DifficultyLoader
         "respond_to_attacks",   // M4-16 s38: Authority tiers 2+ do better without the defence-response code path
         "grow_bags",   // s40: tier-2/3 unit types without respond_to_attacks
         "roster_mix",   // s68 (D-434)
+        "support_crews",   // S73 (D-451)
         "wave_reinforce_ticks", "wave_search",   // s41 (M13-45)
         "build_repertoire",   // s62 (B-04): a faction's own fixed build order at one tier (ids of that faction; the shared tier's list is another faction's)
     ];
@@ -177,7 +180,8 @@ public static class DifficultyLoader
 
     /// <summary>s70 (M21-02): the unit-list keys a matchup tier subtable may set besides <see cref="OverrideKeys"/>.</summary>
     public static readonly IReadOnlyList<string> UnitListKeys = ["infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3", "roster_infantry", "roster_vehicles",
-        "extra_structures", "mobile_aa_max", "fleet_hunter_max", "field_gun_max"];   // s71 M22
+        "extra_structures", "mobile_aa_max", "fleet_hunter_max", "field_gun_max",   // s71 M22
+        "support_roles", "finish_beaten"];   // S73 (D-451)
 
     /// <summary>S64 (Q-s63-1 a): one <c>[matchup....&lt;enemy&gt;.tier&lt;N&gt;]</c> subtable: the <see cref="OverrideKeys"/> it names, with the
     /// same ranges and errors as a <c>[faction.&lt;id&gt;.tier&lt;N&gt;]</c> table; keys it does not name stay null. <paramref name="f"/> indexes <see cref="FactionIds"/>.</summary>
@@ -198,7 +202,7 @@ public static class DifficultyLoader
             VehicleTier3 = Ids(table, id, "vehicle_tier3", file, problems),
             RosterInfantry = Ids(table, id, "roster_infantry", file, problems), RosterVehicles = Ids(table, id, "roster_vehicles", file, problems),
             ExtraStructures = Ids(table, id, "extra_structures", file, problems), MobileAaMax = OptN(table, id, "mobile_aa_max", 0, 6, file, problems),   // s71
-            FleetHunterMax = OptN(table, id, "fleet_hunter_max", 0, 6, file, problems), FieldGunMax = OptN(table, id, "field_gun_max", 0, 6, file, problems),
+            FleetHunterMax = OptN(table, id, "fleet_hunter_max", 0, 6, file, problems), FieldGunMax = OptN(table, id, "field_gun_max", 0, 6, file, problems), SupportRoles = Ids(table, id, "support_roles", file, problems), FinishBeaten = OptN(table, id, "finish_beaten", 0, 1, file, problems),   // S73
         };
         var patch = new TierPatch(tier)
         {
@@ -213,7 +217,7 @@ public static class DifficultyLoader
             ArmyCapUntilTick = OptN(table, id, "army_cap_until_tick", 0, 10000000, file, problems),
             RespondToAttacks = OptN(table, id, "respond_to_attacks", 0, 1, file, problems),
             GrowBags = OptN(table, id, "grow_bags", -1, 1, file, problems),
-            RosterMix = OptN(table, id, "roster_mix", 0, 100, file, problems),
+            RosterMix = OptN(table, id, "roster_mix", 0, 100, file, problems), SupportCrews = OptN(table, id, "support_crews", 0, 50, file, problems),
             WaveReinforceTicks = OptN(table, id, "wave_reinforce_ticks", 0, 100000, file, problems),
             WaveSearch = OptN(table, id, "wave_search", 0, 1, file, problems),
             BuildRepertoire = order, Lists = lists.IsEmpty ? null : lists,
@@ -230,7 +234,8 @@ public static class DifficultyLoader
         "infantry_bag", "vehicle_bag", "infantry_tier2", "vehicle_tier2", "vehicle_tier3",   // s41 M13-42: unit lists
         "roster_infantry", "roster_vehicles",   // s70 M21-01: the roster_mix lists
         "naval_min_tier", "naval_cruisers", "naval_carriers", "naval_minelayers", "naval_return_pct",
-        "extra_structures", "mobile_aa_max", "fleet_hunter_max", "field_gun_max"];   // s71 M22: specialists
+        "extra_structures", "mobile_aa_max", "fleet_hunter_max", "field_gun_max",   // s71 M22: specialists
+        "support_roles", "finish_beaten"];   // S73 (D-451)
       // s44 M16-M-03: Expedition naval use
 
     /// <summary>S55 (M16-A-06): the <see cref="FactionTuning"/> keys present in <paramref name="t"/> (a <c>[faction.&lt;id&gt;]</c> or a matchup table), each null when missing
@@ -266,7 +271,7 @@ public static class DifficultyLoader
         ExtraStructures = Ids(t, id, "extra_structures", file, problems),
         MobileAaMax = OptN(t, id, "mobile_aa_max", 0, 6, file, problems),
         FleetHunterMax = OptN(t, id, "fleet_hunter_max", 0, 6, file, problems),
-        FieldGunMax = OptN(t, id, "field_gun_max", 0, 6, file, problems),
+        FieldGunMax = OptN(t, id, "field_gun_max", 0, 6, file, problems), SupportRoles = Ids(t, id, "support_roles", file, problems), FinishBeaten = OptN(t, id, "finish_beaten", 0, 1, file, problems),   // S73
     };
 
     private static FactionAiKeys ParseFactions(TomlTable root, string file, List<RulesProblem> problems, List<(int Faction, int Tier, TomlTable Table, string Id)> overrides)
@@ -343,6 +348,7 @@ public static class DifficultyLoader
             int? respond = Opt(table, id, "respond_to_attacks", 0, 1, b.RespondToAttacks ? 1 : 0, file, problems);
             int? grow = Opt(table, id, "grow_bags", -1, 1, b.GrowBags, file, problems);
             int? roster = Opt(table, id, "roster_mix", 0, 100, b.RosterMix, file, problems);   // s68
+            int? support = Opt(table, id, "support_crews", 0, 50, b.SupportCrews, file, problems);   // S73
             int? reinforce = Opt(table, id, "wave_reinforce_ticks", 0, 100000, b.WaveReinforceTicks, file, problems);   // s41
             int? search = Opt(table, id, "wave_search", 0, 1, b.WaveSearch ? 1 : 0, file, problems);   // s41
             IReadOnlyList<string>? order = Ids(table, id, "build_repertoire", file, problems);   // s62 (B-04)
@@ -355,7 +361,7 @@ public static class DifficultyLoader
             {
                 AttackThreshold = thr!.Value, AttackRatioPct = ratio!.Value, ExpansionTick = exp!.Value, HarvesterTarget = harv!.Value,
                 RetreatHealthPct = ret!.Value, RetreatRatioPct = rr!.Value, UnitReserve = res!.Value, ArmyCap = cap!.Value, ArmyCapUntilTick = capUntil!.Value,
-                RespondToAttacks = respond!.Value == 1, GrowBags = grow!.Value, RosterMix = roster!.Value,
+                RespondToAttacks = respond!.Value == 1, GrowBags = grow!.Value, RosterMix = roster!.Value, SupportCrews = support!.Value,
                 WaveReinforceTicks = reinforce!.Value, WaveSearch = search!.Value == 1,
                 BuildRepertoire = order ?? b.BuildRepertoire,
             };
@@ -403,6 +409,7 @@ public static class DifficultyLoader
         int? armyCapUntil = Opt(table, id, "army_cap_until_tick", 0, 10000000, 0, file, problems);
         int? growBags = Opt(table, id, "grow_bags", -1, 1, -1, file, problems);
         int? rosterMix = Opt(table, id, "roster_mix", 0, 100, 0, file, problems);   // s68
+        int? supportCrews = Opt(table, id, "support_crews", 0, 50, 0, file, problems);   // S73
         int? waveReinforce = Opt(table, id, "wave_reinforce_ticks", 0, 100000, 0, file, problems);   // s41
         int? waveSearch = Opt(table, id, "wave_search", 0, 1, 0, file, problems);   // s41
         int? supplyMargin = Opt(table, id, "supply_margin", 0, 100, 0, file, problems);   // s44 A-02
@@ -416,7 +423,7 @@ public static class DifficultyLoader
             ActiveScouting = scouting == 1, Harass = harass == 1, UseUpgrades = upgrades == 1, AdaptBuild = adapt == 1,
             HarvesterTarget = harvesters!.Value,
             AttackRatioPct = ratio!.Value, PredictedRetreat = predicted == 1, RetreatRatioPct = retreatRatio!.Value,
-            UnitReserve = reserve!.Value, ArmyCap = armyCap!.Value, ArmyCapUntilTick = armyCapUntil!.Value, GrowBags = growBags!.Value, RosterMix = rosterMix!.Value,
+            UnitReserve = reserve!.Value, ArmyCap = armyCap!.Value, ArmyCapUntilTick = armyCapUntil!.Value, GrowBags = growBags!.Value, RosterMix = rosterMix!.Value, SupportCrews = supportCrews!.Value,
             WaveReinforceTicks = waveReinforce!.Value, WaveSearch = waveSearch == 1, SupplyMargin = supplyMargin!.Value,
         };
     }

@@ -95,7 +95,7 @@ public sealed class SettingsScreen : IScreen
             new MenuItem(() => "About", () => _s.Screens.Push(new AboutScreen(_s))),
             new MenuItem(() => "Credits", () => _s.Screens.Push(new CreditsScreen(_s))),   // M10-20
             new MenuItem(() => "Back", Back),
-        });
+        }) { Scrolls = true };   // S73 PT-112b: the list scrolls at the same text size as the other menus
     }
 
     /// <summary>The text bar for a volume 0..100, for example <c>[##########----------]  50%</c>.</summary>

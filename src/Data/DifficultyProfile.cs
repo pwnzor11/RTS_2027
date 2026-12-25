@@ -132,13 +132,23 @@ public sealed record DifficultyProfile(
     /// <summary>S68: the roster mix in force (percent; 0 = off).</summary>
     public int RosterPct => RosterOn ? RosterMix : 0;
 
+    /// <summary>S73 (D-451) <c>support_crews</c>: most percent of the unit credits spent on support crews (engineers, transports, scouts ...; 0 = none). Like
+    /// <see cref="RosterMix"/> it acts only while <see cref="RosterOn"/>.</summary>
+    public int SupportCrews { get; init; }
+
+    /// <summary>S73: the support share in force (percent; 0 = off).</summary>
+    public int SupportPct => RosterOn ? SupportCrews : 0;
+
+    /// <summary>S73 (D-453): a tier with a roster share also climbs the tech there (tier 2 has no <c>use_upgrades</c> of its own, so the campaign keeps the simple opponent).</summary>
+    private static DifficultyProfile Rostered(DifficultyProfile p) => p with { RosterOn = true, UseUpgrades = p.UseUpgrades || p.RosterMix > 0 };
+
     /// <summary>S68: a copy with <see cref="RosterOn"/> set, in the faction versions too.</summary>
     public DifficultyProfile WithRoster()
     {
-        DifficultyProfile copy = this with { RosterOn = true };
+        DifficultyProfile copy = Rostered(this);
         copy._byFaction = (DifficultyProfile?[])_byFaction.Clone();
         for (int i = 0; i < copy._byFaction.Length; i++)
-            if (copy._byFaction[i] is { } f) copy._byFaction[i] = f with { RosterOn = true };
+            if (copy._byFaction[i] is { } f) copy._byFaction[i] = Rostered(f);
         return copy;
     }
 

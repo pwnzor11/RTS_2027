@@ -14,10 +14,21 @@ local GRANT_AT = 900         -- ticks until the Tinkers' plans for the air kit r
 local LIFT = 14400           -- ticks until the flight lifts the taken off again (the visible clock)
 local NEED_HOME = 4          -- the taken that must reach the camp
 local TAKEN = 6              -- the taken in all (the hidden bonus is all six)
+-- S73 [M23-05]: the walk home. Once in the camp a person is safe and walks on to a spot below the Mother Rig.
+local CAMP_SPOTS = { { x = 26, y = 20 }, { x = 27, y = 20 }, { x = 28, y = 20 }, { x = 29, y = 20 }, { x = 30, y = 20 }, { x = 31, y = 20 } }
+local REPORT_GAP = 100       -- ticks between two "n of six home" messages at the least
+local WAIT_REMIND = 1200     -- ticks until one reminder if none of the freed has moved
 
 function OnInit()
   state.freed = false
   state.takenTags = {}
+  state.safe = {}
+  state.lost = {}
+  state.startCells = {}
+  state.moving = false
+  state.marker = ""
+  state.reported = 0
+  state.reportTick = 0
   state.homeAll = false
   state.beacon = false
   state.sorties = 0
@@ -127,16 +138,21 @@ function Sortie()
   Trigger.AfterDelay(SortieGap(), Sortie)
 end
 
--- The pen is ours when a unit stands in it and its guard is gone; the taken wait in the pen for the word.
+-- The pen is ours when a unit stands in it and its guard is gone; the taken gather just outside it and wait for the word.
 function PenFreed()
   state.freed = true
   Objective.Complete("pen")
   Mission.TimerCancel("lift")
-  -- S67 W3 (#32): the freed stay in the pen until the player sends them (they used to walk home by themselves, so "home" and "all six" came free)
-  state.takenTags = Reinforce.Zone(0, TakenTypes(), "pen", Map.Center("pen"))
+  -- S67 W3 (#32): the freed wait until the player sends them (they used to walk home by themselves, so "home" and "all six" came free)
+  -- S73: in one tidy group on the camp side of the pen, so one drag takes them all
+  state.takenTags = Actor.CreateGroup(TakenTypes(), 0, Map.Center("gather"), { formation = "box", tagPrefix = "taken" })
+  for i, tag in ipairs(state.takenTags) do state.startCells[i] = Actor.Cell(tag) end
+  Camera.Focus("gather", 120)
   Media.MessageKey("l11.pen.free")
   Dialogue.Say(SPEAKER, SPEAKER, "l11.radio.pen")
   Dialogue.Say(KELL, KELL, "l11.radio.kellpen")
+  MarkTaken()
+  Trigger.AfterDelay(WAIT_REMIND, WalkReminder)
 end
 
 function TakenTypes()
@@ -150,17 +166,74 @@ function InZone(cell, name)
   return cell.x >= z.x0 and cell.x <= z.x1 and cell.y >= z.y0 and cell.y <= z.y1
 end
 
--- How many of the taken are alive, and how many of those stand in the camp.
-function TakenCount()
-  local alive, home = 0, 0
-  for i, tag in pairs(state.takenTags) do
-    local c = Actor.Cell(tag)
-    if c ~= nil then
-      alive = alive + 1
-      if InZone(c, "home") then home = home + 1 end
+-- Who has reached the camp and who has died since the last look. Home is kept for good, per person.
+function TrackTaken()
+  for i, tag in ipairs(state.takenTags) do
+    if not state.safe[i] and not state.lost[i] then
+      local c = Actor.Cell(tag)
+      if not Actor.Alive(tag) then
+        state.lost[i] = true
+        local alive = TakenCount()
+        if alive >= 1 then Dialogue.Say(SPEAKER, SPEAKER, "l11.radio.down" .. alive) end
+      elseif c ~= nil then
+        if InZone(c, "home") then
+          state.safe[i] = true
+          state.moving = true
+          Actor.Order(tag, "move", CAMP_SPOTS[i])
+        elseif Apart(c, state.startCells[i]) >= 2 then
+          state.moving = true
+        end
+      end
     end
   end
+end
+
+function Apart(a, b)
+  local dx, dy = a.x - b.x, a.y - b.y
+  if dx < 0 then dx = -dx end
+  if dy < 0 then dy = -dy end
+  if dx > dy then return dx end
+  return dy
+end
+
+-- How many of the taken are still counted (not lost), and how many of those are home.
+function TakenCount()
+  local alive, home = 0, 0
+  for i, tag in ipairs(state.takenTags) do
+    if not state.lost[i] then alive = alive + 1 end
+    if state.safe[i] then home = home + 1 end
+  end
   return alive, home
+end
+
+-- The "home" marker is on one of the freed until they set off, then on the camp.
+function MarkTaken()
+  local want = "home"
+  if not state.moving then
+    for i, tag in ipairs(state.takenTags) do
+      if Actor.Alive(tag) then
+        want = tag
+        break
+      end
+    end
+  end
+  if want ~= state.marker then
+    state.marker = want
+    Objective.SetTarget("home", want)
+  end
+end
+
+-- "n of six home", at most one message in REPORT_GAP ticks. The sixth has its own line.
+function ReportHome(home)
+  if home <= state.reported or home >= TAKEN or Mission.Tick() - state.reportTick < REPORT_GAP then return end
+  state.reported = home
+  state.reportTick = Mission.Tick()
+  Media.MessageKey("l11.count" .. home)
+end
+
+function WalkReminder()
+  if state.done or state.moving then return end
+  Media.MessageKey("l11.wait")
 end
 
 function BeaconBroken()
@@ -183,10 +256,13 @@ function CheckMission()
     PenFreed()
   end
   if state.freed then
+    TrackTaken()
+    MarkTaken()
     local alive, home = TakenCount()
     if Objective.Status("home") == "active" then
       if home >= NEED_HOME then
         Objective.Complete("home")
+        state.reportTick = Mission.Tick()   -- the count follows a little after this message
         Media.MessageKey("l11.home")
         Dialogue.Say(SPEAKER, SPEAKER, "l11.radio.home")
       elseif alive < NEED_HOME then
@@ -201,6 +277,7 @@ function CheckMission()
       Media.MessageKey("l11.all")
       Dialogue.Say(SPEAKER, SPEAKER, "l11.radio.all")
     end
+    ReportHome(home)
   end
   if not state.beacon and not Actor.Alive("beacon") and not Actor.Alive("deck") then BeaconBroken() end
   if Mission.AllPrimaryDone() then WinMission() end

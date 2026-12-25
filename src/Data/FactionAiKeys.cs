@@ -179,6 +179,8 @@ public sealed record TierPatch(int Tier)
     public int? GrowBags { get; init; }
     /// <summary>S68: 0..100.</summary>
     public int? RosterMix { get; init; }
+    /// <summary>S73: 0..50.</summary>
+    public int? SupportCrews { get; init; }
     public int? WaveReinforceTicks { get; init; }
     /// <summary>0/1.</summary>
     public int? WaveSearch { get; init; }
@@ -193,7 +195,7 @@ public sealed record TierPatch(int Tier)
         AttackThreshold = AttackThreshold ?? b.AttackThreshold, AttackRatioPct = AttackRatioPct ?? b.AttackRatioPct, ExpansionTick = ExpansionTick ?? b.ExpansionTick,
         HarvesterTarget = HarvesterTarget ?? b.HarvesterTarget, RetreatHealthPct = RetreatHealthPct ?? b.RetreatHealthPct, RetreatRatioPct = RetreatRatioPct ?? b.RetreatRatioPct,
         UnitReserve = UnitReserve ?? b.UnitReserve, ArmyCap = ArmyCap ?? b.ArmyCap, ArmyCapUntilTick = ArmyCapUntilTick ?? b.ArmyCapUntilTick,
-        RespondToAttacks = RespondToAttacks is int r ? r == 1 : b.RespondToAttacks, GrowBags = GrowBags ?? b.GrowBags, RosterMix = RosterMix ?? b.RosterMix,
+        RespondToAttacks = RespondToAttacks is int r ? r == 1 : b.RespondToAttacks, GrowBags = GrowBags ?? b.GrowBags, RosterMix = RosterMix ?? b.RosterMix, SupportCrews = SupportCrews ?? b.SupportCrews,
         WaveReinforceTicks = WaveReinforceTicks ?? b.WaveReinforceTicks, WaveSearch = WaveSearch is int w ? w == 1 : b.WaveSearch,
         BuildRepertoire = BuildRepertoire ?? b.BuildRepertoire,
     };

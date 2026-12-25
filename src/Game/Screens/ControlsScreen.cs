@@ -73,6 +73,10 @@ public sealed class ControlsScreen : IScreen
     private int _sel;
     private int _scroll;
     private int _visibleLines = 10;
+    private (float Scale, int Width, int KeyCol, int Room, int[] Heights)? _columns;   // S73 PT-101: cached per scale and list width
+
+    /// <summary>S73 PT-101: most lines one row's description takes; a longer one is cut with "..." and its full text is shown in the hint area.</summary>
+    public const int DescriptionLineLimit = 2;
 
     /// <summary>Creates the page. <paramref name="settingsPath"/> overrides where settings are saved (tests); null = the default file.</summary>
     public ControlsScreen(GameServices services, string? settingsPath = null)
@@ -150,12 +154,14 @@ public sealed class ControlsScreen : IScreen
             return;
         }
 
-        if (input.ConsumePressed(Keys.Up)) MoveSelection(-1);
-        if (input.ConsumePressed(Keys.Down)) MoveSelection(1);
+        Layout(out Rectangle list, out Rectangle back, out _);
+        int[] heights = Columns(list).Heights;
+        if (input.ConsumePressed(Keys.Up)) MoveSelection(-1, heights);
+        if (input.ConsumePressed(Keys.Down)) MoveSelection(1, heights);
         if (input.ConsumePressed(Keys.Left)) Activate(_sel, -1);
         if (input.ConsumePressed(Keys.Right) || input.ConsumePressed(Keys.Enter)) Activate(_sel, 1);
 
-        int max = Math.Max(0, AllItems.Count - _visibleLines);
+        int max = MaxScroll(heights, _visibleLines);
         if (input.ConsumePressed(Keys.PageDown)) _scroll += _visibleLines - 1;
         if (input.ConsumePressed(Keys.PageUp)) _scroll -= _visibleLines - 1;
         if (input.ConsumePressed(Keys.Home)) _scroll = 0;
@@ -163,15 +169,14 @@ public sealed class ControlsScreen : IScreen
         if (input.WheelDelta != 0) _scroll -= Math.Sign(input.WheelDelta) * 3;
         _scroll = Math.Clamp(_scroll, 0, max);
 
-        Layout(out Rectangle list, out Rectangle back, out _);
         if (input.LeftPressed || input.RightPressed)
         {
             int line = Line(_s.UiScale);
             Point at = input.MousePosition;
             if (list.Contains(at))
             {
-                int i = _scroll + (at.Y - list.Y) / line;
-                if (i >= 0 && i < AllItems.Count && AllItems[i].Selectable)
+                int i = ItemAt(heights, (at.Y - list.Y) / line);
+                if (i >= 0 && AllItems[i].Selectable)
                 {
                     _sel = i;
                     Activate(i, input.RightPressed ? -1 : 1);
@@ -217,7 +222,7 @@ public sealed class ControlsScreen : IScreen
         MenuSounds.Play(_s.Audio, MenuSounds.Move);
     }
 
-    private void MoveSelection(int dir)
+    private void MoveSelection(int dir, int[] heights)
     {
         for (int step = 1; step <= AllItems.Count; step++)
         {
@@ -228,9 +233,66 @@ public sealed class ControlsScreen : IScreen
         }
 
         if (_sel < _scroll) _scroll = _sel - (AllItems[Math.Max(0, _sel - 1)].Kind == ItemKind.Heading ? 1 : 0);
-        if (_sel >= _scroll + _visibleLines) _scroll = _sel - _visibleLines + 1;
+        // S73 PT-101: a two-line row takes two lines, so scroll until the selected row is wholly on the page
+        while (_scroll < _sel && heights.Skip(_scroll).Take(_sel - _scroll + 1).Sum() > _visibleLines) _scroll++;
         _scroll = Math.Max(0, _scroll);
     }
+
+    /// <summary>S73 PT-101: the first item from which the rest of the list fits in <paramref name="visibleLines"/> lines (0 when all of it fits).</summary>
+    public static int MaxScroll(IReadOnlyList<int> heights, int visibleLines)
+    {
+        int first = heights.Count, used = 0;
+        while (first > 0 && used + heights[first - 1] <= visibleLines) used += heights[--first];
+        return first;
+    }
+
+    /// <summary>S73 PT-101: the item drawn on <paramref name="line"/> lines below the top of the list, or -1 when none is drawn there.</summary>
+    private int ItemAt(int[] heights, int line)
+    {
+        int top = 0;
+        for (int i = _scroll; i < heights.Length && top + heights[i] <= _visibleLines; i++)
+        {
+            if (line < top + heights[i]) return line >= top ? i : -1;
+            top += heights[i];
+        }
+
+        return -1;
+    }
+
+    /// <summary>
+    /// S73 PT-101: the key column's width, the room a description has beside it, and the lines each item takes. A binding or fixed row
+    /// takes as many lines as its wrapped description (at most <see cref="DescriptionLineLimit"/>); cached per UI scale and list width.
+    /// </summary>
+    private (int KeyCol, int Room, int[] Heights) Columns(Rectangle list)
+    {
+        UiUnit scale = _s.UiScale;
+        if (_columns is { } c && c.Scale == scale.Value && c.Width == list.Width) return (c.KeyCol, c.Room, c.Heights);
+        int keyCol = 0;
+        foreach (ControlRow r in GameKeys.Rows) keyCol = Math.Max(keyCol, BitmapFont.Measure(r.LabelFor(KeyBindings.Default), scale));
+        keyCol = Math.Max(keyCol, BitmapFont.Measure("Left click (attack-move armed)", scale)) + 12 * scale + BitmapFont.Measure(" / Insert", scale);   // QOL-20: room for a second key
+        int room = list.Width - keyCol;
+        var heights = new int[AllItems.Count];
+        for (int i = 0; i < AllItems.Count; i++)
+            heights[i] = AllItems[i].Row is { } row ? DescriptionLines(row.Description, room, m => BitmapFont.Measure(m, scale)).Count : 1;
+        _columns = (scale.Value, list.Width, keyCol, room, heights);
+        return (keyCol, room, heights);
+    }
+
+    /// <summary>
+    /// S73 PT-101: a description as the lines it is drawn on: word-wrapped into rows no wider than <paramref name="room"/>, at most
+    /// <see cref="DescriptionLineLimit"/> rows; the last row is cut with "..." when the text runs longer.
+    /// </summary>
+    public static IReadOnlyList<string> DescriptionLines(string text, int room, Func<string, int> measure)
+    {
+        IReadOnlyList<string> wrapped = TextWrap.Wrap(text, room, measure);
+        if (wrapped.Count <= DescriptionLineLimit) return wrapped;
+        var rows = wrapped.Take(DescriptionLineLimit - 1).ToList();
+        rows.Add(TextWrap.Ellipsize(string.Join(" ", wrapped.Skip(DescriptionLineLimit - 1)), room, measure));
+        return rows;
+    }
+
+    /// <summary>S73 PT-101: true when <see cref="DescriptionLines"/> had to cut the text (the full text then goes to the hint area).</summary>
+    public static bool DescriptionCut(string text, int room, Func<string, int> measure) => TextWrap.Wrap(text, room, measure).Count > DescriptionLineLimit;
 
     private void Activate(int index, int direction)
     {
@@ -271,17 +333,16 @@ public sealed class ControlsScreen : IScreen
         BitmapFont.Draw(sb, _s.Pixel, "Controls", new Vector2(panel.X + pad, panel.Y + pad), TitleColour, scale, FontWeight.Bold);
 
         KeyBindings bindings = _s.Settings.Bindings;
-        _visibleLines = Math.Max(3, list.Height / line);
-        _scroll = Math.Clamp(_scroll, 0, Math.Max(0, AllItems.Count - _visibleLines));
-        int keyCol = 0;
-        foreach (ControlRow r in GameKeys.Rows) keyCol = Math.Max(keyCol, BitmapFont.Measure(r.LabelFor(KeyBindings.Default), scale));
-        keyCol = Math.Max(keyCol, BitmapFont.Measure("Left click (attack-move armed)", scale)) + 12 * scale + BitmapFont.Measure(" / Insert", scale);   // QOL-20: room for a second key
-        for (int i = 0; i < _visibleLines && _scroll + i < AllItems.Count; i++)
+        var (keyCol, descRoom, heights) = Columns(list);
+        _scroll = Math.Clamp(_scroll, 0, MaxScroll(heights, _visibleLines));
+        int y = 0;   // lines drawn so far; a two-line row takes two
+        for (int index = _scroll; index < AllItems.Count && y + heights[index] <= _visibleLines; index++)
         {
-            int index = _scroll + i;
             Item item = AllItems[index];
-            var at = new Vector2(list.X, list.Y + i * line);
-            var rowRect = new Rectangle(list.X, list.Y + i * line, list.Width, line);
+            int h = heights[index];
+            var at = new Vector2(list.X, list.Y + y * line);
+            var rowRect = new Rectangle(list.X, list.Y + y * line, list.Width, h * line);
+            y += h;
             if (index == _sel && item.Selectable) Shapes.Fill(sb, _s.Pixel, rowRect, SelectColour);
             switch (item.Kind)
             {
@@ -299,23 +360,26 @@ public sealed class ControlsScreen : IScreen
                     BitmapFont.Draw(sb, _s.Pixel, item.Heading, at, TitleColour, scale, FontWeight.Bold);
                     break;
                 default:
-                    DrawRow(sb, item.Row!, bindings, at, keyCol, scale);
+                    DrawRow(sb, item.Row!, bindings, at, keyCol, descRoom, scale);
                     break;
             }
         }
 
-        int maxScroll = Math.Max(0, AllItems.Count - _visibleLines);
+        int maxScroll = MaxScroll(heights, _visibleLines);
         if (maxScroll > 0)
         {
             Rectangle track = ScrollTrack(list, scale);
             Shapes.Fill(sb, _s.Pixel, track, SelectColour);
-            Rectangle thumb = ThumbRect(track, AllItems.Count, _visibleLines, _scroll);
+            Rectangle thumb = ThumbRect(track, heights.Sum(), _visibleLines, heights.Take(_scroll).Sum());
             Shapes.Fill(sb, _s.Pixel, thumb, BorderColour);
         }
 
         string message = _rebind.Message;
         if (_rebind.State == RebindSession.Phase.Listening && message.Length == 0) message = _rebind.IsSecond ? "Press the second key for this action.  Delete: clear it.  Esc: cancel." : "Press the new key for this action.  Esc: cancel.";
         string hint = message.Length > 0 ? message : "Up/Down select   Enter or click: rebind   Left or right-click: second key   Wheel: scroll   Esc: back";
+        // S73 PT-101: a description cut on the row shows its full text in the hint area while the row is selected.
+        if (message.Length == 0 && AllItems[_sel].Row is { } selRow && DescriptionCut(selRow.Description, descRoom, t => BitmapFont.Measure(t, scale)))
+            hint = selRow.Description;
         if (maxScroll > 0 && _scroll < maxScroll && message.Length == 0) hint = "More below.  " + hint;
         int room = back.X - panel.X - 2 * pad;
         // S67 PT-101: long text wraps inside the panel (up to two lines, beside the Back button) instead of running past its edge.
@@ -381,13 +445,16 @@ public sealed class ControlsScreen : IScreen
         return new Rectangle(track.X, y, track.Width, h);
     }
 
-    private void DrawRow(SpriteBatch sb, ControlRow row, KeyBindings bindings, Vector2 at, int keyCol, UiUnit scale)
+    private void DrawRow(SpriteBatch sb, ControlRow row, KeyBindings bindings, Vector2 at, int keyCol, int room, UiUnit scale)
     {
         bool editing = _rebind.State != RebindSession.Phase.Idle && row.Action == _rebind.Action;
         string label = editing ? (_rebind.State == RebindSession.Phase.Conflict ? KeyNames.Of(_rebind.PendingChord) + " ?" : "press a key") : row.LabelFor(bindings);
         Color colour = editing ? WarnColour : row.Action is { } a && !bindings.IsDefault(a) ? ChangedColour : KeyColour;
         BitmapFont.Draw(sb, _s.Pixel, label, at + new Vector2(2 * scale, 0), colour, scale);
-        BitmapFont.Draw(sb, _s.Pixel, row.Description, at + new Vector2(keyCol, 0), TextColour, scale);
+        // S73 PT-101: the description wraps onto a second line inside its column (see Columns)
+        IReadOnlyList<string> lines = DescriptionLines(row.Description, room, t => BitmapFont.Measure(t, scale));
+        for (int k = 0; k < lines.Count; k++)
+            BitmapFont.Draw(sb, _s.Pixel, lines[k], at + new Vector2(keyCol, k * Line(scale)), TextColour, scale);
     }
 
     private static List<Item> BuildItems()
@@ -419,6 +486,7 @@ public sealed class ControlsScreen : IScreen
         int top = panel.Y + pad + line + scale;
         int bottom = panel.Bottom - pad - (HintLineLimit + 1) * line - scale;   // S67 PT-101: room for the wrapped hint above the Back row
         list = new Rectangle(panel.X + pad, top, width - 2 * pad - 5 * scale, Math.Max(line * 3, bottom - top));
+        _visibleLines = Math.Max(3, list.Height / line);   // S73 PT-101: set here, as Update needs it before Draw runs
         int backW = BitmapFont.Measure("Back", scale) + 8 * scale;
         back = new Rectangle(panel.Right - pad - backW, panel.Bottom - pad - line, backW, line);
     }

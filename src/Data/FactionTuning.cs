@@ -74,6 +74,10 @@ public sealed record FactionTuning(int ArmyBeforeTech, int ArmyBeforeAdapt, int 
     public int FleetHunterMax { get; init; }
     /// <summary>Most siege guns alive, packed or not, once an enemy defence is known (<c>field_gun_max</c>).</summary>
     public int FieldGunMax { get; init; }
+    /// <summary>S73 (D-451): the support roles this side may use (<c>support_roles</c>: engineer, transport, recon, cleanup, tow, diver); null = all.</summary>
+    public IReadOnlyList<string>? SupportRoles { get; init; }
+    /// <summary>S73 (M23-07): 1 = a wave does not turn back on its losses while the enemy counts as beaten (no army left to speak of); 0 = it does (<c>finish_beaten</c>).</summary>
+    public int FinishBeaten { get; init; }
 }
 
 /// <summary>
@@ -112,6 +116,8 @@ public sealed record TuningPatch
     public int? MobileAaMax { get; init; }
     public int? FleetHunterMax { get; init; }
     public int? FieldGunMax { get; init; }
+    public IReadOnlyList<string>? SupportRoles { get; init; }
+    public int? FinishBeaten { get; init; }
 
     /// <summary>True when no key is named.</summary>
     public bool IsEmpty => this == new TuningPatch();
@@ -130,6 +136,6 @@ public sealed record TuningPatch
         NavalMinTier = NavalMinTier ?? t.NavalMinTier, NavalCruisers = NavalCruisers ?? t.NavalCruisers, NavalCarriers = NavalCarriers ?? t.NavalCarriers,
         NavalMinelayers = NavalMinelayers ?? t.NavalMinelayers, NavalReturnPct = NavalReturnPct ?? t.NavalReturnPct,
         ExtraStructures = ExtraStructures ?? t.ExtraStructures, MobileAaMax = MobileAaMax ?? t.MobileAaMax, FleetHunterMax = FleetHunterMax ?? t.FleetHunterMax,
-        FieldGunMax = FieldGunMax ?? t.FieldGunMax,
+        FieldGunMax = FieldGunMax ?? t.FieldGunMax, SupportRoles = SupportRoles ?? t.SupportRoles, FinishBeaten = FinishBeaten ?? t.FinishBeaten,
     };
 }

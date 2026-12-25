@@ -32,7 +32,10 @@ public sealed class MissionAiHooks : IMissionAiHooks, IHeldActors
     {
         AiHookState s = _host.AiHookOf(player);
         if (s == AiHookState.None) return AiHooks.None with { Held = this };
-        return new AiHooks(Centre(s.AttackZone), Centre(s.DefendZone), s.Tier, s.WaveSeq, s.WaveId, Centre(s.WaveZone), this);
+        IReadOnlyList<AiWaveCall> calls = _host.AiWavesOf(player);
+        var waves = new AiWave[calls.Count];
+        for (int i = 0; i < waves.Length; i++) waves[i] = new AiWave(calls[i].Seq, Centre(calls[i].Zone));
+        return new AiHooks(Centre(s.AttackZone), Centre(s.DefendZone), s.Tier, s.WaveSeq, s.WaveId, Centre(s.WaveZone), this, waves);
     }
 
     /// <inheritdoc />

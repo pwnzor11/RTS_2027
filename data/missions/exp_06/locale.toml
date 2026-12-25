@@ -2,6 +2,13 @@
 # Voice lines are text only for now: there is no [voice] table, so no audio is looked up and a missing file can never error.
 "e6.start" = "The Command Ship is in the shallows. Deploy it on the beach."
 "e6.radio.start" = "Commander, this is Commissioner Strand. We would be grateful if you would put the flagship ashore on the south beach. The fleet must pay for itself."
+"e6.landing.remind" = "The Command Ship is still at sea."
+"e6.radio.remind" = "Commander, the flagship is still at sea. Please put her ashore."
+"e6.landing.last" = "The landing window is closing. Deploy the Command Ship on the beach."
+"e6.radio.last" = "Commander, the window is closing. If the flagship is not ashore shortly, her captain will take her in."
+"e6.landing.auto" = "The landing window has closed. The Command Ship is going ashore."
+"e6.radio.auto" = "We can wait no longer, Commander. Her captain is taking the flagship in."
+"e6.landing.blocked" = "The landing place is blocked. Clear the beach."
 "e6.landed" = "Landing Depot established. The first shipment is coming in."
 "e6.radio.landed" = "The depot is down, Commander. Please raise a Dredge Works and put two Skimmers on the ash."
 "e6.ship2" = "Second shipment landing on the beach."
@@ -31,6 +38,7 @@
 "e6.obj.dredge" = "Raise a Dredge Works and put two Skimmers on the ash"
 "e6.obj.battery" = "Break the Authority coast battery"
 "e6.obj.wreck" = "Reach the relief ship's wreck for Dr. Roque"
+"e6.timer.landing" = "Landing window"
 "e6.timer.ship2" = "Second shipment"
 "e6.timer.col1" = "Authority column"
 
@@ -47,3 +55,6 @@
 "e6.radio.win" = "voice/leader_exp_strand/e6.radio.win.ogg"
 "e6.radio.wrenfield" = "voice/leader_auth_wrenfield/e6.radio.wrenfield.ogg"
 "e6.radio.wave2" = "voice/leader_exp_strand/e6.radio.wave2.ogg"
+"e6.radio.remind" = "voice/leader_exp_strand/e6.radio.remind.ogg"
+"e6.radio.last" = "voice/leader_exp_strand/e6.radio.last.ogg"
+"e6.radio.auto" = "voice/leader_exp_strand/e6.radio.auto.ogg"

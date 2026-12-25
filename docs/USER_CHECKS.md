@@ -1134,3 +1134,17 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 1. **Skirmish as the Expedition against an Elite or Commissar Authority, "Map style: Zoned":** the Authority still attacks and keeps building; say so if it feels too passive (it holds 1700 / 2000 credits back before it buys units).
 2. **Skirmish against an Elite Left Behind, "Map style: Zoned":** against the Authority its early army is held to 20 units until about 2 minutes in (tick 2700); against the Expedition the early army is bigger than before (28 units, was 20). At Veteran
    against the Expedition the early limit ends sooner (tick 4500, was 6000).
+
+## Session 73 (2026-12-24) - the AI uses everything, landing window, walk home, menus (D-451..D-455)
+1. **Spectate or play a skirmish on a generated map at Veteran to Commissar for 15 minutes** (hand-made maps keep the old AI)**.** Things no AI did before: a Field Engineer, Assessor or Pioneer runs to a badly damaged structure and makes it whole, or takes one of yours that is below half health (an
+   unarmed one is sold at once); a Sealed Carrier, Mole, Hoverlander or Skyhook puts 3-5 soldiers down near a refinery; a Survey Hover, Gyro Scout or Informant hangs round your base; a Decontamination Truck sprays hot ground clean; a Tow Truck drives ahead of a Long Sling Rig; two Combat Divers
+   blow up something on the shore; a Bore surfaces and leaves a Hatch.
+2. **Structures:** play as the Directorate against an Elite Authority: once you have dug (Mole, Bore) a Seismograph Station turns up in its base, and a Searchlight Tower once it has met something hidden. Attack a Directorate base when it has an
+   army of about 14: it adds a Redoubt and mans it.
+3. **Expedition on Mountains or Ash Plains (Elite, Commissar):** against another faction the AI builds no fleet there and comes with more hover tanks. It should be a real opponent now.
+4. **Regular and Veteran** use more unit types than before. Say so if Regular became too hard: its share is one number (`roster_mix` in data/ai/difficulty.toml, `[regular]`).
+5. **A long game against a beaten AI:** when it has nothing left to earn with, its last units march out instead of standing in the base. A winning AI no longer sits on a pile of money.
+6. **Expedition 1, 6, 12:** leave the Command Ship at sea. The clock "Landing window" counts down from 3:00, with radio reminders when 2:00 and 0:45 are left, then the ship lands by itself, also if you order it away. In Expedition 12 the clock starts when the beach is
+   clear.
+7. **Left Behind 11:** after the pen falls one drag picks up all six; the marker is on them, then on the camp; "One of six home." and so on; a radio line when one of them is lost.
+8. **Settings:** same text size as the other menus; scrolls with the wheel and Page Up / Page Down. **Controls:** long descriptions take a second line. **Map editor:** the "Validation:" header wraps. **Drills:** the title shows once.

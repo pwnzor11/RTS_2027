@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) RTS_2027 contributors. See LICENSE (incl. the MonoGame linking permission).
+using Rts.AI;
 using Rts.Sim;
 using Rts.Sim.Core;
 using Rts.Sim.World;
@@ -14,16 +15,32 @@ namespace Rts.Tools;
 internal sealed class UnitLedger(SimRules rules)
 {
     private readonly Dictionary<(int Side, ActorKind Kind, int Type), (long Made, long Lost)> _totals = new();
-    private (int Gen, int Type, byte Player)[] _veh = [], _inf = [];
+    private (int Gen, int Type, byte Player)[] _veh = [], _inf = [], _bld = [];
 
     /// <summary>Starts a new game (slot memory cleared; totals kept).</summary>
-    public void NewGame() { _veh = []; _inf = []; }
+    public void NewGame() { FoldSupport(); _veh = []; _inf = []; _bld = []; }
+
+    private readonly Dictionary<string, long>[] _jobs = [new(), new()];
+    private readonly RecruitAi?[] _ai = new RecruitAi?[2];
+
+    /// <summary>S73: remembers the two AIs of the game, for the jobs their support crews did.</summary>
+    public void Watch(IAiPlayer a, IAiPlayer b) { _ai[0] = a as RecruitAi; _ai[1] = b as RecruitAi; }
+
+    private void FoldSupport()
+    {
+        for (int s = 0; s < 2; s++)
+        {
+            foreach (var (role, jobs) in _ai[s]?.SupportJobs() ?? []) _jobs[s][role] = _jobs[s].GetValueOrDefault(role) + jobs;
+            _ai[s] = null;
+        }
+    }
 
     /// <summary>Samples the game; <paramref name="sideOfSlot"/> maps a player slot (0/1) to side A (0) or B (1).</summary>
     public void Observe(Simulation sim, Func<byte, int> sideOfSlot)
     {
         Scan(sim.Units.Slots, sim.Units.TypeIndex, sim.Units.Player, ActorKind.Vehicle, ref _veh, sideOfSlot);
         Scan(sim.Infantry.Slots, sim.Infantry.TypeIndex, sim.Infantry.Player, ActorKind.Infantry, ref _inf, sideOfSlot);
+        Scan(sim.Buildings.Slots, sim.Buildings.TypeIndex, sim.Buildings.Player, ActorKind.Building, ref _bld, sideOfSlot);   // S73: structures too (a starting or captured one keeps its first owner)
     }
 
     private void Scan(SlotArray slots, int[] types, byte[] players, ActorKind kind,
@@ -60,6 +77,7 @@ internal sealed class UnitLedger(SimRules rules)
     /// <summary>The ledger as text: one block per side, types sorted by credits made (count x cost), with made, lost and credits lost.</summary>
     public IEnumerable<string> Lines(int games)
     {
+        FoldSupport();
         for (int side = 0; side < 2; side++)
         {
             yield return $"Unit ledger, side {(side == 0 ? "A" : "B")} ({games} games): type | made | lost | lost % | cost | credits made | credits lost";
@@ -69,6 +87,7 @@ internal sealed class UnitLedger(SimRules rules)
                 if (kv.Key.Side != side) continue;
                 (string id, int cost) = kv.Key.Kind == ActorKind.Vehicle
                     ? (rules.Vehicles[kv.Key.Type].Id, rules.Vehicles[kv.Key.Type].Cost)
+                    : kv.Key.Kind == ActorKind.Building ? (rules.Buildings[kv.Key.Type].Id, rules.Buildings[kv.Key.Type].Cost)
                     : (rules.Infantry[kv.Key.Type].Id, rules.Infantry[kv.Key.Type].Cost);
                 rows.Add((id, kv.Value.Made, kv.Value.Lost, cost));
             }
@@ -80,6 +99,7 @@ internal sealed class UnitLedger(SimRules rules)
                 yield return $"  {r.Id} | {r.Made} | {r.Lost} | {pct} % | {r.Cost} | {r.Made * r.Cost} | {r.Lost * r.Cost}";
             }
             yield return $"  total credits made {madeC}, lost {lostC}";
+            if (_jobs[side].Values.Any(v => v > 0)) yield return "  support jobs: " + string.Join(", ", _jobs[side].Select(j => $"{j.Key} {j.Value}"));
         }
     }
 }

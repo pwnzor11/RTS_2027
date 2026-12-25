@@ -369,14 +369,16 @@ public sealed partial class Simulation
         return CheckDeployInPlace(i, out _);
     }
 
-    private DeployRefusal CheckDeployInPlace(int i, out CellCoord topLeft)
+    private DeployRefusal CheckDeployInPlace(int i, out CellCoord topLeft) => CheckDeployAt(i, _units.Position[i].ToCell(), out topLeft);
+
+    /// <summary>The same test as if the vehicle stood on <paramref name="at"/> (S73: the scripted landing looks for a place to sail to).</summary>
+    private DeployRefusal CheckDeployAt(int i, CellCoord at, out CellCoord topLeft)
     {
         topLeft = default;
         VehicleType vt = RulesOf(_units.Player[i]).Vehicles[_units.TypeIndex[i]];
         if (vt.DeploysInto < 0 || vt.DeploysInto >= RulesOf(_units.Player[i]).Buildings.Count || _tunnels.VehicleLayer[i] != ActorLayer.Surface) return DeployRefusal.NotADeployer;
         if (BuildingStoreFull) return DeployRefusal.StoreFull;   // M13-07: refused, the vehicle stays
         BuildingType bt = RulesOf(_units.Player[i]).Buildings[vt.DeploysInto];
-        CellCoord at = _units.Position[i].ToCell();
         EntityId self = _units.Slots.IdOf(i);
         if (vt.Locomotion == Locomotion.Naval)
         {
