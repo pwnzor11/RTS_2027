@@ -10,7 +10,7 @@ Where things stand: the AI uses every unit and structure that has a job in a ski
 1. Owner tags the release candidate: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
 2. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-73.
 3. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`). Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
-4. Leftovers by choice: Directorate 3 beats its own tier 2 in only 46 % of AI games; the campaign walk script does not win 36 of the 96 tier 4-5 walks (measured only, D-420); #58 (one seed that draws).
+4. Leftovers by choice: single maps that are not even (docs/balance/s73_session.md §2: every row is in the band only as the mean of its maps); Directorate 3 beats its own tier 2 in only 46 % of AI games; the campaign walk script does not win 36 of the 96 tier 4-5 walks (measured only, D-420); #58 (one seed that draws).
 
 ## Half-finished work
 - None. All cluster jobs of session 73 are finished and in the balance report.
@@ -27,7 +27,7 @@ Where things stand: the AI uses every unit and structure that has a job in a ski
   - **A frozen winner looks like a balance problem:** a side with 28 000 credits bought nothing for 44 000 ticks because it was over its supply cap and the build order waited for a harvester. Trace one drawn game (`--frozen N`) before changing numbers.
   - **"Undecided at 30 000 ticks" is not a draw:** most of those games finish by 60 000. Quote both.
   - **Ships are wasted on strips of sea:** the Expedition lost 83-100 % at tiers 4-5 on Mountains and Ash Plains because a third of its money went into a navy.
-  - **The Left Behind answers to an early `army_cap`, hardly to `unit_reserve`;** the other factions the other way round. Biome tables beat layout tables.
+  - **The Left Behind answers to an early `army_cap`, hardly to `unit_reserve`;** the other factions the other way round, but on Ash Plains the reserve is a cliff too (20 credits moved one row from 6 to 76 %). Biome tables beat layout tables.
   - **An AI feature must not draw from the shared random numbers when it is off,** or every old game changes. Prove it: keys off, same games as main.
   - **Tests that wait for the AI to do something must look through several seeds** (`SupportHarness.ShowsUp`), or the next balance change breaks them.
   - **A new `[regular]` key reaches the campaign too:** put skirmish-only behaviour behind the skirmish / LAN check.

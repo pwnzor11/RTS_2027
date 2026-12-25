@@ -10,11 +10,43 @@ submarines, the Ironbound rarely. Left out on purpose: walls, gates and bunkers 
 - Tier by tier (12 games each): the higher tier wins everywhere, except Directorate 3 v Directorate 2 at 46 %.
 
 ## 2. Result: shipped settings on fresh seeds
-@@TABLE@@
+First side's %, mean of the maps. 16 games a map, 32-80 where a row was repeated or its setting changed last; about 3 900 games. The brackets are single maps: with 16 games one swings by 12 points either way.
+
+**Classic** (in brackets: Rust Belt / Glass Coast / Mountains / Ash Plains)
+| Pairing | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
+|---|---|---|---|---|---|
+| Authority v Directorate | 38 (59/16) | 52 (56/56/41/53) | 48 (56/47/41/50) | 58 (69/41/41/81) | 52 (75/38/34/59) |
+| Authority v Expedition | 36 (38/34) | 44 (59/32/19/66) | 47 (25/44/50/69) | 39 (50/29/31/47) | 54 (44/50/47/76) |
+| Authority v Left Behind | 68 (69/66) | 53 (75/75/38/25) | 45 (62/44/44/31) | 42 (44/31/53/38) | 49 (59/41/44/53) |
+| Directorate v Expedition | 50 (25/75) | 43 (41/34/44/53) | 54 (41/50/66/59) | 44 (27/44/59/44) | 46 (28/47/56/53) |
+| Directorate v Left Behind | 52 (44/59) | 38 (25/41/53/31) | 44 (38/50/56/31) | 47 (47/50/34/56) | 44 (44/62/44/28) |
+| Left Behind v Expedition | 50 (56/44) | 48 (62/56/44/28) | 38 (44/41/31/38) | 46 (38/34/38/72) | 48 (41/52/47/52) |
+
+**Zoned** (in brackets: Rust Belt / Glass Coast / Mountains / Ash Plains)
+| Pairing | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
+|---|---|---|---|---|
+| Authority v Directorate | 36 (41/31) | 38 (41/34) | 56 (72/41) | 57 (54/61) |
+| Authority v Expedition | 56 (53/44/56/69) | 42 (53/28/38/47) | 51 (66/47/56/34) | 56 (81/56/62/25) |
+| Authority v Left Behind | 40 (38/41) | 46 (31/62) | 58 (50/66) | 39 (30/48) |
+| Directorate v Expedition | 61 (54/63/61/64) | 46 (53/44/47/41) | 49 (66/31/62/38) | 46 (62/50/44/28) |
+| Directorate v Left Behind | 47 (25/69) | 44 (31/56) | 44 (41/47) | 41 (41/41) |
+| Left Behind v Expedition | 47 (41/41/44/62) | 53 (53/66/59/34) | 56 (56/56/39/75) | 50 (53/47/66/34) |
+
+**All 48 rows of tiers 2-5 are inside 36-61 %.** Tier 1 was not touched; it reads 36-68 % here on 32 games a row, and 42-59 % in the run before with the same settings.
+**Not even on every single map:** a third of the single-map cells are outside 35-65 %, most of them on 16 games. The clearest on 64 games: Authority 5 v Expedition 5 on Classic Ash Plains (76) and, on Classic Rust Belt and Glass Coast, Directorate 4 v
+Expedition 4 (27) and Authority 4 v Expedition 4 (29). A cash reserve is a cliff on Ash Plains: that Authority row read 6 % at 700 credits (16 games), 76 % at 720 and 84 % at 900, so no value there gives an even game.
 
 ## 3. Mountains and Ash Plains, tiers 4-5
 Share of games the Expedition's opponent won (Classic, both maps together):
-@@MA@@
+| Pairing | Before | Now |
+|---|---|---|
+| Authority 4 | 91 | 39 |
+| Directorate 4 | 86 | 52 |
+| Left Behind 4 | 89 | 55 |
+| Authority 5 | 91 | 62 |
+| Directorate 5 | 88 | 55 |
+| Left Behind 5 | 94 | 50 |
+
 **Cause:** these maps have only strips of sea. The Expedition's tier 4-5 build order spends about a third of its money on Quay, Shipyard, Drydock and ships that cannot reach the enemy base. **Fix:** no fleet there against the other three factions; a second Hover Yard and Billet instead,
 then a cash reserve or an early army cap per pairing. The fleet later in the order was no better; switching the ships off but keeping the buildings still lost 72-92 %.
 
