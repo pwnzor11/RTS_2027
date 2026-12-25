@@ -132,7 +132,7 @@ public class MatchupKeysTests
         // S71 (D-446): tier rows for the eight new types in existing tables, and the Expedition v Left Behind tables gained their first.
         // S73 (D-453): the Expedition without a fleet on Mountains and Ash Plains against the three other factions, on both layouts (12 tables), and
         // tier rows for the other factions there; more tier rows in existing tables.
-        Assert.Equal(59, keys.Matchups.Count);
+        Assert.Equal(60, keys.Matchups.Count);
         Assert.Equal(12, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is Rts.Data.Biome.Mountains or Rts.Data.Biome.AshPlains && m.Tuning is { NavalMinTier: 0 }));
         Assert.Equal(6, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is null && m.Tuning is { NavalMinTier: 4 }));
         Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 2 }));   // the mirror

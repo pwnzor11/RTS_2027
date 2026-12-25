@@ -393,8 +393,8 @@ grow_bags = 1
 build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_lookout", "lb_dynamo_rig", "lb_spike_nest"]
 
 [matchup.layout1.left_behind.directorate.tier2]
-army_cap = 20  # (tune) S73 D-453
-army_cap_until_tick = 3600  # (tune) S73 D-453
+army_cap = 18  # (tune) S74 D-460
+army_cap_until_tick = 5400  # (tune) S74 D-460
 unit_reserve = 900  # (tune) S73 D-453
 extra_structures = ["lb_dowser_mast"]  # s71 M22
 expansion_tick = 6000
@@ -420,6 +420,7 @@ respond_to_attacks = 0
 respond_to_attacks = 0
 
 [matchup.layout1.left_behind.expedition.tier1]
+army_cap = 32  # (tune) S74 D-460
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
 grow_bags = 1
 build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_lookout", "lb_dynamo_rig", "lb_spike_nest"]
@@ -490,7 +491,7 @@ build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig"
 
 [matchup.layout2.left_behind.expedition.tier2]
 extra_structures = ["lb_dowser_mast"]  # s71 M22
-army_cap = 32  # (tune) s70 map check
+army_cap = 26  # (tune) S74 D-460
 expansion_tick = 6000
 
 [matchup.layout2.directorate.expedition.tier4]
@@ -567,14 +568,14 @@ field_gun_max = 1  # s71 M22
 extra_structures = ["lb_dowser_mast"]  # s71 M22
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]  # (tune) s70
-army_cap = 20
-army_cap_until_tick = 3600
+army_cap = 20  # (tune) S74 D-460
+army_cap_until_tick = 5400  # (tune) S74 D-460
 
 [matchup.layout2.left_behind.directorate.tier4]
 field_gun_max = 1  # s71 M22
 extra_structures = ["lb_dowser_mast"]  # s71 M22
-army_cap = 20  # (tune) s70 map check
-army_cap_until_tick = 6000  # (tune) s70 map check
+army_cap = 20  # (tune) S74 D-460
+army_cap_until_tick = 8000  # (tune) S74 D-460
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]  # (tune) s70
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]  # (tune) s70
 
@@ -593,7 +594,7 @@ roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth
 army_cap = 24
 
 [matchup.layout1.authority.directorate.tier4]
-unit_reserve = 500  # (tune) S73 D-453
+unit_reserve = 1600  # (tune) S74 D-460
 mobile_aa_max = 2  # s71 M22
 army_cap = 36
 
@@ -645,8 +646,8 @@ infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]
 roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]
 
 [matchup.layout1.left_behind.authority.tier4]
-army_cap = 24  # (tune) S73 D-453
-army_cap_until_tick = 3000  # (tune) S73 D-453
+army_cap = 24  # (tune) S74 D-460
+army_cap_until_tick = 2000  # (tune) S74 D-460
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 
 [matchup.layout1.left_behind.authority.tier5]
@@ -658,8 +659,8 @@ infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runne
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
 
 [matchup.layout1.left_behind.directorate.tier5]
-army_cap = 20  # (tune) S73 D-453
-army_cap_until_tick = 3600  # (tune) S73 D-453
+army_cap = 20  # (tune) S74 D-460
+army_cap_until_tick = 5400  # (tune) S74 D-460
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -682,6 +683,7 @@ roster_vehicles = ["auth_seismic_mortar", "auth_bulwark", "auth_howitzer", "auth
 army_cap = 24
 
 [matchup.layout2.authority.directorate.tier4]
+unit_reserve = 800  # (tune) S74 D-460
 mobile_aa_max = 2  # s71 M22
 army_cap = 36
 
@@ -739,8 +741,8 @@ army_cap_until_tick = 2700  # (tune) s72 D-449: map style Zoned; docs/balance/s7
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 
 [matchup.layout2.left_behind.authority.tier5]
-army_cap = 22  # (tune) S73 D-453
-army_cap_until_tick = 2500  # (tune) S73 D-453
+army_cap = 22  # (tune) S74 D-460
+army_cap_until_tick = 2900  # (tune) S74 D-460
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -749,8 +751,8 @@ infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_pike_crew", "lb_hook_runne
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker", "lb_pike_crew"]
 
 [matchup.layout2.left_behind.directorate.tier5]
-army_cap = 20  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
-army_cap_until_tick = 4000  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+army_cap = 20  # (tune) S74 D-460
+army_cap_until_tick = 5400  # (tune) S74 D-460
 infantry_bag = ["lb_hook_runner", "lb_scavenger", "lb_hook_runner", "lb_scavenger"]
 roster_infantry = ["lb_slinger", "lb_drifter_brute", "lb_veilwalker"]
 
@@ -772,7 +774,7 @@ army_cap_until_tick = 3000  # (tune) S73 D-453
 army_cap = 30  # (tune) s70 map check
 
 [matchup.layout1.ash_plains.left_behind.expedition.tier1]
-army_cap = 36  # (tune) s70 map check
+army_cap = 32  # (tune) S74 D-460
 
 [matchup.layout1.ash_plains.directorate.left_behind.tier1]
 army_cap = 16  # (tune) s70 map check
@@ -790,14 +792,14 @@ army_cap = 26  # (tune) s70 map check
 mobile_aa_max = 2  # s71 M22
 
 [matchup.layout1.authority.directorate.tier5]
-unit_reserve = 600  # (tune) S73 D-453
+unit_reserve = 1000  # (tune) S74 D-460
 mobile_aa_max = 2  # s71 M22
 
 [matchup.layout2.authority.directorate.tier3]
 mobile_aa_max = 2  # s71 M22
 
 [matchup.layout2.authority.directorate.tier5]
-unit_reserve = 1400  # (tune) S73 D-453
+unit_reserve = 1800  # (tune) S74 D-460
 mobile_aa_max = 2  # s71 M22
 
 [matchup.layout1.authority.expedition.tier4]
@@ -805,7 +807,7 @@ extra_structures = ["auth_shore_battery"]  # s71 M22
 mobile_aa_max = 1  # s71 M22
 
 [matchup.layout2.authority.expedition.tier4]
-unit_reserve = 1700  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+unit_reserve = 1900  # (tune) S74 D-460
 extra_structures = ["auth_shore_battery"]  # s71 M22
 mobile_aa_max = 1  # s71 M22
 
@@ -819,7 +821,7 @@ extra_structures = ["auth_shore_battery"]  # s71 M22
 extra_structures = ["auth_shore_battery"]  # s71 M22
 
 [matchup.layout2.authority.expedition.tier5]
-unit_reserve = 2000  # (tune) s72 D-449: map style Zoned; docs/balance/s72_zoned.md
+unit_reserve = 2400  # (tune) S74 D-460
 extra_structures = ["auth_shore_battery"]  # s71 M22
 
 [matchup.layout1.directorate.expedition.tier3]
@@ -832,12 +834,14 @@ fleet_hunter_max = 1  # s71 M22
 extra_structures = ["dir_listening_gallery"]  # s71 M22
 
 [matchup.layout1.left_behind.directorate.tier3]
-army_cap = 20  # (tune) S73 D-453
-army_cap_until_tick = 4200  # (tune) S73 D-453
+army_cap = 20  # (tune) S74 D-460
+army_cap_until_tick = 6600  # (tune) S74 D-460
 field_gun_max = 1  # s71 M22
 extra_structures = ["lb_dowser_mast"]  # s71 M22
 
 [matchup.layout2.left_behind.directorate.tier3]
+army_cap_until_tick = 4800  # (tune) S74 D-460
+army_cap = 20  # (tune) S74 D-460
 field_gun_max = 1  # s71 M22
 extra_structures = ["lb_dowser_mast"]  # s71 M22
 
@@ -845,6 +849,7 @@ extra_structures = ["lb_dowser_mast"]  # s71 M22
 extra_structures = ["exp_geophone"]  # s71 M22
 
 [matchup.layout1.expedition.directorate.tier3]
+unit_reserve = 250  # (tune) S74 D-460
 extra_structures = ["exp_geophone"]  # s71 M22
 
 [matchup.layout1.expedition.directorate.tier4]
@@ -889,7 +894,7 @@ roster_vehicles = ["exp_glide_tank", "exp_barrage_lander", "exp_canister_skiff",
 vehicle_tier3 = ["exp_barrage_lander", "exp_breacher"]  # s71 M22
 
 [matchup.layout2.expedition.authority.tier3]
-unit_reserve = 550  # (tune) S73 D-453
+unit_reserve = 900  # (tune) S74 D-460
 vehicle_tier3 = ["exp_barrage_lander", "exp_breacher"]  # s71 M22
 
 [matchup.layout2.expedition.authority.tier4]
@@ -951,7 +956,7 @@ unit_reserve = 750  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.mountains.expedition.authority.tier5]
-unit_reserve = 800  # (tune) S73 D-453
+unit_reserve = 1000  # (tune) S74 D-460
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.mountains.expedition.directorate.tier5]
@@ -975,7 +980,7 @@ unit_reserve = 1000  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.expedition.authority.tier5]
-unit_reserve = 720  # (tune) S73 D-453
+unit_reserve = 400  # (tune) S74 D-460
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.expedition.directorate.tier5]
@@ -991,7 +996,7 @@ unit_reserve = 800  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.mountains.expedition.directorate.tier3]
-unit_reserve = 600  # (tune) S73 D-453
+unit_reserve = 750  # (tune) S74 D-460
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.mountains.expedition.left_behind.tier3]
@@ -1011,7 +1016,7 @@ unit_reserve = 850  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.expedition.directorate.tier3]
-unit_reserve = 500  # (tune) S73 D-453
+unit_reserve = 600  # (tune) S74 D-460
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.expedition.left_behind.tier3]
@@ -1030,25 +1035,25 @@ build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_
 unit_reserve = 400  # (tune) S73 D-453
 
 [matchup.layout1.mountains.left_behind.directorate.tier2]
-army_cap = 18  # (tune) S73 D-453
-army_cap_until_tick = 6000  # (tune) S73 D-453
+army_cap = 16  # (tune) S74 D-460
+army_cap_until_tick = 7500  # (tune) S74 D-460
 unit_reserve = 900  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.left_behind.directorate.tier2]
-army_cap = 18  # (tune) S73 D-453
-army_cap_until_tick = 6000  # (tune) S73 D-453
+army_cap = 16  # (tune) S74 D-460
+army_cap_until_tick = 7500  # (tune) S74 D-460
 unit_reserve = 900  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.authority.directorate.tier4]
 army_cap = 26  # (tune) S73 D-453
-unit_reserve = 900  # (tune) S73 D-453
+unit_reserve = 2200  # (tune) S74 D-460
 
 [matchup.layout1.mountains.directorate.authority.tier4]
 unit_reserve = 250  # (tune) S73 D-453
 
 [matchup.layout1.mountains.left_behind.authority.tier4]
-army_cap = 22  # (tune) S73 D-453
-army_cap_until_tick = 4000  # (tune) S73 D-453
+army_cap = 22  # (tune) S74 D-460
+army_cap_until_tick = 3000  # (tune) S74 D-460
 unit_reserve = 0  # (tune) S73 D-453
 
 [matchup.layout1.mountains.left_behind.authority.tier5]
@@ -1066,6 +1071,7 @@ army_cap = 20  # (tune) S73 D-453
 army_cap_until_tick = 3600  # (tune) S73 D-453
 
 [matchup.layout1.ash_plains.authority.directorate.tier5]
+unit_reserve = 1000  # (tune) S74 D-460
 army_cap = 36  # (tune) S73 D-453
 
 [matchup.layout1.directorate.authority]
@@ -1172,7 +1178,7 @@ build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_
 unit_reserve = 700  # (tune) S73 D-453
 
 [matchup.layout2.mountains.expedition.authority.tier3]
-unit_reserve = 500  # (tune) S73 D-453
+unit_reserve = 800  # (tune) S74 D-460
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout2.mountains.expedition.directorate.tier3]
@@ -1193,7 +1199,7 @@ unit_reserve = 500  # (tune) S73 D-453
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout2.ash_plains.expedition.authority.tier3]
-unit_reserve = 550  # (tune) S73 D-453
+unit_reserve = 700  # (tune) S74 D-460
 build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_billet", "exp_hover_yard", "exp_plotting_room", "exp_pile_house", "exp_hover_yard", "exp_billet", "exp_beacon"]  # (tune) S73 D-453
 
 [matchup.layout2.ash_plains.expedition.directorate.tier3]
@@ -1215,3 +1221,14 @@ build_repertoire = ["exp_pile_house", "exp_dredge_works", "exp_anchorage", "exp_
 
 [matchup.layout2.ash_plains.expedition.authority.tier2]
 unit_reserve = 0  # (tune) S73 D-453
+
+[matchup.layout1.ash_plains.left_behind.directorate.tier3]
+army_cap_until_tick = 4200  # (tune) S74 D-460
+army_cap = 20  # (tune) S74 D-460
+
+[matchup.layout1.glass_coast.authority.directorate.tier4]
+unit_reserve = 500  # (tune) S74 D-460
+
+[matchup.layout2.left_behind.authority.tier3]
+army_cap_until_tick = 4800  # (tune) S74 D-460
+army_cap = 20  # (tune) S74 D-460
