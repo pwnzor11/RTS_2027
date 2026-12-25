@@ -479,8 +479,8 @@ Art pass, music/SFX, balance, installer.
 - [x] M22-08 Map style "Zoned" (layout 2, opt-in) at tiers 3-5: the eight rows outside 35-65 % now read 45-56 %, all 24 rows of tiers 2-5 measured (D-449; docs/balance/s72_zoned.md)
 
 ## M23 · Session 73: the AI uses everything, and the leftovers (D-451)
-- [x] M23-01 AI support crews: engineers, transports, scouts, clean-up trucks, Tow, Divers (17 types no AI ever built)
-- [x] M23-02 AI: wider unit choice at tiers 2-3, heavy ships, structures no AI built
+- [x] M23-01 AI support crews: engineers, transports, scouts, clean-up trucks, Tow, Divers
+- [x] M23-02 AI: wider unit choice at tiers 2-3, heavy ships, structures no AI built (with M23-01: 17 units and 13 structures)
 - [x] M23-03 AI games no longer stall when both sides are out of money
 - [x] M23-04 Command Ship cannot stay at sea (Expedition 1, 6 and 12)
 - [x] M23-05 Left Behind 11: the prisoners' walk home

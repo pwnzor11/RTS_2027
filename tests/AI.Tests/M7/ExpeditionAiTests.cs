@@ -37,7 +37,7 @@ public sealed class ExpeditionAiTests(ITestOutputHelper log)
                 // against the Directorate: the faction's default (navy) order and the s42 caps
                 var vDir = Tier(tier).WithFactionKeys(Tier(tier).FactionKeys.ForMatch(layout, (int)Faction.Expedition, [(int)Faction.Directorate]));
                 Assert.DoesNotContain(vDir.ForFaction((int)Faction.Expedition).BuildRepertoire, id => id.StartsWith("exp_", StringComparison.Ordinal));   // the shared list (another faction's ids): the Expedition plays its default order
-                Assert.Equal(tier == 1 ? 10 : 14, vDir.ForFaction((int)Faction.Expedition).ArmyCap);
+                Assert.Equal(tier == 1 ? 10 : layout == 1 ? 14 : 18, vDir.ForFaction((int)Faction.Expedition).ArmyCap);   // Zoned tier 2: 18 since S73 (D-453)
             }
         Assert.DoesNotContain(Tier(1).ForFaction((int)Faction.Expedition).BuildRepertoire, id => id.StartsWith("exp_", StringComparison.Ordinal));   // no layout (campaign, maps without generator data): the default order
         Assert.Empty(Tier(3).ForFaction((int)Faction.Expedition).BuildRepertoire);   // tier 3 up: the default order, navy included

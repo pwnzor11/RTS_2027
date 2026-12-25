@@ -3234,19 +3234,19 @@ money; the prisoners' walk home polished; a fix for overlapping attack orders of
 buy a unit only while there is work for it, drive it, and together spend at most `support_crews` percent of the unit credits (tiers 2 to 5: 5, 6, 8, 8), nothing while the side is clearly behind. (2) `SituationalStructures`: a Seismograph once
 the enemy digs, a Searchlight once something hides, a Sonar Picket once a submarine or diver was seen, a garrison and a second defence once the base was attacked, a coast gun once ships were seen, a silo when the storage is full, the
 Refinery Rig as a third refinery, the jamming mast late; one at a time and only out of surplus. (3) `roster_mix` also at tiers 2 (10) and 3 (20); there it also switches the tech climb on. (4) One Bore a game for the Directorate (`bore_max = 1`,
-26 army units and 2 500 credits first), which brings the Hatch. (5) The Expedition buys a Cruiser or Carrier beyond its fleet limit when it can pay at once. All of it in skirmish and LAN games only; the campaign's opponents keep their play.
-**Left out on purpose:** walls, gates and bunkers (they block the AI's own traffic), the Bore Head upgrade, and tier 1 (the beginner's opponent stays simple). **Why:** the owner: "I want the ai to play with all units and structures it makes sense
+26 army units and 2 500 credits beyond its price first; at every tier), which brings the Hatch. (5) The Expedition buys a Cruiser or Carrier beyond its fleet limit when it can pay at once. All of it in skirmish and LAN games only; the campaign's opponents keep their play.
+**Left out on purpose:** walls, gates and bunkers (they block the AI's own traffic), the Bore Head upgrade, and tier 1 (no support crews and no wider roster: the beginner's opponent stays simple). **Why:** the owner: "I want the ai to play with all units and structures it makes sense
 to play with in that situation"; replaces M20-07 and the `bore_max = 0` of D-290. **Status:** owner (the wish); shares, thresholds and the left-out list assumed — confirm (Q-s73-2).
 
 ### D-453 · 2026-12-24 · Session 73: no fleet on Mountains and Ash Plains; the pairings measured again
-**Decision:** on Mountains and Ash Plains the Expedition builds its second Hover Yard and Billet instead of Quay, Shipyard and Drydock (tiers 2-5, both map styles), and `unit_reserve` or an early `army_cap` per pairing brings the rows back to the
+**Decision:** on Mountains and Ash Plains the Expedition (against the other three factions; its mirror match is unchanged) builds its second Hover Yard and Billet instead of Quay, Shipyard and Drydock (tiers 2-5, both map styles), and `unit_reserve` or an early `army_cap` per pairing brings the rows back to the
 middle. **Why:** those maps have only strips of sea; with a fleet the Expedition lost 83-100 % of its tier 4-5 games there. Numbers: docs/balance/s73_session.md. **Alternatives:** the fleet later in the order (no better), naval keys off
 alone (72-92 %). **Status:** assumed — confirm (Q-s73-2).
 
 ### D-454 · 2026-12-24 · Session 73: an AI side always moves again
 **Decision:** (1) a side with nothing coming in and nothing in production sends everything it has, home guard included, after 90 s (it cannot pay for a fighter) or 5 min (it could, but nothing happens); it first cancels unpaid items and may sell a
 defence for one last fighter. (2) A side over its supply cap builds a supply structure before it waits for a harvester. **Why:** two kinds of frozen games: both sides broke with units idle at home, and a winner with 28 000 credits that bought
-nothing for 44 000 ticks because used supply (56) was over its cap (40) and the build order was on hold. Ore does grow back, but only every 24 000 ticks (20 min), too late for these games. Mission AIs keep the old rule for (1).
+nothing for 44 000 ticks because used supply (56) was over its cap (40) and the build order was on hold. Fields that still hold ore regrow, but mined-out cells come back only every 24 000 ticks (20 min), too late for these games. Mission AIs keep the old all-in timing; the sale of a defence and (2) apply to them too.
 **Status:** follows the owner's request; the two times assumed — confirm (Q-s73-2).
 
 ### D-455 · 2026-12-24 · Session 73: missions
