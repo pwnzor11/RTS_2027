@@ -130,11 +130,11 @@ internal sealed class DirectorateTactics : IFactionTactics
     /// <summary>S74 (D-458): true when the side plays with the whole tech tree (skirmish and LAN, tiers 2-5): a Hatch becomes a Bore Head.</summary>
     public bool WholeTree { get; set; }
 
-    /// <summary>S74: army units and credits beyond the price before a Hatch is deepened, ticks before the same one is asked again.</summary>
-    private const int DeepenArmy = 8, DeepenSpare = 300, DeepenRetry = 2400;   // (tune) s74
+    /// <summary>S74: army units and credits beyond the price before a Hatch is deepened, ticks between two orders (a Hatch still breaking through refuses the first).</summary>
+    private const int DeepenArmy = 8, DeepenSpare = 300, DeepenRetry = 200;   // (tune) s74
     private int _lastDeepen = -DeepenRetry;
 
-    /// <summary>S74: Hatches ordered to become Bore Heads.</summary>
+    /// <summary>S74: Orders given to deepen a Hatch.</summary>
     public int Deepened { get; private set; }
 
     private void Deepen(RecruitKnowledge k, ICommandSink sink)
