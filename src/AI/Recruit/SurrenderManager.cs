@@ -7,19 +7,19 @@ using Rts.Sim.View;
 namespace Rts.AI.Recruit;
 
 /// <summary>
-/// S74 (D-456, the owner's choice for Q-s73-1): a beaten AI gives up instead of letting the winner hunt its last buildings. Beaten = for <see cref="HoldTicks"/> in a row
-/// its army is a small fraction of the enemy army it has seen, it has no money to raise another, and it has lost a good part of its base. It judges only by what it
-/// owns and what it has seen. Skirmish and LAN games at every tier, never in missions, and never while an ally fights on.
+/// S74 (D-456, the owner's choice for Q-s73-1): a beaten AI gives up instead of letting the winner hunt its last buildings. Beaten = for <see cref="HoldTicks"/> in a row most
+/// of its base is gone with hardly an army and no money to come back, or it faces an army many times its own with half its base gone. Broke = for <see cref="BrokeHoldTicks"/> it has had no
+/// army and no money at all, however many buildings stand. It judges only by what it owns and what it has seen. Skirmish and LAN games at every tier, never in missions, and never
+/// while an ally fights on. Measured on 640 games played to the end without it (s74): no side that gave up would have won, and 10 of the 14 games that never ended do end.
 /// </summary>
 internal sealed class SurrenderManager
 {
-    /// <summary>No surrender before this tick; ticks the side must stay beaten.</summary>
-    internal const int MinTick = 9600, HoldTicks = 1200;   // (tune) s74: 8 min, 60 s
-    /// <summary>Army at most this percent of the enemy army seen, which is worth at least <see cref="MinEnemy"/>; funds under <see cref="MaxFunds"/>; at most
-    /// <see cref="BasePct"/> percent of the most structures it ever had still stand.</summary>
-    internal const int ArmyPct = 12, MinEnemy = 3000, MaxFunds = 1200, BasePct = 60;   // (tune) s74
+    /// <summary>No surrender before these ticks; ticks the side must stay beaten or broke.</summary>
+    internal const int MinTick = 7200, HoldTicks = 1200, BrokeMinTick = 12000, BrokeHoldTicks = 3600;   // (tune) s74: 6 min, 60 s; 10 min, 3 min
+    /// <summary>The base test needs a side that once had this many structures.</summary>
+    internal const int MinPeak = 8;
 
-    private int _since = -1, _peak;
+    private int _since = -1, _brokeSince = -1, _peak;
 
     /// <summary>Set by the host: the game's rules allow it and the side has no ally still in the game.</summary>
     public bool Allowed { get; set; }
@@ -43,21 +43,30 @@ internal sealed class SurrenderManager
         Base = (standing, _peak);
         if (!Allowed || Given) return;
         int tick = k.View.Tick;
-        if (!Beaten(planner.OwnArmyValue, planner.EnemyArmyLong, k.Hud.Cash + k.Hud.Stored, standing, _peak)) { _since = -1; return; }
-        if (_since < 0) _since = tick;
-        if (tick < MinTick || tick - _since < HoldTicks) return;
+        int army = planner.OwnArmyValue, funds = k.Hud.Cash + k.Hud.Stored;
+        if (!Beaten(army, planner.EnemyArmyLong, funds, standing, _peak)) _since = -1;
+        else if (_since < 0) _since = tick;
+        if (!Broke(army, funds)) _brokeSince = -1;
+        else if (_brokeSince < 0) _brokeSince = tick;
+        bool over = tick >= MinTick && _since >= 0 && tick - _since >= HoldTicks || tick >= BrokeMinTick && _brokeSince >= 0 && tick - _brokeSince >= BrokeHoldTicks;
+        if (!over) return;
         Given = true;
         sink.Issue(CommandKind.Surrender, EntityId.None, default);
     }
 
-    /// <summary>The test itself, pure.</summary>
-    internal static bool Beaten(int ownArmy, int enemyArmy, int funds, int standing, int peak) =>
-        enemyArmy >= MinEnemy && (long)ownArmy * 100 <= (long)enemyArmy * ArmyPct && funds < MaxFunds && standing * 100L <= peak * (long)BasePct;
+    /// <summary>The first test, pure: three quarters of the base gone with next to no army and money; all but a corner of it gone; or an army twelve times its own seen with two fifths gone.</summary>
+    internal static bool Beaten(int army, int enemyArmy, int funds, int standing, int peak) =>   // (tune) s74
+        peak >= MinPeak && standing * 100L <= peak * 25L && army <= 1500 && funds < 1500
+        || peak >= MinPeak && standing * 100L <= peak * 15L && army <= 3000 && funds < 3000
+        || enemyArmy >= 3000 && army * 100L <= enemyArmy * 8L && funds < 800 && standing * 100L <= peak * 60L;
+
+    /// <summary>The second test, pure: not one real unit and not the price of a harvester.</summary>
+    internal static bool Broke(int army, int funds) => army <= 300 && funds < 500;   // (tune) s74
 
     /// <summary>True when there is something to save.</summary>
     internal bool Dirty => Allowed && _peak > 0;
 
-    internal void Snapshot(BinaryWriter w) { w.Write(_since); w.Write(_peak); w.Write(Given); }
+    internal void Snapshot(BinaryWriter w) { w.Write(_since); w.Write(_brokeSince); w.Write(_peak); w.Write(Given); }
 
-    internal void Restore(BinaryReader r) { _since = r.ReadInt32(); _peak = r.ReadInt32(); Given = r.ReadBoolean(); }
+    internal void Restore(BinaryReader r) { _since = r.ReadInt32(); _brokeSince = r.ReadInt32(); _peak = r.ReadInt32(); Given = r.ReadBoolean(); }
 }

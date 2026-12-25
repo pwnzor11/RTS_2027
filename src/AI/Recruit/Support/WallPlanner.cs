@@ -51,8 +51,9 @@ internal sealed class WallPlanner
     }
 
     /// <summary>Where a finished piece goes: the first planned cell of its kind that is still free.</summary>
-    public bool Place(RecruitKnowledge k, int type, out CellCoord cell)
+    public bool Place(RecruitKnowledge k, Faction f, int type, out CellCoord cell)
     {
+        if (_wall == -2) Resolve(k.Rules, f);   // a loaded game may start with a finished piece
         for (int i = 0; i < _left.Count; i++)
         {
             if (TypeOf(_left[i].Gate) != type || !k.View.CanPlace(type, _left[i].Cell)) continue;

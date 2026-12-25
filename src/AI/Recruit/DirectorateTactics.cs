@@ -131,7 +131,7 @@ internal sealed class DirectorateTactics : IFactionTactics
     public bool WholeTree { get; set; }
 
     /// <summary>S74: army units and credits beyond the price before a Hatch is deepened, ticks before the same one is asked again.</summary>
-    private const int DeepenArmy = 12, DeepenSpare = 800, DeepenRetry = 2400;   // (tune) s74
+    private const int DeepenArmy = 8, DeepenSpare = 300, DeepenRetry = 2400;   // (tune) s74
     private int _lastDeepen = -DeepenRetry;
 
     /// <summary>S74: Hatches ordered to become Bore Heads.</summary>

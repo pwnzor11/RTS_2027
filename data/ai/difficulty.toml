@@ -634,8 +634,8 @@ vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "d
 
 [matchup.layout1.directorate.left_behind]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck", "dir_flail_crawler"]
 roster_vehicles = ["dir_delver", "dir_ash_sower", "dir_landtrain", "dir_reactor_crawler", "dir_flail_crawler"]
@@ -723,8 +723,8 @@ vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "d
 
 [matchup.layout2.directorate.left_behind]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 vehicle_bag = ["dir_rocket_truck", "dir_rocket_truck", "dir_reactor_crawler", "dir_rocket_truck", "dir_flail_crawler"]
 roster_vehicles = ["dir_delver", "dir_ash_sower", "dir_landtrain", "dir_reactor_crawler", "dir_flail_crawler"]
@@ -1070,38 +1070,38 @@ army_cap = 36  # (tune) S73 D-453
 
 [matchup.layout1.directorate.authority]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 
 [matchup.layout2.directorate.authority]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 
 [matchup.layout1.directorate.directorate]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 
 [matchup.layout2.directorate.directorate]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 
 [matchup.layout1.directorate.expedition]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 
 [matchup.layout2.directorate.expedition]
 bore_max = 1  # (tune) S73 D-453
-bore_army = 26  # (tune) S73 D-453
-bore_min_cash = 2500  # (tune) S73 D-453
+bore_army = 16  # (tune) S74 D-458
+bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 
 # The same for the Zoned map style.

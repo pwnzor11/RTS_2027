@@ -82,7 +82,7 @@ internal sealed class SupportManager
     public void Attach(BuildOrderManager build)
     {
         build.WallWanted = k => On ? _walls.Next(k, Context, _faction.Faction) : -1;
-        build.WallPlacer = (k, type) => (_walls.Place(k, type, out CellCoord cell), cell);
+        build.WallPlacer = (k, type) => (_walls.Place(k, _faction.Faction, type, out CellCoord cell), cell);
     }
 
     /// <summary>S73 (M23-02): the structures the situation calls for go into the build order.</summary>
