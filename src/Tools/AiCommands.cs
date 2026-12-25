@@ -33,7 +33,7 @@ public static class AiCommands
         "         (s32) a mirror game, both AIs on one random stream: prints the first tick at which player 0 is no longer the 180-degree image of player 1\n" +
         "  <tier> is 1..5 or recruit|regular|veteran|elite|commissar (default regular). Seeds are first..first+N-1 (first defaults to 1).";
 
-    private static readonly string[] MatchOptions = ["a", "b", "seeds", "ticks", "size", "out", "record-dir", "flat", "starts", "start", "first", "faction-a", "faction-b", "trace", "game", "extras", "layout", "biome", "income", "gaps", "mopup", "ledger", "econ", "frozen", "handicap-a", "handicap-b"];
+    private static readonly string[] MatchOptions = ["standing", "a", "b", "seeds", "ticks", "size", "out", "record-dir", "flat", "starts", "start", "first", "faction-a", "faction-b", "trace", "game", "extras", "layout", "biome", "income", "gaps", "mopup", "ledger", "econ", "frozen", "handicap-a", "handicap-b"];
     private static readonly string[] TimelineOptions = ["a", "b", "seed", "ticks", "size", "swap", "trace", "dump", "faction-a", "faction-b", "layout", "biome"];
     private static readonly string[] MirrorOptions = ["a", "seed", "ticks", "size", "faction", "layout", "biome", "show"];
     private static readonly string[] DuelsOptions = ["units", "a", "b", "budget", "seeds", "ticks", "out", "shard", "mirror"];
@@ -104,6 +104,7 @@ public static class AiCommands
         _extras = flags.ContainsKey("extras");
         _ledger = null;   // S23: per-type made/lost (created on the first game)
         _ledgerOn = flags.ContainsKey("ledger");
+        _standing = flags.TryGetValue("standing", out string? standingFile) ? new StreamWriter(standingFile) : null;   // S74
         _econ = flags.ContainsKey("econ");   // S23 (M13-23): with --trace, an economy line per side (EconDiag)
         // S73: --frozen N reports games where nothing was bought, built or lost for N ticks or more
         if (!Int(flags, "frozen", 0, out _frozenTicks)) return UsageError("--frozen must be a non-negative integer");
@@ -125,6 +126,7 @@ public static class AiCommands
         if (_extras)
             for (int side = 0; side < 2; side++)
                 Console.WriteLine($"Left Behind extras, side {(side == 0 ? "A" : "B")}: games with a Hauler {_extraSum[side, 0]}/{tally.Games}, salvage orders {_extraSum[side, 1]}, ash drained from wrecks {_extraSum[side, 2]}, Second Drift orders {_extraSum[side, 3]}");
+        _standing?.Dispose();
         if (_ledger is not null)
             foreach (string line in _ledger.Lines(tally.Games)) Console.WriteLine(line);
         PrintSpeed(tally.Ticks, clock);
@@ -1009,13 +1011,20 @@ public static class AiCommands
                 bool expo = a.Faction == Faction.Expedition || b.Faction == Faction.Expedition;
                 var gapCount = new int[2];
                 StallWatch? stall = _frozenTicks > 0 ? new StallWatch() : null;
-                if (trace is not null || lbx is not null || expo || _income || _ledgerOn || _gapsOn || stall is not null)
+                if (trace is not null || lbx is not null || expo || _income || _ledgerOn || _gapsOn || _standing is not null || stall is not null)
                     obs = (sim, x, y, sa, sb) =>
                     {
                         endSim = sim;
                         stall?.Observe(sim);
                         _ledger?.Observe(sim, p => p == sa ? 0 : 1);
                         _ledger?.Watch(x, y);
+                        if (_standing is not null && sim.Tick % 200 == 0)
+                            for (int q = 0; q < 2; q++)
+                                if ((q == 0 ? x : y) is RecruitAi ra)
+                                {
+                                    var v = ra.Standing();
+                                    _standing.WriteLine($"{s},{g},{sim.Tick},{q},{v.Army},{v.EnemySeen},{sim.Funds(q == 0 ? sa : sb)},{v.Standing},{v.Peak},{v.Units},{v.Walls},{System.Numerics.BitOperations.PopCount(sim.Players.Upgrades[q == 0 ? sa : sb])}");
+                                }
                         trace?.Observe(sim, x, y, sa, sb); lbx?.Observe(sim, x, y, sa, sb);
                         for (int q = 0; q < 2; q++)
                         {
@@ -1160,6 +1169,7 @@ public static class AiCommands
     }
 
     private static UnitLedger? _ledger;
+    private static StreamWriter? _standing;   // S74: --standing <file>: seed, game, tick, side, army, enemy army seen, funds, structures, most structures, units, wall pieces, upgrades
     private static long[,] _extraSum = new long[2, 4];
 
     /// <summary>M4-16 round 3: per-side diagnostic lines for one game (tier, army count and value, scrapers, cash, income, structures, waves).</summary>

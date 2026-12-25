@@ -20,6 +20,7 @@ internal sealed class SupportManager
     private readonly HashSet<ulong> _claimed = new();
     private readonly List<ulong> _gone = new();
     private readonly SituationalStructures _structures = new();   // M23-02
+    private readonly WallPlanner _walls = new();   // S74 (D-457)
     private bool _resolved;
     private long _spent, _all;
 
@@ -74,6 +75,16 @@ internal sealed class SupportManager
         foreach (ulong key in _gone) _claimed.Remove(key);
     }
 
+    /// <summary>S74 (D-457): wall and gate pieces placed so far.</summary>
+    public int WallPieces => _walls.Placed;
+
+    /// <summary>S74: hands the wall planner to the build order (it buys a piece only while the order has nothing else to start).</summary>
+    public void Attach(BuildOrderManager build)
+    {
+        build.WallWanted = k => On ? _walls.Next(k, Context, _faction.Faction) : -1;
+        build.WallPlacer = (k, type) => (_walls.Place(k, _faction.Faction, type, out CellCoord cell), cell);
+    }
+
     /// <summary>S73 (M23-02): the structures the situation calls for go into the build order.</summary>
     public void ExtendBuild(RecruitKnowledge k, BuildOrderManager build) { if (On) _structures.ExtendBuild(k, Context, _faction.Faction, build); }
 
@@ -117,6 +128,7 @@ internal sealed class SupportManager
         w.Write(_spent); w.Write(_all);
         AiSnapshot.WriteKeys(w, _claimed);
         _structures.Snapshot(w);
+        _walls.Snapshot(w);
         w.Write(_roles.Length);
         foreach (ISupportRole r in _roles) { w.Write(r.Id); r.Snapshot(w); }
     }
@@ -126,6 +138,7 @@ internal sealed class SupportManager
         _spent = r.ReadInt64(); _all = r.ReadInt64();
         AiSnapshot.ReadKeys(r, _claimed);
         _structures.Restore(r);
+        _walls.Restore(r);
         int n = AiSnapshot.Count(r);
         if (n != _roles.Length) throw new InvalidDataException("support roles of another build");
         foreach (ISupportRole role in _roles)

@@ -4,11 +4,10 @@ Context and trade-offs for every question are in `docs/research/00_SYNTHESIS.md`
 file cited after each question. Recommendations are the lead's, from the research.
 
 ## Open
-- 🟡 Q-s73-1 · 2026-12-25 · Directorate v Expedition games that do not end (docs/balance/s73_session.md §4). After the fixes of D-454 about 24 % of tier 4-5 games on Glass Coast (the worst map) are undecided at 25 minutes and 4 % at 50. Options: (a) **leave
-  it: a real game has no time limit, only our test has**; (b) `finish_beaten = 1`: an AI that is far ahead goes for the last buildings (Glass Coast: 15 instead of 19 of 80 undecided at 25 min); (c) the Expedition retreats later (no gain at
-  25 min, 0 instead of 3 of 80 at 50, but Directorate 5 drops from 38 to 28 %); (d) a beaten AI surrenders (not built, not measured). Recommendation: (a), or (b) if AI games you watch drag on.
-- 🟡 Q-s73-2 · 2026-12-25 · Values the lead chose in session 73: the AI's spending share for support crews (5-8 %) and what it leaves out (walls, gates, bunkers, Bore Head, tier 1) (D-452); no Expedition fleet on Mountains and Ash Plains (D-453); the 90 s and
-  5 min before a broke side goes all in (D-454); the 3:00 landing window and the walk-home wording (D-455). Recommendation: keep.
+- 🟡 Q-s74-1 · 2026-12-25 · Values the lead chose in session 74: when an AI counts as beaten (D-456), how many walls it builds (D-457), the money it keeps before research and Bores (D-458), 5 minutes until mined-out ore returns (D-459). Recommendation: keep; play one game and say
+  if the AI gives up too early for your taste.
+- 🟡 Q-s74-2 · 2026-12-25 · On hand-made skirmish maps the AI still plays the older way: no support crews, walls, wider roster or tuned pairings (only the surrender works there). Options: (a) **leave it for 1.0**; (b) switch it on there too, after a balance run on those maps. Recommendation: (a),
+  unless you often play them.
 
 Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep. **Confirmed by the owner in session 67 (D-418): all eleven as recommended.**
 - Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
@@ -24,6 +23,8 @@ Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep
 - Q-s66-11 · 2026-12-17 · Unit barks licence: credited like the radio voices (Kokoro output, CC0). Recommendation: confirm.
 
 ## Answered
+- ✅ Q-s73-1 · 2026-12-25 · Games that do not end: owner chose (d), a beaten AI surrenders (D-456).
+- ✅ Q-s73-2 · 2026-12-25 · Values of D-452 to D-455: keep, but the AI also builds walls, gates, bunkers and every upgrade (D-457, D-458).
 - ✅ Q-s72-1 · 2026-12-24 · Zoned maps: the Authority of tiers 4-5 holds money back against the Expedition: keep (D-450).
 - ✅ Q-s71-1 · 2026-12-24 · Engine rules of the eight new types: keep both (D-448).
 - ✅ Q-s71-2 · 2026-12-24 · Names, numbers, Archive text and unlock missions of the eight: keep (D-448); playing them can still change numbers.

@@ -104,6 +104,7 @@ internal sealed class DirectorateTactics : IFactionTactics
         _tick = k.View.Tick;
         TrackField(k);
         DeployBores(k, sink, goal);
+        if (WholeTree) Deepen(k, sink);
         MoveSupport(k, sink, rally, waveCentre);
         ClearIrradiatedInfantry(k, sink);
     }
@@ -125,6 +126,31 @@ internal sealed class DirectorateTactics : IFactionTactics
     }
 
     // ---- entrances ------------------------------------------------------------------------------
+
+    /// <summary>S74 (D-458): true when the side plays with the whole tech tree (skirmish and LAN, tiers 2-5): a Hatch becomes a Bore Head.</summary>
+    public bool WholeTree { get; set; }
+
+    /// <summary>S74: army units and credits beyond the price before a Hatch is deepened, ticks between two orders (a Hatch still breaking through refuses the first).</summary>
+    private const int DeepenArmy = 8, DeepenSpare = 300, DeepenRetry = 200;   // (tune) s74
+    private int _lastDeepen = -DeepenRetry;
+
+    /// <summary>S74: Orders given to deepen a Hatch.</summary>
+    public int Deepened { get; private set; }
+
+    private void Deepen(RecruitKnowledge k, ICommandSink sink)
+    {
+        if (_tick - _lastDeepen < DeepenRetry || k.Army.Count < DeepenArmy) return;
+        foreach (ViewActor b in k.Buildings)
+        {
+            BuildingType from = k.Rules.Buildings[b.TypeIndex];
+            if (from.MorphsInto < 0 || b.Health * 2 < b.MaxHealth) continue;
+            int price = Math.Max(0, k.Rules.Buildings[from.MorphsInto].Cost - from.Cost);
+            if (k.Hud.Cash + k.Hud.Stored < price + DeepenSpare) return;
+            sink.Issue(CommandKind.Upgrade, b.Id, (ActorKind)from.MorphsInto);   // Arg = the target type
+            _lastDeepen = _tick; Deepened++;
+            return;
+        }
+    }
 
     /// <summary>Counts forward entrances standing (finished or emerging).</summary>
     private int ForwardCount(RecruitKnowledge k)
@@ -300,6 +326,7 @@ internal sealed class DirectorateTactics : IFactionTactics
         AiSnapshot.WriteKeys(w, _deployOrdered);
         AiSnapshot.WriteId(w, _fwdId); AiSnapshot.WriteCell(w, _fwdExit); w.Write(_fwdType);
         w.Write(Digs); w.Write(Transits); w.Write(RadiationMoves);
+        w.Write(_lastDeepen); w.Write(Deepened);   // S74
     }
 
     /// <summary>M3-21: reads what <see cref="Snapshot"/> wrote.</summary>
@@ -311,6 +338,6 @@ internal sealed class DirectorateTactics : IFactionTactics
         AiSnapshot.ReadMap(r, _entered, br => br.ReadInt32());
         AiSnapshot.ReadKeys(r, _deployOrdered);
         _fwdId = AiSnapshot.ReadId(r); _fwdExit = AiSnapshot.ReadCell(r); _fwdType = r.ReadInt32();
-        Digs = r.ReadInt32(); Transits = r.ReadInt32(); RadiationMoves = r.ReadInt32();
+        Digs = r.ReadInt32(); Transits = r.ReadInt32(); RadiationMoves = r.ReadInt32(); _lastDeepen = r.ReadInt32(); Deepened = r.ReadInt32();   // S74
     }
 }

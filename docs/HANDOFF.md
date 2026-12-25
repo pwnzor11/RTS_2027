@@ -1,27 +1,34 @@
-# Handoff: Session 74 — the owner's play-test, then the release candidate and 1.0.0
-Last commit: `docs: Session 73 handoff` (in PR #167). Laptop folder: `git checkout main; git pull`.
-Where things stand: the AI uses every unit and structure that has a job in a skirmish (D-452), tiers 4-5 on Mountains and Ash Plains are contests again (D-453), an AI side no longer freezes (D-454), the mission and menu leftovers of session 67 are done
-(D-455). Balance table: docs/balance/s73_session.md.
+# Handoff: Session 75 — the owner's play-test, then the release candidate and 1.0.0
+Last commit: `docs: Session 74 handoff` (in PR #168). Laptop folder: `git checkout main; git pull`.
+Where things stand: beaten AIs surrender (D-456), the AI of tiers 2-5 on generated maps builds walls and gates (D-457), researches most of its upgrades and digs a Bore Head (D-458), mined-out ore comes back after 5 minutes (D-459), and the balance was brought back in line (D-460, docs/balance/s74_session.md).
 **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main.
 
-## Start here (session 74; shown to the user as the plan; nothing starts until they say go)
-**Ask first:** Q-s73-1 (Directorate v Expedition draws: leave it, or switch on `finish_beaten`) and Q-s73-2 (keep the assumed values of D-452 to D-455), then what the play-test turned up.
-0. Owner: play a skirmish at Veteran or Elite and look at what the AI builds (USER_CHECKS session 73).
+## Start here (session 75; shown to the user as the plan; nothing starts until they say go)
+**Ask first:** Q-s74-1 (the numbers of D-456 to D-459), Q-s74-2 (the wider AI on hand-made maps too?), then what the play-test turned up: does the AI give up too early or too late, do the walls look right, is the ore generous enough?
+0. Owner: play a skirmish at Veteran or Elite (USER_CHECKS session 74).
 1. Owner tags the release candidate: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
-2. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-73.
+2. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-74.
 3. Fix what the checks turn up (developer notes: Debug build, Ctrl+F1, then `/process-new-notes`). Tag `v1.0.0` with the owner's go (annotated, notes from docs/RELEASE_NOTES_1.0.md).
-4. Leftovers by choice: single maps that are not even (docs/balance/s73_session.md §2: every row is in the band only as the mean of its maps); Directorate 3 beats its own tier 2 in only 46 % of AI games; the campaign walk script does not win 36 of the 96 tier 4-5 walks (measured only, D-420); #58 (one seed that draws).
+4. Leftovers by choice: single maps that are not even (every row is in the band only as the mean of its maps); the campaign walk script does not win 36 of the 96 tier 4-5 walks (measured only, D-420); #58 (one seed that draws).
 
 ## Half-finished work
-- None. All cluster jobs of session 73 are finished and in the balance report.
+- None. All cluster jobs of session 74 are finished and in the balance report.
 
 ## Waiting on the user
-- Q-s73-1 and Q-s73-2; the release-candidate tag; the owner checks above.
-- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s73, docs-s71-answers, docs-s72-wrap, integ-s67w2 to w4, docs-s69-answers, docs-s66-tag, wp/s67-voice, wp/s65-tut, exp/s66-a11k.
+- Q-s74-1 and Q-s74-2; the release-candidate tag; the owner checks above.
+- Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s74, docs-s71-answers, docs-s72-wrap, integ-s67w2 to w4, docs-s69-answers, docs-s66-tag, wp/s67-voice, wp/s65-tut, exp/s66-a11k.
 - Cluster: huntsman has been off the network since 2026-12-20: check its power brick and fan. queen stays cordoned for Tdarr.
-- Laptop folder k3s-cluster: `claude/kjob.py` was changed in session 73 (see below); `claude/rts/s73/voice/nomodem-nrf46/` and `voice73.tgz` there are stray copies and can be deleted.
+- Laptop folder k3s-cluster: `claude/rts/s73/voice/nomodem-nrf46/` and `voice73.tgz` there are stray copies and can be deleted.
 
 ## How to run this session
+- Session 74 lessons:
+  - **Judge a rule on recorded games before shipping it:** `Tools ai match --standing <file>` writes army, money and base of both sides each 10 s; the surrender rule was chosen on 640 such games, with no wrong call.
+  - **Submit the build, wait until it is done, then the series.** Series pods that wait for a binary took every slot, and the build waited for them (25 minutes lost).
+  - **The ledger does not see a building that changes type in place** (a Hatch that becomes a Bore Head keeps its slot): count by type in a test instead.
+  - **`Wall` is also true for gates** in the rules; ask for `Wall && !Gate`.
+  - **A planner that looks its types up on first use must do so in every entry point:** after a load the first call can be the placing, not the planning.
+  - **More ore helps the cheap factions:** the Left Behind and the Authority gain, the Directorate loses. Cash reserves above about 1 500 act like a switch: 1 900 to 2 400 credits took one row from 51 to 11 %.
+  - Scripts: laptop folder k3s-cluster `claude/rts/s73/` (sur2.py surrender rules, und.py endless games, upw.py upgrades and walls, never.py).
 - Session 73 lessons:
   - **Count what is built before tuning what is bought:** `Tools ai match --ledger` now counts structures too; a count over the old games found 17 units and 13 structures no AI had ever built.
   - **A frozen winner looks like a balance problem:** a side with 28 000 credits bought nothing for 44 000 ticks because it was over its supply cap and the build order waited for a harvester. Trace one drawn game (`--frozen N`) before changing numbers.

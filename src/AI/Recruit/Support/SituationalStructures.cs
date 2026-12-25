@@ -10,7 +10,7 @@ namespace Rts.AI.Recruit.Support;
 /// S73 (M23-02): the structures no AI ever built, each when the game calls for it: a Seismograph once the enemy digs, a Searchlight once something hides, a Sonar Picket
 /// once a submarine or a diver was seen, a coast gun once ships were seen, a garrison and a second defence once the base has been attacked, a silo when the storage is
 /// full, a Refinery Rig as the Left Behind's third refinery, a jamming mast late. Always out of surplus: the army stands and its own money stays untouched.
-/// Walls and gates stay out (they block the AI's own traffic), and tunnel hatches come only with a Bore.
+/// Walls and gates are the <see cref="WallPlanner"/>'s, and tunnel hatches come only with a Bore.
 /// </summary>
 internal sealed class SituationalStructures
 {

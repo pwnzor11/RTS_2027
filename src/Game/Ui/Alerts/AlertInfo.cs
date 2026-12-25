@@ -42,6 +42,7 @@ public static class AlertInfo
         AlertKind.StorageFull => "Storage full",
         AlertKind.NoRebuildClock => "No way to rebuild: you lose in 2 minutes",
         AlertKind.OwnFallout => "Your units are in your own fallout",
+        AlertKind.EnemySurrendered => "An enemy has surrendered",
         _ => kind.ToString(),
     };
 
@@ -62,7 +63,7 @@ public static class AlertInfo
     public static bool PerArea(AlertKind kind) => kind switch
     {
         AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower or AlertKind.StorageFull
-            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.ProductionOnHold or AlertKind.NoRebuildClock or AlertKind.OwnFallout => false,
+            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.ProductionOnHold or AlertKind.NoRebuildClock or AlertKind.OwnFallout or AlertKind.EnemySurrendered => false,
         _ => true,
     };
 
@@ -70,7 +71,7 @@ public static class AlertInfo
     public static bool InJumpList(AlertKind kind) => kind switch
     {
         AlertKind.ConstructionComplete or AlertKind.UnitReady or AlertKind.LowPower or AlertKind.StorageFull
-            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.ProductionOnHold or AlertKind.NoRebuildClock or AlertKind.OwnFallout => false,
+            or AlertKind.UpgradeComplete or AlertKind.ProductionIdle or AlertKind.ProductionBlocked or AlertKind.ProductionOnHold or AlertKind.NoRebuildClock or AlertKind.OwnFallout or AlertKind.EnemySurrendered => false,
         _ => true,
     };
 

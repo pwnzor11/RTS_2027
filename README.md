@@ -186,7 +186,7 @@ All four are playable in skirmish and have their own campaign. They are built to
 Ashfall is the only resource, in two grades: common **ashfall** (150 credits a unit) and rich **pitchblende** (300), which
 never regrows. A harvester (Scraper, Gleaner, Hover Skimmer) scoops it and carries it to a refinery, and the credits
 rise as it unloads. Games start with 5,000 credits. Unprotected infantry standing on ashfall take slow damage. Ash fields
-slowly regrow from seed markers on maps that allow it.
+regrow slowly, and a field that was mined out starts to come back within five minutes.
 
 ### Power
 
@@ -488,7 +488,9 @@ Upgrades: Sonar Nets, Hardened Hulls, Vacuum Cores, Composite Armour, Guided She
 
 Five tiers, from easiest: **Recruit, Regular, Veteran, Elite, Commissar**. Each adds capabilities rather than cheating:
 Regular repairs and replaces harvesters; Veteran counters your unit mix, expands early and attacks on two fronts; Elite
-uses air, superweapons, scouting and upgrades; Commissar adds multi-front timing attacks and adapts its build order.
+uses air, superweapons and scouting; Commissar adds multi-front timing attacks and adapts its build order.
+On generated maps the AI from Regular up also researches upgrades, walls in its guns and sends engineers, transports and
+scouts. A beaten AI surrenders in skirmish and LAN games.
 
 ### The LLM commander (optional)
 

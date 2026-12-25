@@ -45,4 +45,6 @@ public enum AlertKind
     NoRebuildClock,
     /// <summary>PT-53 (D-424): some of the player's units stand in fallout from the player's own superweapon.</summary>
     OwnFallout,
+    /// <summary>S74 (D-456): an enemy gave up; his base and units are gone.</summary>
+    EnemySurrendered,
 }

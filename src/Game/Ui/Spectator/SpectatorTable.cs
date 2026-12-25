@@ -44,7 +44,7 @@ public static class SpectatorTable
             rows.Add(new SpectatorRow(p, sim.Players.Team[p], sim.Players.Faction[p], sim.TierOf((byte)p), sim.Players.Cash[p],
                 sim.Players.Stored[p], income?.IncomePerMinute(p) ?? 0, army[p], structures[p], sim.Players.PowerOut[p],
                 sim.Players.PowerUse[p], sim.StatsOf((byte)p), System.Numerics.BitOperations.PopCount(sim.Players.Upgrades[p]),
-                sim.Players.Defeated[p], commanders is not null && p < commanders.Count && commanders[p]));
+                sim.Players.Defeated[p], commanders is not null && p < commanders.Count && commanders[p], sim.Players.Surrendered[p]));
         }
 
         return rows;
@@ -79,8 +79,11 @@ public static class SpectatorTable
     {
         "P" + (r.Player + 1) + Tag(r), r.Faction.ToString(), r.Tier.ToString(), (r.Cash + r.Stored).ToString(), r.IncomePerMinute.ToString(),
         r.ArmyValue.ToString(), r.Structures.ToString(), $"{r.PowerOut}/{r.PowerUse}", BuiltAll(r.Stats).ToString(), LostAll(r.Stats).ToString(),
-        r.Stats.Kills.ToString(), r.Upgrades.ToString(), r.Defeated ? "OUT" : "",
+        r.Stats.Kills.ToString(), r.Upgrades.ToString(), Out(r),
     };
+
+    /// <summary>The last column: a side that gave up, or one that was beaten.</summary>
+    private static string Out(SpectatorRow r) => r.Surrendered ? "SURRENDERED" : r.Defeated ? "OUT" : "";
 
     private static readonly string[] HeaderCells =
         { "PLAYER", "FACTION", "TIER", "CASH", "INCOME/M", "ARMY", "BASE", "POWER", "ALL BUILT", "ALL LOST", "ALL KILLS", "UPG", "" };

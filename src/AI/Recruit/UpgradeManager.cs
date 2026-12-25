@@ -19,6 +19,11 @@ internal sealed class UpgradeManager
     /// <summary>Ticks between research orders.</summary>
     public const int GapTicks = 400;
 
+    /// <summary>S74 (D-458): with the whole tech tree in play, a side whose funds exceed the price by this much researches again after
+    /// <see cref="RichGapTicks"/>, so money that lies idle becomes upgrades until none are left; and an army worth <see cref="StrongArmy"/> counts as a body of troops
+    /// whatever its head count (the Expedition fights with few dear units and ships, so it never reached the 12 and never researched anything).</summary>
+    public const int RichSpare = 1500, RichGapTicks = 100, StrongArmy = 5000;   // (tune) s74
+
     private int _last = -GapTicks;
 
     /// <summary>M5-02: the commander's directive as knob values (army size before research, credits kept after it).</summary>
@@ -31,7 +36,7 @@ internal sealed class UpgradeManager
     public const int CancelAfterHeldThinks = 3;
     private int _heldThinks;
 
-    public void Think(RecruitKnowledge k, ICommandSink sink, int reserve, bool hold = false)
+    public void Think(RecruitKnowledge k, ICommandSink sink, int reserve, bool hold = false, bool wholeTree = false, int armyValue = 0)
     {
         // The AI never holds research, so a held front item is one paused by a lost prerequisite: cancel it (refund) so research re-plans.
         QueueView uq = k.Queue(ProductionCategory.Upgrade);
@@ -46,11 +51,14 @@ internal sealed class UpgradeManager
         }
         else _heldThinks = 0;
         int tick = k.View.Tick;
-        if (hold || tick - _last < GapTicks || k.Army.Count < Bias.UpgradeMinArmy || k.Hud.BuildableUpgrades.Count == 0) return;
+        if (hold || k.Hud.BuildableUpgrades.Count == 0) return;
         int best = -1;
         foreach (int u in k.Hud.BuildableUpgrades)
             if (best < 0 || k.Rules.Upgrades[u].Cost < k.Rules.Upgrades[best].Cost) best = u;
-        if (best < 0 || k.Hud.Cash + k.Hud.Stored < k.Rules.Upgrades[best].Cost + Bias.UpgradeCushion + reserve) return;
+        if (best < 0) return;
+        bool rich = wholeTree && k.Hud.Cash + k.Hud.Stored >= k.Rules.Upgrades[best].Cost + RichSpare + reserve;
+        if (tick - _last < (rich ? RichGapTicks : GapTicks) || k.Army.Count < Bias.UpgradeMinArmy && !(wholeTree && Bias.UpgradeMinArmy <= MinArmy && armyValue >= StrongArmy)) return;
+        if (k.Hud.Cash + k.Hud.Stored < k.Rules.Upgrades[best].Cost + Bias.UpgradeCushion + reserve) return;
         _last = tick;
         Ordered++;
         sink.Build(ProductionCategory.Upgrade, best);

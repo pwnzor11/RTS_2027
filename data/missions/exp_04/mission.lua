@@ -48,6 +48,14 @@ function OnInit()
   Trigger.OnDestroyed("shaft", BaseBlow)
   Trigger.OnDestroyed("device", BaseBlow)
   Trigger.Every(20, Poll)
+  Trigger.Every(100, RedoubtPurse)
+end
+
+-- S74 (D-459): ore comes back sooner, for the redoubt too: at tier 3 it cannot bank more than this (the other tiers: no limit).
+function RedoubtPurse()
+  local cap = Pick({ 1000000, 1000000, 2200, 1000000, 1000000 })
+  local cash = Player.Cash(1)
+  if cash > cap then Player.AddCash(1, cap - cash) end
 end
 
 function BaseBlow()

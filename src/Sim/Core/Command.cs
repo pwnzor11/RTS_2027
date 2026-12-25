@@ -48,6 +48,9 @@ public enum CommandKind : byte
     /// Arg = <see cref="BuildPlanCodec.Pack"/> (opener index, tempo). Stored in the "build_plan" state part and read by the tiered AI; the sim
     /// never acts on it. At most <see cref="BuildPlanCodec.MaxPicks"/> accepted per player (the first pick and one re-pick); later ones are dropped.</summary>
     BuildPlan = 30,
+    /// <summary>S74 (D-456): the issuing player gives up (skirmish and LAN games only; ignored in missions): it is defeated at once and everything it owns is
+    /// destroyed. Subject, Target, Cell and Arg are unused. Sent by a beaten AI. See Simulation.Surrender.cs.</summary>
+    Surrender = 31,
 }
 
 /// <summary>
