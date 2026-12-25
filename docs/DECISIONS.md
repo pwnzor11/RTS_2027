@@ -3228,3 +3228,29 @@ outside 35-65 % on Zoned maps; docs/balance/s72_zoned.md. **Alternatives:** army
 **Decision:** (1) every item still marked "assumed — confirm" is confirmed as it stands (D-435, D-436, D-437, D-441, D-442 and older ones). (2) Scope of session 73, in the owner's words: the AI plays with every unit and structure "it makes
 sense to play with in that situation"; tiers 4 and 5 fixed on Mountains and Ash Plains; the cause of the Directorate v Expedition draws and options for a fix; the player cannot leave the Command Ship at sea; no stall when the AIs are out of
 money; the prisoners' walk home polished; a fix for overlapping attack orders of missions; all open cosmetic issues. **Why:** "Confirm all assumptions ... Go". **Status:** owner.
+
+### D-452 · 2026-12-24 · Session 73: AI support crews, and the structures no AI built
+**Decision:** (1) A count over about 24 000 AI games showed 17 unit types that no AI ever built; a second count at tiers 4-5 added 13 structures (walls and gates aside). New layer `src/AI/Recruit/Support`: six roles (engineer, recon, cleanup, tow, transport, diver) that
+buy a unit only while there is work for it, drive it, and together spend at most `support_crews` percent of the unit credits (tiers 2 to 5: 5, 6, 8, 8), nothing while the side is clearly behind. (2) `SituationalStructures`: a Seismograph once
+the enemy digs, a Searchlight once something hides, a Sonar Picket once a submarine or diver was seen, a garrison and a second defence once the base was attacked, a coast gun once ships were seen, a silo when the storage is full, the
+Refinery Rig as a third refinery, the jamming mast late; one at a time and only out of surplus. (3) `roster_mix` also at tiers 2 (10) and 3 (20); there it also switches the tech climb on. (4) One Bore a game for the Directorate (`bore_max = 1`,
+26 army units and 2 500 credits first), which brings the Hatch. (5) The Expedition buys a Cruiser or Carrier beyond its fleet limit when it can pay at once. All of it in skirmish and LAN games only; the campaign's opponents keep their play.
+**Left out on purpose:** walls, gates and bunkers (they block the AI's own traffic), the Bore Head upgrade, and tier 1 (the beginner's opponent stays simple). **Why:** the owner: "I want the ai to play with all units and structures it makes sense
+to play with in that situation"; replaces M20-07 and the `bore_max = 0` of D-290. **Status:** owner (the wish); shares, thresholds and the left-out list assumed — confirm (Q-s73-2).
+
+### D-453 · 2026-12-24 · Session 73: no fleet on Mountains and Ash Plains; the pairings measured again
+**Decision:** on Mountains and Ash Plains the Expedition builds its second Hover Yard and Billet instead of Quay, Shipyard and Drydock (tiers 2-5, both map styles), and `unit_reserve` or an early `army_cap` per pairing brings the rows back to the
+middle. **Why:** those maps have only strips of sea; with a fleet the Expedition lost 83-100 % of its tier 4-5 games there. Numbers: docs/balance/s73_session.md. **Alternatives:** the fleet later in the order (no better), naval keys off
+alone (72-92 %). **Status:** assumed — confirm (Q-s73-2).
+
+### D-454 · 2026-12-24 · Session 73: an AI side always moves again
+**Decision:** (1) a side with nothing coming in and nothing in production sends everything it has, home guard included, after 90 s (it cannot pay for a fighter) or 5 min (it could, but nothing happens); it first cancels unpaid items and may sell a
+defence for one last fighter. (2) A side over its supply cap builds a supply structure before it waits for a harvester. **Why:** two kinds of frozen games: both sides broke with units idle at home, and a winner with 28 000 credits that bought
+nothing for 44 000 ticks because used supply (56) was over its cap (40) and the build order was on hold. Ore does grow back, but only every 24 000 ticks (20 min), too late for these games. Mission AIs keep the old rule for (1).
+**Status:** follows the owner's request; the two times assumed — confirm (Q-s73-2).
+
+### D-455 · 2026-12-24 · Session 73: missions
+**Decision:** (1) Expedition 1, 6 and 12: a 3:00 landing window (in Expedition 12 from the moment the beach is clear) with reminders at 1:00 and 2:15; then the Command Ship lands by itself, whatever the player orders. New script order `Actor.Order(tag, "deploy", cell)`.
+(2) Left Behind 11: the six freed people gather outside the pen, the marker shows them until they set off, arrivals and losses are announced, and a person who has reached the camp counts as home for good. (3) `AI.Wave` calls form a list: each
+wave goes to its own zone, in order; while one is out, four or more idle units leave as a second group for the next zone. (4) The 14 new radio lines are voiced (Kokoro, D-425). **Why:** the owner's list for this session.
+**Status:** owner (the wishes); times and wording assumed — confirm (Q-s73-2).
