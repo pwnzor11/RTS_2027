@@ -489,8 +489,8 @@ Art pass, music/SFX, balance, installer.
 - [x] M23-08 Menu cosmetics: key descriptions wrap, map editor header, one drill title, Settings scrolls at full text size (PT-101, PT-102, PT-112)
 
 ## M24 · Session 74: surrender, walls, the whole tech tree, faster ore (D-456..D-459)
-- [ ] M24-01 A beaten AI surrenders, with a message to the player
-- [ ] M24-02 AI builds walls, gates and Bunker Walls without blocking its own traffic
-- [ ] M24-03 AI researches every upgrade; the Expedition researches at all; Hatches become Bore Heads
-- [ ] M24-04 Mined-out ore comes back after 5 instead of 20 minutes
-- [ ] M24-05 Balance table and campaign walks measured again
+- [x] M24-01 A beaten AI surrenders, with a message to the player
+- [x] M24-02 AI builds walls, gates and Bunker Walls without blocking its own traffic
+- [x] M24-03 AI researches every upgrade; the Expedition researches at all; Hatches become Bore Heads
+- [x] M24-04 Mined-out ore comes back after 5 instead of 20 minutes
+- [x] M24-05 Balance table and campaign walks measured again

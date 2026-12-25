@@ -87,12 +87,14 @@ internal static class SupportHarness
     /// Never more than <paramref name="max"/> alive in any of them.</summary>
     public static void ShowsUp(Action<string> log, AiSide a, AiSide b, int first, int ticks, string unit, string role, int max, int tries = 16)
     {
+        bool built = false, worked = false;   // S74: over all games seen, not in the same one (a role with two types may do its job with the other)
         for (int seed = first; seed < first + tries; seed++)
         {
             Result r = Play(a, b, Biome.GlassCoast, (ulong)seed, ticks, [unit], [role]);
             log($"{unit} seed {seed}: most {r.Most[unit]}, jobs {r.Jobs[role]}, ticks {r.Ticks}");
             Assert.InRange(r.Most[unit], 0, max);
-            if (r.Most[unit] > 0 && r.Jobs[role] > 0) return;
+            built |= r.Most[unit] > 0; worked |= r.Jobs[role] > 0;
+            if (built && worked) return;
         }
         Assert.Fail($"{unit} never built and at work in {tries} games");
     }

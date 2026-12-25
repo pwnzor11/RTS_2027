@@ -489,6 +489,8 @@ Upgrades: Sonar Nets, Hardened Hulls, Vacuum Cores, Composite Armour, Guided She
 Five tiers, from easiest: **Recruit, Regular, Veteran, Elite, Commissar**. Each adds capabilities rather than cheating:
 Regular repairs and replaces harvesters; Veteran counters your unit mix, expands early and attacks on two fronts; Elite
 uses air, superweapons, scouting and upgrades; Commissar adds multi-front timing attacks and adapts its build order.
+From Regular up the AI researches upgrades, walls in its guns and sends engineers, transports and scouts. A beaten AI
+surrenders.
 
 ### The LLM commander (optional)
 

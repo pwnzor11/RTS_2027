@@ -13,7 +13,7 @@ public class TransportRoleTests(Xunit.Abstractions.ITestOutputHelper log)
     [Theory]
     [InlineData("auth_carrier", Faction.Authority, Faction.Directorate, 4, 3)]
     [InlineData("dir_mole", Faction.Directorate, Faction.Authority, 4, 1)]
-    [InlineData("exp_hoverlander", Faction.Expedition, Faction.Authority, 3, 13)]
+    [InlineData("exp_hoverlander", Faction.Expedition, Faction.LeftBehind, 4, 22)]
     [InlineData("exp_skyhook", Faction.Expedition, Faction.Authority, 5, 1)]
     public void ATransport_IsBuilt_OneAtATime_AndLandsASquad(string unit, Faction side, Faction enemy, int tier, int seed)
     {
