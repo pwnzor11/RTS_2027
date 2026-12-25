@@ -318,6 +318,8 @@ adapt_build = 1
 # Its Sparker/Glide Tank spend lost to mass Conscripts there (Dir v Exp 77 % with F1); this table moves only that cell of the balance table
 # (docs/balance/s51_layout2.md). Layout 1 and every other pairing keep the [faction.expedition] keys above.
 [matchup.layout2.expedition.directorate]
+finish_beaten = 1  # (tune) S74 D-460
+siege_commit_ratio = 150  # (tune) S74 D-460
 infantry_bag = ["exp_marine", "exp_marine", "exp_lance_team"]  # (tune) s70
 roster_infantry = ["exp_ironbound", "exp_marine", "exp_pathfinder", "exp_lance_team"]  # (tune) s70
 naval_min_tier = 4  # (tune) s68 D-434: Drydock, Cruiser, Carrier and Minelayer at tiers 4-5; at 3 they cost the Expedition ~9 points (D-323)
@@ -1105,6 +1107,8 @@ bore_min_cash = 1000  # (tune) S74 D-458
 bore_sites = 1  # (tune) S73 D-453
 
 [matchup.layout2.directorate.expedition]
+finish_beaten = 1  # (tune) S74 D-460
+siege_commit_ratio = 150  # (tune) S74 D-460
 bore_max = 1  # (tune) S73 D-453
 bore_army = 16  # (tune) S74 D-458
 bore_min_cash = 1000  # (tune) S74 D-458

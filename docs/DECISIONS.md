@@ -3275,3 +3275,7 @@ had never researched anything; (3) a Directorate Hatch becomes a Bore Head as so
 ### D-459 · 2026-12-25 · Session 74: mined-out ore comes back after 5 minutes (supersedes the period of D-391)
 **Decision (owner: "faster than that"):** `reseed_mined_ticks` 24 000 -> 6 000. A mined-out ashfall cell returns at the lowest density once per 5 minutes and then grows one step a minute as before; pitchblende never comes back. It applies to every game, campaign too.
 Session 59 had found 6 000 to move one pairing by 31 points; the AI of today was measured again and retuned (docs/balance/s74_session.md). **Status:** owner (faster); the 5 minutes assumed — confirm (Q-s74-1).
+
+### D-460 · 2026-12-25 · Session 74: balance after the richer ore
+**Decision (lead):** 21 pairings got new army caps or cash reserves (skirmish and LAN only; lines `# (tune) S74 D-460` in data/ai/difficulty.toml), found in two screens of about 2 900 games and checked on fresh seeds: docs/balance/s74_session.md. Expedition 4 at tier 3: the
+Directorate redoubt cannot bank more than 2 200 credits (the richer ore had turned that walk into a loss). No unit numbers changed. **Status:** done.
