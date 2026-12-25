@@ -41,6 +41,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     private readonly RaidManager _raid = new();   // S24 (M5-12): the commander's Raid order
     private readonly ScoutManager _scout = new();
     private readonly UpgradeManager _upgrades = new();
+    private readonly SurrenderManager _surrender = new();   // S74 (D-456)
     private readonly SuperweaponManager _superweapons = new();
     // M4-12: garrisons and the no-income rescue
     private readonly GarrisonManager _garrison = new();
@@ -286,6 +287,10 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     /// <summary>S73 (tests, statistics): jobs done by each support role, by its name, in role order.</summary>
     public IEnumerable<(string Role, int Jobs)> SupportJobs() { foreach (ISupportRole r in _support?.Roles ?? Array.Empty<ISupportRole>()) yield return (r.Id, r.Jobs); }
 
+    /// <summary>S74 (measurements): how the side stands by its own reckoning: its army, the enemy army it has seen, structures now and at most, units, wall pieces, surrender.</summary>
+    public (int Army, int EnemySeen, int Standing, int Peak, int Units, int Walls, bool GaveUp) Standing() => (_planner?.OwnArmyValue ?? 0, _planner?.EnemyArmyLong ?? 0,
+        _surrender.Base.Now, _surrender.Base.Peak, _k.Army.Count, _support?.WallPieces ?? 0, _surrender.Given);
+
     /// <summary>S73: jobs done by one support role.</summary>
     public int SupportJobs(string role) { foreach (var j in SupportJobs()) if (j.Role == role) return j.Jobs; return 0; }
 
@@ -360,6 +365,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _production.Specialists = _special;
         _support = new SupportManager(_faction, _planner, _ctx is null ? Array.Empty<CellCoord>() : StartRoute.For(_ctx, centreSecond: false, draw: false));   // S73
         _production.Support = _support;
+        _support.Attach(_build);   // S74: walls and gates
         if (_ctx is not null) _production.StartAt(_ctx.StartCell);   // s32 start-corner bias: never rally to the unset (0,0)
         _production.Start(_ctx!.Rng);
         if (!ReferenceEquals(_profile, bp)) _planner.SetProfile(_profile);   // M8-06: a tier forced before the first decision
@@ -405,6 +411,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _support!.Prepare(_k, view.Rules);   // S73
         _k.Refresh(view, _faction!.YardId);
         if (_k.Hud.Defeated) return;
+        _surrender.Allowed = view.MaySurrender && _profile.FactionKeys.TuningOf((int)_faction.Faction).Surrender == 1;
         int tier = view.Tier;
         if (tier >= 2 && Tier2Tick < 0) Tier2Tick = view.Tick;
         if (tier >= 3 && Tier3Tick < 0) Tier3Tick = view.Tick;
@@ -413,7 +420,9 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _squads.Apply(_k);
         _raid.Detach(_k);   // S24: a commander-order raid group is not part of the army
         _military.DetachFlank(_k);   // S73: nor is a second scripted group
-        _planner!.Observe(_k, _knownBuildings);   // s36: before the directive (it reads no directive value), so the guard below sees this decision's armies
+        _planner!.Observe(_k, _knownBuildings);
+        _surrender.Think(_k, sink, _planner);   // S74: judges the armies just counted
+        // s36: before the directive (it reads no directive value), so the guard below sees this decision's armies
         // M5-02: the commander's directive, as knob values for this decision (Directive.None gives the values the managers always used)
         DirectiveBias bias = DirectiveBias.For(view.Directive);
         if (_hookAttack is CellCoord hookAttack) bias = bias with { AttackCell = hookAttack };   // M8-06: script hooks beat the directive
@@ -461,7 +470,9 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         _production.CounterSharePct = bias.Mix == DirectiveCodec.MixAntiArmour ? _planner.ArmorSharePct(ArmorClass.Heavy)
             : bias.Mix == DirectiveCodec.MixAntiInfantry ? _planner.ArmorSharePct(ArmorClass.Unarmored) : -1;   // S58 (D-379)
         _production!.Think(_k, sink, _build.PendingCost);
-        if (_profile.UseUpgrades) _upgrades.Think(_k, sink, _build.PendingCost, _planner.Behind);   // M4-16: no research while behind
+        bool wholeTree = _support.On;   // S74 (D-458): skirmish and LAN, tiers 2-5
+        if (_profile.UseUpgrades) _upgrades.Think(_k, sink, _build.PendingCost, _planner.Behind, wholeTree, _planner.OwnArmyValue);   // M4-16: no research while behind
+        if (_tactics is DirectorateTactics digger) digger.WholeTree = wholeTree;
         _support.Think(_k, sink);   // S73: before the army is counted
         // squads: pull units out of the wave pool before the military manager counts and orders it
         _retreat.Think(_k, sink, _squads, _production.Rally, bias.RetreatPct(RetreatBase));
@@ -510,6 +521,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
     private const int FlankStateFlag = 0x2000;
     /// <summary>S73 (M23-03): set when the military's idle count follows (written only while a side has nothing in production and no income).</summary>
     private const int IdleStateFlag = 0x8000;
+    /// <summary>S74: set when the surrender memory follows (from the first decision on).</summary>
+    private const int SurrenderStateFlag = 0x10000;
     /// <summary>S73 (M23-01): set when the support crews' memory follows (written only while they are on and something was bought, so other saves are unchanged).</summary>
     private const int SupportStateFlag = 0x4000;
 
@@ -526,7 +539,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool support = thinking && _support is { Dirty: true };   // S73
         bool idle = thinking && _military.IdleDirty;   // S73
         bool flanked = thinking && _military.FlankDirty;   // S73
-        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0) | (special ? SpecialStateFlag : 0) | (flanked ? FlankStateFlag : 0) | (support ? SupportStateFlag : 0) | (idle ? IdleStateFlag : 0));
+        bool gave = thinking && _surrender.Dirty;   // S74
+        w.Write((hooked ? EndgameHookStateVersion : EndgameStateVersion) | (ordered ? OrderStateFlag : 0) | (hunted ? HuntStateFlag : 0) | (waved ? WaveStateFlag : 0) | (planned ? PlanStateFlag : 0) | (special ? SpecialStateFlag : 0) | (flanked ? FlankStateFlag : 0) | (support ? SupportStateFlag : 0) | (idle ? IdleStateFlag : 0) | (gave ? SurrenderStateFlag : 0));
         w.Write(_id);
         w.Write(thinking);
         if (!thinking) return;   // never decided anything: a fresh AI is the same AI
@@ -560,6 +574,7 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (flanked) _military.SnapshotFlank(w);   // S73
         if (support) _support!.Snapshot(w);   // S73
         if (idle) _military.SnapshotIdle(w);   // S73
+        if (gave) _surrender.Snapshot(w);   // S74
     }
 
     /// <inheritdoc />
@@ -575,7 +590,8 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         bool support = (version & SupportStateFlag) != 0;   // S73
         bool idle = (version & IdleStateFlag) != 0;   // S73
         bool flanked = (version & FlankStateFlag) != 0;   // S73
-        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag | SpecialStateFlag | FlankStateFlag | SupportStateFlag | IdleStateFlag);
+        bool gave = (version & SurrenderStateFlag) != 0;   // S74
+        version &= ~(OrderStateFlag | HuntStateFlag | WaveStateFlag | PlanStateFlag | SpecialStateFlag | FlankStateFlag | SupportStateFlag | IdleStateFlag | SurrenderStateFlag);
         if (version is not (StateVersion or HookStateVersion or CancelStateVersion or CancelHookStateVersion or MopupStateVersion or MopupHookStateVersion or EndgameStateVersion or EndgameHookStateVersion)) throw new InvalidDataException("AI state of another layout");
         if (r.ReadString() != _id) throw new InvalidDataException("AI state of another AI");
         if (!r.ReadBoolean()) return;
@@ -608,5 +624,6 @@ public sealed class RecruitAi : IAiPlayer, IAiSnapshotable, IHookableAi
         if (flanked) _military.RestoreFlank(r);   // S73
         if (support) _support!.Restore(r);   // S73
         if (idle) _military.RestoreIdle(r);   // S73
+        if (gave) _surrender.Restore(r);   // S74
     }
 }

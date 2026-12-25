@@ -28,6 +28,7 @@ public sealed class PlayerStore : ISimStatePart
         PowerOut = new int[Count];
         PowerUse = new int[Count];
         Defeated = new bool[Count];
+        Surrendered = new bool[Count];
         KeepAlive = new bool[Count];
         Faction = new Faction[Count];
         Upgrades = new ulong[Count];
@@ -69,6 +70,8 @@ public sealed class PlayerStore : ISimStatePart
     /// no-rebuild rule. Default false. Saved and hashed in bit 1 of the Defeated byte, so a game that never sets it keeps its old bytes.
     /// </summary>
     public readonly bool[] KeepAlive;
+    /// <summary>S74 (D-456): the player surrendered (and is Defeated). Bit 4 of the Defeated byte, so a game without a surrender keeps its bytes.</summary>
+    public readonly bool[] Surrendered;
     /// <summary>Faction per player (from the setup; constant).</summary>
     public readonly Faction[] Faction;
     /// <summary>Upgrade mask per player: bit i = SimRules.Upgrades[i] researched.</summary>
@@ -89,7 +92,7 @@ public sealed class PlayerStore : ISimStatePart
         for (int p = 0; p < Count; p++)
         {
             w.Write(Team[p]); w.Write(Cash[p]); w.Write(Stored[p]);
-            w.Write(PowerOut[p]); w.Write(PowerUse[p]); w.Write((byte)((Defeated[p] ? 1 : 0) | (KeepAlive[p] ? 2 : 0) | (SalvageIncome[p] != 0 ? 4 : 0) | (TrackSalvage[p] ? 8 : 0)));   // S47 C-06: bit 1 = KeepAlive; S49: bit 2 = SalvageIncome follows
+            w.Write(PowerOut[p]); w.Write(PowerUse[p]); w.Write((byte)((Defeated[p] ? 1 : 0) | (KeepAlive[p] ? 2 : 0) | (SalvageIncome[p] != 0 ? 4 : 0) | (TrackSalvage[p] ? 8 : 0) | (Surrendered[p] ? 16 : 0)));   // S47 C-06: bit 1 = KeepAlive; S49: bit 2 = SalvageIncome follows
             if (SalvageIncome[p] != 0) w.Write(SalvageIncome[p]);
         }
         for (int p = 0; p < Count; p++) { w.Write((byte)Faction[p]); w.Write(Upgrades[p]); }   // M3-01, appended
@@ -108,9 +111,9 @@ public sealed class PlayerStore : ISimStatePart
             Cash[p] = r.ReadInt32(); Stored[p] = r.ReadInt32();
             PowerOut[p] = r.ReadInt32(); PowerUse[p] = r.ReadInt32();
             byte flags = r.ReadByte();
-            if (flags > 15) throw new InvalidDataException("players flags.");
+            if (flags > 31) throw new InvalidDataException("players flags.");
             Defeated[p] = (flags & 1) != 0; KeepAlive[p] = (flags & 2) != 0;
-            SalvageIncome[p] = (flags & 4) != 0 ? r.ReadInt32() : 0; TrackSalvage[p] = (flags & 8) != 0;
+            SalvageIncome[p] = (flags & 4) != 0 ? r.ReadInt32() : 0; TrackSalvage[p] = (flags & 8) != 0; Surrendered[p] = (flags & 16) != 0;
         }
         for (int p = 0; p < Count; p++)
         {

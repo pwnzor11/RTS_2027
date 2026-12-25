@@ -64,6 +64,18 @@ public readonly struct PlayerView
     /// <summary>The rules tables (type data is public knowledge).</summary>
     public SimRules Rules => _sim.RulesOf(Player);
 
+    /// <summary>S74 (D-456): the game's rules take a surrender (skirmish and LAN) and no ally of the viewing player is still in the game.</summary>
+    public bool MaySurrender
+    {
+        get
+        {
+            if (!_sim.Setup.NoRebuildDefeat) return false;
+            for (int p = 0; p < PlayerCount; p++)
+                if (p != Player && !_sim.Players.Defeated[p] && !_sim.Players.IsNeutral((byte)p) && _sim.Players.Team[p] == _sim.Players.Team[Player]) return false;
+            return true;
+        }
+    }
+
     /// <summary>How the viewing player regards <paramref name="other"/>.</summary>
     public Relation RelationOf(byte other) => _sim.RelationOf(Player, other);
 

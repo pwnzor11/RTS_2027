@@ -814,6 +814,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
         _alerts.Log.LifePercent = _s.Settings.AlertTimePercent;   // S57 cnc#34: Settings > Play options > Alert time on screen
         _alerts.Log.MaxShown = _s.Settings.AlertLines;   // S58 cnc#34: Settings > More play options > Alert lines
         if (_sim is not null && !_spectatorMode) _alerts.Observe(_source.Previous, _source.Current, _sim.Sim.HudFor(Me), Me);   // M11-10d
+        if (_sim is not null && !_spectatorMode) _surrenders.Observe(_sim.Sim, Me, _source.Current.Tick, _alerts.Log);   // S74
         if (_sim is not null && !_spectatorMode && _alerts.Jump.Take(_s.Settings.JumpToAttack, _source.Current.Tick) is { } attackAt)   // S58 U-13: Settings > More play options > Jump to attacks
         {
             Vector2 attackWorld = Rts.Game.Ui.Alerts.AlertController.WorldOf(attackAt);
@@ -2422,6 +2423,7 @@ public sealed class GameScreen : IScreen, IFocusPausable
     }
 
     private Rts.Game.Ui.Alerts.AlertController? _alertsBacking;   // M11-10d
+    private readonly Rts.Game.Ui.Alerts.SurrenderWatch _surrenders = new();   // S74 (D-456)
     private Rts.Game.Ui.Alerts.AlertController _alerts => _alertsBacking ??= new Rts.Game.Ui.Alerts.AlertController(u => u.Kind == UnitKind.Vehicle && _sim is not null && _sim.Rules.Vehicles[u.TypeIndex].HarvestCapacity > 0,
         p => _sim is not null && _sim.Sim.RelationOf(Me, p) == Rts.Sim.Core.Relation.Enemy);   // S47 cnc#33
     private readonly Vector2?[] _bookmarks = new Vector2?[4];   // M11-02: camera bookmarks F6, F7, F8, F12 (Ctrl+key stores, key recalls)

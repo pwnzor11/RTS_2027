@@ -127,6 +127,12 @@ internal sealed class BuildOrderManager
     /// <summary>M7-10: a faction hook that may choose the cell of a ready structure itself (Expedition: beacons at the frontier); null or false = the shared search.</summary>
     public Func<RecruitKnowledge, int, (bool Ok, CellCoord Cell)>? Placer { get; set; }
 
+    /// <summary>S74 (D-457): the wall piece to buy while the order has nothing to start (-1 = none), and where a finished one goes.</summary>
+    public Func<RecruitKnowledge, int>? WallWanted { get; set; }
+
+    /// <summary>S74: the planned cell of a finished wall or gate piece; false = none is free now.</summary>
+    public Func<RecruitKnowledge, int, (bool Ok, CellCoord Cell)>? WallPlacer { get; set; }
+
     /// <summary>Number of structures placed so far by this AI.</summary>
     public int Placed { get; private set; }
 
@@ -213,7 +219,12 @@ internal sealed class BuildOrderManager
         if (HoldExcept != int.MinValue && next != HoldExcept && !HarvesterOutOfReach(k, next)) next = HoldExcept >= 0 && k.BuildingCount[HoldExcept] + _queued[HoldExcept] == 0 ? HoldExcept : -1;
         // SUP-5: a supply structure that cannot start yet (the lane is busy) does not hold units back: it is cheap, and a tier gate under way is reserved already
         PendingCost = (next < 0 || (next == _supplyPick && laneBusy) ? 0 : rules.Buildings[next].Cost) + inProgress + OrderReserve;   // S24: the order reserve stays untouched by units and research
-        if (laneBusy || next < 0) return;
+        if (laneBusy) return;
+        if (next < 0)
+        {
+            if (HoldExcept == int.MinValue && OrderReserve == 0 && WallWanted?.Invoke(k) is int wall and >= 0 && !(wall == _banType && _banLeft > 0)) sink.Build(rules.Buildings[wall].Category, wall);   // S74
+            return;
+        }
         BuildingType bt = rules.Buildings[next];
         if (!k.Buildable(bt.Category, next)) return;
         if (OrderReserve > 0 && HoldExcept == int.MinValue && k.Hud.Cash + k.Hud.Stored < bt.Cost + OrderReserve) return;   // S24 Reserve (the rescue's refinery is exempt)
@@ -377,6 +388,13 @@ internal sealed class BuildOrderManager
         BuildingType bt = k.Rules.Buildings[type];
         bool front = bt.Category == ProductionCategory.Defence && bt.PrimaryWeapon >= 0;
         CellCoord cell;
+        if ((bt.Wall || bt.Gate) && WallPlacer is not null)   // S74: a wall piece has its planned cell or none
+        {
+            if (WallPlacer(k, type) is not { Ok: true } piece) { Unplaceable++; return false; }
+            sink.Place(type, piece.Cell);
+            Placed++;
+            return true;
+        }
         if (Placer is not null && Placer(k, type) is { Ok: true } chosen) cell = chosen.Cell;
         else if (ExpandCell is CellCoord aim && bt.Refinery && k.BuildingCount[type] >= 1)
         {

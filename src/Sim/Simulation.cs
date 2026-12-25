@@ -389,6 +389,7 @@ public sealed partial class Simulation
             case CommandKind.Directive: ApplyDirective(c); break;    // M5-01: Simulation.M5.cs
             case CommandKind.CommanderOrder: ApplyCommanderOrder(c); break;   // S24 M5-12: Simulation.M5.cs
             case CommandKind.BuildPlan: ApplyBuildPlan(c); break;   // S56 A-09: Simulation.BuildPlan.cs
+            case CommandKind.Surrender: ApplySurrender(c); break;   // S74: Simulation.Surrender.cs
             case CommandKind.DropBeacon: ApplyDropBeacon(c); break;   // S44 M-15: Simulation.BeaconDelivery.cs
             case CommandKind.Pack: ApplyPack(c); break;             // M6-03: Simulation.Rigs.cs
             case CommandKind.Debug:
