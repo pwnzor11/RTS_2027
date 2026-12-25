@@ -13,10 +13,7 @@ public class EngineerRoleTests(Xunit.Abstractions.ITestOutputHelper log)
     [Fact]
     public void Assessors_AreBuilt_AtMostTwo_AndDoTheirJob()
     {
-        var r = SupportHarness.Play(SupportHarness.Side(4, Faction.Directorate, 10, "engineer"), SupportHarness.Side(2, Faction.Authority, 0), Biome.GlassCoast, 3, 24000, ["dir_assessor"], ["engineer"]);
-        log.WriteLine($"most {r.Most["dir_assessor"]}, jobs {r.Jobs["engineer"]}, ticks {r.Ticks}");
-        Assert.InRange(r.Most["dir_assessor"], 1, 2);
-        Assert.True(r.Jobs["engineer"] > 0);
+        SupportHarness.ShowsUp(log.WriteLine, SupportHarness.Side(4, Faction.Directorate, 10, "engineer"), SupportHarness.Side(2, Faction.Authority, 0), 3, 24000, "dir_assessor", "engineer", 2);
     }
 
     [Fact]

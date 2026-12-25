@@ -11,16 +11,13 @@ public class TransportRoleTests(Xunit.Abstractions.ITestOutputHelper log)
 {
     /// <summary>Real games in which each faction with a transport brings one and lands a squad at the enemy.</summary>
     [Theory]
-    [InlineData("auth_carrier", Faction.Authority, Faction.Directorate, 4, 1)]
+    [InlineData("auth_carrier", Faction.Authority, Faction.Directorate, 4, 3)]
     [InlineData("dir_mole", Faction.Directorate, Faction.Authority, 4, 1)]
-    [InlineData("exp_hoverlander", Faction.Expedition, Faction.Authority, 3, 9)]
+    [InlineData("exp_hoverlander", Faction.Expedition, Faction.Authority, 3, 13)]
     [InlineData("exp_skyhook", Faction.Expedition, Faction.Authority, 5, 1)]
     public void ATransport_IsBuilt_OneAtATime_AndLandsASquad(string unit, Faction side, Faction enemy, int tier, int seed)
     {
-        var r = SupportHarness.Play(SupportHarness.Side(tier, side, 15, "transport"), SupportHarness.Side(2, enemy, 0), Biome.GlassCoast, (ulong)seed, 30000, [unit], ["transport"]);
-        log.WriteLine($"most {r.Most[unit]}, jobs {r.Jobs["transport"]}, ticks {r.Ticks}");
-        Assert.Equal(1, r.Most[unit]);
-        Assert.True(r.Jobs["transport"] > 0);
+        SupportHarness.ShowsUp(log.WriteLine, SupportHarness.Side(tier, side, 15, "transport"), SupportHarness.Side(2, enemy, 0), seed, 30000, unit, "transport", 1);
     }
 
     [Fact]

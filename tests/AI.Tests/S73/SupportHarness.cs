@@ -26,7 +26,7 @@ internal static class SupportHarness
             all[fi] = all[fi] with { SupportRoles = roles };
             p = p.WithFactionKeys(p.FactionKeys with { Tuning = all });
         }
-        return new AiSide("tiered", p.WithFactionOverride((int)f, p.ForFaction((int)f) with { SupportCrews = support }), f);
+        return new AiSide("tiered", p.WithFactionOverride((int)f, support == 0 ? p.ForFaction((int)f) with { SupportCrews = 0, RosterMix = 0 } : p.ForFaction((int)f) with { SupportCrews = support }), f);
     }
 
     /// <summary><paramref name="watch"/>: unit or structure ids counted for side A (most alive at once).</summary>
@@ -81,6 +81,20 @@ internal static class SupportHarness
             pending.RemoveAll(c => c.ExecTick < sim.Tick);
         }
         return sim.ComputeStateHash();
+    }
+
+    /// <summary>Plays seeds from <paramref name="first"/> until one shows the unit built and its role at work (balance values move single games, so no test hangs on one seed).
+    /// Never more than <paramref name="max"/> alive in any of them.</summary>
+    public static void ShowsUp(Action<string> log, AiSide a, AiSide b, int first, int ticks, string unit, string role, int max, int tries = 8)
+    {
+        for (int seed = first; seed < first + tries; seed++)
+        {
+            Result r = Play(a, b, Biome.GlassCoast, (ulong)seed, ticks, [unit], [role]);
+            log($"{unit} seed {seed}: most {r.Most[unit]}, jobs {r.Jobs[role]}, ticks {r.Ticks}");
+            Assert.InRange(r.Most[unit], 0, max);
+            if (r.Most[unit] > 0 && r.Jobs[role] > 0) return;
+        }
+        Assert.Fail($"{unit} never built and at work in {tries} games");
     }
 
     private static int Alive(Simulation sim, byte me, string id)

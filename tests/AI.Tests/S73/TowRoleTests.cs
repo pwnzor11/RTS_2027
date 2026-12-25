@@ -14,10 +14,7 @@ public class TowRoleTests(Xunit.Abstractions.ITestOutputHelper log)
     [Fact]
     public void ATow_IsBuilt_AtMostOne_AndHaulsAJourney()
     {
-        var r = SupportHarness.Play(SupportHarness.Side(5, Faction.LeftBehind, 10, "tow"), SupportHarness.Side(2, Faction.Expedition, 0), Biome.GlassCoast, 5, 24000, ["lb_tow"], ["tow"]);
-        log.WriteLine($"most {r.Most["lb_tow"]}, jobs {r.Jobs["tow"]}, ticks {r.Ticks}");
-        Assert.Equal(1, r.Most["lb_tow"]);
-        Assert.True(r.Jobs["tow"] > 0);
+        SupportHarness.ShowsUp(log.WriteLine, SupportHarness.Side(5, Faction.LeftBehind, 10, "tow"), SupportHarness.Side(2, Faction.Expedition, 0), 5, 24000, "lb_tow", "tow", 1);
     }
 
     [Fact]

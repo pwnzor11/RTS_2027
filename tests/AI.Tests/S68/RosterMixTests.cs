@@ -16,16 +16,19 @@ public sealed class RosterMixTests
     private static SimRules R => TestWorld.Rules.Sim;
 
     [Fact]
-    public void Only_tiers_4_and_5_have_a_roster_mix_and_it_waits_for_the_driver()
+    public void Tiers_2_to_5_have_a_roster_mix_and_it_waits_for_the_driver()
     {
-        Assert.All(TestWorld.LoadedTiers.Take(3), t => Assert.Equal(0, t.RosterMix));
-        Assert.All(TestWorld.LoadedTiers.Skip(3), t => Assert.True(t.RosterMix > 0));
+        // S73 (D-452): tiers 2 and 3 have a small share too; tier 1 stays simple
+        Assert.Equal(0, TestWorld.LoadedTiers[0].RosterMix);
+        Assert.All(TestWorld.LoadedTiers.Skip(1), t => Assert.True(t.RosterMix > 0));
+        Assert.False(TestWorld.LoadedTiers[1].UseUpgrades);                // the campaign's tier 2 does not climb the tech ...
+        Assert.True(TestWorld.LoadedTiers[1].WithRoster().UseUpgrades);    // ... the skirmish one does
         foreach (DifficultyProfile t in TestWorld.LoadedTiers)
             foreach (Faction f in new[] { Faction.Authority, Faction.Directorate, Faction.LeftBehind, Faction.Expedition })
             {
                 Assert.Equal(0, t.ForFaction((int)f).RosterPct);   // a mission, a hand-made map
                 Assert.Equal(t.ForFaction((int)f).RosterMix, t.WithRoster().ForFaction((int)f).RosterPct);
-                Assert.Equal(t.Tier >= 4, t.WithRoster().ForFaction((int)f).RosterPct > 0);   // reaches the [faction.<id>.tier<N>] versions
+                Assert.Equal(t.Tier >= 2, t.WithRoster().ForFaction((int)f).RosterPct > 0);   // reaches the [faction.<id>.tier<N>] versions
             }
     }
 

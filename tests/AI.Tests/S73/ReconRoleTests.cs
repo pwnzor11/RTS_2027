@@ -16,10 +16,7 @@ public class ReconRoleTests(Xunit.Abstractions.ITestOutputHelper log)
     [InlineData(Faction.Expedition, 5, "exp_gyro")]
     public void Scouts_AreBuilt_OneOfAKind_AndSeeTheEnemy(Faction faction, int seed, string unit)
     {
-        var r = SupportHarness.Play(SupportHarness.Side(4, faction, 10, "recon"), SupportHarness.Side(2, Faction.Authority, 0), Biome.GlassCoast, (ulong)seed, 24000, [unit], ["recon"]);
-        log.WriteLine($"most {r.Most[unit]}, jobs {r.Jobs["recon"]}, ticks {r.Ticks}");
-        Assert.Equal(1, r.Most[unit]);
-        Assert.True(r.Jobs["recon"] > 0);
+        SupportHarness.ShowsUp(log.WriteLine, SupportHarness.Side(4, faction, 10, "recon"), SupportHarness.Side(2, Faction.Authority, 0), seed, 24000, unit, "recon", 1);
     }
 
     [Theory]

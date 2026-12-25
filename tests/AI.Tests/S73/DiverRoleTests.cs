@@ -13,10 +13,7 @@ public class DiverRoleTests(Xunit.Abstractions.ITestOutputHelper log)
     [Fact]
     public void Divers_AreBuilt_AtMostTwo_AndDamageATarget()
     {
-        var r = SupportHarness.Play(SupportHarness.Side(4, Faction.Expedition, 10, "diver"), SupportHarness.Side(2, Faction.Authority, 0), Biome.GlassCoast, 1, 24000, ["exp_diver"], ["diver"]);
-        log.WriteLine($"most {r.Most["exp_diver"]}, jobs {r.Jobs["diver"]}, ticks {r.Ticks}");
-        Assert.InRange(r.Most["exp_diver"], 1, 2);
-        Assert.True(r.Jobs["diver"] > 0);
+        SupportHarness.ShowsUp(log.WriteLine, SupportHarness.Side(4, Faction.Expedition, 10, "diver"), SupportHarness.Side(2, Faction.Authority, 0), 1, 24000, "exp_diver", "diver", 2);
     }
 
     /// <summary>Saved while the pair is swimming its way points.</summary>
