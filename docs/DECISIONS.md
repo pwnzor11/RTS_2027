@@ -3257,19 +3257,19 @@ wave goes to its own zone, in order; while one is out, four or more idle units l
 
 ### D-456 · 2026-12-25 · Session 74: a beaten AI surrenders (Q-s73-1 d)
 **Decision (owner):** in skirmish and LAN games every AI gives up once it is beaten. New command `Surrender`: the side is defeated at once and everything it owns is destroyed, so in a match of three or four nothing of it goes on shooting. **Beaten** (for 60 s, from
-minute 6): at most a quarter of its most structures left with an army worth up to 1 500 and under 1 500 credits; or at most 15 % left with up to 3 000 of each; or at most 60 % left, under 800 credits and an army of at most 8 % of the (3 000 or more) it has seen. **Broke** (for 3 min, from
+minute 6): at most a quarter of its most structures (of at least 8, walls not counted) left with an army worth up to 1 500 and under 1 500 credits; or at most 15 % left with up to 3 000 of each; or at most 60 % left, under 800 credits and an army of at most 8 % of the (3 000 or more) it has seen. **Broke** (for 3 min, from
 minute 10): army worth at most 300 and under 500 credits, whatever still stands. It judges only what it owns and has seen, and never gives up while an ally plays on. The player sees "An enemy has surrendered" and SURRENDERED on the final table. Missions never surrender; key `surrender = 0`
 (faction and matchup tables) turns it off. **Why:** games dragged on while the winner looked for the last building. On 640 games played to the end without it no side that would have given up won, and 10 of the 14 games that had not ended after 50 minutes end.
 Q-s73-2: all values of D-452 to D-455 kept. **Status:** owner (the wish); the rule's numbers assumed — confirm (Q-s74-1).
 
 ### D-457 · 2026-12-25 · Session 74: the AI builds walls and gates (changes D-452)
-**Decision (owner):** tiers 2-5 in skirmish and LAN games put a short screen (3 to 5 pieces, a gate in the middle for the Authority, Bunker Walls for the Directorate, Scrap Walls for the Left Behind) in front of each defence, facing the enemy or on a flank; with 1 500 credits to spare also
-beside power plants, silos and tech structures; at most six screens. The Expedition has no wall pieces. Bought one at a time, only while the build order has nothing else to do and 500 credits are in hand. A piece needs open ground all round it and stays three cells clear of factory exits and
+**Decision (owner):** tiers 2-5 in skirmish and LAN games on generated maps (like the support crews of D-452; hand-made maps keep the older AI: Q-s74-2) put a short screen (3 to 5 pieces, a gate in the middle for the Authority, Bunker Walls for the Directorate, Scrap Walls for the Left Behind) in front of each defence, facing the enemy or on a flank; with 1 500 credits to spare also
+beside power plants, silos and tech structures; at most six screens. The Expedition has no wall pieces. Bought one at a time, only while the build order has nothing else to do, 500 credits are in hand, the army is worth 4 000 and the side is not behind. A piece needs open ground all round it and stays three cells clear of factory exits and
 refinery docks and off the way to the ore, so the AI cannot shut itself in. **Why:** the owner wants the AI to use the whole tech tree; walls were left out in D-452 for fear of blocked traffic. **Status:** owner; numbers assumed — confirm (Q-s74-1).
 
 ### D-458 · 2026-12-25 · Session 74: every upgrade, and the Bore Head
 **Decision (owner):** (1) research goes on while money lies idle: with 1 500 credits beyond the price the next upgrade follows after 5 s instead of 20; (2) an army worth 5 000 counts as an army whatever its head count: the Expedition fights with few dear units, never had 12 of them and so
-had never researched anything; (3) a Directorate Hatch becomes a Bore Head as soon as it stands and 300 spare credits allow; the one Bore a game comes with 16 army units and 1 000 spare credits (was 26 and 2 500). Skirmish and LAN, tiers 2-5. Tier 1 stays the simple beginner's opponent.
+had never researched anything; (3) a Directorate Hatch in fair condition becomes a Bore Head once the army has 8 units and 300 spare credits allow; the one Bore a game comes with 16 army units and 1 000 spare credits (was 26 and 2 500). Skirmish and LAN on generated maps, tiers 2-5. Tier 1 stays the simple beginner's opponent.
 **Status:** owner; numbers assumed — confirm (Q-s74-1).
 
 ### D-459 · 2026-12-25 · Session 74: mined-out ore comes back after 5 minutes (supersedes the period of D-391)
@@ -3277,5 +3277,5 @@ had never researched anything; (3) a Directorate Hatch becomes a Bore Head as so
 Session 59 had found 6 000 to move one pairing by 31 points; the AI of today was measured again and retuned (docs/balance/s74_session.md). **Status:** owner (faster); the 5 minutes assumed — confirm (Q-s74-1).
 
 ### D-460 · 2026-12-25 · Session 74: balance after the richer ore
-**Decision (lead):** 21 pairings got new army caps or cash reserves (skirmish and LAN only; lines `# (tune) S74 D-460` in data/ai/difficulty.toml), found in two screens of about 2 900 games and checked on fresh seeds: docs/balance/s74_session.md. Expedition 4 at tier 3: the
+**Decision (lead):** 22 pairings got new army caps or cash reserves (skirmish and LAN only; lines `# (tune) S74 D-460` in data/ai/difficulty.toml), found in screens of about 3 300 games and checked on fresh seeds: docs/balance/s74_session.md. On Zoned maps the Directorate and the Expedition, against each other, no longer call off an assault while they are clearly stronger (`siege_commit_ratio = 150`, `finish_beaten = 1`, all tiers). Expedition 4 at tier 3: the
 Directorate redoubt cannot bank more than 2 200 credits (the richer ore had turned that walk into a loss). No unit numbers changed. **Status:** done.

@@ -491,6 +491,6 @@ Art pass, music/SFX, balance, installer.
 ## M24 · Session 74: surrender, walls, the whole tech tree, faster ore (D-456..D-459)
 - [x] M24-01 A beaten AI surrenders, with a message to the player
 - [x] M24-02 AI builds walls, gates and Bunker Walls without blocking its own traffic
-- [x] M24-03 AI researches every upgrade; the Expedition researches at all; Hatches become Bore Heads
+- [x] M24-03 AI spends idle money on every upgrade; the Expedition researches at all; Hatches become Bore Heads
 - [x] M24-04 Mined-out ore comes back after 5 instead of 20 minutes
 - [x] M24-05 Balance table and campaign walks measured again

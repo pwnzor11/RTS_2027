@@ -1150,8 +1150,8 @@ Full lists of what changed: docs/reviews/2026-12-17_s67_changes_for_review.md (w
 8. **Settings:** same text size as the other menus; scrolls with the wheel and Page Up / Page Down. **Controls:** long descriptions take a second line. **Map editor:** the "Validation:" header wraps. **Drills:** the title shows once.
 
 ## Session 74 (2026-12-25) - surrender, walls, the whole tech tree, faster ore (D-456..D-459)
-1. **Skirmish on a generated map, you against one Veteran AI:** break its army and most of its base, then hold still. About a minute later it gives up: everything it owns blows up, Victory, and its line on the final table ends with SURRENDERED. **Does it come too early or too late for your taste?**
+1. **Skirmish on a generated map, you against one Veteran AI:** after minute 6 break its army and three quarters of its base, then hold still. About a minute later, once its money is gone too, it gives up: everything it owns blows up, Victory, and its line on the final table ends with SURRENDERED. **Does it come too early or too late for your taste?**
 2. **Skirmish against two or three AIs, each on its own team:** when one gives up, the alert "An enemy has surrendered" shows and the match goes on. An AI with an ally still in the game does not give up.
-3. **Walls:** after about 10 minutes look at an Authority, Directorate or Left Behind AI base (Spectate): short walls stand in front of its guns, the Authority's with a gate in the middle, and its harvesters and tanks still move freely.
-4. **Upgrades:** in Spectate, press Tab: the UPG column climbs to 5-7 for tiers 2-5 in a game of 15 to 20 minutes. A Directorate AI digs one Bore, and its Hatch turns into a Bore Head.
+3. **Walls (generated maps):** after about 10 minutes look at an Authority, Directorate or Left Behind AI base (Spectate): short walls stand in front of its guns, the Authority's with a gate in the middle, and its harvesters and tanks still move freely.
+4. **Upgrades:** in Spectate, press Tab: the UPG column climbs to about 4-6 for tiers 2-5 in a game of 15 to 20 minutes (generated maps). A Directorate AI digs one Bore, and its Hatch turns into a Bore Head.
 5. **Ore:** mine a small ash field empty. Within 5 minutes thin ash is back on it and thickens step by step. Rich pitchblende does not come back.

@@ -1,10 +1,10 @@
 # Handoff: Session 75 — the owner's play-test, then the release candidate and 1.0.0
 Last commit: `docs: Session 74 handoff` (in PR #168). Laptop folder: `git checkout main; git pull`.
-Where things stand: beaten AIs surrender (D-456), the AI of tiers 2-5 builds walls and gates (D-457), researches nearly every upgrade and digs a Bore Head (D-458), mined-out ore comes back after 5 minutes (D-459), and the balance was brought back in line (D-460, docs/balance/s74_session.md).
+Where things stand: beaten AIs surrender (D-456), the AI of tiers 2-5 on generated maps builds walls and gates (D-457), researches most of its upgrades and digs a Bore Head (D-458), mined-out ore comes back after 5 minutes (D-459), and the balance was brought back in line (D-460, docs/balance/s74_session.md).
 **No release tag exists for this code:** the owner tags `v1.0.0-rc2` on main.
 
 ## Start here (session 75; shown to the user as the plan; nothing starts until they say go)
-**Ask first:** Q-s74-1 (the numbers of D-456 to D-459), then what the play-test turned up: does the AI give up too early or too late, do the walls look right, is the ore generous enough?
+**Ask first:** Q-s74-1 (the numbers of D-456 to D-459), Q-s74-2 (the wider AI on hand-made maps too?), then what the play-test turned up: does the AI give up too early or too late, do the walls look right, is the ore generous enough?
 0. Owner: play a skirmish at Veteran or Elite (USER_CHECKS session 74).
 1. Owner tags the release candidate: `git fetch origin; git tag -a v1.0.0-rc2 -m "1.0.0 release candidate 2" origin/main; git push origin v1.0.0-rc2`. Then check the release run.
 2. Owner checks that gate `v1.0.0` (D-405): M9-15 two-PC LAN with the Firewall prompt and Wi-Fi; M7-14 a human game as the Expedition; M10-27 one mission with sound; USER_CHECKS sessions 66-74.
@@ -15,7 +15,7 @@ Where things stand: beaten AIs surrender (D-456), the AI of tiers 2-5 builds wal
 - None. All cluster jobs of session 74 are finished and in the balance report.
 
 ## Waiting on the user
-- Q-s74-1; the release-candidate tag; the owner checks above.
+- Q-s74-1 and Q-s74-2; the release-candidate tag; the owner checks above.
 - Delete merged branches on GitHub (the session proxy refuses deletes): integ-s65 to integ-s74, docs-s71-answers, docs-s72-wrap, integ-s67w2 to w4, docs-s69-answers, docs-s66-tag, wp/s67-voice, wp/s65-tut, exp/s66-a11k.
 - Cluster: huntsman has been off the network since 2026-12-20: check its power brick and fan. queen stays cordoned for Tdarr.
 - Laptop folder k3s-cluster: `claude/rts/s73/voice/nomodem-nrf46/` and `voice73.tgz` there are stray copies and can be deleted.

@@ -1193,9 +1193,9 @@ Checks: full suites on the cluster and Windows CI; campaign walks of tiers 1-3 a
 **Next session should:** HANDOFF "Start here".
 
 ## Session 74 · 2026-12-25 (surrender, walls, the whole tech tree, faster ore)
-**Outcome:** M24 done, the owner's four wishes. A beaten AI surrenders in skirmish and LAN games. The AI of tiers 2-5 builds walls, gates and Bunker Walls, researches nearly every upgrade (the Expedition had never researched one) and turns its Hatch into a Bore Head. Mined-out ore
-comes back after 5 instead of 20 minutes. 21 pairings retuned afterwards; Expedition 4 eased at tier 3. PR #168.
+**Outcome:** M24 done, the owner's four wishes. A beaten AI surrenders in skirmish and LAN games. The AI of tiers 2-5 on generated maps builds walls, gates and Bunker Walls, researches most of its upgrades (the Expedition had never researched one) and turns its Hatch into a Bore Head. Mined-out ore
+comes back after 5 instead of 20 minutes. 22 pairings retuned afterwards; Expedition 4 eased at tier 3. PR #168.
 Checks: all suites in Windows CI; campaign walks of tiers 1-3 all won; about 640 games for the surrender rule and 9 000 for the balance, docs/balance/s74_session.md.
-**Decisions:** D-456 to D-460. **Questions:** Q-s74-1 (assumed numbers).
+**Decisions:** D-456 to D-460. **Questions:** Q-s74-1 (assumed numbers), Q-s74-2 (hand-made maps).
 **Problems / notes:** a scheduling deadlock on the cluster cost 25 minutes (HANDOFF lessons); a save/load gap in the new wall planner was found by the save test and fixed before landing.
 **Next session should:** HANDOFF "Start here".

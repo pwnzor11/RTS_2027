@@ -6,6 +6,8 @@ file cited after each question. Recommendations are the lead's, from the researc
 ## Open
 - 🟡 Q-s74-1 · 2026-12-25 · Values the lead chose in session 74: when an AI counts as beaten (D-456), how many walls it builds (D-457), the money it keeps before research and Bores (D-458), 5 minutes until mined-out ore returns (D-459). Recommendation: keep; play one game and say
   if the AI gives up too early for your taste.
+- 🟡 Q-s74-2 · 2026-12-25 · On hand-made skirmish maps the AI still plays the older way: no support crews, walls, wider roster or tuned pairings (only the surrender works there). Options: (a) **leave it for 1.0**; (b) switch it on there too, after a balance run on those maps. Recommendation: (a),
+  unless you often play them.
 
 Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep. **Confirmed by the owner in session 67 (D-418): all eleven as recommended.**
 - Q-s66-1 · 2026-12-16 · Developer-note key Ctrl+F1 (F1, every F-key and backquote are bound). Recommendation: keep → D-406.
@@ -22,7 +24,7 @@ Assumptions to confirm (session 66, D-406..D-417). Recommendation for each: keep
 
 ## Answered
 - ✅ Q-s73-1 · 2026-12-25 · Games that do not end: owner chose (d), a beaten AI surrenders (D-456).
-- ✅ Q-s73-2 · 2026-12-25 · Values of D-452 to D-455: keep, but the AI also builds walls, gates, bunkers and every upgrade (D-456, D-457, D-458).
+- ✅ Q-s73-2 · 2026-12-25 · Values of D-452 to D-455: keep, but the AI also builds walls, gates, bunkers and every upgrade (D-457, D-458).
 - ✅ Q-s72-1 · 2026-12-24 · Zoned maps: the Authority of tiers 4-5 holds money back against the Expedition: keep (D-450).
 - ✅ Q-s71-1 · 2026-12-24 · Engine rules of the eight new types: keep both (D-448).
 - ✅ Q-s71-2 · 2026-12-24 · Names, numbers, Archive text and unlock missions of the eight: keep (D-448); playing them can still change numbers.

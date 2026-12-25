@@ -18,6 +18,7 @@ out-ranges turrets, and the Expedition the Breacher against concrete.
 alternative mission, option B.
 
 **Skirmish against AI.** Play with two to four players, with AI opponents. The AI has five difficulty tiers: 1 Recruit, 2 Regular, 3 Veteran, 4 Elite and 5 Commissar. A skirmish starts at tier 2 (Regular), and a campaign mission starts at tier 3 (Veteran).
+From tier 2 the AI uses engineers, transports, scouts, walls and upgrades on generated maps, and a beaten AI surrenders.
 An optional LLM commander can run the AI's strategy and talk in character. You supply your own API key for it.
 
 **LAN multiplayer.** Up to four human players on a home network. See the LAN section of the
@@ -49,9 +50,8 @@ files are kept, and LAN setup.
 - The installer and the .exe are unsigned, so Windows SmartScreen warns when you run them.
 - LAN play has been tested between machines on a home network. The Windows Firewall prompt and Wi-Fi play are still
   being checked by the owner.
-- Balance: every pairing of factions is within 35-65 % at each of the five AI tiers over two maps (144-192 games each), and every tier beats the one below it. Single maps can
-  lean further: Authority against Directorate at tier 4 is 73 % on Rust Belt. Tiers 4 and 5 are not measured on every map. About a third of the Directorate against Expedition AI
-  games end in a draw at the time limit.
+- Balance: every pairing of factions is within 35-65 % at each of the five AI tiers as the mean of its maps. Single maps can lean much further. On the optional Zoned map style some Directorate against Expedition AI games last longer than 50 minutes.
+- On the few hand-made skirmish maps the AI plays a simpler game than on generated ones.
 - Saves and replays from development builds before 1.0 do not load in 1.0.
 
 ## Saves between versions

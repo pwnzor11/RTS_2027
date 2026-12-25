@@ -459,8 +459,8 @@ grow_bags = 1
 build_repertoire = ["lb_yard", "lb_dynamo_rig", "lb_muster_rig", "lb_garage_rig", "lb_lookout", "lb_dynamo_rig", "lb_spike_nest"]
 
 [matchup.layout2.left_behind.directorate.tier2]
-army_cap = 20  # (tune) S73 D-453
-army_cap_until_tick = 3600  # (tune) S73 D-453
+army_cap = 20  # (tune) S74 D-460
+army_cap_until_tick = 5000  # (tune) S74 D-460
 unit_reserve = 900  # (tune) S73 D-453
 extra_structures = ["lb_dowser_mast"]  # s71 M22
 expansion_tick = 6000
@@ -823,7 +823,7 @@ extra_structures = ["auth_shore_battery"]  # s71 M22
 extra_structures = ["auth_shore_battery"]  # s71 M22
 
 [matchup.layout2.authority.expedition.tier5]
-unit_reserve = 2400  # (tune) S74 D-460
+unit_reserve = 2480  # (tune) S74 D-460
 extra_structures = ["auth_shore_battery"]  # s71 M22
 
 [matchup.layout1.directorate.expedition.tier3]
