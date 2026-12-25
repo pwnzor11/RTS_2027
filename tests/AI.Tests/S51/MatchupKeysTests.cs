@@ -131,13 +131,13 @@ public class MatchupKeysTests
         // plus six Ash Plains / Mountains tables with one tier-scoped army cap each.
         // S71 (D-446): tier rows for the eight new types in existing tables, and the Expedition v Left Behind tables gained their first.
         // S73 (D-453): the Expedition without a fleet on Mountains and Ash Plains against the three other factions, on both layouts (12 tables), and
-        // tier rows for the other factions there; more tier rows in existing tables.
+        // tier rows for the other factions there; more tier rows in existing tables. S74 (D-460): one more biome table.
         Assert.Equal(60, keys.Matchups.Count);
         Assert.Equal(12, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is Rts.Data.Biome.Mountains or Rts.Data.Biome.AshPlains && m.Tuning is { NavalMinTier: 0 }));
         Assert.Equal(6, keys.Matchups.Count(m => m.Faction == Exp && m.Biome is null && m.Tuning is { NavalMinTier: 4 }));
         Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 2 }));   // the mirror
-        Assert.Equal(3, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 4 }));   // v the Authority, and the layout-1 one v the Expedition
-        Assert.Equal(3, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 5 }));   // v the Directorate, and the layout-2 one v the Expedition
+        Assert.Equal(2, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 4 }));   // v the Authority
+        Assert.Equal(4, keys.Matchups.Count(m => m.Faction == Lb && m.Biome is null && m.Tiers is { Count: 5 }));   // v the Directorate and v the Expedition (S74 D-460: layout 1 gained tier 1)
         Assert.Single(keys.Matchups, m => m.Faction == Lb && m.Enemy == Exp && m.Layout == 2 && m.Biome is null && m.Tiers is { Count: 5 });
         Assert.Equal(8, keys.Matchups.Count(m => m.Faction == Dir && m.Biome is null && m.Tiers is { } t && t.Any(x => x.Tier == 1 && x.ArmyCap > 0) && t.Any(x => x.Tier == 5 && x.RespondToAttacks == 0)));
         Assert.Contains(keys.Matchups, m => m.Layout == 2 && m.Faction == Exp && m.Enemy == Dir && m.Biome is null && m.AaNeedsAir == 1 && m.Tiers is { Count: 4 });
