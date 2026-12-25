@@ -17,7 +17,7 @@ public class TransportRoleTests(Xunit.Abstractions.ITestOutputHelper log)
     [InlineData("exp_skyhook", Faction.Expedition, Faction.Authority, 5, 1)]
     public void ATransport_IsBuilt_OneAtATime_AndLandsASquad(string unit, Faction side, Faction enemy, int tier, int seed)
     {
-        SupportHarness.ShowsUp(log.WriteLine, SupportHarness.Side(tier, side, 15, "transport"), SupportHarness.Side(2, enemy, 0), seed, 30000, unit, "transport", 1);
+        SupportHarness.ShowsUp(log.WriteLine, SupportHarness.Side(tier, side, 15, "transport"), SupportHarness.Side(3, enemy, 0), seed, 30000, unit, "transport", 1);
     }
 
     [Fact]

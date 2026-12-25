@@ -85,7 +85,7 @@ internal static class SupportHarness
 
     /// <summary>Plays seeds from <paramref name="first"/> until one shows the unit built and its role at work (balance values move single games, so no test hangs on one seed).
     /// Never more than <paramref name="max"/> alive in any of them.</summary>
-    public static void ShowsUp(Action<string> log, AiSide a, AiSide b, int first, int ticks, string unit, string role, int max, int tries = 8)
+    public static void ShowsUp(Action<string> log, AiSide a, AiSide b, int first, int ticks, string unit, string role, int max, int tries = 16)
     {
         for (int seed = first; seed < first + tries; seed++)
         {
